@@ -589,3 +589,6 @@ records_reel/models/
 gill_reel/clips/starc.mp4
 gill_reel/clips/cummins.mp4
 ref_ka/
+ka_reel/out/*.mp4
+ka_reel/out/*.wav
+ka_reel/make.log
