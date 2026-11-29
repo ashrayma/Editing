@@ -1717,8 +1717,8 @@ def cordon(start, dur, year, t_line, t_edge=None):
     2014 = red line to between 2nd and 3rd slip; 2018 = yellow line between 1st slip and the keeper. t_edge: the ball flies to 2nd slip."""
     i = nid("co")
     red, col = "#ff4a3d", (Y if year == 2018 else "#ff4a3d")
-    fld = [("WK", 540, 560), ("1st", 660, 590), ("2nd", 770, 640), ("3rd", 865, 705), ("GULLY", 950, 800)]
-    tx, ty = (812, 668) if year == 2014 else (598, 572)
+    fld = [("WK", 540, 560), ("1st", 420, 590), ("2nd", 310, 640), ("3rd", 215, 705), ("GULLY", 130, 800)]  # right-hander, seen from the bowler's end: slips on the left of the keeper
+    tx, ty = (268, 668) if year == 2014 else (482, 572)
     dots = "".join(f'<g id="{i}f{k}"><circle cx="{x}" cy="{y}" r="30" fill="#f4f1e8" stroke="#141416" stroke-width="5"/>'
                    f'<text x="{x}" y="{y - 46}" text-anchor="middle" font-family="IDisp" font-weight="900" font-size="30" fill="#fff">{n}</text></g>'
                    for k, (n, x, y) in enumerate(fld))
@@ -1741,7 +1741,7 @@ def cordon(start, dur, year, t_line, t_edge=None):
     anim(f'tl.fromTo("#{i}a",{{opacity:0}},{{opacity:1,duration:0.15}},{t_line + 0.55})')
     cue(t_line, "swish", 0.9)
     if t_edge:
-        anim(f'tl.fromTo("#{i}b",{{attr:{{cx:540,cy:1330}}}},{{attr:{{cx:770,cy:640}},duration:0.45,ease:"power1.out"}},{t_edge})')
+        anim(f'tl.fromTo("#{i}b",{{attr:{{cx:540,cy:1330}}}},{{attr:{{cx:310,cy:640}},duration:0.45,ease:"power1.out"}},{t_edge})')
         anim(f'tl.fromTo("#{i}f2",{{scale:1}},{{scale:1.35,duration:0.15,yoyo:true,repeat:1}},{t_edge + 0.45})')
         cue(t_edge, "whoosh", 0.8)
         cue(t_edge + 0.45, "impact", 1.0)
