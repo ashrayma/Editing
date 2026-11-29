@@ -1748,6 +1748,25 @@ def cordon(start, dur, year, t_line, t_edge=None):
         flash(t_edge + 0.45, color="#ff4a3d", peak=0.3)
 
 
+def dimbg(name, start, dur, credit_txt="PHOTO: GETTY IMAGES", dim=0.36, k=[0]):
+    """A full-bleed, darkened, slowly moving photo behind type/diagrams (so no scene is a plain background)."""
+    k[0] += 1
+    i = nid("db")
+    src = media(f"assets/hi/{name}.png")
+    pos = f"{focus_x(name) * 100:.0f}% 30%"
+    add(f'<div id="{i}" {clip_attrs(start, dur)} class="layer full" style="position:absolute;inset:0;z-index:{z()};overflow:hidden;background:#0b0b0d">'
+        f'<img id="{i}m" src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos};'
+        f'filter:saturate(.7) brightness({dim}) blur(1.5px)"><div style="position:absolute;inset:0;'
+        f'background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.1),rgba(0,0,0,.55))"></div></div>')
+    a, b = ((1.05, 1.22), (1.22, 1.05))[k[0] % 2]
+    dx = 40 if k[0] % 2 else -40
+    anim(f'tl.fromTo("#{i}m",{{scale:{a},x:{-dx}}},{{scale:{b},x:{dx},duration:{max(0.5, dur):.2f},ease:"none"}},{start})')
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.15}},{start})')
+    CUR[0] = "char"
+    credit(start, dur, credit_txt)
+    return i
+
+
 def edit():
     def seg(t0, t1):
         return round(t0, 3), round(t1 - t0, 3)
@@ -1761,7 +1780,7 @@ def edit():
     pphoto("k14_sky", *seg(a, b), tint="char", side="right")
     rstamp("DESTROYED", *seg(W_("h1", 14) - 0.05, b), y=1150, size=130, color="#ff5a4f")
     a, b = b, s("h3", -0.03)
-    poster(*seg(a, b), "char")
+    dimbg("k14_walk", *seg(a, b))
     ltag("10 INNINGS", *seg(a + 0.05, b), y=420)
     serif("134", *seg(W_("h2", 2) - 0.1, b), y=500, size=280)
     ltag("RUNS", *seg(W_("h2", 3), b), y=810)
@@ -1775,36 +1794,36 @@ def edit():
     pphoto("ka_2018", *seg(a, b), colour=True, side="right")
     ltag("4 YEARS LATER · 2018", *seg(a + 0.05, b), y=1080, gold=True)
     a, b = b, W_("h4", 12) - 0.05
-    poster(*seg(a, b), "rust")
+    dimbg("ka_2018", *seg(a, b))
     serif("593", *seg(a + 0.03, b), y=560, size=300)
     ltag("RUNS · 2 HUNDREDS", *seg(W_("h4", 10) - 0.05, b), y=900)
     a, b = b, s("h5", -0.03)
     pphoto("and_face", *seg(a, b), tint="char", side="left")
     serif("zero wickets.", *seg(W_("h4", 14) - 0.05, b), y=1140, size=140, color="#fff")
     a, b = b, s("f1", -0.03)
-    poster(*seg(a, b), "char")
+    dimbg("k18_stance", *seg(a, b))
     serif("So what changed?", *seg(a + 0.05, W_("h5", 6) - 0.05), y=640, size=120, color="#fff")
     serif("just 1%.", *seg(W_("h5", 6) - 0.05, b), y=560, size=260)
     # ---------------- follow
     a, b = b, s("t1", -0.03)
-    poster(*seg(a, b), "char")
+    dimbg("and14_wkt", *seg(a, b))
     serif("True cricket fan?", *seg(a + 0.05, b), y=330, size=110)
     follow_card(*seg(a + 0.1, b), t_follow=W_("f1", 16))
     # ---------------- the 2014 flaw
     a, b = b, W_("t1", 10) - 0.05
-    poster(*seg(a, b), "char")
+    dimbg("k14_sky", *seg(a, b))
     cordon(*seg(a + 0.05, b), 2014, t_line=W_("t1", 4))
     a, b = b, s("t2", -0.03)
     pphoto("k14_walk", *seg(a, b), tint="char", side="right")
     ltag("ACROSS THE LINE", *seg(W_("t1", 20), b), y=1060)
     rstamp("HARD HANDS", *seg(W_("t1", 26) - 0.05, b), y=1140, size=110, color="#ff5a4f")
     a, b = b, s("k1", -0.03)
-    poster(*seg(a, b), "char")
+    dimbg("and_ball", *seg(a, b))
     cordon(*seg(a, b), 2014, t_line=a, t_edge=W_("t2", 2))
     serif("edge… gone.", *seg(W_("t2", 4) - 0.05, b), y=1230, size=120, color="#ff5a4f")
     # ---------------- the fix
     a, b = b, W_("k1", 14) - 0.05
-    poster(*seg(a, b), "blue")
+    dimbg("ka_2016", *seg(a, b))
     ltag("AFTER THAT TOUR", *seg(a + 0.05, b), y=560)
     serif("back to work.", *seg(W_("k1", 4) - 0.05, b), y=640, size=140)
     ltag("ADVICE · SACHIN TENDULKAR", *seg(W_("k1", 11) - 0.05, b), y=900, gold=True)
@@ -1813,7 +1832,7 @@ def edit():
     ltag("OUTSIDE THE CREASE", *seg(W_("k1", 17) - 0.05, b), y=1080, gold=True)
     serif("meet the swing early", *seg(W_("k1", 20) - 0.05, b), y=1150, size=100, color="#fff")
     a, b = b, W_("k2", 12) - 0.05
-    poster(*seg(a, b), "char")
+    dimbg("k18_wide", *seg(a, b))
     cordon(*seg(a + 0.05, b), 2018, t_line=W_("k2", 4))
     a, b = b, s("r1", -0.03)
     pphoto("k18_stance", *seg(a, b), colour=True, side="up", push=(1.0, 1.15))
@@ -1821,7 +1840,7 @@ def edit():
         rstamp(txt, *seg(W_("k2", wi) - 0.05, b), y=1130 + 115 * k, size=76, color=(Y, "#fff", Y)[k], rot=(-4, 3, -3)[k])
     # ---------------- the result
     a, b = b, W_("r1", 9) - 0.05
-    poster(*seg(a, b), "rust")
+    dimbg("k18_stance", *seg(a, b))
     ltag("EDGBASTON · 2018", *seg(a + 0.05, b), y=420)
     serif("149", *seg(W_("r1", 4) - 0.1, b), y=500, size=300)
     ltag("OUT OF INDIA'S 274", *seg(W_("r1", 5), b), y=860)
@@ -1830,7 +1849,7 @@ def edit():
     ltag("ANDERSON BEAT THE BAT…", *seg(a + 0.05, b), y=1060)
     serif("never the edge.", *seg(W_("r1", 16) - 0.05, b), y=1130, size=130)
     a, b = b, s("q1", -0.03)
-    poster(*seg(a, b), "char")
+    dimbg("ka_2018", *seg(a, b))
     serif("1% technique.", *seg(a + 0.05, b), y=600, size=130, color="#fff")
     serif("100% result.", *seg(W_("r2", 4) - 0.05, b), y=780, size=150)
     a, b = b, s("q2", -0.03)
@@ -1838,7 +1857,7 @@ def edit():
     ltag("THE GREATEST DON'T JUST HAVE TALENT", *seg(a + 0.05, b), y=1060)
     serif("they fix their flaws.", *seg(W_("q1", 8) - 0.05, b), y=1130, size=110)
     a, b = b, e("q2", 0.1)
-    poster(*seg(a, b), "rust")
+    dimbg("k18_wide", *seg(a, b))
     serif("Your favourite", *seg(a + 0.05, b), y=560, size=120)
     serif("Kohli innings", *seg(a + 0.25, b), y=710, size=120)
     serif("in England?", *seg(a + 0.45, b), y=860, size=120)
