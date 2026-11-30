@@ -329,10 +329,8 @@ head(["OR JUSTIFIED?"], b("f_question", 2.8), round(until("f_question", 2.8) + t
 C_("f_question", "Was it *injustice*… or was the punishment *justified*?")
 C_("f_honest", "I want your *honest* opinion")
 endcard(b("f_comment"), round(TOTAL - b("f_comment"), 2))
-card(P + "shaw_thumb.png", b("f_comment", 3.6), round(to("f_comment") - 3.6, 2), "center", maxw=1000, maxh=560,
+card(P + "shaw_thumb.png", b("f_comment", 7.1), round(to("f_comment") - 7.1 + 0.6, 2), "center", maxw=1000, maxh=560,
      label="WATCH NEXT", sub="Prithvi Shaw · Untold Stories", z=90)
-C_("f_comment", "Comment *YES* or *NO* — and watch *Prithvi Shaw's* story next")
-C_("f_follow", "Follow *TheCricketLounge* — every cricketer has a story beyond the scorecard")
 
 # everything still bare gets the dark stage (never flat black)
 for g0, g1 in [(a, e) for a, e in [(0.0, TOTAL)]]:
