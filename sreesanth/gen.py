@@ -119,7 +119,7 @@ def card(src, start, dur, side="right", label=None, sub=None, maxw=1000, maxh=64
     w, h = size(src)
     maxw, maxh = min(round(maxw * CARD_SCALE), 1180), min(round(maxh * CARD_SCALE), 700)
     cw, ch = fit(w, h, maxw, maxh)
-    cx = {"right": W * 0.685, "left": W * 0.315, "center": W / 2}[side]
+    cx = {"right": W * 0.685, "left": W * 0.315, "center": W / 2, "farright": W * 0.82}[side]
     left, top = round(cx - cw / 2), round(H * 0.425 - ch / 2)
     rel = use(src)
     EVENTS.append((start, "whoosh"))
@@ -1093,7 +1093,7 @@ head(["OR JUSTIFIED?"], b("f_question", 2.8), round(until("f_question", 2.8) + t
 C_("f_question", "Was it *injustice*… or was the punishment *justified*?")
 C_("f_honest", "I want your *honest* opinion")
 endcard(b("f_comment"), round(TOTAL - b("f_comment"), 2))
-card(P + "shaw_thumb.png", b("f_comment", 7.1), round(TOTAL - b("f_comment", 7.1), 2), "right", maxw=500, maxh=300,
+card(P + "shaw_thumb.png", b("f_comment", 7.1), round(TOTAL - b("f_comment", 7.1), 2), "farright", maxw=480, maxh=290, tilt=3,
      label="WATCH NEXT", sub="Prithvi Shaw · Untold Stories", z=90)
 
 # everything still bare gets the dark stage (never flat black)

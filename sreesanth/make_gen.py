@@ -34,6 +34,7 @@ head = rep(head, 'def num(text, start, dur, side="center", size=300, label=None,
            'def num(text, start, dur, side="center", size=300, label=None, color=Y, y=None, z=32, roll=1.1, cls=""):')
 head = rep(head, '''add(f'<div id="{i}" class="num clip" data-start''', '''add(f'<div id="{i}" class="num clip {cls}" data-start''')
 head = rep(head, 'CARD_SCALE = 1.14', 'CARD_SCALE = 1.12')
+head = rep(head, 'cx = {"right": W * 0.685, "left": W * 0.315, "center": W / 2}[side]', 'cx = {"right": W * 0.685, "left": W * 0.315, "center": W / 2, "farright": W * 0.82}[side]')
 
 page = rep(page, '.bg{{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,#1c1c1f 0%,#0c0c0d 55%,#050506 100%)}}',
            '.bg{{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 35%,#1d1d20 0%,#0c0c0d 50%,#050506 100%)}}')
