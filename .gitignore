@@ -592,3 +592,6 @@ ref_ka/
 ka_reel/out/*.mp4
 ka_reel/out/*.wav
 ka_reel/make.log
+abd_tweet_reel/out/*.mp4
+abd_tweet_reel/out/*.wav
+abd_tweet_reel/make.log
