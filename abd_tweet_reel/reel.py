@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kohli vs Anderson: the 1% fix. 9:16 reel, HyperFrames composition.
+"""AB de Villiers: the tweet that predicted cricket's craziest Test series. 9:16 reel, HyperFrames composition.
 
     python3 reel.py   ->  hf/index.html (+ hf/media/) and out/events.json (SFX cue list for soundtrack.py)
 
@@ -1708,46 +1708,6 @@ def two(left, right, start, dur, ll, rl, face_y=760):
     ltag(rl, start + 0.25, dur - 0.25, y=face_y - 90, x=580, gold=True)
 
 
-FOX = "PHOTO: FOX SPORTS"
-TOI = "PHOTO: TIMES OF INDIA"
-
-
-def cordon(start, dur, year, t_line, t_edge=None):
-    """Top-down slip cordon: keeper, 1st, 2nd, 3rd slip, gully; the backlift line draws from the batter.
-    2014 = red line to between 2nd and 3rd slip; 2018 = yellow line between 1st slip and the keeper. t_edge: the ball flies to 2nd slip."""
-    i = nid("co")
-    red, col = "#ff4a3d", (Y if year == 2018 else "#ff4a3d")
-    fld = [("WK", 540, 560), ("1st", 420, 590), ("2nd", 310, 640), ("3rd", 215, 705), ("GULLY", 130, 800)]  # right-hander, seen from the bowler's end: slips on the left of the keeper
-    tx, ty = (268, 668) if year == 2014 else (482, 572)
-    dots = "".join(f'<g id="{i}f{k}"><circle cx="{x}" cy="{y}" r="30" fill="#f4f1e8" stroke="#141416" stroke-width="5"/>'
-                   f'<text x="{x}" y="{y - 46}" text-anchor="middle" font-family="IDisp" font-weight="900" font-size="30" fill="#fff">{n}</text></g>'
-                   for k, (n, x, y) in enumerate(fld))
-    edge = (f'<circle id="{i}b" cx="540" cy="1330" r="16" fill="{red}"/>' if t_edge else "")
-    add(f'<div id="{i}" {clip_attrs(start, dur)} class="avoid" style="position:absolute;inset:0;z-index:{z() + 40}">'
-        f'<svg viewBox="0 280 1080 1920" width="1080" height="1920" style="position:absolute;inset:0">'
-        f'<path d="M140 980 Q540 300 940 980" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4" stroke-dasharray="14 14"/>'
-        f'<rect x="470" y="1300" width="140" height="420" fill="rgba(214,190,140,.22)" stroke="rgba(255,255,255,.25)" stroke-width="3"/>'
-        f'<line x1="440" y1="1390" x2="640" y2="1390" stroke="#fff" stroke-width="5"/>'
-        f'<g fill="#f4f1e8"><rect x="520" y="1352" width="8" height="40"/><rect x="536" y="1352" width="8" height="40"/><rect x="552" y="1352" width="8" height="40"/></g>'
-        f'{dots}<circle cx="540" cy="1330" r="34" fill="{col}" stroke="#141416" stroke-width="5"/>'
-        f'<text x="540" y="1342" text-anchor="middle" font-family="IDisp" font-weight="900" font-size="30" fill="#141416">VK</text>'
-        f'<line id="{i}l" x1="540" y1="1300" x2="{tx}" y2="{ty + 40}" stroke="{col}" stroke-width="14" stroke-linecap="round"/>'
-        f'<path id="{i}a" d="M{tx - 30} {ty + 70} L{tx} {ty + 30} L{tx + 30} {ty + 70}" fill="none" stroke="{col}" stroke-width="12" stroke-linejoin="round" '
-        f'transform="rotate({math.degrees(math.atan2(tx - 540, -(ty + 40 - 1300))):.1f} {tx} {ty + 40})"/>{edge}</svg>'
-        f'<div class="ltag{" gold" if year == 2018 else ""}" style="left:0;right:0;margin:0 auto;width:fit-content;top:1420px">{year} · {"THE FLAW" if year == 2014 else "THE FIX"}</div></div>')
-    anim(f'tl.fromTo("#{i} [id^={i}f]",{{scale:0,transformOrigin:"50% 50%"}},{{scale:1,duration:0.35,stagger:0.06,ease:"back.out(2)"}},{start})')
-    L = math.hypot(tx - 540, ty + 40 - 1300)
-    anim(f'tl.fromTo("#{i}l",{{strokeDasharray:{L:.0f},strokeDashoffset:{L:.0f}}},{{strokeDashoffset:0,duration:0.6,ease:"power2.out"}},{t_line})')
-    anim(f'tl.fromTo("#{i}a",{{opacity:0}},{{opacity:1,duration:0.15}},{t_line + 0.55})')
-    cue(t_line, "swish", 0.9)
-    if t_edge:
-        anim(f'tl.fromTo("#{i}b",{{attr:{{cx:540,cy:1330}}}},{{attr:{{cx:310,cy:640}},duration:0.45,ease:"power1.out"}},{t_edge})')
-        anim(f'tl.fromTo("#{i}f2",{{scale:1}},{{scale:1.35,duration:0.15,yoyo:true,repeat:1}},{t_edge + 0.45})')
-        cue(t_edge, "whoosh", 0.8)
-        cue(t_edge + 0.45, "impact", 1.0)
-        flash(t_edge + 0.45, color="#ff4a3d", peak=0.3)
-
-
 def dimbg(name, start, dur, credit_txt="PHOTO: GETTY IMAGES", dim=0.36, k=[0]):
     """A full-bleed, darkened, slowly moving photo behind type/diagrams (so no scene is a plain background)."""
     k[0] += 1
@@ -1767,102 +1727,194 @@ def dimbg(name, start, dur, credit_txt="PHOTO: GETTY IMAGES", dim=0.36, k=[0]):
     return i
 
 
+XAB = "VIA X / @ABdeVilliers17"
+TOI = "PHOTO: TIMES OF INDIA"
+BROAD = "IMAGE: BROADCAST FOOTAGE"
+
+
+def cp(name, t0, t1, credit_txt=GETTY, side="right", push=(1.0, 1.12)):
+    """Clean photo beat: the whole photo, big, in colour, gently pushing; same grade everywhere."""
+    return pphoto(name, round(t0, 3), round(t1 - t0, 3), colour=True, side=side, push=push, credit_txt=credit_txt, band=True, whole=True)
+
+
+def tweet(start, dur, y=700):
+    """AB's real tweet (5 Mar 2018), redrawn as a clean card."""
+    i = nid("tw")
+    av = media("assets/hi/abd_roar.png")
+    add(f'<div id="{i}" {clip_attrs(start, dur)} class="twc avoid" style="top:{y}px;z-index:{z() + 90}">'
+        f'<div class="twh"><div class="twa" style="background-image:url({av})"></div><div><b>AB de Villiers <i>✓</i></b><span>@ABdeVilliers17</span></div>'
+        f'<em>𝕏</em></div><div class="twt">This series will be one to remember</div><div class="twd">10:42 AM · Mar 5, 2018</div></div>')
+    anim(f'tl.fromTo("#{i}",{{y:60,opacity:0,scale:.94}},{{y:0,opacity:1,scale:1,duration:0.5,ease:"back.out(1.5)"}},{start})')
+    anim(f'tl.to("#{i}",{{y:-14,duration:{max(0.5, dur):.2f},ease:"none"}},{start + 0.5})')
+    cue(start, "pop", 0.9)
+    credit(start, dur, XAB)
+
+
+def ctaline(start, dur):
+    """The always-on follow line: small, clean, under the captions."""
+    i = nid("cl")
+    add(f'<div id="{i}" {clip_attrs(start, dur)} class="ctl" style="z-index:{z() + 400}"><i></i>If you\'re a true cricket fan, you must follow this page</div>')
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.4}},{start})')
+
+
+def fullclip(name, start, dur, credit_txt="VIDEO: BROADCAST FOOTAGE"):
+    """A vertical broadcast clip, full screen, with a gentle push; holds its last frame if the line runs long."""
+    i = nid("fc")
+    src, last = media(f"clips/v_{name}.mp4"), media(f"clips/v_{name}_last.png")
+    vlen = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                 os.path.join(HERE, "clips", f"v_{name}.mp4")], capture_output=True, text=True).stdout)
+    add(f'<div id="{i}" {clip_attrs(start, dur)} class="layer full" style="position:absolute;inset:0;z-index:{z()};background:#000;overflow:hidden">'
+        f'<div id="{i}m" style="position:absolute;inset:0"><img src="{last}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
+        f'<video class="clip" src="{src}" muted playsinline data-start="{start}" data-duration="{min(dur, vlen)}" data-media-start="0" '
+        f'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="shade"></div></div>')
+    anim(f'tl.fromTo("#{i}m",{{scale:1.0}},{{scale:1.08,duration:{max(0.5, dur):.2f},ease:"none"}},{start})')
+    anim(f'tl.fromTo("#{i}",{{xPercent:100}},{{xPercent:0,duration:0.35,ease:"expo.out"}},{start})')
+    cue(start - 0.08, "whoosh", 0.7)
+    shadebot(start, dur)
+    credit(start, dur, credit_txt)
+
+
 def edit():
     def seg(t0, t1):
         return round(t0, 3), round(t1 - t0, 3)
     W_ = word
-    # ---------------- HOOK: 2014
-    a, b = 0, W_("h1", 11) - 0.05
-    pphoto("and14_wkt", *seg(a, b), colour=True, side=None, push=(1.0, 1.12))
-    ltag("ENGLAND · 2014", *seg(a + 0.1, b), y=300, gold=True)
-    serif("India's next superstar", *seg(W_("h1", 7) - 0.05, b), y=1190, size=80, color="#fff")
+    # ---------------- HOOK
+    a, b = 0, W_("h1", 14) - 0.05
+    cp("abd_roar", a, b, side=None, push=(1.0, 1.1))
+    ltag("AB DE VILLIERS", *seg(W_("h1", 3) - 0.05, b), y=1100, gold=True)
     a, b = b, s("h2", -0.03)
-    pphoto("k14_sky", *seg(a, b), tint="char", side="right")
-    rstamp("DESTROYED", *seg(W_("h1", 14) - 0.05, b), y=1150, size=130, color="#ff5a4f")
+    dimbg("abd_100", *seg(a, b))
+    serif("a warning…", *seg(a + 0.03, b), y=640, size=150)
     a, b = b, s("h3", -0.03)
-    dimbg("k14_walk", *seg(a, b))
-    ltag("10 INNINGS", *seg(a + 0.05, b), y=420)
-    serif("134", *seg(W_("h2", 2) - 0.1, b), y=500, size=280)
-    ltag("RUNS", *seg(W_("h2", 3), b), y=810)
-    serif("avg 13.4", *seg(W_("h2", 5) - 0.05, b), y=900, size=170, color="#ff5a4f")
-    a, b = b, s("h4", -0.03)
-    pphoto("and_ball", *seg(a, b), colour=True, side="up")
-    ltag("JAMES ANDERSON", *seg(a + 0.05, b), y=1060, gold=True)
-    serif("4 times.", *seg(W_("h3", 5) - 0.05, b), y=1130, size=200)
-    # ---------------- 2018
-    a, b = b, W_("h4", 8) - 0.05
-    pphoto("ka_2018", *seg(a, b), colour=True, side="right")
-    ltag("4 YEARS LATER · 2018", *seg(a + 0.05, b), y=1080, gold=True)
-    a, b = b, W_("h4", 12) - 0.05
-    dimbg("ka_2018", *seg(a, b))
-    serif("593", *seg(a + 0.03, b), y=560, size=300)
-    ltag("RUNS · 2 HUNDREDS", *seg(W_("h4", 10) - 0.05, b), y=900)
-    a, b = b, s("h5", -0.03)
-    pphoto("and_face", *seg(a, b), tint="char", side="left")
-    serif("zero wickets.", *seg(W_("h4", 14) - 0.05, b), y=1140, size=140, color="#fff")
+    dimbg("abd_100", *seg(a, b))
+    tweet(*seg(a + 0.03, b))
     a, b = b, s("f1", -0.03)
-    dimbg("k18_stance", *seg(a, b))
-    serif("So what changed?", *seg(a + 0.05, W_("h5", 6) - 0.05), y=640, size=120, color="#fff")
-    serif("just 1%.", *seg(W_("h5", 6) - 0.05, b), y=560, size=260)
-    # ---------------- follow
-    a, b = b, s("t1", -0.03)
-    dimbg("and14_wkt", *seg(a, b))
+    cp("stairs_cctv", a, b, "IMAGE: CCTV FOOTAGE")
+    serif("far bigger than anyone imagined.", *seg(W_("h3", 6) - 0.05, b), y=1130, size=74, color="#fff")
+    # ---------------- CTA
+    a, b = b, s("b1", -0.03)
+    dimbg("abd_pe_raise", *seg(a, b))
     serif("True cricket fan?", *seg(a + 0.05, b), y=330, size=110)
-    follow_card(*seg(a + 0.1, b), t_follow=W_("f1", 16))
-    # ---------------- the 2014 flaw
-    a, b = b, W_("t1", 10) - 0.05
-    dimbg("k14_sky", *seg(a, b))
-    cordon(*seg(a + 0.05, b), 2014, t_line=W_("t1", 4))
-    a, b = b, s("t2", -0.03)
-    pphoto("k14_walk", *seg(a, b), tint="char", side="right")
-    ltag("ACROSS THE LINE", *seg(W_("t1", 20), b), y=1060)
-    rstamp("HARD HANDS", *seg(W_("t1", 26) - 0.05, b), y=1140, size=110, color="#ff5a4f")
-    a, b = b, s("k1", -0.03)
-    dimbg("and_ball", *seg(a, b))
-    cordon(*seg(a, b), 2014, t_line=a, t_edge=W_("t2", 2))
-    serif("edge… gone.", *seg(W_("t2", 4) - 0.05, b), y=1230, size=120, color="#ff5a4f")
-    # ---------------- the fix
-    a, b = b, W_("k1", 14) - 0.05
-    dimbg("ka_2016", *seg(a, b))
-    ltag("AFTER THAT TOUR", *seg(a + 0.05, b), y=560)
-    serif("back to work.", *seg(W_("k1", 4) - 0.05, b), y=640, size=140)
-    ltag("ADVICE · SACHIN TENDULKAR", *seg(W_("k1", 11) - 0.05, b), y=900, gold=True)
-    a, b = b, s("k2", -0.03)
-    pphoto("k_out_crease", *seg(a, b), colour=True, side="right", credit_txt=TOI, band=True, whole=True)
-    ltag("OUTSIDE THE CREASE", *seg(W_("k1", 17) - 0.05, b), y=1080, gold=True)
-    serif("meet the swing early", *seg(W_("k1", 20) - 0.05, b), y=1150, size=100, color="#fff")
-    a, b = b, W_("k2", 12) - 0.05
-    dimbg("k18_wide", *seg(a, b))
-    cordon(*seg(a + 0.05, b), 2018, t_line=W_("k2", 4))
+    follow_card(*seg(a + 0.1, b), t_follow=W_("f1", 14))
+    cta_off = (s("f1", -0.03), s("b1", -0.03))
+    # ---------------- THE BUILD-UP
+    a, b = b, W_("b1", 11) - 0.05
+    cp("abd_cpt", a, b, side="up")
+    ltag("MARCH 2018 · 1st TEST · DURBAN", *seg(a + 0.1, b), y=1100, gold=True)
+    serif("SA vs Australia", *seg(W_("b1", 2) - 0.05, b), y=1170, size=110)
+    a, b = b, s("b2", -0.03)
+    fullclip("warner", *seg(a, b))
+    serif("already getting ugly.", *seg(a + 0.05, b), y=1150, size=110, color="#fff")
+    a, b = b, W_("b2", 18) - 0.05
+    dimbg("stairs_cctv", *seg(a, b), "IMAGE: CCTV FOOTAGE")
+    ltag("DAVID WARNER", *seg(W_("b2", 0), b), y=560, x=80)
+    ltag("QUINTON DE KOCK", *seg(W_("b2", 3), b), y=560, x=560, gold=True)
+    serif("a heated exchange.", *seg(W_("b2", 8) - 0.05, b), y=660, size=110)
+    a, b = b, s("b3", -0.03)
+    cp("stairs_cctv", a, b, "IMAGE: CCTV FOOTAGE", side="left", push=(1.15, 1.0))
+    ltag("CAUGHT ON CCTV · PLAYERS' STAIRCASE", *seg(a + 0.1, b), y=1100, gold=True)
+    a, b = b, W_("b3", 7) - 0.05
+    dimbg("stairs_cctv", *seg(a, b), "IMAGE: CCTV FOOTAGE")
+    serif("both reported to the ICC.", *seg(a + 0.05, b), y=640, size=96, color="#fff")
+    a, b = b, s("b4", -0.03)
+    cp("abd_pe_raise", a, b, side="right")
+    serif("then came AB.", *seg(W_("b3", 13) - 0.05, b), y=1150, size=130)
+    a, b = b, W_("b4", 7) - 0.05
+    fullclip("runout", *seg(a, b))
+    ltag("RUN OUT", *seg(a + 0.1, b), y=1100, gold=True)
+    serif("for a duck.", *seg(W_("b4", 4) - 0.05, b), y=1170, size=140)
+    a, b = b, s("b5", -0.03)
+    fullclip("lyondrop", *seg(a, W_("b4", 22) - 0.05))
+    cp("lyon_drop", W_("b4", 22) - 0.05, b, side="right")
+    ltag("NATHAN LYON", *seg(W_("b4", 12) - 0.05, b), y=1100, gold=True)
+    serif("salt in the wound.", *seg(W_("b4", 22) - 0.05, b), y=1170, size=110)
+    a, b = b, W_("b5", 7) - 0.05
+    cp("lyon_runout", a, b, side="left", push=(1.15, 1.0))
+    ltag("LYON SANCTIONED BY THE ICC", *seg(a + 0.1, b), y=1100, gold=True)
+    a, b = b, s("b6", -0.03)
+    dimbg("abd_cpt", *seg(a, b))
+    serif("explosive.", *seg(a + 0.05, b), y=600, size=170, color="#fff")
+    ltag("AND AB HAD A MESSAGE", *seg(W_("b5", 12) - 0.05, b), y=860, gold=True)
     a, b = b, s("r1", -0.03)
-    pphoto("k18_stance", *seg(a, b), colour=True, side="up", push=(1.0, 1.15))
-    for k, (txt, wi) in enumerate((("SHORTER ARC", 13), ("SOFTER HANDS", 15), ("UNDER HIS EYES", 17))):
-        rstamp(txt, *seg(W_("k2", wi) - 0.05, b), y=1130 + 115 * k, size=76, color=(Y, "#fff", Y)[k], rot=(-4, 3, -3)[k])
-    # ---------------- the result
-    a, b = b, W_("r1", 9) - 0.05
-    dimbg("k18_stance", *seg(a, b))
-    ltag("EDGBASTON · 2018", *seg(a + 0.05, b), y=420)
-    serif("149", *seg(W_("r1", 4) - 0.1, b), y=500, size=300)
-    ltag("OUT OF INDIA'S 274", *seg(W_("r1", 5), b), y=860)
+    dimbg("abd_100", *seg(a, b))
+    tweet(*seg(a + 0.03, b))
+    # ---------------- THE RESPONSE
     a, b = b, s("r2", -0.03)
-    pphoto("k18_wide", *seg(a, b), colour=True, side="right", credit_txt=FOX)
-    ltag("ANDERSON BEAT THE BAT…", *seg(a + 0.05, b), y=1060)
-    serif("never the edge.", *seg(W_("r1", 16) - 0.05, b), y=1130, size=130)
-    a, b = b, s("q1", -0.03)
-    dimbg("ka_2018", *seg(a, b))
-    serif("1% technique.", *seg(a + 0.05, b), y=600, size=130, color="#fff")
-    serif("100% result.", *seg(W_("r2", 4) - 0.05, b), y=780, size=150)
-    a, b = b, s("q2", -0.03)
-    pphoto("ka_2016", *seg(a, b), colour=True, side="up")
-    ltag("THE GREATEST DON'T JUST HAVE TALENT", *seg(a + 0.05, b), y=1060)
-    serif("they fix their flaws.", *seg(W_("q1", 8) - 0.05, b), y=1130, size=110)
-    a, b = b, e("q2", 0.1)
-    dimbg("k18_wide", *seg(a, b))
-    serif("Your favourite", *seg(a + 0.05, b), y=560, size=120)
-    serif("Kohli innings", *seg(a + 0.25, b), y=710, size=120)
-    serif("in England?", *seg(a + 0.45, b), y=860, size=120)
-    ltag("DROP IT IN THE COMMENTS 👇", *seg(W_("q2", 10) - 0.05, b), y=1080)
+    cp("abd_pe_raise", a, b, side="up", push=(1.12, 1.0))
+    serif("not finished.", *seg(a + 0.05, b), y=1150, size=150)
+    a, b = b, s("r3", -0.03)
+    dimbg("abd_cpt", *seg(a, b))
+    ltag("2nd TEST · PORT ELIZABETH", *seg(a + 0.05, b), y=520, gold=True)
+    serif("243", *seg(W_("r2", 14) - 0.1, b), y=600, size=260)
+    ltag("AUSTRALIA ALL OUT", *seg(W_("r2", 10), b), y=900)
+    a, b = b, s("r4", -0.03)
+    dimbg("lyon_drop", *seg(a, b))
+    serif("Australia fighting hard.", *seg(W_("r3", 9) - 0.05, b), y=640, size=100, color="#fff")
+    a, b = b, s("r5", -0.03)
+    fullclip("abdbat", *seg(a, W_("r4", 11) - 0.05))
+    cp("abd_pe_raise", W_("r4", 11) - 0.05, b, side="right")
+    ltag("WALKING IN AT 117/2", *seg(W_("r4", 5) - 0.05, b), y=1100, gold=True)
+    serif("breathtaking.", *seg(W_("r4", 15) - 0.05, b), y=1170, size=140)
+    a, b = b, s("r6", -0.03)
+    cp("abd_100", a, b, side="up")
+    serif("126*", *seg(a + 0.05, b), y=1110, size=200)
+    ltag("146 BALLS · 20 BOUNDARIES", *seg(W_("r5", 3), b), y=1340, gold=True)
+    a, b = b, W_("r6", 15) - 0.05
+    dimbg("abd_100", *seg(a, b))
+    serif("382", *seg(W_("r6", 5) - 0.1, b), y=560, size=260)
+    ltag("A 139-RUN FIRST INNINGS LEAD", *seg(W_("r6", 11) - 0.05, b), y=860, gold=True)
+    a, b = b, s("r7", -0.03)
+    cp("rabada", a, b, side="up")
+    ltag("SOUTH AFRICA WIN BY 6 WICKETS", *seg(a + 0.1, b), y=1100, gold=True)
+    serif("Rabada: 11 wickets", *seg(W_("r6", 23) - 0.05, b), y=1170, size=110)
+    a, b = b, s("t1", -0.03)
+    cp("abd_cpt", a, b, side="left", push=(1.12, 1.0))
+    serif("answered.", *seg(W_("r7", 2) - 0.05, b), y=1150, size=160)
+    # ---------------- THE TWIST
+    a, b = b, s("t2", -0.03)
+    dimbg("bancroft_umps", *seg(a, b))
+    serif("the craziest chapter…", *seg(a + 0.05, b), y=640, size=110, color="#fff")
+    a, b = b, s("t3", -0.03)
+    dimbg("bancroft_umps", *seg(a, b))
+    ltag("3rd TEST", *seg(a + 0.03, b), y=560, gold=True)
+    serif("Cape Town.", *seg(W_("t2", 2) - 0.05, b), y=640, size=160)
+    a, b = b, W_("t3", 13) - 0.05
+    cp("bancroft_pocket", a, b, BROAD, side="up")
+    ltag("CAMERON BANCROFT", *seg(a + 0.1, b), y=1100, gold=True)
+    serif("sandpaper.", *seg(W_("t3", 7) - 0.05, b), y=1170, size=150)
+    a, b = b, s("t4", -0.03)
+    fullclip("handshead", *seg(a, b))
+    serif("shook world cricket.", *seg(W_("t3", 15) - 0.05, b), y=1150, size=110)
+    a, b = b, W_("t4", 3) - 0.05
+    cp("smith_cry", a, b, TOI, side="left")
+    ltag("STEVE SMITH", *seg(a + 0.05, b), y=1100, gold=True)
+    a, b = b, W_("t4", 18) - 0.05
+    cp("warner_cry", a, b, side="right")
+    ltag("DAVID WARNER", *seg(a + 0.05, b), y=1100, gold=True)
+    serif("stripped. suspended.", *seg(W_("t4", 6) - 0.05, b), y=1170, size=100)
+    a, b = b, s("e1", -0.03)
+    cp("sa_win", a, b, side="up")
+    ltag("SOUTH AFRICA WIN THE SERIES", *seg(a + 0.1, b), y=1100, gold=True)
+    serif("3–1", *seg(W_("t4", 26) - 0.1, b), y=1160, size=200)
+    # ---------------- THE ENDING
+    a, b = b, s("e2", -0.03)
+    dimbg("abd_roar", *seg(a, b))
+    serif("the final shock.", *seg(a + 0.05, b), y=640, size=130, color="#fff")
+    a, b = b, s("e3", -0.03)
+    cp("abd_roar", a, b, side="up", push=(1.0, 1.12))
+    ltag("23 MAY 2018", *seg(W_("e2", 1) - 0.05, b), y=1100, gold=True)
+    serif("retired.", *seg(W_("e2", 9) - 0.05, b), y=1170, size=170)
+    a, b = b, W_("e3", 16) - 0.05
+    dimbg("abd_100", *seg(a, b))
+    tweet(*seg(a + 0.03, b))
+    serif("his final Test series.", *seg(W_("e3", 9) - 0.05, b), y=1080, size=100, color="#fff")
+    a, b = b, e("e3", 0.1)
+    cp("abd_100", a, b, side="right", push=(1.0, 1.15))
+    serif("never forget.", *seg(W_("e3", 26) - 0.05, b), y=1150, size=140)
     video3d("logo", b, TOTAL - b)
+    # always-on follow line (off while the follow card is up and on the logo end card)
+    ctaline(0.3, cta_off[0] - 0.3)
+    ctaline(cta_off[1], b - cta_off[1])
     for a2, b2 in LAYOUT["brand_hide"]:
         if a2 >= b - 0.3:
             continue
@@ -1873,6 +1925,17 @@ def edit():
 
 
 EXTRA_CSS = f"""
+.twc{{position:absolute;left:90px;right:90px;background:#fff;border-radius:34px;padding:34px 40px 30px;color:#0f1419;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.twh{{display:flex;align-items:center;gap:20px}}
+.twa{{width:96px;height:96px;border-radius:50%;background-size:cover;background-position:50% 18%}}
+.twh b{{display:block;font:800 40px "IDisp"}}
+.twh b i{{font-style:normal;display:inline-block;width:38px;height:38px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:24px;text-align:center;line-height:38px;vertical-align:middle;margin-left:6px}}
+.twh span{{font:500 32px "IDisp";color:#536471}}
+.twh em{{margin-left:auto;font-style:normal;font:800 54px "IDisp"}}
+.twt{{font:500 62px/1.2 "IDisp";margin:26px 0 22px}}
+.twd{{font:500 30px "IDisp";color:#536471}}
+.ctl{{position:absolute;left:0;right:0;top:1592px;text-align:center;font:600 27px "IDisp";color:rgba(255,255,255,.9);letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.8)}}
+.ctl i{{display:inline-block;width:8px;height:8px;border-radius:50%;background:{Y};margin-right:12px;vertical-align:middle;position:relative;top:-3px}}
 .rays{{position:absolute;left:50%;top:55%;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;background-image:radial-gradient(circle,rgba(0,0,0,.16) 30%,transparent 33%),repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 18px,transparent 18px 56px);background-size:34px 34px,auto}}
 .pgrid{{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:60px 60px}}
 .pvig{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 100%)}}
