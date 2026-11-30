@@ -92,3 +92,15 @@ anderson/reel/.hyperframes/
 anderson/final/*.mp4
 anderson/out/.*hf-transaction*/
 anderson/out/work-*/
+sreesanth/vo_raw/
+sreesanth/ref/
+sreesanth/out/
+sreesanth/out_*.log
+sreesanth/__pycache__/
+sreesanth/footage/
+sreesanth/node_modules/
+sreesanth/hf/media/
+sreesanth/hf/.hyperframes/
+sreesanth/final/*.mp4
+sreesanth/out/.*hf-transaction*/
+sreesanth/out/work-*/
