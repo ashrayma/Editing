@@ -106,3 +106,8 @@ sreesanth/out/.*hf-transaction*/
 sreesanth/out/work-*/
 sreesanth/reel/media/
 sreesanth/reel/.hyperframes/
+gambhir/ref/
+gambhir/out/
+gambhir/reel/media/
+gambhir/reel/.hyperframes/
+gambhir/final/*.mp4
