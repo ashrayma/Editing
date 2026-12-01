@@ -18,51 +18,55 @@ record book (every Indian captain's Test series in New Zealand) and give the oth
 | Gill's 0-0 = first unbeaten series in NZ since 2009 | from the above | ✓ |
 | Oct–Nov 2024 (Gambhir's first home series vs NZ as coach): lost 0-3 — India's first home whitewash in a 3+ Test series | Statsguru; widely reported | ✓ |
 
-## FULL SCRIPT — Hinglish voiceover (record this; retakes fine, I'll keep the best take)
+## FULL SCRIPT — Hinglish voiceover, HIGH ENERGY (record this fast and loud, like you're telling a friend; retakes fine)
+Delivery: punch the CAPS words, tiny pause at every "…", speed up through the list, slow down only on the last line.
 
-**[0:00 · HOOK — Gambhir's presser clip, his own voice for 2-3 s, then VO]**
-*(Gambhir clip plays: "So-called great captains…")*
-Ek press conference. Chaar taane. Aur ek bhi naam nahi.
-Lekin cricket fans ne sabke address dhoondh liye.
+**[0:00 · HOOK]** *(Gambhir's own clip: "So-called great captains…" — then cut in hard)*
+Bhai, Gautam Gambhir ne toh press conference mein BOMB phod diya!
+Chaar taane… aur naam? EK bhi nahi!
+Lekin fans ne? Sabka address dhoondh nikala!
 
-**[0:07 · CONTEXT]**
-New Zealand mein series 0-0 draw hui. Aur pichhle kuch dino se Siraj ko bahar rakhne par commentators Gambhir ke peeche pade the.
-Toh Gambhir ne jawab diya.
+**[0:08 · CONTEXT]**
+New Zealand mein series 0-0. Siraj bahar baitha. Aur commentators? Din-raat Gambhir pe!
+Toh Gambhir ne mic uthaya… aur SEEDHA jawab diya!
 
-**[0:15 · JIBE 1 — NRI]**
-Pehla taana: "NRI."
-Commentary box mein beith ke NRI status bachane wale.
-Isse Sunil Gavaskar se joda gaya.
+**[0:15 · TAANA 1 — NRI]**
+Pehla taana — "NRI!"
+Commentary box mein baith ke NRI status bachane wale…
+Aur sabne bola — ye toh SUNIL GAVASKAR ke liye tha!
 
-**[0:23 · JIBE 2 — SPOKESPERSON]**
-Doosra: "Kisi ka spokesperson."
-Ye Ravi Shastri ki taraf maana gaya — jo apne coaching era ko aaj bhi yaad dilate rehte hain.
+**[0:22 · TAANA 2 — SPOKESPERSON]**
+Doosra — "Kisi ka SPOKESPERSON!"
+Ungli gayi seedha RAVI SHASTRI ki taraf — jo aaj bhi apna coaching era yaad dilate rehte hain!
 
-**[0:31 · JIBE 3 — NEVER HELD A BAT]**
-Teesra: "Jinhone kabhi bat nahi pakda."
-Ye Harsha Bhogle ke liye maana gaya — jinhone kabhi first-class cricket nahi kheli.
+**[0:29 · TAANA 3 — BAT]**
+Teesra — aur ye toh full savage — "Jinhone kabhi BAT nahi pakda!"
+Ab socho… ye kiske liye maana gaya? HARSHA BHOGLE! Jinhone kabhi first-class cricket kheli hi nahi!
 
-**[0:38 · JIBE 4 — GREAT CAPTAINS]**
-Aur chautha — sabse bada:
-"So-called great captains yahan series haar chuke hain."
-Aur sabki nazar gayi… Virat Kohli par.
+**[0:37 · TAANA 4 — GREAT CAPTAINS]**
+Aur chautha… sabse KHATARNAK —
+"So-called GREAT captains yahan series haar chuke hain!"
+Ab poore internet ki nazar ek hi insaan pe… VIRAT KOHLI!
 
 **[0:45 · FOLLOW]**
-Sachche cricket fan ho toh follow kar lo… kyunki ab hum is claim ko check karte hain.
+Ruko ruko! Asli twist abhi baaki hai — sachche cricket fan ho toh abhi follow karo!
 
 **[0:49 · THE CHECK]**
-New Zealand mein India ki 11 Test series. Jeeti sirf do — Pataudi, 1968. Dhoni, 2009.
-Haarne wale? Gavaskar. Ganguly. Dhoni. Aur Kohli — 2020 mein zero-do.
-Aur Gill? Zero-zero. 2009 ke baad pehli baar India wahan se bina haare lauta.
+Humne record book khol di. New Zealand mein India — 11 Test series!
+Jeeti kitni? Sirf DO! Pataudi 1968… Dhoni 2009… bas!
+Haare kaun? Gavaskar! Ganguly! Dhoni! Aur Kohli — 2020 mein ZERO-DO!
+Aur Gill? Zero-zero! 2009 ke baad pehli baar — bina haare wapas!
 
 **[1:03 · THE OTHER SIDE]**
-Lekin poori picture bhi dekho. Dono Test draw the — aur Christchurch ka aakhri din barish mein dhul gaya.
-Aur 2024 mein? Isi New Zealand ne Gambhir ki team ko ghar mein 3-0 se haraya.
+Par ek minute… poori picture dekho!
+Dono Test draw — aur Christchurch ka aakhri din? BARISH le gayi!
+Aur 2024 bhool gaye? Isi New Zealand ne Gambhir ki team ko GHAR mein 3-0 se dho diya tha!
 
 **[1:14 · END]**
-Toh Gambhir sahi hain ya galat? Ek word — SAHI ya GALAT. Comment mein.
+Toh aap batao — Gambhir SAHI ya GALAT?
+Ek word — comment mein! Chalo!
 
-*(~80 s at a normal Hinglish pace)*
+*(~78 s — the energy comes from pace, so read it faster than feels natural)*
 
 ## ON-SCREEN TEXT (English) and visuals, line by line
 | Time | Visual | Text |
