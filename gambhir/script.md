@@ -18,55 +18,25 @@ record book (every Indian captain's Test series in New Zealand) and give the oth
 | Gill's 0-0 = first unbeaten series in NZ since 2009 | from the above | ✓ |
 | Oct–Nov 2024 (Gambhir's first home series vs NZ as coach): lost 0-3 — India's first home whitewash in a 3+ Test series | Statsguru; widely reported | ✓ |
 
-## FULL SCRIPT — Hinglish voiceover, HIGH ENERGY (record this fast and loud, like you're telling a friend; retakes fine)
-Delivery: punch the CAPS words, tiny pause at every "…", speed up through the list, slow down only on the last line.
+## FULL SCRIPT — one continuous take, conversational, high energy
 
-**[0:00 · HOOK]** *(Gambhir's own clip: "So-called great captains…" — then cut in hard)*
-Bhai, Gautam Gambhir ne toh press conference mein BOMB phod diya!
-Chaar taane… aur naam? EK bhi nahi!
-Lekin fans ne? Sabka address dhoondh nikala!
+Bhai, Gautam Gambhir ne toh press conference mein seedha bomb phod diya! Chaar taane maare, aur naam? Ek bhi nahi liya. Lekin hum cricket fans hain yaar, humne sabka address dhoondh hi nikala!
 
-**[0:08 · CONTEXT]**
-New Zealand mein series 0-0. Siraj bahar baitha. Aur commentators? Din-raat Gambhir pe!
-Toh Gambhir ne mic uthaya… aur SEEDHA jawab diya!
+Dekho hua kya. New Zealand mein series 0-0 khatam hui, Siraj poori series bahar baitha raha, aur commentators din-raat Gambhir ke peeche pade the. Toh Gambhir ne mic uthaya aur bole, bhai jo log bol rahe hain, wo hain kaun?
 
-**[0:15 · TAANA 1 — NRI]**
-Pehla taana — "NRI!"
-Commentary box mein baith ke NRI status bachane wale…
-Aur sabne bola — ye toh SUNIL GAVASKAR ke liye tha!
+Pehle aaye NRI. Commentary box mein baith ke NRI status bachane wale. Ab ye sunte hi sabne ek hi naam bola, Sunil Gavaskar! Phir aaya spokesperson, kisi ka spokesperson. Aur ungli seedha gayi Ravi Shastri ki taraf, jo aaj bhi har mauke pe apna coaching era yaad dilate rehte hain. Aur teesra taana toh full savage tha, jinhone zindagi mein kabhi bat nahi pakda! Ab socho ye kiske liye maana gaya? Harsha Bhogle, jinhone kabhi first-class cricket kheli hi nahi!
 
-**[0:22 · TAANA 2 — SPOKESPERSON]**
-Doosra — "Kisi ka SPOKESPERSON!"
-Ungli gayi seedha RAVI SHASTRI ki taraf — jo aaj bhi apna coaching era yaad dilate rehte hain!
+Lekin ruko, sabse khatarnak line toh abhi baaki thi. Gambhir bole, so-called great captains yahan series haar chuke hain. Bas! Poore internet ki nazar ek hi insaan pe chali gayi, Virat Kohli!
 
-**[0:29 · TAANA 3 — BAT]**
-Teesra — aur ye toh full savage — "Jinhone kabhi BAT nahi pakda!"
-Ab socho… ye kiske liye maana gaya? HARSHA BHOGLE! Jinhone kabhi first-class cricket kheli hi nahi!
+Aur yahin se asli twist shuru hota hai, toh sachche cricket fan ho toh abhi follow kar lo.
 
-**[0:37 · TAANA 4 — GREAT CAPTAINS]**
-Aur chautha… sabse KHATARNAK —
-"So-called GREAT captains yahan series haar chuke hain!"
-Ab poore internet ki nazar ek hi insaan pe… VIRAT KOHLI!
+Humne socha, chalo check karte hain, Gambhir sahi bol rahe hain ya nahi. Record book kholi, aur bhai jo nikla na! New Zealand mein India ne ab tak 11 Test series kheli hain. Jeeti kitni? Sirf do! Pataudi ne 1968 mein, aur Dhoni ne 2009 mein. Bas, khatam. Aur haare kaun kaun? Gavaskar haare, Ganguly haare, Dhoni bhi haare, aur Virat Kohli? 2020 mein zero-do se! Aur Shubman Gill? Zero-zero. Haar nahi. 2009 ke baad pehli baar India New Zealand se bina series haare wapas aaya hai. Toh Gambhir ki baat mein dum toh hai!
 
-**[0:45 · FOLLOW]**
-Ruko ruko! Asli twist abhi baaki hai — sachche cricket fan ho toh abhi follow karo!
+Par ek minute, poori picture bhi dekh lo. Dono Test draw hue, aur Christchurch ka aakhri din toh barish hi le gayi. Aur 2024 bhool gaye kya? Gambhir naye-naye coach bane the, aur isi New Zealand ne India ko apne hi ghar mein 3-0 se dho diya tha!
 
-**[0:49 · THE CHECK]**
-Humne record book khol di. New Zealand mein India — 11 Test series!
-Jeeti kitni? Sirf DO! Pataudi 1968… Dhoni 2009… bas!
-Haare kaun? Gavaskar! Ganguly! Dhoni! Aur Kohli — 2020 mein ZERO-DO!
-Aur Gill? Zero-zero! 2009 ke baad pehli baar — bina haare wapas!
+Toh ab aap batao, Gambhir sahi hain ya galat? Bas ek word, comment mein likho. Chalo!
 
-**[1:03 · THE OTHER SIDE]**
-Par ek minute… poori picture dekho!
-Dono Test draw — aur Christchurch ka aakhri din? BARISH le gayi!
-Aur 2024 bhool gaye? Isi New Zealand ne Gambhir ki team ko GHAR mein 3-0 se dho diya tha!
-
-**[1:14 · END]**
-Toh aap batao — Gambhir SAHI ya GALAT?
-Ek word — comment mein! Chalo!
-
-*(~78 s — the energy comes from pace, so read it faster than feels natural)*
+*(~78 s. Read it the way you'd tell a friend: fast, loud on the names and numbers, slow only on the last question.)*
 
 ## ON-SCREEN TEXT (English) and visuals, line by line
 | Time | Visual | Text |
