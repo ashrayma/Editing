@@ -111,3 +111,7 @@ gambhir/out/
 gambhir/reel/media/
 gambhir/reel/.hyperframes/
 gambhir/final/*.mp4
+gambhir/vo_raw/
+gambhir/footage/
+gambhir/out_*.log
+gambhir/__pycache__/
