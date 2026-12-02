@@ -117,3 +117,7 @@ gambhir/out_*.log
 gambhir/__pycache__/
 gambhir_replies/ref/
 gambhir_replies/*.jpg
+gambhir_replies/vo_raw/
+gambhir_replies/out/
+gambhir_replies/out_*.log
+gambhir_replies/__pycache__/
