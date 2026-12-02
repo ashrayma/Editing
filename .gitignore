@@ -121,3 +121,6 @@ gambhir_replies/vo_raw/
 gambhir_replies/out/
 gambhir_replies/out_*.log
 gambhir_replies/__pycache__/
+gambhir_replies/reel/media/
+gambhir_replies/reel/.hyperframes/
+gambhir_replies/final/*.mp4
