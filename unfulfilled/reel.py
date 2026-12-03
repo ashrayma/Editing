@@ -33,7 +33,9 @@ LEAD, GAP, END_HOLD = 0.25, 0.3, 1.8
 BAND_X, BAND_Y = 64, 1130  # all on-screen text lives in this lower band, clear of faces and the IG buttons
 
 LINES = [
-    ("hook", "Imagine a playing XI with no shortage of talent, records, trophies. Welcome to the Adhoori XI: every player has one number that tells his story."),
+    ("hook", "Imagine a playing XI with no shortage of talent, records, trophies."),
+    ("hook2", "But they never got the chance to show their potential."),
+    ("hook3", "Welcome to the Adhoori XI: every player has one number that tells his story."),
     ("chand", "111 not out in the U19 World Cup final. Won India the World Cup, but not one senior international. Unmukt Chand."),
     ("shaw", "His opening partner: a Test century at 18. Prithvi Shaw. Last Test at just 21."),
     ("kambli", "54.20 Test average. Sachin's childhood friend, Vinod Kambli. Test career over at 23."),
@@ -962,14 +964,19 @@ def build_scenes():
     RED_G, GOLD = "rgba(230,50,60,.5)", "rgba(254,190,40,.45)"
     NB = lambda lid: until_next(lid)  # noqa: E731
 
-    # HOOK: 2007 champions celebrating (action, first frame) -> the Adhoori XI
+    # HOOK: 2007 champions celebrating (action, first frame) -> none reached their potential -> the Adhoori XI
     s = 0.0
-    t1 = span("hook", 0.5)
+    t1 = at("hook2")
     fb("s_flags", s, t1)
     headline(["Talent. Records.", "Trophies."], 0.1, t1 - 0.1, colors=["#fff", Y], size=120, y=980)
-    glow(t1, round(at("chand") - t1, 2), RED_G)
-    words(["THE ADHOORI XI"], t1, round(at("chand") - t1, 2), 640, size=150, colors=[Y], align="center", z=45)
-    label("11 PLAYERS · 11 NUMBERS THAT HURT", span("hook", 0.65), round(at("chand") - span("hook", 0.65), 2), 860, color=INK, bg=Y, size=36)
+    s, d = at("hook2"), NB("hook2")
+    glow(s, d, RED_G)
+    words(["NEVER GOT", "THE CHANCE."], s + 0.05, d - 0.05, 560, size=160, colors=["#fff", RED], align="band", z=45, sfx_kind="impact")
+    label("NONE REACHED THEIR TRUE POTENTIAL", span("hook2", 0.45), round(s + d - span("hook2", 0.45), 2), 1000, color=INK, bg=Y, size=38, z=50)
+    s, d = at("hook3"), NB("hook3")
+    glow(s, d, GOLD)
+    words(["THE ADHOORI XI"], s, d, 640, size=150, colors=[Y], align="center", z=45)
+    label("11 PLAYERS · 11 NUMBERS THAT HURT", s + 1.2, round(d - 1.2, 2), 860, color=INK, bg=Y, size=36)
 
     rv = []
     rv.append(player_beat("chand", "s_chand", "111*", "U19 WORLD CUP FINAL · 2012", "INDIA CAPS: 0", pos="50% 20%", reveal=0.62, name="UNMUKT CHAND"))

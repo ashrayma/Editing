@@ -17,7 +17,8 @@ SR, G = V.SR, V.G
 S, M, P = 0.03, 0.08, 0.18
 EDL = [   # tight ~90 s cut: number + name + sting per player
     ("hook", "U", 1.85, 6.93, S),                       # Socho ek aisi Playing XI… talent, records, trophies
-    ("+", "U", 14.85, 20.48, P),                        # Welcome to the Adhoori XI… har player ka ek number
+    ("hook2", "U", (G, 11.98, 12.07), 14.33, M),       # kisi ko apna potential dikhane ka mauka hi nahi mila
+    ("hook3", "U", 14.85, 20.48, P),                    # Welcome to the Adhoori XI… har player ka ek number
     ("chand", "U", 22.85, 30.05, S),                    # 111 not out… ek bhi international match nahi
     ("+", "U", 30.23, (G, 30.95, 31.1), P),             # Unmukt Chand
     ("shaw", "U", 34.40, (G, 37.42, 37.5), S),          # opening partner: 18 saal mein Test century
