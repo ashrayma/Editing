@@ -126,3 +126,7 @@ gambhir_replies/reel/.hyperframes/
 gambhir_replies/final/*.mp4
 unfulfilled/ref/
 unfulfilled/*.jpg
+unfulfilled/vo_raw/
+unfulfilled/out/
+unfulfilled/out_*.log
+unfulfilled/__pycache__/
