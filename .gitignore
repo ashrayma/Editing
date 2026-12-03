@@ -130,3 +130,6 @@ unfulfilled/vo_raw/
 unfulfilled/out/
 unfulfilled/out_*.log
 unfulfilled/__pycache__/
+unfulfilled/reel/media/
+unfulfilled/reel/.hyperframes/
+unfulfilled/final/*.mp4
