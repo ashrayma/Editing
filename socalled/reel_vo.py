@@ -33,15 +33,15 @@ EDL = [
     ("passion", "U", 100.12, 104.30, S),                # yahi format… sabse zyada passionate
     ("+", "U", 104.70, (G, 107.06, 107.26), S),         # unke liye Test cricket survival game nahi tha
     ("+", "U", 110.83, 113.00, P),                      # It was about dominating for 5 days (retake)
-    ("fans", "U", 116.40, 120.97, S),                   # isi aggression ne fans ko bhi badal diya (retake)
+    ("fans", "U", (G, 118.45, 118.62), 120.97, S),     # isi aggression ne saath fans ko bhi badal diya (2nd take only)
     ("+", "U", 121.09, 128.24, S),                      # subah uthke Test dekhna exciting…
     ("+", "U", 128.66, 132.68, P),                      # result nahi, battle witness karne
     ("fair", "U", 132.71, 136.41, S),                   # Kohli perfect nahi the, failures bhi the
     ("+", "U", 137.11, 139.22, P),                      # But before we judge him, one question
     ("follow", "U", 142.14, 145.95, S),                 # agar aapko bhi lagta hai… nayi identity di (retake)
     ("+", "U", 146.06, 148.09, P),                      # toh Cricket Lounge ko follow zaroor karna
-    ("proof", "U", 156.17, 169.59, P),                  # Because 40 wins in 68 Tests… Gambhir bhai, so-called… lekin (retake)
-    ("legacy", "U", 170.66, 176.72, S),                 # jis team ko duniya overseas lightly leti thi
+    ("proof", "U", (G, 157.6, 158.0), 169.59, P),      # (second) Because 40 wins in 68 Tests… Gambhir bhai, so-called… lekin
+    ("legacy", "U", 170.66, (G, 173.99, 174.05), S),   # jis team ko duniya overseas lightly leti thi (stop before the repeated "usse")
     ("+", "U", 177.86, 183.95, P),                      # usse most feared Test sides mein ek banane mein contribution
     ("end", "U", 184.06, 191.42, 0.0),                  # He didn't just change India's result, he changed India's belief… so-called?
 ]
