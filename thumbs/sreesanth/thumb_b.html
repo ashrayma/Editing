@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(assets/inter900.woff2)}
+html,body{margin:0}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0b0b0d;font-family:Inter}
+/* right: face on dark with vignette */
+.rbg{position:absolute;right:0;top:0;width:760px;height:720px;background:radial-gradient(60% 70% at 62% 45%,#3a3a40 0%,#141416 60%,#060607 100%)}
+.face{position:absolute;right:-110px;bottom:-70px;height:780px;filter:drop-shadow(0 0 40px rgba(0,0,0,.8)) contrast(1.06) saturate(1.05)}
+.vig{position:absolute;inset:0;background:radial-gradient(75% 90% at 72% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%)}
+/* left: hero (warm) top, jail (cold) bottom */
+.left{position:absolute;left:0;top:0;width:400px;height:720px;background:linear-gradient(180deg,#3a2a06 0%,#1a1406 46%,#0d1118 54%,#05070b 100%)}
+.hero{position:absolute;left:40px;top:36px;width:250px;height:280px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 8px #FEDE5C,0 20px 40px rgba(0,0,0,.6);transform:rotate(-4deg)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tag{position:absolute;font:900 30px Inter;letter-spacing:1px;padding:8px 16px;border-radius:8px}
+.tag.h{left:30px;top:300px;font-size:27px;background:#FEDE5C;color:#121214;transform:rotate(-4deg)}
+.jail{position:absolute;left:50px;top:420px;width:260px;height:250px;border-radius:16px;overflow:hidden;
+  background:radial-gradient(80% 80% at 50% 40%,#2a3442,#0b0f15);box-shadow:0 20px 40px rgba(0,0,0,.6),0 0 0 4px #3b4350}
+.bars{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30px,#5b636e 30px 44px,#2b3038 44px 48px,transparent 48px 62px)}
+.bars:before,.bars:after{content:"";position:absolute;left:0;right:0;height:16px;background:linear-gradient(#6b737e,#2b3038)}
+.bars:before{top:46px}.bars:after{bottom:46px}
+.tag.j{left:120px;top:604px;background:#E5484D;color:#fff;font-size:40px}
+svg.arrow{position:absolute;left:290px;top:130px;width:140px;height:300px;overflow:visible}
+/* WHY? */
+.why{position:absolute;left:372px;top:430px;font:400 180px/0.9 Anton;color:#FEDE5C;-webkit-text-stroke:10px #000;paint-order:stroke fill;
+  text-shadow:0 10px 30px rgba(0,0,0,.6);letter-spacing:2px;transform:rotate(-3deg)}
+.logo{position:absolute;right:24px;top:22px;width:200px;opacity:.95}
+</style></head><body><div id="t">
+<div class="rbg"></div><img class="face" src="assets/face_cut.png"><div class="vig"></div>
+<div class="left"></div>
+<div class="hero"><img src="assets/hero.jpg"></div><div class="tag h">WORLD CUP HERO</div>
+<div class="jail"><div class="bars"></div></div><div class="tag j">JAIL</div>
+<svg class="arrow" viewBox="0 0 140 300"><defs><marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#fff"/></marker></defs>
+<path d="M14,24 C130,50 140,220 16,282" fill="none" stroke="#000" stroke-width="30" stroke-linecap="round" opacity=".55"/>
+<path d="M14,24 C130,50 140,220 16,282" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" marker-end="url(#ah)"/></svg>
+<div class="why">WHY?</div>
+<img class="logo" src="assets/logo.png">
+</div></body></html>
