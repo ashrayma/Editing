@@ -3,7 +3,7 @@
 @font-face{font-family:Inter;font-weight:900;src:url(assets/inter900.woff2)}
 html,body{margin:0}
 #t{position:relative;width:1280px;height:720px;overflow:hidden;background:#05080b;font-family:Inter}
-.cell{position:absolute;inset:0;background:url(ai/cell_a.jpg) center/cover;filter:brightness(.55) saturate(.55) hue-rotate(10deg)}
+.cell{position:absolute;inset:0;background:url(ai/cell_a.jpg) center/cover;filter:brightness(.42) saturate(.5) hue-rotate(12deg)}
 .tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,24,4,.55) 0%,rgba(10,20,30,.25) 40%,rgba(8,30,44,.35) 100%);mix-blend-mode:multiply}
 .beam{position:absolute;left:520px;top:-80px;width:520px;height:900px;background:linear-gradient(180deg,rgba(170,220,255,.28),rgba(170,220,255,0) 85%);transform:skewX(-14deg);filter:blur(18px);mix-blend-mode:screen}
 .face{position:absolute;left:560px;top:28px;height:760px;filter:saturate(.62) contrast(1.22) brightness(.84) sepia(.08) hue-rotate(-6deg) drop-shadow(0 0 60px rgba(0,0,0,.9))}
@@ -14,14 +14,14 @@ html,body{margin:0}
   background:linear-gradient(90deg,#0b0d10 0%,#3d434b 22%,#9aa3ad 42%,#5a626c 62%,#14171b 100%);box-shadow:14px 0 26px rgba(0,0,0,.75)}
 .cross{position:absolute;left:470px;right:-20px;height:28px;border-radius:14px;
   background:linear-gradient(180deg,#0b0d10,#4a515a 35%,#a3acb6 50%,#4a515a 70%,#0b0d10);box-shadow:0 14px 26px rgba(0,0,0,.75)}
-.vig{position:absolute;inset:0;background:radial-gradient(70% 85% at 66% 40%,rgba(0,0,0,0) 40%,rgba(0,0,0,.85) 100%),linear-gradient(0deg,rgba(0,10,18,.55),rgba(0,0,0,0) 35%)}
-.mem{position:absolute;left:44px;top:40px;width:300px;height:330px;background:#f4ecd8;padding:12px 12px 46px;transform:rotate(-6deg);box-shadow:0 24px 50px rgba(0,0,0,.7)}
+.vig{position:absolute;inset:0;background:radial-gradient(48% 70% at 66% 40%,rgba(0,0,0,0) 55%,rgba(0,4,10,.9) 100%),linear-gradient(90deg,rgba(0,0,0,0) 45%,rgba(0,14,26,.45) 100%),linear-gradient(0deg,rgba(0,10,18,.55),rgba(0,0,0,0) 35%)}
+.mem{position:absolute;left:44px;top:34px;width:310px;height:330px;background:#f4ecd8;padding:12px 12px 54px;transform:rotate(-6deg);box-shadow:0 24px 50px rgba(0,0,0,.7)}
 .mem img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:sepia(.25) saturate(1.2) brightness(1.05)}
-.mem b{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:900 26px Inter;color:#1a1a1a;letter-spacing:1px}
+.mem b{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:900 33px Inter;color:#1a1a1a;letter-spacing:1px}
 .glowm{position:absolute;left:0;top:0;width:470px;height:430px;background:radial-gradient(60% 60% at 40% 45%,rgba(255,196,60,.35),rgba(255,196,60,0) 70%)}
 .t1{position:absolute;left:42px;top:452px;font:400 78px/1 Anton;color:#fff;letter-spacing:1px;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 8px 24px rgba(0,0,0,.7)}
 .t2{position:absolute;left:36px;top:532px;font:400 158px/1 Anton;color:#FEDE5C;letter-spacing:1px;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.75)}
-.logo{position:absolute;right:22px;bottom:18px;width:190px;opacity:.9}
+.logo{position:absolute;right:22px;top:20px;width:190px;opacity:.9}
 </style></head><body><div id="t">
 <div class="cell"></div><div class="tint"></div><div class="beam"></div>
 <img class="face" src="assets/head.png"><div class="facelight"></div>
@@ -32,7 +32,7 @@ html,body{margin:0}
 </div>
 <div class="vig"></div>
 <div class="glowm"></div>
-<div class="mem"><img src="assets/appeal.jpg"><b>WORLD CUP HERO</b></div>
+<div class="mem"><img src="assets/appeal_clean.jpg"><b>WORLD CUP HERO</b></div>
 <div class="t1">2 WORLD CUPS…</div>
 <div class="t2">THEN JAIL?</div>
 <img class="logo" src="assets/logo.png">
