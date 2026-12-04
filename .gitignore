@@ -136,3 +136,7 @@ unfulfilled/final/*.mp4
 thumbs/*/ai.log
 socalled/ref/
 socalled/*.jpg
+socalled/vo_raw/
+socalled/out/
+socalled/out_*.log
+socalled/__pycache__/
