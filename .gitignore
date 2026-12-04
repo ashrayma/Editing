@@ -133,3 +133,4 @@ unfulfilled/__pycache__/
 unfulfilled/reel/media/
 unfulfilled/reel/.hyperframes/
 unfulfilled/final/*.mp4
+thumbs/*/ai.log
