@@ -140,3 +140,6 @@ socalled/vo_raw/
 socalled/out/
 socalled/out_*.log
 socalled/__pycache__/
+socalled/reel/media/
+socalled/reel/.hyperframes/
+socalled/final/*.mp4
