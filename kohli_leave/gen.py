@@ -94,6 +94,7 @@ def fit(w, h, mw, mh):
 
 
 def add(h, start, dur, z=10):
+    assert dur > 0.04, f'bad duration {dur} at {start}: {h[:90]}'
     els.append((start, dur, z, h))
 
 

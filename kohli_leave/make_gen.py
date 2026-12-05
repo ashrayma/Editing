@@ -35,6 +35,8 @@ head = rep(head, 'def num(text, start, dur, side="center", size=300, label=None,
            'def num(text, start, dur, side="center", size=300, label=None, color=Y, y=None, z=32, roll=1.1, cls=""):')
 head = rep(head, '''add(f'<div id="{i}" class="num clip" data-start''', '''add(f'<div id="{i}" class="num clip {cls}" data-start''')
 head = rep(head, 'CARD_SCALE = 1.14', 'CARD_SCALE = 1.12')
+# a zero/negative duration makes the renderer keep an element on screen forever: fail the build instead
+head = rep(head, "def add(h, start, dur, z=10):\n", "def add(h, start, dur, z=10):\n    assert dur > 0.04, f'bad duration {dur} at {start}: {h[:90]}'\n")
 head = rep(head, 'TAIL = 6.0 ', 'TAIL = 20.0')
 head = rep(head, 'cx = {"right": W * 0.685, "left": W * 0.315, "center": W / 2}[side]',
            'cx = {"right": W * 0.685, "left": W * 0.315, "center": W / 2, "farright": W * 0.82}[side]')

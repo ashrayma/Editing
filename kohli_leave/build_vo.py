@@ -47,6 +47,11 @@ def main():
     beats = []
     for k, (s, e, txt) in enumerate(segs):
         beats.append({"id": f"k{k:03d}", "start": round(mp(s), 3), "end": round(mp(e) if e <= next((s2 for s2, _ in shift if s2 >= s), 1e9) else mp(e), 3), "text": txt})
+    # the silence after segment k sits at [z0, z0 + g]: beat k ends before it, beat k+1 starts after it
+    for (t, g), k in zip(splits, sorted(GAPS)):
+        z0 = t + sum(g2 for s2, g2 in shift if s2 < t - 1e-6)
+        beats[k]["end"] = round(min(beats[k]["end"], z0), 3)
+        beats[k + 1]["start"] = round(max(beats[k + 1]["start"], z0 + g), 3)
     # a segment's end never runs into the gap after it
     for k, bt in enumerate(beats):
         if k in GAPS:
