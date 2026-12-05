@@ -597,3 +597,6 @@ abd_tweet_reel/out/*.wav
 abd_tweet_reel/make.log
 abd_tweet_reel/clips/src.mp4
 ref_hp/
+hardik_reel/out/*.mp4
+hardik_reel/out/*.wav
+hardik_reel/make.log
