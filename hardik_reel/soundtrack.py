@@ -259,9 +259,9 @@ def main():
     n = int(SR * total)
     # tribute: ticks under the question, the beat drops on "2016" (end of the hook); drums out before each format and
     # the IPL; the cruel twist strips to the pad; a beat of air before "He was unstoppable"
-    # AB tweet: ticking pulse under the hook and the build-up, the beat drops on "But AB was not finished"; drums out before the
-    # twist and the ending
-    m = music(total, drop=L["r1"]["start"], breaks=[L["t1"]["start"], L["e1"]["start"]], outro=L["e2"]["start"], intro_warm=False)
+    # Kohli backs Hardik: tense pulse under the hook and the critics, the beat drops on "Kohli led from the front";
+    # drums out before Hardik's hour; warm outro on the ending
+    m = music(total, drop=L["k1"]["start"], breaks=[L["k3"]["start"], L["k4"]["start"]], outro=L["e1"]["start"], intro_warm=False)
     fx = build_sfx(total, ev["events"])
     vo = np.zeros(n, np.float32)
     v = read_wav(os.path.join(HERE, "out", "vo.wav"))

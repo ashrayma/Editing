@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AB de Villiers: the tweet that predicted cricket's craziest Test series. 9:16 reel, HyperFrames composition.
+"""Kohli backed Hardik against everyone: Trent Bridge 2018. 9:16 reel, HyperFrames composition.
 
     python3 reel.py   ->  hf/index.html (+ hf/media/) and out/events.json (SFX cue list for soundtrack.py)
 
@@ -1774,145 +1774,121 @@ def fullclip(name, start, dur, credit_txt="VIDEO: BROADCAST FOOTAGE"):
     credit(start, dur, credit_txt)
 
 
+def quote(who, line, start, dur, y=640, photo=None):
+    """Critic's quote card: optional round headshot, name, the quote in quotes; a red 'DROP HIM' style stripe."""
+    i = nid("qc")
+    av = f'<div class="qca" style="background-image:url({media("assets/hi/" + photo + ".png")})"></div>' if photo else ""
+    add(f'<div id="{i}" {clip_attrs(start, dur)} class="qc avoid" style="top:{y}px;z-index:{z() + 90}">{av}'
+        f'<div><b>{html.escape(who)}</b><div class="qct">“{html.escape(line)}”</div></div></div>')
+    anim(f'tl.fromTo("#{i}",{{x:-120,opacity:0}},{{x:0,opacity:1,duration:0.45,ease:"expo.out"}},{start})')
+    cue(start, "pop", 0.8)
+
+
 def edit():
     def seg(t0, t1):
         return round(t0, 3), round(t1 - t0, 3)
     W_ = word
     # ---------------- HOOK
-    a, b = 0, W_("h1", 14) - 0.05
-    cp("abd_roar", a, b, side=None, push=(1.0, 1.1))
-    ltag("AB DE VILLIERS", *seg(W_("h1", 3) - 0.05, b), y=1100, gold=True)
-    a, b = b, s("h2", -0.03)
-    dimbg("abd_100", *seg(a, b))
-    serif("a warning…", *seg(a + 0.03, b), y=640, size=150)
+    a, b = 0, s("h2", -0.03)
+    cp("k_roar", a, b, side=None, push=(1.0, 1.1))
+    serif("aggressive captain?", *seg(W_("h1", 5) - 0.05, b), y=1170, size=110)
+    a, b = b, W_("h2", 11) - 0.05
+    cp("k_run", a, b, side="right")
+    ltag("NOT A SHOUT · NOT A SEND-OFF", *seg(W_("h2", 5) - 0.05, b), y=1100, gold=True)
     a, b = b, s("h3", -0.03)
-    dimbg("abd_100", *seg(a, b))
-    tweet(*seg(a + 0.03, b))
+    cp("hk_bat2018", a, b, side="up")
+    serif("backing 1 player.", *seg(a + 0.05, b), y=1170, size=120)
+    a, b = b, W_("h3", 8) - 0.05
+    dimbg("k_calm", *seg(a, b))
+    ltag("AUGUST 2018 · ENGLAND", *seg(a + 0.05, b), y=520, gold=True)
+    serif("0–2 down.", *seg(W_("h3", 4) - 0.05, b), y=600, size=200, color="#fff")
+    a, b = b, W_("h3", 14) - 0.05
+    cp("h_appeal", a, b, side="right")
+    rstamp("DROP HIM", *seg(W_("h3", 13) - 0.1, b), y=1150, size=110, color="#ff5a4f")
+    a, b = b, s("h4", -0.03)
+    cp("k_calm", a, b, side="left")
+    serif("Kohli backed him.", *seg(W_("h3", 16) - 0.05, b), y=1170, size=120)
     a, b = b, s("f1", -0.03)
-    cp("stairs_cctv", a, b, "IMAGE: CCTV FOOTAGE")
-    serif("far bigger than anyone imagined.", *seg(W_("h3", 6) - 0.05, b), y=1130, size=74, color="#fff")
+    cp("h_finger", a, b, side="up")
+    serif("shut everyone up.", *seg(W_("h4", 3) - 0.05, b), y=1170, size=120)
     # ---------------- CTA
-    a, b = b, s("b1", -0.03)
-    dimbg("abd_pe_raise", *seg(a, b))
+    a, b = b, s("c1", -0.03)
+    dimbg("hk_bat2018", *seg(a, b))
     serif("True cricket fan?", *seg(a + 0.05, b), y=330, size=110)
     follow_card(*seg(a + 0.1, b), t_follow=W_("f1", 14))
-    cta_off = (s("f1", -0.03), s("b1", -0.03))
-    # ---------------- THE BUILD-UP
-    a, b = b, W_("b1", 11) - 0.05
-    cp("abd_cpt", a, b, side="up")
-    ltag("MARCH 2018 · 1st TEST · DURBAN", *seg(a + 0.1, b), y=1100, gold=True)
-    serif("SA vs Australia", *seg(W_("b1", 2) - 0.05, b), y=1170, size=110)
-    a, b = b, s("b2", -0.03)
-    fullclip("warner", *seg(a, b))
-    serif("already getting ugly.", *seg(a + 0.05, b), y=1150, size=110, color="#fff")
-    a, b = b, W_("b2", 18) - 0.05
-    dimbg("stairs_cctv", *seg(a, b), "IMAGE: CCTV FOOTAGE")
-    ltag("DAVID WARNER", *seg(W_("b2", 0), b), y=560, x=80)
-    ltag("QUINTON DE KOCK", *seg(W_("b2", 3), b), y=560, x=560, gold=True)
-    serif("a heated exchange.", *seg(W_("b2", 8) - 0.05, b), y=660, size=110)
-    a, b = b, s("b3", -0.03)
-    cp("stairs_cctv", a, b, "IMAGE: CCTV FOOTAGE", side="left", push=(1.15, 1.0))
-    ltag("CAUGHT ON CCTV · PLAYERS' STAIRCASE", *seg(a + 0.1, b), y=1100, gold=True)
-    a, b = b, W_("b3", 7) - 0.05
-    dimbg("stairs_cctv", *seg(a, b), "IMAGE: CCTV FOOTAGE")
-    serif("both reported to the ICC.", *seg(a + 0.05, b), y=640, size=96, color="#fff")
-    a, b = b, s("b4", -0.03)
-    cp("abd_pe_raise", a, b, side="right")
-    serif("then came AB.", *seg(W_("b3", 13) - 0.05, b), y=1150, size=130)
-    a, b = b, W_("b4", 7) - 0.05
-    fullclip("runout", *seg(a, b))
-    ltag("RUN OUT", *seg(a + 0.1, b), y=1100, gold=True)
-    serif("for a duck.", *seg(W_("b4", 4) - 0.05, b), y=1170, size=140)
-    a, b = b, s("b5", -0.03)
-    fullclip("lyondrop", *seg(a, W_("b4", 22) - 0.05))
-    cp("lyon_drop", W_("b4", 22) - 0.05, b, side="right")
-    ltag("NATHAN LYON", *seg(W_("b4", 12) - 0.05, b), y=1100, gold=True)
-    serif("salt in the wound.", *seg(W_("b4", 22) - 0.05, b), y=1170, size=110)
-    a, b = b, W_("b5", 7) - 0.05
-    cp("lyon_runout", a, b, side="left", push=(1.15, 1.0))
-    ltag("LYON SANCTIONED BY THE ICC", *seg(a + 0.1, b), y=1100, gold=True)
-    a, b = b, s("b6", -0.03)
-    dimbg("abd_cpt", *seg(a, b))
-    serif("explosive.", *seg(a + 0.05, b), y=600, size=170, color="#fff")
-    ltag("AND AB HAD A MESSAGE", *seg(W_("b5", 12) - 0.05, b), y=860, gold=True)
-    a, b = b, s("r1", -0.03)
-    dimbg("abd_100", *seg(a, b))
-    tweet(*seg(a + 0.03, b))
-    # ---------------- THE RESPONSE
-    a, b = b, s("r2", -0.03)
-    cp("abd_pe_raise", a, b, side="up", push=(1.12, 1.0))
-    serif("not finished.", *seg(a + 0.05, b), y=1150, size=150)
-    a, b = b, s("r3", -0.03)
-    dimbg("abd_cpt", *seg(a, b))
-    ltag("2nd TEST · PORT ELIZABETH", *seg(a + 0.05, b), y=520, gold=True)
-    serif("243", *seg(W_("r2", 14) - 0.1, b), y=600, size=260)
-    ltag("AUSTRALIA ALL OUT", *seg(W_("r2", 10), b), y=900)
-    a, b = b, s("r4", -0.03)
-    dimbg("lyon_drop", *seg(a, b))
-    serif("Australia fighting hard.", *seg(W_("r3", 9) - 0.05, b), y=640, size=100, color="#fff")
-    a, b = b, s("r5", -0.03)
-    fullclip("abdbat", *seg(a, W_("r4", 11) - 0.05))
-    cp("abd_pe_raise", W_("r4", 11) - 0.05, b, side="right")
-    ltag("WALKING IN AT 117/2", *seg(W_("r4", 5) - 0.05, b), y=1100, gold=True)
-    serif("breathtaking.", *seg(W_("r4", 15) - 0.05, b), y=1170, size=140)
-    a, b = b, s("r6", -0.03)
-    cp("abd_100", a, b, side="up")
-    serif("126*", *seg(a + 0.05, b), y=1110, size=200)
-    ltag("146 BALLS · 20 BOUNDARIES", *seg(W_("r5", 3), b), y=1340, gold=True)
-    a, b = b, W_("r6", 15) - 0.05
-    dimbg("abd_100", *seg(a, b))
-    serif("382", *seg(W_("r6", 5) - 0.1, b), y=560, size=260)
-    ltag("A 139-RUN FIRST INNINGS LEAD", *seg(W_("r6", 11) - 0.05, b), y=860, gold=True)
-    a, b = b, s("r7", -0.03)
-    cp("rabada", a, b, side="up")
-    ltag("SOUTH AFRICA WIN BY 6 WICKETS", *seg(a + 0.1, b), y=1100, gold=True)
-    serif("Rabada: 11 wickets", *seg(W_("r6", 23) - 0.05, b), y=1170, size=110)
-    a, b = b, s("t1", -0.03)
-    cp("abd_cpt", a, b, side="left", push=(1.12, 1.0))
-    serif("answered.", *seg(W_("r7", 2) - 0.05, b), y=1150, size=160)
-    # ---------------- THE TWIST
-    a, b = b, s("t2", -0.03)
-    dimbg("bancroft_umps", *seg(a, b))
-    serif("the craziest chapter…", *seg(a + 0.05, b), y=640, size=110, color="#fff")
-    a, b = b, s("t3", -0.03)
-    dimbg("bancroft_umps", *seg(a, b))
-    ltag("3rd TEST", *seg(a + 0.03, b), y=560, gold=True)
-    serif("Cape Town.", *seg(W_("t2", 2) - 0.05, b), y=640, size=160)
-    a, b = b, W_("t3", 13) - 0.05
-    cp("bancroft_pocket", a, b, BROAD, side="up")
-    ltag("CAMERON BANCROFT", *seg(a + 0.1, b), y=1100, gold=True)
-    serif("sandpaper.", *seg(W_("t3", 7) - 0.05, b), y=1170, size=150)
-    a, b = b, s("t4", -0.03)
-    fullclip("handshead", *seg(a, b))
-    serif("shook world cricket.", *seg(W_("t3", 15) - 0.05, b), y=1150, size=110)
-    a, b = b, W_("t4", 3) - 0.05
-    cp("smith_cry", a, b, TOI, side="left")
-    ltag("STEVE SMITH", *seg(a + 0.05, b), y=1100, gold=True)
-    a, b = b, W_("t4", 18) - 0.05
-    cp("warner_cry", a, b, side="right")
-    ltag("DAVID WARNER", *seg(a + 0.05, b), y=1100, gold=True)
-    serif("stripped. suspended.", *seg(W_("t4", 6) - 0.05, b), y=1170, size=100)
+    cta_off = (a, b)
+    # ---------------- THE CRITICS
+    a, b = b, W_("c1", 9) - 0.05
+    dimbg("h_appeal", *seg(a, b))
+    quote("MICHAEL HOLDING", "Not a Test all-rounder.", *seg(a + 0.05, b))
+    a, b = b, s("c2", -0.03)
+    dimbg("harbhajan", *seg(a, b))
+    quote("HARBHAJAN SINGH", "Remove the all-rounder tag.", *seg(a + 0.05, b), photo="harbhajan")
+    a, b = b, s("c3", -0.03)
+    dimbg("h_appeal", *seg(a, b))
+    ltag("THE FANS", *seg(a + 0.05, b), y=560)
+    serif("a specialist batter.", *seg(a + 0.15, b), y=640, size=120, color="#fff")
+    a, b = b, W_("c3", 13) - 0.05
+    cp("hk_bat2018", a, b, side="right")
+    ltag("3rd TEST · TRENT BRIDGE", *seg(a + 0.05, b), y=1100, gold=True)
+    serif("Hardik picked again.", *seg(W_("c3", 6) - 0.05, b), y=1170, size=110)
+    a, b = b, s("k1", -0.03)
+    cp("k_calm", a, b, side="up")
+    serif("bat first.", *seg(a + 0.05, b), y=1170, size=150)
+    # ---------------- KOHLI LEADS
+    a, b = b, W_("k1", 9) - 0.05
+    cp("k_raise_tb", a, b, side="right")
+    serif("97", *seg(W_("k1", 5) - 0.1, b), y=1100, size=230)
+    ltag("OFF 152 BALLS", *seg(W_("k1", 6), b), y=1360, gold=True)
+    a, b = b, s("k2", -0.03)
+    cp("k_rahane", a, b, side="left")
+    ltag("159-RUN STAND WITH RAHANE", *seg(a + 0.05, b), y=1100, gold=True)
+    serif("India 329", *seg(W_("k1", 14) - 0.05, b), y=1170, size=130)
+    # ---------------- ENGLAND FIGHT BACK
+    a, b = b, W_("k2", 14) - 0.05
+    cp("cook_jennings", a, b, side="up")
+    ltag("COOK & JENNINGS", *seg(a + 0.05, b), y=1100, gold=True)
+    serif("54 for 0", *seg(W_("k2", 5) - 0.1, b), y=1170, size=150)
+    a, b = b, s("k3", -0.03)
+    cp("k_calm", a, b, side="right", push=(1.15, 1.0))
+    serif("ball to Hardik.", *seg(W_("k2", 16) - 0.05, b), y=1170, size=130)
+    # ---------------- HARDIK'S HOUR
+    a, b = b, W_("k3", 8) - 0.05
+    cp("h_appeal", a, b, side="up")
+    serif("destroyed England.", *seg(W_("k3", 6) - 0.05, b), y=1170, size=110)
+    a, b = b, W_("k3", 17) - 0.05
+    dimbg("h_finger", *seg(a, b))
+    serif("5/28", *seg(a + 0.03, b), y=560, size=280)
+    ltag("IN JUST 29 BALLS", *seg(W_("k3", 13) - 0.05, b), y=900, gold=True)
+    a, b = b, s("k4", -0.03)
+    cp("h_ball", a, b, side="right")
+    ltag("FROM 54 FOR 0…", *seg(a + 0.05, b), y=1100, gold=True)
+    serif("161 all out", *seg(W_("k3", 21) - 0.05, b), y=1170, size=130)
+    # ---------------- SECOND INNINGS
+    a, b = b, W_("k4", 7) - 0.05
+    cp("k_raise_tb", a, b, side="left", push=(1.15, 1.0))
+    ltag("2nd INNINGS", *seg(a + 0.05, b), y=1100, gold=True)
+    serif("Kohli 103", *seg(W_("k4", 5) - 0.05, b), y=1170, size=140)
+    a, b = b, W_("k4", 12) - 0.05
+    cp("h_arms", a, b, side="up")
+    serif("Hardik 52*", *seg(a + 0.05, b), y=1170, size=140)
     a, b = b, s("e1", -0.03)
-    cp("sa_win", a, b, side="up")
-    ltag("SOUTH AFRICA WIN THE SERIES", *seg(a + 0.1, b), y=1100, gold=True)
-    serif("3–1", *seg(W_("t4", 26) - 0.1, b), y=1160, size=200)
-    # ---------------- THE ENDING
+    dimbg("hk_bat2018", *seg(a, b))
+    ltag("INDIA WON BY", *seg(a + 0.05, b), y=520, gold=True)
+    serif("203 runs", *seg(W_("k4", 16) - 0.1, b), y=600, size=200)
+    # ---------------- ENDING
     a, b = b, s("e2", -0.03)
-    dimbg("abd_roar", *seg(a, b))
-    serif("the final shock.", *seg(a + 0.05, b), y=640, size=130, color="#fff")
-    a, b = b, s("e3", -0.03)
-    cp("abd_roar", a, b, side="up", push=(1.0, 1.12))
-    ltag("23 MAY 2018", *seg(W_("e2", 1) - 0.05, b), y=1100, gold=True)
-    serif("retired.", *seg(W_("e2", 9) - 0.05, b), y=1170, size=170)
-    a, b = b, W_("e3", 16) - 0.05
-    dimbg("abd_100", *seg(a, b))
-    tweet(*seg(a + 0.03, b))
-    serif("his final Test series.", *seg(W_("e3", 9) - 0.05, b), y=1080, size=100, color="#fff")
-    a, b = b, e("e3", 0.1)
-    cp("abd_100", a, b, side="right", push=(1.0, 1.15))
-    serif("never forget.", *seg(W_("e3", 26) - 0.05, b), y=1150, size=140)
+    cp("h_finger", a, b, side="right", push=(1.15, 1.0))
+    serif("the match-winner.", *seg(W_("e1", 7) - 0.05, b), y=1170, size=120)
+    a, b = b, s("q1", -0.03)
+    cp("hk_bat2018", a, b, side="up", push=(1.0, 1.15))
+    serif("back your players.", *seg(W_("e2", 5) - 0.05, b), y=1170, size=110)
+    a, b = b, e("q1", 0.1)
+    dimbg("k_roar", *seg(a, b))
+    serif("India's greatest", *seg(a + 0.05, b), y=560, size=120)
+    serif("Test captain?", *seg(a + 0.3, b), y=710, size=140, color="#fff")
+    ltag("DROP IT IN THE COMMENTS 👇", *seg(W_("q1", 9) - 0.05, b), y=920)
     video3d("logo", b, TOTAL - b)
-    # always-on follow line (off while the follow card is up and on the logo end card)
     ctaline(0.3, cta_off[0] - 0.3)
     ctaline(cta_off[1], b - cta_off[1])
     for a2, b2 in LAYOUT["brand_hide"]:
@@ -1925,6 +1901,10 @@ def edit():
 
 
 EXTRA_CSS = f"""
+.qc{{position:absolute;left:70px;right:70px;display:flex;align-items:center;gap:30px;background:rgba(14,14,16,.88);border-left:10px solid #ff5a4f;border-radius:18px;padding:34px 36px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.qca{{flex:none;width:150px;height:150px;border-radius:50%;background-size:cover;background-position:50% 22%;border:4px solid #fff}}
+.qc b{{display:block;font:900 32px "IDisp";letter-spacing:.12em;color:#ff5a4f}}
+.qct{{font-family:"PFD";font-style:italic;font-weight:900;font-size:74px;line-height:1.05;color:#fff;margin-top:10px}}
 .twc{{position:absolute;left:90px;right:90px;background:#fff;border-radius:34px;padding:34px 40px 30px;color:#0f1419;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
 .twh{{display:flex;align-items:center;gap:20px}}
 .twa{{width:96px;height:96px;border-radius:50%;background-size:cover;background-position:50% 18%}}
