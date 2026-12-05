@@ -143,3 +143,10 @@ socalled/__pycache__/
 socalled/reel/media/
 socalled/reel/.hyperframes/
 socalled/final/*.mp4
+kohli_leave/vo_raw/
+kohli_leave/out/
+kohli_leave/out_*.log
+kohli_leave/__pycache__/
+kohli_leave/hf/media/
+kohli_leave/hf/.hyperframes/
+kohli_leave/final/*.mp4
