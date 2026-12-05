@@ -1,14 +1,18 @@
 # "Why Did Virat Kohli REALLY Leave?" — VO PART 2 (continues after "…lekin agle dono Test haar gaye")
-Generate in ElevenLabs with the SAME voice + settings as Part 1. ~1,100 words ≈ 7.5 min → total ≈ 15 min.
+Generate in ElevenLabs with the SAME voice + settings as Part 1. ~1,100 words ≈ 8 min at Part 1's pace (134 wpm) → total ≈ 15.5 min.
 [CLAIM] / [REPORTEDLY] marks are for the editor's on-screen tags only — do NOT paste them into ElevenLabs.
 
 ---
 
 Aur phir aayi 15 January 2022. Cape Town mein series haarne ke sirf ek din baad, Virat Kohli ne social media par ek post daala… aur Test captaincy bhi chhod di. Saat saal. Chaalees jeet. Aur ek post ke saath sab khatam. Na koi press conference, na koi farewell. Bas ek note, aur ek khaali kursi.
 
-Lekin kahani yahin khatam nahi hui. Asli twist toh abhi baaki hai… aur wo aaya ek saal baad, ek hidden camera ke saamne.
+Captaincy chali gayi, lekin ek sawaal baaki tha. Kya Virat Kohli ka bat ab bhi bolega? Kyunki November 2019 ke baad, lagbhag teen saal tak, ek bhi international century nahi aayi thi. Log kehne lage the ki Kohli khatam ho chuke hain.
 
-February 2023. Ek news channel ka sting operation. Camera ke saamne baithe the BCCI ke chief selector Chetan Sharma. Aur unhone jo kaha, usne poore desh ko hila diya. Unka claim tha ki Kohli aur Ganguly ke beech asli ladai egos ki thi. [CLAIM] Unka ye bhi claim tha ki board ne Kohli ko T20 captaincy na chhodne ko kaha tha… aur Kohli ne suna nahi. [CLAIM] Aur sabse bada daava, ki kuch players poori tarah fit na hone par bhi injections lekar khelte the. [CLAIM] Yaad rakhiye, ye sab sirf daave the, kisi jaanch mein saabit nahi hue. Lekin teen din ke andar Chetan Sharma ne chief selector ke pad se istifa de diya.
+Aur phir September 2022. Asia Cup. Afghanistan ke khilaaf Kohli ne 122 not out maare. Teen saal ka intezaar khatam. Aur jab wo century poori hui, toh Kohli ne apni shaadi ki ring ko choom liya. Ek aisa khiladi, jise sab "khatam" bol rahe the, wapas aa chuka tha. Phir March 2023 mein Ahmedabad mein Australia ke khilaaf 186 runs. Test cricket mein bhi lagbhag saadhe teen saal baad century. Captaincy nahi thi, lekin aag abhi bhi wahi thi.
+
+Lekin kahani yahin khatam nahi hui. Asli twist toh abhi baaki hai… aur wo aaya ek hidden camera ke saamne.
+
+February 2023. Ek news channel ka sting operation. Camera ke saamne baithe the BCCI ke chief selector Chetan Sharma. Aur unhone jo kaha, usne poore desh ko hila diya. Unka claim tha ki Kohli aur Ganguly ke beech asli ladai egos ki thi. [CLAIM] Unka ye bhi claim tha ki board ne Kohli ko T20 captaincy na chhodne ko kaha tha… aur Kohli ne suna nahi. [CLAIM] Aur sabse bada daava, ki kuch players poori tarah fit na hone par bhi injections lekar khelte the. [CLAIM] Yaad rakhiye, ye sab sirf daave the, kisi jaanch mein saabit nahi hue. Lekin kuch hi din mein Chetan Sharma ne chief selector ke pad se istifa de diya.
 
 Ab sochiye. Jis press conference mein Kohli ne kaha tha "mujhse kabhi nahi kaha gaya", aur jis baat par Ganguly kehte rahe "humne kaha tha"… usi kahani ka ek naya version ab hidden camera par chal raha tha. Toh sach kaun bol raha tha? Aapko kya lagta hai?
 
@@ -29,6 +33,8 @@ Toh ab aate hain asli sawaal par. Virat Kohli ko kisne nikala?
 Kya Anil Kumble? Nahi. Kumble ke jaane se Kohli aur bhi taakatwar hue. Kya Sourav Ganguly? Ek press release ki aakhri line ne captaincy cheeni, lekin Test captaincy Kohli ne khud chhodi. Kya Gautam Gambhir? Gambhir ke aane tak Kohli captain hi nahi the, aur Australia mein unka bat khud khamosh tha.
 
 Sach ye hai ki chaaron mein se koi akela zimmedaar nahi tha. Kohli ko ek insaan ne nahi, ek system ne haraaya. Ek aisa system jahan Kumble ke time par captain ki chali, Shastri ke time par captain ko dhaal mili, aur Shastri ke jaate hi wahi captain akela pad gaya. Jahan baatein press release mein hoti thi, aur sach press conference mein bahar aata tha. Jahan ek legend ko na aakhri Test mila, na aakhri ovation.
+
+Ek pal ke liye sochiye. Jis captain ne India ko 42 mahine tak duniya ki number one Test team banaye rakha, jis captain ne Australia ko unke ghar mein haraaya, usi captain ko captaincy chhodne ki khabar ek press release ki aakhri line se mili. Aur usi khiladi ko Test cricket ko alvida kehne ke liye ek Instagram post ka sahara lena pada. Kya ek legend ke liye ye sahi tha?
 
 Kohli bowlers se kabhi nahi haare. Wo haare backing ke bina. Aur jab tak unke paas wo dhaal thi, wo unstoppable the. Yahi is kahani ka sabse bada sabak hai.
 
@@ -52,4 +58,6 @@ Aur agar aap jaanna chahte ho ki Kohli Melbourne mein 82 ke baad kyun roye the�
 | Gambhir: "Will miss u cheeks" | Sportskeeda, Asianet | ✓ |
 | Dec 2026 Gambhir "so-called great captains…" after 0-0 in NZ; Feb 2020 NZ 0-2 under Kohli | our Gambhir reels (presser transcript, Statsguru) | ✓ |
 | Kohli 82* at the MCG (T20 WC, Oct 2022) — end-screen tease | widely known | ✓ |
+| Sep 2022 Asia Cup 122* vs Afghanistan (first international hundred since Nov 2019); kissed his ring | widely reported | ✓ |
+| Mar 2023 Ahmedabad 186 vs Australia — first Test hundred since Nov 2019 | widely reported | ✓ |
 | **Not used:** "handshake skip", "show-cause notice" beyond Part 1, Rohit captaincy removal, "100% fine" quote (no source found) | — | ✗ dropped |
