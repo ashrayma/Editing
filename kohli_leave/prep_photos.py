@@ -20,7 +20,6 @@ P = {
     "running_sa": ("80e84710-image.jpg", [(335, 125, 14), (330, 85, 14)]),
     "roar_2018": ("8ca83a68-image.jpg", [(383, 203, 22)]),
     "perth2024": ("959edcd4-image.jpg", [(430, 290, 30)]),
-    "mace_gavaskar": ("a7e3bc89-image.jpg", [(228, 178, 22), (195, 24, 22)]),
     "perth2018": ("b078a3eb-image.jpg", [(435, 268, 30)]),
     "paine": ("c51fe38c-image.jpg", [(350, 48, 26), (30, 370, 30)]),
     "mace_dharamsala": ("c858943d-image.jpg", [(240, 178, 20), (255, 325, 20)]),

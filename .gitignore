@@ -151,3 +151,11 @@ kohli_leave/hf/media/
 kohli_leave/hf/.hyperframes/
 kohli_leave/final/*.mp4
 kohli_leave/vo/*.wav
+kohli_leave/footage/
+kohli_leave/hf/media/
+kohli_leave/hf/.hyperframes/
+kohli_leave/node_modules
+kohli_leave/out/*.wav
+kohli_leave/out/*.mp4
+kohli_leave/out/*.log
+kohli_leave/final/
