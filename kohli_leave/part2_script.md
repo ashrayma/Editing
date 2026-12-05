@@ -24,7 +24,7 @@ Phir July 2024. Gautam Gambhir India ke head coach bane. Aur pehli hi press conf
 
 Lekin maidan par kahani kuch aur keh rahi thi. November 2024. Australia. Perth Test mein Kohli ne shaandaar century maari, aur laga ki purana Virat wapas aa gaya. Lekin uske baad jo hua, wo shayad unke career ka sabse dardnaak hissa tha. Poori series mein sirf 190 runs, 23.75 ka average. Aur aath ke aath baar out hue… off stump ke bahar wali ball par edge dekar. Ek hi galti. Baar baar. Aath baar. India series 3-1 se haar gaya.
 
-Aur phir aaya May 2025. Pehle Rohit Sharma ne Test cricket chhoda. Aur sirf paanch din baad, 12 May ko, Virat Kohli ne Instagram par likha… ki ye faisla aasaan nahi tha, lekin sahi lag raha hai. 123 Test. 9,230 runs. Teesh centuries. Aur 10,000 runs se sirf 770 runs door. Na koi aakhri Test, na koi guard of honour, na koi lap of honour. Kris Srikkanth ne khule aam kaha ki unhe ek royal send-off milna chahiye tha. [CLAIM] Coach Gambhir ne likha, "Will miss you, Cheeks."
+Aur phir aaya May 2025. Pehle Rohit Sharma ne Test cricket chhoda. Aur sirf paanch din baad, 12 May ko, Virat Kohli ne Instagram par likha… ki ye faisla aasaan nahi tha, lekin sahi lag raha hai. 123 Test. 9,230 runs. Tees centuries. Aur 10,000 runs se sirf 770 runs door. Na koi aakhri Test, na koi guard of honour, na koi lap of honour. Kris Srikkanth ne khule aam kaha ki unhe ek royal send-off milna chahiye tha. [CLAIM] Coach Gambhir ne likha, "Will miss you, Cheeks."
 
 Ab aate hain aaj par. December 2026. New Zealand mein series 0-0 draw hui. Aur press conference mein Gambhir bole… so-called great captains yahan aakar series haar chuke hain. Naam kisi ka nahi liya. Lekin yaad hai wo haar jo maine kahani ki shuruaat mein yaad rakhne ko kaha tha? February 2020. New Zealand. Zero-do. Kohli ki captaincy. Wahi haar, chhe saal baad, ek taane ki shakal mein wapas aa gayi.
 
@@ -34,7 +34,7 @@ Kya Anil Kumble? Nahi. Kumble ke jaane se Kohli aur bhi taakatwar hue. Kya Soura
 
 Sach ye hai ki chaaron mein se koi akela zimmedaar nahi tha. Kohli ko ek insaan ne nahi, ek system ne haraaya. Ek aisa system jahan Kumble ke time par captain ki chali, Shastri ke time par captain ko dhaal mili, aur Shastri ke jaate hi wahi captain akela pad gaya. Jahan baatein press release mein hoti thi, aur sach press conference mein bahar aata tha. Jahan ek legend ko na aakhri Test mila, na aakhri ovation.
 
-Ek pal ke liye sochiye. Jis captain ne India ko 42 mahine tak duniya ki number one Test team banaye rakha, jis captain ne Australia ko unke ghar mein haraaya, usi captain ko captaincy chhodne ki khabar ek press release ki aakhri line se mili. Aur usi khiladi ko Test cricket ko alvida kehne ke liye ek Instagram post ka sahara lena pada. Kya ek legend ke liye ye sahi tha?
+Ek pal ke liye sochiye. Jis captain ne India ko 42 mahine tak duniya ki number one Test team banaye rakha, jis captain ne Australia ko unke ghar mein haraaya, usi captain ki ODI captaincy jaane ki khabar ek press release ki aakhri line mein aayi. Aur usi khiladi ko Test cricket ko alvida kehne ke liye ek Instagram post ka sahara lena pada. Kya ek legend ke liye ye sahi tha?
 
 Kohli bowlers se kabhi nahi haare. Wo haare backing ke bina. Aur jab tak unke paas wo dhaal thi, wo unstoppable the. Yahi is kahani ka sabse bada sabak hai.
 
