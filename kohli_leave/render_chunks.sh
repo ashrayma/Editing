@@ -16,7 +16,11 @@ render() {  # render t e -> appends chunk names to $D/list
         local m; m=$(awk "BEGIN{printf \"%.2f\", ($t+$e)/2}")
         echo "split $t-$e"; render $t $m || return 1; render $m $e || return 1; return 0
       fi
-      echo "FAIL $t-$e"; tail -3 "$HERE/out/render_c.log"; return 1
+      echo "retry $t-$e with 1 worker (streams frames, no disk)"
+      if npx hyperframes render -o "$f" -q $Q -w 1 --quiet --start $t --end $e > "$HERE/out/render_c.log" 2>&1; then
+        clean; echo "$f" >> "$D/list"; echo "chunk $t-$e done (1 worker)"; return 0
+      fi
+      clean; rm -f "$f"; echo "FAIL $t-$e"; tail -3 "$HERE/out/render_c.log"; return 1
     fi
     clean
   fi
