@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kohli backed Hardik against everyone: Trent Bridge 2018. 9:16 reel, HyperFrames composition.
+"""Graeme Smith: England's captain forgot his name. 9:16 reel, HyperFrames composition.
 
     python3 reel.py   ->  hf/index.html (+ hf/media/) and out/events.json (SFX cue list for soundtrack.py)
 
@@ -1260,10 +1260,10 @@ def captions():
         for k, g in enumerate(groups):
             t0 = g[0][1]
             t1 = groups[k + 1][0][1] if k + 1 < len(groups) else ln["end"] + 0.1
-            txt = " ".join(html.escape(w[0].upper().strip(",.…")) if not any(c.isdigit() for c in w[0])
-                           else f'<em>{html.escape(w[0].upper().strip(",.…"))}</em>' for w in g)
+            txt = " ".join(html.escape(w[0].strip(",.…")) if not any(c.isdigit() for c in w[0])
+                           else f'<em>{html.escape(w[0].strip(",.…"))}</em>' for w in g)
             i = nid("cap")
-            cy, _ = mv(i, 1500)
+            cy, _ = mv(i, 1515)
             add(f'<div id="{i}" {clip_attrs(t0, t1 - t0)} class="capb avoid" style="top:{cy}px"><span>{txt}</span></div>')
             anim(f'tl.fromTo("#{i} span",{{y:14,opacity:0}},{{y:0,opacity:1,duration:0.18,ease:"power3.out"}},{t0})')
 
@@ -1713,10 +1713,17 @@ def dimbg(name, start, dur, credit_txt="PHOTO: GETTY IMAGES", dim=0.36, k=[0]):
     k[0] += 1
     i = nid("db")
     src = media(f"assets/hi/{name}.png")
-    pos = f"{focus_x(name) * 100:.0f}% 30%"
+    fxp = focus_x(name)
+    pos = f"{fxp * 100:.0f}% 30%"
+    with Image.open(os.path.join(HERE, "assets", "hi", name + ".png")) as im:
+        iw, ih = im.size
+    sc = max(W / iw, H / ih)
+    dw, dh = iw * sc, ih * sc
+    ox = min(0, max(W - dw, W / 2 - fxp * dw)) if dw > W else 0
+    marks = face_marks("hi/" + name, ox, (H - dh) * 0.3, dw, dh)
     add(f'<div id="{i}" {clip_attrs(start, dur)} class="layer full" style="position:absolute;inset:0;z-index:{z()};overflow:hidden;background:#0b0b0d">'
-        f'<img id="{i}m" src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos};'
-        f'filter:saturate(.7) brightness({dim}) blur(1.5px)"><div style="position:absolute;inset:0;'
+        f'<div id="{i}m" style="position:absolute;inset:0"><img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos};'
+        f'filter:saturate(.7) brightness({dim}) blur(1.5px)">{marks}</div><div style="position:absolute;inset:0;'
         f'background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.1),rgba(0,0,0,.55))"></div></div>')
     a, b = ((1.05, 1.22), (1.22, 1.05))[k[0] % 2]
     dx = 40 if k[0] % 2 else -40
@@ -1788,106 +1795,111 @@ def edit():
     def seg(t0, t1):
         return round(t0, 3), round(t1 - t0, 3)
     W_ = word
-    # ---------------- HOOK
-    a, b = 0, s("h2", -0.03)
-    cp("k_roar", a, b, side=None, push=(1.0, 1.1))
-    serif("aggressive captain?", *seg(W_("h1", 5) - 0.05, b), y=1170, size=110)
-    a, b = b, W_("h2", 11) - 0.05
-    cp("k_run", a, b, side="right")
-    ltag("NOT A SHOUT · NOT A SEND-OFF", *seg(W_("h2", 5) - 0.05, b), y=1100, gold=True)
-    a, b = b, s("h3", -0.03)
-    cp("hk_bat2018", a, b, side="up")
-    serif("backing 1 player.", *seg(a + 0.05, b), y=1170, size=120)
-    a, b = b, W_("h3", 8) - 0.05
-    dimbg("k_calm", *seg(a, b))
-    ltag("AUGUST 2018 · ENGLAND", *seg(a + 0.05, b), y=520, gold=True)
-    serif("0–2 down.", *seg(W_("h3", 4) - 0.05, b), y=600, size=200, color="#fff")
-    a, b = b, W_("h3", 14) - 0.05
-    cp("h_appeal", a, b, side="right")
-    rstamp("DROP HIM", *seg(W_("h3", 13) - 0.1, b), y=1150, size=110, color="#ff5a4f")
-    a, b = b, s("h4", -0.03)
-    cp("k_calm", a, b, side="left")
-    serif("Kohli backed him.", *seg(W_("h3", 16) - 0.05, b), y=1170, size=120)
+    # ---------------- HOOK (no names until the reveal)
+    a, b = 0, W_("h1", 8) - 0.05
+    cp("nh_toss", a, b, side=None, push=(1.0, 1.1))
+    ltag("ENGLAND'S CAPTAIN", *seg(W_("h1", 1) - 0.05, b), y=1150, gold=True)
+    a, b = b, W_("h1", 12) - 0.05
+    dimbg("gs_edg", *seg(a, b))
+    serif("couldn't remember", *seg(a + 0.03, b), y=1150, size=100, color="#fff")
+    serif("his name.", *seg(a + 0.25, b), y=1265, size=110)
     a, b = b, s("f1", -0.03)
-    cp("h_finger", a, b, side="up")
-    serif("shut everyone up.", *seg(W_("h4", 3) - 0.05, b), y=1170, size=120)
+    cp("gs_edg", a, b, side="right")
+    serif("never forget it again.", *seg(W_("h1", 16) - 0.05, b), y=1215, size=100)
     # ---------------- CTA
-    a, b = b, s("c1", -0.03)
-    dimbg("hk_bat2018", *seg(a, b))
-    serif("True cricket fan?", *seg(a + 0.05, b), y=330, size=110)
-    follow_card(*seg(a + 0.1, b), t_follow=W_("f1", 14))
+    a, b = b, s("s1", -0.03)
+    dimbg("gs_lords", *seg(a, b))
+    serif("True cricket fan?", *seg(a + 0.05, b), y=1215, size=110)
+    follow_card(*seg(a + 0.1, b), t_follow=W_("f1", 13))
+    ltag("STAY TILL THE END FOR THE REVEAL", *seg(W_("f1", 16) - 0.05, b), y=1360, gold=True)
     cta_off = (a, b)
-    # ---------------- THE CRITICS
-    a, b = b, W_("c1", 9) - 0.05
-    dimbg("h_appeal", *seg(a, b))
-    quote("MICHAEL HOLDING", "Not a Test all-rounder.", *seg(a + 0.05, b))
-    a, b = b, s("c2", -0.03)
-    dimbg("harbhajan", *seg(a, b))
-    quote("HARBHAJAN SINGH", "Remove the all-rounder tag.", *seg(a + 0.05, b), photo="harbhajan")
-    a, b = b, s("c3", -0.03)
-    dimbg("h_appeal", *seg(a, b))
-    ltag("THE FANS", *seg(a + 0.05, b), y=560)
-    serif("a specialist batter.", *seg(a + 0.15, b), y=640, size=120, color="#fff")
-    a, b = b, W_("c3", 13) - 0.05
-    cp("hk_bat2018", a, b, side="right")
-    ltag("3rd TEST · TRENT BRIDGE", *seg(a + 0.05, b), y=1100, gold=True)
-    serif("Hardik picked again.", *seg(W_("c3", 6) - 0.05, b), y=1170, size=110)
-    a, b = b, s("k1", -0.03)
-    cp("k_calm", a, b, side="up")
-    serif("bat first.", *seg(a + 0.05, b), y=1170, size=150)
-    # ---------------- KOHLI LEADS
-    a, b = b, W_("k1", 9) - 0.05
-    cp("k_raise_tb", a, b, side="right")
-    serif("97", *seg(W_("k1", 5) - 0.1, b), y=1100, size=230)
-    ltag("OFF 152 BALLS", *seg(W_("k1", 6), b), y=1360, gold=True)
-    a, b = b, s("k2", -0.03)
-    cp("k_rahane", a, b, side="left")
-    ltag("159-RUN STAND WITH RAHANE", *seg(a + 0.05, b), y=1100, gold=True)
-    serif("India 329", *seg(W_("k1", 14) - 0.05, b), y=1170, size=130)
-    # ---------------- ENGLAND FIGHT BACK
-    a, b = b, W_("k2", 14) - 0.05
-    cp("cook_jennings", a, b, side="up")
-    ltag("COOK & JENNINGS", *seg(a + 0.05, b), y=1100, gold=True)
-    serif("54 for 0", *seg(W_("k2", 5) - 0.1, b), y=1170, size=150)
-    a, b = b, s("k3", -0.03)
-    cp("k_calm", a, b, side="right", push=(1.15, 1.0))
-    serif("ball to Hardik.", *seg(W_("k2", 16) - 0.05, b), y=1170, size=130)
-    # ---------------- HARDIK'S HOUR
-    a, b = b, W_("k3", 8) - 0.05
-    cp("h_appeal", a, b, side="up")
-    serif("destroyed England.", *seg(W_("k3", 6) - 0.05, b), y=1170, size=110)
-    a, b = b, W_("k3", 17) - 0.05
-    dimbg("h_finger", *seg(a, b))
-    serif("5/28", *seg(a + 0.03, b), y=560, size=280)
-    ltag("IN JUST 29 BALLS", *seg(W_("k3", 13) - 0.05, b), y=900, gold=True)
-    a, b = b, s("k4", -0.03)
-    cp("h_ball", a, b, side="right")
-    ltag("FROM 54 FOR 0…", *seg(a + 0.05, b), y=1100, gold=True)
-    serif("161 all out", *seg(W_("k3", 21) - 0.05, b), y=1170, size=130)
-    # ---------------- SECOND INNINGS
-    a, b = b, W_("k4", 7) - 0.05
-    cp("k_raise_tb", a, b, side="left", push=(1.15, 1.0))
-    ltag("2nd INNINGS", *seg(a + 0.05, b), y=1100, gold=True)
-    serif("Kohli 103", *seg(W_("k4", 5) - 0.05, b), y=1170, size=140)
-    a, b = b, W_("k4", 12) - 0.05
-    cp("h_arms", a, b, side="up")
-    serif("Hardik 52*", *seg(a + 0.05, b), y=1170, size=140)
-    a, b = b, s("e1", -0.03)
-    dimbg("hk_bat2018", *seg(a, b))
-    ltag("INDIA WON BY", *seg(a + 0.05, b), y=520, gold=True)
-    serif("203 runs", *seg(W_("k4", 16) - 0.1, b), y=600, size=200)
-    # ---------------- ENDING
-    a, b = b, s("e2", -0.03)
-    cp("h_finger", a, b, side="right", push=(1.15, 1.0))
-    serif("the match-winner.", *seg(W_("e1", 7) - 0.05, b), y=1170, size=120)
+    # ---------------- 2003
+    a, b = b, W_("s1", 8) - 0.05
+    dimbg("gs_lords", *seg(a, b))
+    ltag("SOUTH AFRICA TOUR ENGLAND", *seg(a + 0.03, b), y=1150, gold=True)
+    serif("Summer 2003", *seg(a + 0.15, b), y=1215, size=120)
+    a, b = b, W_("s1", 20) - 0.05
+    cp("gs_edg", a, b, side="up", push=(1.15, 1.0))
+    ltag("SOUTH AFRICA'S NEW CAPTAIN", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("just 22.", *seg(W_("s1", 12) - 0.1, b), y=1215, size=120)
     a, b = b, s("q1", -0.03)
-    cp("hk_bat2018", a, b, side="up", push=(1.0, 1.15))
-    serif("back your players.", *seg(W_("e2", 5) - 0.05, b), y=1170, size=110)
-    a, b = b, e("q1", 0.1)
-    dimbg("k_roar", *seg(a, b))
-    serif("India's greatest", *seg(a + 0.05, b), y=560, size=120)
-    serif("Test captain?", *seg(a + 0.3, b), y=710, size=140, color="#fff")
-    ltag("DROP IT IN THE COMMENTS 👇", *seg(W_("q1", 9) - 0.05, b), y=920)
+    cp("nh_tv", a, b, side="right")
+    ltag("NASSER HUSSAIN · ENGLAND CAPTAIN", *seg(W_("s1", 28) - 0.05, b), y=1150, gold=True)
+    a, b = b, s("s2", -0.03)
+    dimbg("nh_toss", *seg(a, b))
+    quote("NASSER HUSSAIN", "What's his name… Greg?", *seg(W_("q1", 10) - 0.1, b), y=1200)
+    # ---------------- EDGBASTON
+    a, b = b, W_("s2", 7) - 0.05
+    dimbg("gs_edg", *seg(a, b))
+    ltag("1st TEST", *seg(a + 0.03, b), y=1150, gold=True)
+    serif("Edgbaston.", *seg(W_("s2", 6) - 0.1, b), y=1215, size=120)
+    a, b = b, W_("s2", 20) - 0.05
+    cp("gs_tired", a, b, side="up")
+    serif("does not leave.", *seg(W_("s2", 16) - 0.05, b), y=1215, size=120)
+    a, b = b, s("s3", -0.03)
+    cp("gs_edg", a, b, side="right", push=(1.0, 1.15))
+    ltag("9+ HOURS AT THE CREASE", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("277", *seg(W_("s2", 27) - 0.1, b), y=1215, size=170)
+    a, b = b, s("l1", -0.03)
+    cp("nh_sad", a, b, side="left")
+    ltag("NASSER HUSSAIN", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("steps down.", *seg(W_("s3", 6) - 0.05, b), y=1215, size=120)
+    # ---------------- LORD'S
+    a, b = b, W_("l1", 14) - 0.05
+    dimbg("gs_lords", *seg(a, b))
+    ltag("2nd TEST · THE HOME OF CRICKET", *seg(a + 0.03, b), y=1150, gold=True)
+    serif("Lord's.", *seg(W_("l1", 4) - 0.1, b), y=1215, size=120)
+    a, b = b, s("l2", -0.03)
+    cp("gs_lords", a, b, side="up")
+    serif("259", *seg(a + 0.05, b), y=1215, size=170)
+    ltag("HIGHEST BY A VISITOR AT LORD'S", *seg(W_("l1", 17) - 0.05, b), y=1150, gold=True)
+    a, b = b, W_("l2", 5) - 0.05
+    cp("bradman", a, b, side="right")
+    ltag("DON BRADMAN · 1930", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("254", *seg(W_("l2", 4) - 0.1, b), y=1215, size=170)
+    a, b = b, W_("l2", 13) - 0.05
+    dimbg("bradman", *seg(a, b))
+    ltag("A RECORD THAT STOOD FOR", *seg(a + 0.03, b), y=1150, gold=True)
+    serif("73 years", *seg(W_("l2", 11) - 0.1, b), y=1215, size=150)
+    a, b = b, W_("l2", 24) - 0.05
+    cp("gs_lords", a, b, side="left", push=(1.15, 1.0))
+    serif("Lord's stood up.", *seg(a + 0.05, b), y=1215, size=120)
+    ltag("SOUTH AFRICA WIN BY AN INNINGS", *seg(W_("l2", 18) - 0.05, b), y=1150, gold=True)
+    a, b = b, s("y1", -0.03)
+    dimbg("gs_sydney", *seg(a, b))
+    serif("one more clue…", *seg(a + 0.03, b), y=1215, size=120, color="#fff")
+    # ---------------- SYDNEY
+    a, b = b, W_("y1", 12) - 0.05
+    cp("gs_sydney", a, b, side="up")
+    ltag("SYDNEY · 2009", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("number 11", *seg(W_("y1", 10) - 0.1, b), y=1215, size=120)
+    a, b = b, s("r1", -0.03)
+    cp("gs_sydney", a, b, side="right", push=(1.2, 1.05))
+    serif("a broken hand.", *seg(a + 0.05, b), y=1215, size=120)
+    # ---------------- REVEAL
+    a, b = b, W_("r1", 5) - 0.05
+    dimbg("gs_100", *seg(a, b), dim=0.15)
+    serif("guessed him yet?", *seg(a + 0.03, b), y=1215, size=120, color="#fff")
+    a, b = b, s("r2", -0.03)
+    cp("gs_100", a, b, side=None, push=(1.0, 1.1))
+    flash(a, color="#fff", peak=0.5)
+    serif("Graeme Smith.", *seg(a + 0.05, b), y=1215, size=120)
+    a, b = b, W_("r2", 4) - 0.05
+    dimbg("gs_lords", *seg(a, b))
+    serif("117 Tests", *seg(a + 0.03, b), y=1150, size=110)
+    serif("9,265 runs", *seg(W_("r2", 2) - 0.1, b), y=1265, size=110, color="#fff")
+    a, b = b, s("r3", -0.03)
+    cp("gs_smile", a, b, side="up")
+    ltag("THE ONLY MAN TO CAPTAIN", *seg(a + 0.05, b), y=1150)
+    serif("100+ Tests", *seg(W_("r2", 15) - 0.05, b), y=1215, size=170)
+    a, b = b, s("r4", -0.03)
+    cp("gs_100", a, b, side="right", push=(1.15, 1.0))
+    serif("cricket never will.", *seg(W_("r3", 5) - 0.05, b), y=1215, size=120)
+    a, b = b, e("r4", 0.1)
+    dimbg("gs_lords", *seg(a, b))
+    ltag("SHARE THIS 👇", *seg(W_("r4", 1) - 0.05, b), y=1080, gold=True)
+    serif("Ever been", *seg(a + 0.05, b), y=1150, size=100, color="#fff")
+    serif("underestimated?", *seg(a + 0.25, b), y=1265, size=100)
     video3d("logo", b, TOTAL - b)
     ctaline(0.3, cta_off[0] - 0.3)
     ctaline(cta_off[1], b - cta_off[1])
@@ -1914,7 +1926,7 @@ EXTRA_CSS = f"""
 .twh em{{margin-left:auto;font-style:normal;font:800 54px "IDisp"}}
 .twt{{font:500 62px/1.2 "IDisp";margin:26px 0 22px}}
 .twd{{font:500 30px "IDisp";color:#536471}}
-.ctl{{position:absolute;left:0;right:0;top:1592px;text-align:center;font:600 27px "IDisp";color:rgba(255,255,255,.9);letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.8)}}
+.ctl{{position:absolute;left:0;right:0;top:1594px;text-align:center;font:600 27px "IDisp";color:rgba(255,255,255,.9);letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.8)}}
 .ctl i{{display:inline-block;width:8px;height:8px;border-radius:50%;background:{Y};margin-right:12px;vertical-align:middle;position:relative;top:-3px}}
 .rays{{position:absolute;left:50%;top:55%;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;background-image:radial-gradient(circle,rgba(0,0,0,.16) 30%,transparent 33%),repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 18px,transparent 18px 56px);background-size:34px 34px,auto}}
 .pgrid{{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:60px 60px}}
@@ -2058,7 +2070,7 @@ EXTRA_CSS = f"""
 .rlax{{position:absolute;left:40px;right:40px;bottom:-56px;text-align:center;font:700 22px "IDisp";color:#777;letter-spacing:.1em}}
 .mtn{{position:absolute;left:0;top:640px;width:1080px;height:420px}}
 .capb{{position:absolute;left:0;right:0;text-align:center;z-index:900}}
-.capb span{{display:inline-block;background:#0b0b0c;color:#fff;font:900 46px "IDisp";letter-spacing:.02em;text-transform:uppercase;padding:10px 22px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4)}}
+.capb span{{display:inline-block;color:#fff;font:700 38px "IDisp";letter-spacing:.005em;padding:6px 16px;border-radius:8px;background:rgba(10,10,12,.55);text-shadow:0 2px 8px rgba(0,0,0,.6)}}
 .capb em{{font-style:normal;color:{Y}}}
 
 .tz{{position:absolute;top:560px;width:450px;height:640px;border-radius:30px;background:linear-gradient(160deg,#1c1c22,#0c0c0f);border:2px solid rgba(254,222,92,.4);box-shadow:0 40px 90px rgba(0,0,0,.6);text-align:center}}
@@ -2099,7 +2111,7 @@ EXTRA_CSS = f"""
 
 .tfade{{position:absolute;left:0;right:0;top:960px;height:320px;background:linear-gradient(180deg,rgba(11,11,12,0),#0b0b0c)}}
 .ngrade{{position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.92) 100%)}}
-.credit{{position:absolute;left:0;right:0;top:1560px;text-align:center;font:600 20px "IDisp";letter-spacing:.16em;color:rgba(255,255,255,.55)}}
+.credit{{position:absolute;right:44px;top:132px;text-align:right;font:600 18px "IDisp";letter-spacing:.14em;color:rgba(255,255,255,.6);text-shadow:0 1px 6px rgba(0,0,0,.7)}}
 .credit2{{text-align:center;font:600 18px "IDisp";letter-spacing:.16em;color:rgba(255,255,255,.55);margin-top:12px}}
 .ntag{{position:absolute;left:70px;top:330px;color:#fff;font:800 24px "IDisp";letter-spacing:.1em;padding:9px 18px;border-radius:999px}}
 .nbig{{position:absolute;left:30px;right:30px;text-align:center;font-family:"IDisp";font-weight:900;font-style:italic;letter-spacing:-.03em;line-height:.92;text-transform:uppercase;text-shadow:0 0 50px rgba(0,0,0,.6),0 8px 30px rgba(0,0,0,.6)}}
