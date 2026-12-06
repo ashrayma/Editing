@@ -4,6 +4,7 @@
 q1: no Hussain clip exists, so the line is narrated (ends on 'Greg' to keep the name hidden).
 """
 LINES = [
+    ("h0", "This nonchalant behaviour of Nasser Hussain made him lose his captaincy.", None, 0.3),
     ("h1", "England's captain couldn't even remember the name of South Africa's new captain. A few weeks later, he would never forget it again.", None, 0.3),
     ("f1", "Before we get into it, if you're a true cricket fan, you must follow this page. And stay till the end, because I'll reveal who this is.", None, 0.4),
     ("s1", "Summer of 2003. South Africa arrive in England. Their captain is just 22, only a few months into the job. Before the first Test, reporters asked England's captain, Nasser Hussain, about him. His answer?", None, 0.3),
@@ -19,8 +20,9 @@ LINES = [
     ("r4", "Share this with someone who has ever been underestimated.", None, 0.3),
 ]
 
-TAKES = {"A": "vo_raw/a.m4a", "Q": "vo_raw/q.m4a"}
+TAKES = {"A": "vo_raw/a.m4a", "Q": "vo_raw/q.m4a", "H": "vo_raw/h.m4a"}
 PIECES = {
+    "h0": [("H", 1.25, 5.12)],
     "h1": [("A", 4.95, 11.5)], "f1": [("A", 15.45, 22.56)], "s1": [("A", 24.7, 36.16)], "q1": [("Q", 2.3, 7.3)], "s2": [("A", 37.45, 46.19)],
     "s3": [("A", 46.5, 50.06)], "l1": [("A", 54.85, 62.41)], "l2": [("A", 63.3, 72.88)],
     "y1": [("A", 81.6, 86.4), ("A", 87.8, 89.74)], "r1": [("A", 90.0, 92.47)], "r2": [("A", 92.6, 99.68)],

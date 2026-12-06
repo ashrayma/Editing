@@ -1795,8 +1795,15 @@ def edit():
     def seg(t0, t1):
         return round(t0, 3), round(t1 - t0, 3)
     W_ = word
+    # ---------------- COLD OPEN: the remark that cost Hussain the captaincy
+    a, b = 0, W_("h0", 6) - 0.05
+    dimbg("nh_toss", *seg(a, b))
+    quote("NASSER HUSSAIN", "What's his name… Greg?", *seg(a + 0.05, b), y=1200)
+    a, b = b, s("h1", -0.03)
+    cp("nh_tv", a, b, side="right")
+    serif("lost his captaincy.", *seg(W_("h0", 8) - 0.05, b), y=1215, size=110)
     # ---------------- HOOK (no names until the reveal)
-    a, b = 0, W_("h1", 8) - 0.05
+    a, b = s("h1", -0.03), W_("h1", 8) - 0.05
     cp("nh_toss", a, b, side=None, push=(1.0, 1.1))
     ltag("ENGLAND'S CAPTAIN", *seg(W_("h1", 1) - 0.05, b), y=1150, gold=True)
     a, b = b, W_("h1", 12) - 0.05
@@ -1841,7 +1848,7 @@ def edit():
     ltag("9+ HOURS AT THE CREASE", *seg(a + 0.05, b), y=1150, gold=True)
     serif("277", *seg(W_("s2", 27) - 0.1, b), y=1215, size=170)
     a, b = b, s("l1", -0.03)
-    cp("nh_sad", a, b, side="left")
+    cp("nh_toss_gilly", a, b, side="left")
     ltag("NASSER HUSSAIN", *seg(a + 0.05, b), y=1150, gold=True)
     serif("steps down.", *seg(W_("s3", 6) - 0.05, b), y=1215, size=120)
     # ---------------- LORD'S
