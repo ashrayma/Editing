@@ -10,14 +10,14 @@ render() {  # render t e -> appends chunk names to $D/list
   local t=$1 e=$2 f="$D/c_${1}_${2}_$Q.mp4"
   if [ ! -s "$f" ]; then
     local prev; prev=$(ls "$D"/c_${t}_*_$Q.mp4 2>/dev/null | grep -v "c_${t}_${e}_$Q.mp4" | head -1)
-    if [ -n "$prev" ] || ! npx hyperframes render -o "$f" -q $Q -w 3 --quiet --start $t --end $e > "$HERE/out/render_c.log" 2>&1; then
+    if [ -n "$prev" ] || ! npx hyperframes render -o "$f" -q $Q -w 3 --frames-cache-dir off --video-frame-format jpg --quiet --start $t --end $e > "$HERE/out/render_c.log" 2>&1; then
       clean; rm -f "$f"
       if awk "BEGIN{exit !($e - $t > 6)}"; then
         local m; m=$(awk "BEGIN{printf \"%.2f\", ($t+$e)/2}")
         echo "split $t-$e"; render $t $m || return 1; render $m $e || return 1; return 0
       fi
       echo "retry $t-$e with 1 worker (streams frames, no disk)"
-      if npx hyperframes render -o "$f" -q $Q -w 1 --quiet --start $t --end $e > "$HERE/out/render_c.log" 2>&1; then
+      if npx hyperframes render -o "$f" -q $Q -w 1 --frames-cache-dir off --video-frame-format jpg --quiet --start $t --end $e > "$HERE/out/render_c.log" 2>&1; then
         clean; echo "$f" >> "$D/list"; echo "chunk $t-$e done (1 worker)"; return 0
       fi
       clean; rm -f "$f"; echo "FAIL $t-$e"; tail -3 "$HERE/out/render_c.log"; return 1
