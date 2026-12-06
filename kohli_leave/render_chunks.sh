@@ -34,7 +34,7 @@ while awk "BEGIN{exit !($t < $E)}"; do
   t=$e
 done
 : > "$D/all.h264"
-while read -r f; do ffmpeg -v error -i "$f" -c:v copy -bsf:v h264_mp4toannexb -f h264 - >> "$D/all.h264"; done < "$D/list"
+while read -r f; do ffmpeg -nostdin -v error -i "$f" -c:v copy -bsf:v h264_mp4toannexb -f h264 - >> "$D/all.h264"; done < "$D/list"
 ffmpeg -v error -y -framerate 30 -f h264 -i "$D/all.h264" -c:v copy "$OUT"
 rm -f "$D/all.h264"
 echo "joined $(wc -l < "$D/list") chunks -> $OUT"
