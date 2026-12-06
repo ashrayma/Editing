@@ -883,13 +883,13 @@ def release(header, last, start, dur, t_last, z=36, note=None):
     COVER.append((start, start + dur))
     EVENTS.append((start, "paper"))
     EVENTS.append((t_last + 0.4, "scratch"))
-    body = "".join(f'<i style="width:{w}%"></i>' for w in (96, 88, 93, 72, 95, 90, 84, 60, 92, 78))
+    body = "".join(f'<i style="width:{w}%"></i>' for w in (96, 88, 93, 72, 90, 60))
     n = f'<div class="prnote">{E(note)}</div>' if note else ""
     add(f'<div id="{i}" class="prel clip" data-start="{start}" data-duration="{dur}" style="z-index:{z}">'
         f'<div class="prsheet" id="{i}p"><div class="prh">{E(header)}</div><div class="prb">{body}</div>'
         f'<div class="prlast" id="{i}l"><span class="prmark" id="{i}m"></span><span class="prt">{E(last)}</span></div></div>{n}</div>', start, dur, z)
     anim(f'tl.fromTo("#{i}p",{{y:700,rotation:5}},{{y:0,rotation:-1,duration:0.8,ease:"expo.out"}},{start})')
-    anim(f'tl.fromTo("#{i}p",{{scale:1}},{{scale:1.18,transformOrigin:"50% 85%",duration:1.2,ease:"power2.inOut"}},{t_last})')
+    anim(f'tl.fromTo("#{i}p",{{scale:1}},{{scale:1.1,transformOrigin:"50% 85%",duration:1.2,ease:"power2.inOut"}},{t_last})')
     anim(f'tl.fromTo("#{i}l",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:0.5,ease:"expo.out"}},{t_last})')
     anim(f'tl.fromTo("#{i}m",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"power2.out"}},{t_last + 0.4})')
     out_(i, start, dur, 0.3)
@@ -1000,6 +1000,48 @@ def endk(start, dur, t_next, next_src, z=80):
     EVENTS.append((t_next, "whoosh"))
 
 
+def bg(src, start, dur, media_start=0.0, dim=0.5, blur=0, gray=0.0, tint=None, z=6, focus="50% 40%", push=(1.1, 1.0), quiet=True):
+    """Footage behind text (the 82-video look): full frame, darkened, optionally desaturated / blurred, with a vignette.
+    Close-ups with a crest or a channel bug always go in blurred."""
+    i = nid("bg")
+    COVER.append((start, start + dur))
+    rel = use(src)
+    video = src.endswith(".mp4")
+    if video:
+        check_len(src, media_start, dur)
+    if not quiet:
+        EVENTS.append((start, "cut"))
+    f = f"brightness({round(1 - dim, 2)}) contrast(1.08)" + (f" grayscale({gray})" if gray else "") + (f" blur({blur}px)" if blur else "")
+    st = f'style="object-position:{focus};filter:{f}"'
+    inner = (f'<video id="{i}m" src="{rel}" muted playsinline data-start="{start}" data-duration="{dur}" data-media-start="{media_start}" class="cover" {st}></video>'
+             if video else f'<img id="{i}m" src="{rel}" class="cover" {st}>')
+    t = f'<div class="full" style="background:{tint};mix-blend-mode:multiply"></div>' if tint else ""
+    add(f'<div id="{i}" class="full clip" data-start="{start}" data-duration="{dur}" style="z-index:{z}">{inner}{t}<div class="bgvig"></div></div>',
+        start, dur, z)
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.2}},{start})')
+    anim(f'tl.fromTo("#{i}m",{{scale:{push[0]}}},{{scale:{push[1]},duration:{dur},ease:"none"}},{start})')
+    out_(i, start, dur, 0.2)
+    return i
+
+
+def bgm(items, t0, dur, **kw):
+    """Back-to-back bg() shots filling [t0, t0+dur]; each clip gets time in proportion to its own length."""
+    import subprocess
+    items = [(x, 0.0) if isinstance(x, str) else x for x in items]
+    lens = []
+    for src, ms in items:
+        if src not in _DUR:
+            _DUR[src] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                              os.path.join(HERE, src)], capture_output=True, text=True).stdout.strip())
+        lens.append(_DUR[src] - ms)
+    k = dur / sum(lens)
+    t = t0
+    for n, ((src, ms), L) in enumerate(zip(items, lens)):
+        d = round(dur - (t - t0), 2) if n == len(items) - 1 else round(L * k, 2)
+        bg(src, round(t, 2), d, media_start=ms, quiet=n == 0 and kw.get("quiet", True), **{a: v for a, v in kw.items() if a != "quiet"})
+        t += d
+
+
 
 
 # ============================================================================ the film
@@ -1010,6 +1052,8 @@ def endk(start, dur, t_next, next_src, z=80):
 
 P, C, A, BR, CO = "assets/photos/", "footage/clips/", "assets/ai/", "assets/broll/", "assets/cutouts/"
 R2 = "#ff5a5f"
+RT = "rgba(200,40,50,.85)"   # red tint over footage (replaces the old red stage)
+V = lambda n: C + n + ".mp4"  # noqa: E731
 
 
 def C_(beat, text, off=0.0, end=None):
@@ -1062,7 +1106,7 @@ C_("k000", "15 December 2021, *Mumbai*")
 tvcard(C + "presser_a.mp4", b("k001"), to("k001"), "right", label="THE VIRTUAL PRESS CONFERENCE", sub="15 Dec 2021")
 head(["ONE DAY BEFORE", "THE SOUTH AFRICA", "TOUR"], b("k001", 0.3), until("k001", 0.3), "left", 96, accent=(1, 2))
 C_("k001", "One day before the *South Africa* tour, India's Test captain faces the camera")
-full(A + "ai_press_room.jpg", b("k002"), to("k002"), dim=0.45, ai=True)
+bg(V("pr_calm"), b("k002"), to("k002"), dim=0.45, blur=16, gray=0.3)
 head(["CALM FACE.", "VOICE ON FIRE."], b("k002", 0.2), until("k002", 0.2), "left", 130, accent={1: Y})
 C_("k002", "His face is calm. But there's *fire* in his voice.")
 full(A + "ai_tv_wall.jpg", b("k003"), to("k003"), dim=0.4, ai=True)
@@ -1077,7 +1121,7 @@ C_("k005", "Just *90 minutes*?")
 card(P + "mace_l.jpg", b("k006"), to("k006"), "right", maxw=760, maxh=600, label="TEST CAPTAIN", sub="2014-2022")
 head(["7 YEARS", "AS CAPTAIN.", "90 MINUTES'", "NOTICE."], b("k006", 0.2), until("k006", 0.2), "left", 104, accent={3: Y, 2: Y})
 C_("k006", "The man who led India for *seven years* was told just 90 minutes before")
-space(b("k007"), to("k007"), tone="red")
+bg(V("pr_hand"), b("k007"), to("k007"), dim=0.4, blur=16, gray=1, tint=RT)
 head(["NO LONGER", "ODI CAPTAIN"], b("k007", 0.05), until("k007", 0.05), "center", 150, accent={1: "#ffb3b5"})
 C_("k007", "…that he was no longer *ODI captain*")
 tvcard(C + "presser_b.mp4", b("k008"), to("k008"), "right", label="SAME PRESS CONFERENCE", sub="15 Dec 2021")
@@ -1089,7 +1133,7 @@ head(["THE REAL", "QUESTION…"], b("k009", 1.0), until("k009", 1.0), "left", 13
 head(["HOW DID IT", "GET HERE?"], b("k010", 0.1), until("k010", 0.1), "left", 150, accent=(1,))
 C_("k009", "But the biggest question isn't *what happened* that day")
 C_("k010", "It's: *how did it get here?*")
-space(b("k011"), to("k011"))
+bg(V("edg_roar"), b("k011"), to("k011"), dim=0.62, gray=0.4)
 num("68", b("k011", 0.0), 1.9, "center", 330, "TESTS AS CAPTAIN")
 num("40", b("k011", 1.9), 1.8, "center", 330, "WINS", color="#fff")
 glow("42", b("k011", 3.7), until("k011", 3.7), "center", 330, label="MONTHS AS THE WORLD'S NO.1 TEST TEAM")
@@ -1100,16 +1144,16 @@ C_("k012", "India's most *successful* Test captain")
 full(A + "ai_empty_test.jpg", b("k013"), to("k013"), dim=0.4, ai=True)
 head(["NO FAREWELL TEST."], b("k013", 2.6), until("k013", 2.6), "left", 130, accent={0: Y})
 C_("k013", "And then one day he walked away from Test cricket. *No farewell Test.*")
-space(b("k014"), to("k014"))
+bg(V("k_shot_f"), b("k014"), to("k014"), dim=0.6, gray=0.3)
 head(["A BOLD CLAIM."], b("k014", 0.1), until("k014", 0.1), "center", 180, accent=(0,), kicker="TODAY I'LL PROVE", kcolor="#fff")
 C_("k014", "Today I'm going to prove a *bold* claim")
-full(A + "ai_stumps.jpg", b("k015"), to("k015"), dim=0.4, ai=True)
+bgm([V("pace_j"), V("pace_k")], b("k015"), to("k015"), dim=0.45, quiet=False)
 head(["NOT A BOWLER.", "NOT ONE MAN."], b("k015", 0.3), until("k015", 0.3), "left", 130, accent={1: Y})
 C_("k015", "Virat Kohli wasn't beaten by any *bowler*. Not by any *one man*.")
 full(A + "ai_chess_king.jpg", b("k016"), to("k016"), dim=0.4, ai=True)
 head(["WHY DID INDIA", "LOSE ITS GREATEST", "TEST CAPTAIN?"], b("k016", 0.1), until("k016", 0.1), "left", 104, accent=(2,))
 C_("k016", "So why did India lose its greatest *Test captain*?")
-space(b("k017"), round(to("k017") + to("k018"), 2))
+bgm([V("k_crowd"), V("k_hcrowd"), V("asia_dug")], b("k017"), round(to("k017") + to("k018"), 2), dim=0.7, blur=4, gray=0.5)
 head(["4 PEOPLE.", "4 STORIES."], b("k017", 0.1), until("k017", 0.1), "center", 160, accent=(1,))
 faces4([(P + "kumble_walk.jpg", "KUMBLE"), (P + "shastri_wc19.jpg", "SHASTRI"), (P + "ganguly.jpg", "GANGULY"),
         (P + "gambhir_still2.jpg", "GAMBHIR")], b("k018"), round(to("k018") - 0.05, 2),
@@ -1117,7 +1161,7 @@ faces4([(P + "kumble_walk.jpg", "KUMBLE"), (P + "shastri_wc19.jpg", "SHASTRI"), 
 C_("k017", "To answer that, we need the story of *four people*")
 C_("k018", "*Anil Kumble*, *Ravi Shastri*, *Sourav Ganguly* and *Gautam Gambhir*")
 # subscribe ask (~1:25)
-space(b("k019"), thru("k019", "k022"))
+bgm([V("asia_walk"), V("asia_smile")], b("k019"), thru("k019", "k022"), dim=0.66, blur=10)
 head(["ONE SMALL THING…"], b("k019"), until("k019"), "center", 120)
 subscribe_card(b("k020"), thru("k020", "k022"))
 C_("k019", "One small thing")
@@ -1128,7 +1172,7 @@ C_("k022", "It's completely *free*")
 # ---------------------------------------------------------------- 01 THE RISE (golden era: warm)
 chap("k022", "01", "THE RISE", 2014, 2014)
 grade(b("k023"), round(BEAT["k092"][0] - b("k023"), 2), "warm")
-full(A + "ai_adelaide.jpg", b("k023"), round(to("k023") + to("k024"), 2), dim=0.35, ai=True)
+bg(V("u95_wide"), b("k023"), round(to("k023") + to("k024"), 2), dim=0.4, quiet=False)
 datecard("DEC 2014", "ADELAIDE", b("k023", 0.3), round(until("k023", 0.3) + to("k024"), 2), sub="1st Test · India vs Australia")
 C_("k023", "The story begins in *December 2014*…")
 C_("k024", "…*Adelaide*")
@@ -1141,7 +1185,7 @@ C_("k026", "…gets India's *Test captaincy* for the first time")
 full(C + "adl_bat1.mp4", b("k027"), min(4.0, to("k027")), dim=0.15)
 num("115", b("k027", 0.3), round(to("k027") - 0.3, 2), "right", 230, "1ST INNINGS")
 C_("k027", "First innings: *115*")
-full(A + "ai_cracked_pitch.jpg", b("k028"), round(to("k028") + to("k029"), 2), dim=0.45, ai=True)
+bg(V("u95_pitch"), b("k028"), round(to("k028") + to("k029"), 2), dim=0.5, quiet=False)
 glow("364", b("k028", 0.2), until("k028", 0.2), "center", 300, label="TARGET · 4TH INNINGS")
 head(["THE WORLD", "EXPECTED A DRAW"], b("k029", 0.1), until("k029", 0.1), "left", 120, accent=(1,))
 C_("k028", "Second innings: a target of *364*")
@@ -1159,14 +1203,15 @@ C_("k032", "…this captain didn't come to draw. He came to *hunt*.")
 card(P + "dhoni_young.jpg", b("k033"), to("k033"), "left", maxw=700, maxh=600, label="MS DHONI", sub="retires from Tests · Dec 2014")
 head(["DHONI QUITS", "TESTS"], b("k033", 0.2), until("k033", 0.2), "right", 130, accent=(1,))
 C_("k033", "A few days later, *Dhoni* quit Test cricket…")
-yearcard("CAPTAIN", b("k034"), to("k034"), sub="Virat Kohli · full-time Test captain", kicker="JANUARY 2015")
+bg(V("u95_cap"), b("k034"), to("k034"), dim=0.55, quiet=False)
+head(["FULL-TIME", "TEST CAPTAIN"], b("k034", 0.1), until("k034", 0.1), "left", 140, accent=(1,), kicker="JANUARY 2015", kcolor=Y)
 C_("k034", "…and Virat became *full-time captain*")
-space(b("k035"), thru("k035", "k036"))
+bgm([V("k_dressing"), V("k_claps")], b("k035"), thru("k035", "k036"), dim=0.6, blur=4)
 head(["THE MANTRA"], b("k035", 0.05), until("k035", 0.05), "center", 150, accent=(0,))
 head(["WE DON'T GO TO PLAY.", "WE GO TO WIN."], b("k036", 0.05), until("k036", 0.05), "center", 120, accent={1: Y})
 C_("k035", "His mantra was clear")
 C_("k036", "We don't go just to play. We go to *win*.")
-full(A + "ai_slips.jpg", b("k037"), thru("k037", "k038"), dim=0.45, ai=True)
+bgm([V("pace_i"), V("pace_h")], b("k037"), thru("k037", "k038"), dim=0.45, quiet=False)
 chips([("5 BOWLERS", "yellow"), ("20 WICKETS", ""), ("ATTACK EVERY SESSION", "yellow")], b("k037", 0.1), round(until("k037", 0.1) + to("k038"), 2),
       "left", gap=1.0, y=330)
 C_("k037", "Five bowlers. An obsession with taking *20 wickets*…")
@@ -1219,14 +1264,14 @@ head(["KUMBLE", "RESIGNS"], b("k058", 0.05), until("k058", 0.05), "left", 170, a
 C_("k056", "*June 2017*")
 C_("k057", "Just two days after losing the *Champions Trophy final* to Pakistan…")
 C_("k058", "…*Kumble resigned*")
-space(b("k059"), thru("k059", "k061"))
+bgm([V("k_shot_c"), V("k_shot_d")], b("k059"), thru("k059", "k061"), dim=0.65, gray=0.6)
 quote("The partnership was untenable.", "ANIL KUMBLE · RESIGNATION STATEMENT, 2017", b("k059", 0.2), round(thru("k059", "k061") - 0.4, 2), "center", 84, maxw=1300)
 C_("k059", "In his statement he wrote…")
 C_("k060", "…that the captain had *reservations* about his coaching style…")
 C_("k061", "…and the partnership had become *untenable*")
 card(C + "pace_d.mp4", b("k062"), min(3.4, to("k062")), "right", maxw=760, maxh=520, label="UNDER KUMBLE", sub="India at No.1")
 head(["THE COMMITTEE", "WANTED TO", "EXTEND HIM"], b("k062", 0.1), round(until("k062", 0.1) + to("k063"), 2), "left", 110, accent=(2,))
-space(b("k062"), thru("k062", "k063"))
+bg(V("k_shot_e"), b("k062"), thru("k062", "k063"), dim=0.6, gray=0.3)
 head(["…HE HAD TO GO"], b("k063", 0.05), until("k063", 0.05), "right", 110, accent=(0,))
 C_("k062", "A successful coach, whose contract the committee was *ready to extend*…")
 C_("k063", "…had to *leave the team*")
@@ -1238,7 +1283,7 @@ stamp("THE TAG", b("k065", 0.4), until("k065", 0.4), 1320, 330, rot=-6, size=110
 head(["\"THIS CAPTAIN", "WANTS HIS OWN", "COACH\""], b("k066", 0.1), until("k066", 0.1), "left", 110, accent=(2,))
 C_("k065", "That day, Kohli got a *tag*:")
 C_("k066", "this captain wants a coach *of his choice*")
-space(b("k067"), to("k067"))
+bgm([V("u95_ump"), V("edg_def")], b("k067"), to("k067"), dim=0.62, gray=0.5)
 head(["WAS KUMBLE", "THE VILLAIN?"], b("k067", 0.1), 2.0, "center", 140, accent=(1,))
 stamp("NO", b("k067", 2.15), 1.4, 960, 560, rot=-6, size=150)
 head(["WAS KOHLI", "THE VILLAIN?"], b("k067", 3.6), 2.1, "center", 140, accent=(1,))
@@ -1303,7 +1348,7 @@ C_("k087", "…in their own backyard, in a Test series, for the *first time ever
 full(C + "bgt_trophy_v.mp4", b("k088"), min(2.4, to("k088")), dim=0.1)
 card(P + "scg_2019.jpg", b("k088", 2.4), round(blen("k088") - 2.4 + 0.05, 2), "right", maxw=800, maxh=600, label="SYDNEY · JAN 2019")
 head(["FIRST ASIAN", "TEAM TO WIN", "A TEST SERIES", "IN AUSTRALIA"], b("k088", 2.4), round(blen("k088") - 2.4 + 0.05, 2), "left", 96, accent=(3,))
-space(b("k088", 2.4), round(blen("k088") - 2.4 + 0.05, 2))
+bg(V("bgt_tro2"), b("k088", 2.4), round(blen("k088") - 2.4 + 0.05, 2), dim=0.55, blur=8)
 C_("k088", "The first Test series win in Australia by an *Asian team*")
 
 # ---- INTERLUDE 1 (no voice): the captain who scored
@@ -1311,7 +1356,7 @@ I1 = gap_after("k088")
 I1E = BEAT["k089"][0]
 full(P + "bgt_trophy.jpg", I1, 5.2, dim=0.55, focus="50% 30%")
 head(["THE BURDEN OF", "CAPTAINCY?"], round(I1 + 0.2, 2), 4.8, "left", 120, accent=(1,), kicker="AND", kcolor=Y)
-space(round(I1 + 5.2, 2), round(I1E - I1 - 5.2, 2))
+bgm([V("edg_bat2"), V("edg_field"), V("edg_walk"), V("pace_g")], round(I1 + 5.2, 2), round(I1E - I1 - 5.2, 2), dim=0.62, gray=0.3)
 glow("7", round(I1 + 5.3, 2), 3.6, "center", 340, label="TEST DOUBLE HUNDREDS · ALL 7 AS CAPTAIN")
 chips([("MOST BY ANY INDIAN", "yellow")], round(I1 + 6.5, 2), 2.4, "center", y=760)
 glow("20", round(I1 + 9.0, 2), 3.6, "center", 340, label="TEST HUNDREDS AS CAPTAIN · AN INDIAN RECORD")
@@ -1330,7 +1375,8 @@ C_("k091", "At home, India never lost a single *Test series* under him")
 
 # the cracks (cold)
 grade(b("k092"), round(BEAT["k127"][0] - b("k092"), 2), "cold")
-space(b("k092"), to("k092"))
+bgm([V("ade20_starc"), V("ade20_bowled")], b("k092"), to("k092"), dim=0.5, gray=0.5)
+chips([("ADELAIDE, DEC 2020 · 36/9", "red")], b("k092", 0.8), until("k092", 0.8), "center", y=690)
 head(["BUT THERE", "WERE LOSSES"], b("k092", 0.1), until("k092", 0.1), "center", 150, accent={1: R2})
 C_("k092", "But this golden era had its *defeats* too")
 mont([(C + "wc19_ro.mp4", 2.0), (C + "wc19_dhoni.mp4", None)], b("k093"), BEAT["k094"][0], dim=0.15)
@@ -1366,7 +1412,7 @@ phoneimg(P + "t20_statement.jpg", b("k102"), round(BEAT["k104"][1] + 0.05 - b("k
 datecard("16 SEP 2021", "THE ANNOUNCEMENT", b("k102", 0.1), round(until("k102", 0.1)), sub="Kohli's own statement")
 head(["STEP DOWN AS", "T20I CAPTAIN", "AFTER THE WC"], b("k103", 0.1), until("k103", 0.1), "left", 110, accent=(1,))
 head(["KEEP ODI +", "TEST CAPTAINCY"], b("k104", 0.1), round(blen("k104") - 0.05, 2), "left", 120, accent=(1,))
-space(b("k104"), round(blen("k104") + 0.05, 2))
+bg(V("u95_close"), b("k104"), round(blen("k104") + 0.05, 2), dim=0.6, blur=5)
 C_("k102", "*16 September 2021*: Kohli announced…")
 C_("k103", "…he'd give up the *T20 captaincy* after the T20 World Cup")
 C_("k104", "…but wanted to keep the *ODI and Test* captaincy")
@@ -1379,7 +1425,7 @@ datecard("19 SEP 2021", "RCB CAPTAINCY TOO", round(I2 + 0.2, 2), 4.0, sub="Three
 full(A + "ai_dubai.jpg", round(I2 + 4.4, 2), 6.6, dim=0.5, ai=True)
 datecard("24 OCT 2021", "DUBAI", round(I2 + 4.5, 2), 2.4, sub="T20 World Cup · India vs Pakistan")
 num("10", round(I2 + 7.0, 2), 3.9, "center", 300, "WICKETS · PAKISTAN'S FIRST WORLD CUP WIN OVER INDIA", color=R2)
-space(round(I2 + 11.0, 2), round(I2E - I2 - 11.0, 2))
+bg(V("pr_hair"), round(I2 + 11.0, 2), round(I2E - I2 - 11.0, 2), dim=0.6, blur=16, gray=0.6)
 chips([("OUT BEFORE THE SEMI-FINALS", "red"), ("LAST T20I AS CAPTAIN: BEAT NAMIBIA", "")], round(I2 + 11.1, 2), 2.8, "center", gap=0.8, y=380)
 head(["SO WHO WOULD", "LEAD THE ODIs?"], round(I2 + 14.0, 2), round(I2E - I2 - 14.1, 2), "center", 130, accent=(1,))
 
@@ -1390,6 +1436,7 @@ C_("k105", "Then came *8 December*")
 release("PRESS RELEASE · 8 DECEMBER 2021 · TEST SQUAD FOR SOUTH AFRICA",
         "…also decided to name Mr Rohit Sharma as the Captain of the ODI & T20I teams going forward.",
         b("k106"), thru("k106", "k110"), b("k107", 1.0), note="GRAPHIC · BODY TEXT ILLUSTRATIVE · LAST LINE AS PUBLISHED")
+bg(V("pr_rel"), b("k106"), thru("k106", "k110"), dim=0.6, blur=16, gray=0.6)
 C_("k106", "The BCCI announced the *Test squad* for the South Africa tour…")
 C_("k107", "…and the *last line* of the press release said:")
 C_("k108", "*Rohit Sharma*, ODI captain")
@@ -1433,7 +1480,7 @@ num("1-2", b("k124", 1.6), until("k124", 1.6), "center", 300, "SERIES LOST", col
 C_("k124", "But India lost the next two Tests. Series gone, *1-2*.")
 yearcard("15 JAN 2022", b("k125"), to("k125"), sub="Virat Kohli quits the Test captaincy", kicker="THE END")
 C_("k125", "And on *15 January 2022*, Virat quit the *Test captaincy* too")
-space(b("k126"), blen("k126") + 0.05)
+bg(V("u95_bat2"), b("k126"), round(blen("k126") + 0.05, 2), dim=0.68, gray=0.6)
 vs("DEC 2021<br>3 FORMATS", "JAN 2022<br>0 FORMATS", b("k126"), round(blen("k126") + 0.05, 2), lcol=Y, rcol=R2, t2=b("k126", 2.6))
 C_("k126", "A month earlier: captain in *all three formats*. Now: captain in *none*.")
 
@@ -1442,7 +1489,7 @@ I3 = gap_after("k126")
 I3E = BEAT["k127"][0]
 full(A + "ai_seaside_stadium.jpg", I3, 4.2, dim=0.5, ai=True)
 head(["THE BAT WAS", "STILL SILENT…"], round(I3 + 0.2, 2), 3.8, "left", 120, accent=(1,))
-space(round(I3 + 4.2, 2), round(I3E - I3 - 4.2, 2))
+bgm([V("wc23_crowd"), V("u95_head")], round(I3 + 4.2, 2), round(I3E - I3 - 4.2, 2), dim=0.65, blur=8)
 datecard("8 SEP 2022", "DUBAI · ASIA CUP", round(I3 + 4.3, 2), 2.6, sub="vs Afghanistan")
 glow("122*", round(I3 + 7.0, 2), 3.0, "center", 300, label="OFF 61 BALLS · HIS FIRST T20I HUNDRED")
 chips([("1,020 DAYS WITHOUT A HUNDRED: OVER", "yellow"), ("71st INTERNATIONAL HUNDRED = PONTING", "")], round(I3 + 10.1, 2), 2.4, "center", gap=0.7, y=380)
@@ -1450,10 +1497,10 @@ head(["CAPTAINCY: GONE.", "THE KING: NOT."], round(I3 + 12.6, 2), round(I3E - I3
 
 # ---- the twist + follow ask (right before the biggest reveal)
 interrupt("TWIST", b("k127"), 0.9, sub="STILL TO COME")
-space(b("k127", 0.9), round(to("k127") - 0.9, 2))
+bg(V("sting_cam"), b("k127", 0.9), round(to("k127") - 0.9, 2), dim=0.55, blur=16, gray=1)
 head(["THE BIGGEST", "TWIST…"], b("k127", 1.0), until("k127", 1.0), "center", 160, accent=(1,))
 C_("k127", "But the biggest *twist* in the story was still to come")
-space(b("k128"), round(blen("k128") + 0.05, 2))
+bgm([V("asia_helmet"), V("asia_hit")], b("k128"), round(blen("k128") + 0.05, 2), dim=0.55, blur=3)
 subscribe_card(b("k128"), round(blen("k128") + 0.05, 2))
 C_("k128", "If you think Kohli was wronged, *follow* TheCricketLounge")
 
@@ -1463,7 +1510,7 @@ grade(b("k129"), round(BEAT["k141"][0] - b("k129"), 2), "night")
 full(C + "sting_a.mp4", b("k129"), min(5.0, to("k129")), dim=0.1)
 card(P + "chetan_still.jpg", b("k129", 5.0), round(to("k129") - 5.0, 2), "right", maxw=640, maxh=520, label="CHETAN SHARMA", sub="chief selector")
 datecard("FEB 2023", "A TV STING", b("k129", 0.3), round(until("k129", 0.3) - 0.1, 2), sub="hidden camera · India's chief selector")
-space(b("k129", 5.0), round(to("k129") - 5.0, 2))
+bg(V("sting_c"), b("k129", 5.0), round(to("k129") - 5.0, 2), dim=0.55, blur=8)
 C_("k129", "*February 2023*: in a TV channel's sting operation, India's chief selector *Chetan Sharma* was on camera")
 full(A + "ai_hidden_cam.jpg", b("k130"), round(to("k130")), dim=0.35, ai=True)
 head(["THE MAN WHO", "TOLD KOHLI", "IN DEC 2021"], b("k130", 0.2), 5.8, "left", 110, accent=(2,))
@@ -1474,7 +1521,7 @@ tagpill("CLAIM", b("k130", 6.4), round(BEAT["k140"][0] - b("k130", 6.4), 2))
 full(C + "sting_b.mp4", b("k131"), min(4.0, to("k131")), dim=0.2)
 head(["CLAIM 1:", "AN EGO CLASH"], b("k131", 0.1), until("k131", 0.1), "left", 130, accent=(1,), sub="Kohli vs Ganguly")
 C_("k131", "Claim one: there was an *ego clash* between Kohli and Ganguly")
-space(b("k132"), thru("k132", "k135"))
+bgm([V("sting_d"), V("sting_e"), V("sting_f"), V("sting_g")], b("k132"), thru("k132", "k135"), dim=0.6, blur=5)
 head(["CLAIM 2"], b("k132", 0.1), until("k132", 0.1), "center", 200, accent=(0,))
 glass("CHETAN SHARMA CLAIMED", ["Ganguly asked Kohli to stay T20 captain", "…in a meeting with selectors + officials",
                                  "…and Kohli \"maybe didn't hear it\""], b("k133"), thru("k133", "k135"), "center", badge="CLAIM", w=1200)
@@ -1492,14 +1539,14 @@ C_("k138", "Who was telling the truth? There was never a clear *official* answer
 full(A + "ai_syringe.jpg", b("k139"), to("k139"), dim=0.4, ai=True)
 head(["CLAIM 3:", "INJECTIONS"], b("k139", 0.2), until("k139", 0.2), "left", 140, accent={1: R2}, sub="to pass fitness tests")
 C_("k139", "In the same sting, he also *claimed* players took *injections* to pass fitness tests")
-space(b("k140"), round(blen("k140") + 0.05, 2), tone="red")
+bg(V("sting_h"), b("k140"), round(blen("k140") + 0.05, 2), dim=0.45, blur=7, gray=1, tint=RT)
 head(["UPROAR."], b("k140", 0.05), 2.6, "center", 200, accent={0: "#ffb3b5"})
 head(["3 DAYS LATER:", "HE RESIGNED"], b("k140", 2.8), round(blen("k140") - 2.8, 2), "center", 130, accent=(1,))
 C_("k140", "There was an uproar across the country, and *three days later* Chetan Sharma resigned")
 head(["WHY DID HE QUIT?", "GANGULY: ONLY", "VIRAT CAN SAY"], b("k141", 0.1), until("k141", 0.1), "center", 120, accent=(2,), kicker="2023", kcolor=Y)
-space(b("k141"), to("k141"))
+bg(V("pr_141"), b("k141"), to("k141"), dim=0.62, blur=16, gray=0.5)
 C_("k141", "That year Ganguly said only *Virat* can say why he gave up the Test captaincy")
-space(b("k142"), round(blen("k142") + 0.05, 2))
+bgm([V("edg_alone"), V("gg_stare"), V("edg_bat3")], b("k142"), round(blen("k142") + 0.05, 2), dim=0.65, blur=10, gray=0.5)
 tagpill("REPORTEDLY", b("k142"), round(blen("k142"), 2))
 datecard("APRIL 2023", "IPL · RCB vs DC", b("k142", 0.1), 4.0, sub="after the match")
 head(["THE HANDSHAKE", "EVERYONE TALKED", "ABOUT"], b("k142", 4.3), round(blen("k142") - 4.3, 2), "center", 120, accent=(0,))
@@ -1518,7 +1565,7 @@ C_("k144", "*IPL 2013*: Kohli and Gautam Gambhir clashed on the field")
 full(C + "gg23.mp4", b("k145"), min(5.5, to("k145")), dim=0.15)
 datecard("IPL 2023", "LUCKNOW", b("k145", 0.2), round(min(5.5, to("k145")) - 0.2, 2), sub="10 years later · same fire")
 C_("k145", "*IPL 2023*, Lucknow: ten years later, the same fire")
-space(b("k146"), round(blen("k146") + 0.05, 2))
+bg(V("gg_fine"), b("k146"), round(blen("k146") + 0.05, 2), dim=0.6, gray=0.3)
 glow("100%", b("k146", 0.1), round(blen("k146") - 0.1, 2), "center", 280, label="OF THEIR MATCH FEES · FINED · BOTH")
 C_("k146", "Both were fined *100%* of their match fees")
 
@@ -1540,7 +1587,8 @@ chips([("INDIA: CHAMPIONS", "yellow"), ("RETIRED FROM T20Is THAT NIGHT", "")], r
 
 # ---- Gambhir era (cold)
 grade(b("k147"), round(BEAT["k173"][0] - b("k147"), 2), "cold")
-yearcard("JULY 2024", b("k147"), to("k147"), sub="Gautam Gambhir · India's head coach", kicker="THE NEW COACH")
+bg(V("gb_coach"), b("k147"), to("k147"), dim=0.45, quiet=False)
+head(["THE NEW", "HEAD COACH"], b("k147", 0.1), until("k147", 0.1), "right", 140, accent=(1,), kicker="JULY 2024", kcolor=Y)
 C_("k147", "And in *July 2024*, the same Gautam Gambhir became India's *head coach*")
 full(A + "ai_nz_ground.jpg", b("k148"), thru("k148", "k149"), dim=0.45, ai=True)
 head(["NOT CAPTAIN.", "JUST A BATTER."], b("k148", 0.1), until("k148", 0.1), "left", 130, accent={1: Y})
@@ -1551,7 +1599,7 @@ mont([(C + "nz24_bowler.mp4", 2.4), (C + "nz24_cele.mp4", None)], b("k150"), BEA
 num("0-3", b("k150", 0.6), until("k150", 0.6), "right", 260, "NZ WIN IN INDIA", color=R2)
 C_("k150", "New Zealand beat India *0-3* in a home Test series")
 full(C + "nz24_young.mp4", b("k151"), min(3.5, to("k151")), dim=0.3)
-space(b("k151", 3.5), round(to("k151") - 3.5, 2))
+bg(V("nz24_team"), b("k151", 3.5), round(to("k151") - 3.5, 2), dim=0.65, blur=8, gray=0.5)
 head(["UNDER KOHLI:", "NEVER LOST A", "HOME SERIES"], b("k151", 3.5), until("k151", 3.5), "center", 110, accent=(2,))
 C_("k151", "Remember: under Kohli, India *never* lost a home Test series")
 card(P + "nz24_out.jpg", b("k152"), to("k152"), "right", maxw=760, maxh=600, label="PUNE · 2024")
@@ -1580,14 +1628,14 @@ datecard("MAY 2025", "", b("k159", 0.2), until("k159", 0.2))
 C_("k159", "And then came *May 2025*")
 full(C + "rohit_note.mp4", b("k160"), to("k160"), dim=0.2)
 C_("k160", "*Rohit Sharma* retired from Test cricket")
-space(b("k161"), to("k161"))
+bg(V("rohit_bat"), b("k161"), to("k161"), dim=0.55, blur=9)
 tagpill("REPORTEDLY", b("k161"), to("k161"))
 head(["CAPTAINCY", "REMOVAL TALK"], b("k161", 0.1), until("k161", 0.1), "center", 140, accent=(1,), sub="reports, never confirmed")
 C_("k161", "Reports said there had also been talk of *removing him* as captain")
 full(P + "ring_kiss.jpg", b("k162"), to("k162"), dim=0.35, focus="50% 30%")
 datecard("12 MAY 2025", "INSTAGRAM", b("k162", 0.2), until("k162", 0.2), sub="Virat Kohli retires from Test cricket")
 C_("k162", "And on *12 May*, Virat Kohli wrote on Instagram:")
-space(b("k163"), round(to("k163"), 2))
+bgm([V("perth_arms"), V("u95_crease"), V("nz24_walk"), V("u95_drive")], b("k163"), round(to("k163"), 2), dim=0.62, gray=0.5)
 quote("It's not easy, but it feels right.", "VIRAT KOHLI · 12 MAY 2025", b("k163", 0.05), 3.6, "center", 90, maxw=1300)
 head(["NO FAREWELL TEST.", "NO LAST WALK.", "NO STADIUM APPLAUSE."], b("k163", 3.8), 5.2, "center", 110, accent={0: Y, 1: Y, 2: Y})
 num("9,230", b("k163", 9.2), 2.4, "center", 240, "TEST RUNS")
@@ -1596,25 +1644,26 @@ glow("770", b("k163", 13.6), round(until("k163", 13.6), 2), "center", 300, label
 C_("k163", "\"It's not easy, but it *feels right*.\"", end=("k163", 3.6))
 C_("k163", "No farewell Test. No last walk. No *stadium applause*.", off=3.8, end=("k163", 9.0))
 C_("k163", "*9,230* Test runs. *30* hundreds. Just *770* short of 10,000.", off=9.2)
-space(b("k164"), thru("k164", "k165"))
+bg(V("gb_quote"), b("k164"), thru("k164", "k165"), dim=0.6, blur=6)
 head(["THE SAME DAY,", "GAMBHIR WROTE:"], b("k164", 0.1), until("k164", 0.1), "center", 130, accent=(1,))
 quote("A man with lion's passion! Will miss u cheeks", "GAUTAM GAMBHIR · 12 MAY 2025", b("k165", 0.05), until("k165", 0.05), "center", 80, maxw=1400)
 C_("k164", "But that same day, *Gambhir* wrote for Kohli:")
 C_("k165", "\"A man with *lion's passion*. Will miss you, Cheeks.\"")
 tbar(2026, b("k166"), round(to("k166") + to("k167"), 2), 2025)
-space(b("k166"), thru("k166", "k167"))
+bg(V("gb_lion"), b("k166"), thru("k166", "k167"), dim=0.6, blur=8, gray=0.4)
 datecard("DEC 2026", "NEW ZEALAND", b("k166", 0.1), round(until("k166", 0.1) + to("k167"), 2), sub="Test series drawn")
 C_("k166", "And now, *December 2026*")
 C_("k167", "After a drawn series against *New Zealand*…")
-space(b("k168"), to("k168"))
+bg(V("gb_card"), b("k168"), to("k168"), dim=0.55, blur=4)
 head(["GAMBHIR,", "PRESS CONFERENCE"], b("k168", 0.1), until("k168", 0.1), "center", 120, accent=(0,))
 C_("k168", "…Gambhir said in a press conference:")
 tvcard(C + "gambhir_bite.mp4", b("k169"), min(4.2, to("k169")), "center", label="GAUTAM GAMBHIR", sub="Dec 2026 · press conference")
-space(b("k169"), to("k169"))
+bg(V("nz20_bat"), b("k169"), to("k169"), dim=0.7, blur=12, gray=0.6)
 C_("k169", "\"So-called *great captains* have come here and lost the series\"")
 redx("NEW ZEALAND · FEB 2020", "0-2", "Captain: Virat Kohli", b("k170"), to("k170"), b("k170", 2.6), callback=True)
 C_("k170", "Remember India's *0-2* defeat in New Zealand in 2020?")
 card(P + "nz20_walk.jpg", b("k171"), thru("k171", "k172"), "left", maxw=760, maxh=600, label="NEW ZEALAND 2020", sub="captain: Virat Kohli")
+bg(V("nz20_bat2"), b("k171"), thru("k171", "k172"), dim=0.65, blur=6, gray=0.5)
 head(["NO NAME", "TAKEN."], b("k171", 0.1), until("k171", 0.1), "right", 150, accent=(1,))
 head(["BUT WE ALL", "KNOW WHO."], b("k172", 0.05), round(until("k172", 0.05) - 0.4, 2), "right", 150, accent=(1,))
 C_("k171", "He didn't take a name, but who it pointed at…")
@@ -1622,18 +1671,18 @@ C_("k172", "…wasn't hard to *work out*")
 
 # ---------------------------------------------------------------- 07 THE VERDICT
 chap("k172", "07", "THE VERDICT", 2026, 2026)
-space(b("k173"), thru("k173", "k174"))
+bg(V("pr_173"), b("k173"), thru("k173", "k174"), dim=0.62, blur=16, gray=0.5)
 head(["THE BOLD", "CLAIM"], b("k173", 0.1), until("k173", 0.1), "center", 160, accent=(1,), kicker="BACK TO", kcolor="#fff")
 head(["WHO PUSHED", "KOHLI OUT?"], b("k174", 0.05), until("k174", 0.05), "center", 160, accent=(1,))
 C_("k173", "So let's go back to that *bold statement*")
 C_("k174", "Who pushed Virat Kohli out?")
-space(b("k175"), to("k175"))
+bg(V("asia_end"), b("k175"), to("k175"), dim=0.6, blur=6, gray=0.5)
 chips([("KUMBLE?", ""), ("GANGULY?", ""), ("GAMBHIR?", "")], b("k175", 0.0), until("k175"), "center", gap=0.9, y=380)
 C_("k175", "Anil Kumble? Sourav Ganguly? Gautam Gambhir?")
-space(b("k176"), to("k176"))
+bg(V("u95_bat"), b("k176"), to("k176"), dim=0.6, gray=0.4)
 head(["NOT ONE", "PERSON."], b("k176", 0.1), until("k176", 0.1), "center", 180, accent=(1,), kicker="THE TRUTH", kcolor=Y)
 C_("k176", "The truth: *no single person*")
-space(b("k177"), thru("k177", "k182"))
+bgm([V("pace_e"), V("pace_f"), V("u95_keep"), V("u95_cut"), V("asia_face"), V("asia_run")], b("k177"), thru("k177", "k182"), dim=0.68, gray=0.4)
 depthlist(["SHASTRI'S BACKING → WORLD-BEATERS", "KUMBLE ROW → KOHLI'S WAY", "SHIELD GONE + BCCI CLASH",
            "2 MONTHS → ALL 3 CAPTAINCIES GONE"], b("k177"), thru("k177", "k182"),
           [b("k178", 0.2), b("k180", 0.2), b("k181", 0.6), b("k182", 0.4)])
@@ -1643,14 +1692,17 @@ C_("k179", "…he made India the most *dangerous* Test team in the world")
 C_("k180", "In the Kumble row, *Kohli's word* prevailed")
 C_("k181", "But the moment Shastri's shield was gone and the clash with the *BCCI* grew…")
 C_("k182", "…in just *two months*, the captaincy in all three formats was gone")
-space(b("k183"), thru("k183", "k185"))
+bgm([V("u95_back"), V("gg_23c")], b("k183"), thru("k183", "k185"), dim=0.6, gray=0.5)
 head(["YES, HIS FORM", "HAD DIPPED"], b("k183", 0.05), until("k183", 0.05), "left", 120, accent=(1,), kicker="TO BE FAIR", kcolor=Y)
 glow("3+", b("k184", 0.1), until("k184", 0.1), "right", 280, label="YEARS WITHOUT A TEST HUNDRED")
 head(["AND THE", "AGGRESSION", "MADE ENEMIES"], b("k185", 0.05), until("k185", 0.05), "left", 120, accent=(2,))
 C_("k183", "Yes, his *form* had dipped too")
 C_("k184", "More than *three years* without a Test hundred is also true")
 C_("k185", "And his aggressive personality made *plenty of enemies*")
-space(b("k186"), thru("k186", "k189"))
+bg(V("u95_hit"), b("k186"), to("k186"), dim=0.6, gray=0.4)
+bg(V("u95_run"), b("k187"), to("k187"), dim=0.65, gray=0.4)
+bg(V("pr_188"), b("k188"), to("k188"), dim=0.5, blur=16, gray=1, tint=RT)
+bgm([V("u95_lean"), V("edg_look")], b("k189"), to("k189"), dim=0.6, gray=0.5)
 head(["TAUGHT INDIA", "TO WIN ABROAD"], b("k186", 0.1), until("k186", 0.1), "center", 140, accent=(1,))
 num("68 · 40", b("k187", 0.0), until("k187"), "center", 260, "TESTS · WINS")
 num("1.5", b("k188", 0.0), until("k188"), "center", 280, "HOURS' NOTICE", color=R2)
@@ -1662,21 +1714,22 @@ C_("k189", "And when he left Test cricket, he didn't even get a *farewell Test*"
 card(P + "roar_2018.jpg", b("k190"), to("k190"), "left", maxw=760, maxh=600)
 head(["NOT LOST", "TO A BOWLER"], b("k190", 0.1), until("k190", 0.1), "right", 150, accent=(1,))
 C_("k190", "India didn't lose its most successful Test captain to a *bowler*")
-space(b("k191"), thru("k191", "k192"), tone="red")
+bg(V("pr_191"), b("k191"), thru("k191", "k192"), dim=0.5, blur=16, gray=1, tint=RT)
 chips([("EGO", "red"), ("POLITICS", "red"), ("THE SYSTEM", "yellow")], b("k191", 0.2), until("k191", 0.2), "center", gap=0.9, y=360)
 head(["THAT FORGOT HOW", "TO SAY GOODBYE"], b("k192", 0.1), until("k192", 0.1), "center", 120, accent=(1,))
 C_("k191", "He was lost to *ego*, *politics* and a *system*…")
 C_("k192", "…that maybe forgot how to send its heroes off with *respect*")
-space(b("k193"), thru("k193", "k194"))
+bg(V("pr_177"), b("k193"), to("k193"), dim=0.62, blur=16, gray=0.5)
+bg(V("gb_extra"), b("k194"), to("k194"), dim=0.6, blur=6)
 head(["THE IRONY"], b("k193", 0.1), 2.4, "center", 170, accent=(0,))
 quote("Probably the greatest white-ball player the world has seen.", "SOURAV GANGULY, ON KOHLI", b("k193", 2.6), until("k193", 2.6), "center", 66, maxw=1400)
 head(["GAMBHIR:", "\"LION'S PASSION\""], b("k194", 0.1), until("k194", 0.1), "center", 140, accent=(1,))
 C_("k193", "The biggest irony: the same Ganguly now calls Kohli the *greatest white-ball player*…")
 C_("k194", "…the same Gambhir calls him a man with a *lion's passion*")
-space(b("k195"), to("k195"))
+bgm([V("edg_bat4"), V("wc23_arms2")], b("k195"), to("k195"), dim=0.68, gray=0.5)
 vs("TOGETHER", "GONE", b("k195"), until("k195"), lcol=R2, rcol=Y, ltag="EVERYONE FOUGHT", rtag="EVERYONE PRAISED", t2=b("k195", 2.4))
 C_("k195", "While he was there, they all *fought*. Once he left, they all *praised* him.")
-space(b("k196"), thru("k196", "k197"))
+bgm([V("wc23_walk"), V("wc23_wave")], b("k196"), thru("k196", "k197"), dim=0.6, gray=0.4)
 head(["HE LEFT", "WITHOUT A", "COMPLAINT"], b("k196", 0.1), until("k196", 0.1), "center", 130, accent=(2,))
 quote("It's not easy, but it feels right.", "THAT WAS ALL HE WROTE", b("k197", 0.05), until("k197", 0.05) - 0.1, "center", 84, maxw=1300)
 C_("k196", "Maybe that's why, when Kohli left Test cricket, he *didn't complain* about anyone")
@@ -1917,14 +1970,14 @@ s.sk{{text-decoration:line-through;text-decoration-color:{RED};text-decoration-t
 .sfr{{display:flex;align-items:center;gap:16px;margin-top:22px;font-size:34px;font-weight:700;color:#2a2620}}
 .sfr span{{flex:none;width:12px;height:12px;background:{RED};border-radius:2px}}
 .prel{{position:absolute;inset:0}}
-.prsheet{{position:absolute;left:520px;top:110px;width:880px;height:860px;background:#f3f1ec;border-radius:6px;padding:70px 80px;box-sizing:border-box;
+.prsheet{{position:absolute;left:520px;top:90px;width:880px;height:660px;background:#f3f1ec;border-radius:6px;padding:56px 72px;box-sizing:border-box;
   box-shadow:0 50px 120px rgba(0,0,0,.6)}}
 .prh{{font-size:24px;font-weight:900;letter-spacing:6px;color:#55534e;border-bottom:3px solid #c9c5bc;padding-bottom:22px;margin-bottom:34px}}
 .prb i{{display:block;height:16px;margin:0 0 22px;background:#d4d0c7;border-radius:3px}}
 .prlast{{position:relative;margin-top:36px;font-size:40px;line-height:1.3;font-weight:800;color:#121214}}
 .prmark{{position:absolute;left:-14px;right:-14px;top:4px;bottom:-4px;background:{Y};transform-origin:left center;z-index:0;border-radius:4px}}
 .prt{{position:relative;z-index:1}}
-.prnote{{position:absolute;left:0;right:0;top:996px;text-align:center;font-size:17px;font-weight:800;letter-spacing:3px;color:rgba(255,255,255,.55)}}
+.prnote{{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:17px;font-weight:800;letter-spacing:3px;color:rgba(255,255,255,.55)}}
 .faces4{{position:absolute;left:0;right:0;top:170px;display:flex;justify-content:center;gap:44px}}
 .f4t{{position:relative;width:360px}}
 .f4p{{width:360px;height:470px;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)}}
@@ -1965,6 +2018,10 @@ s.sk{{text-decoration:line-through;text-decoration-color:{RED};text-decoration-t
 .ekntx b{{display:block;font-family:Anton;font-size:76px;line-height:1.02;color:#fff;font-weight:400}}
 .ekslot{{position:absolute;left:300px;top:390px;width:300px;height:300px;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35);
   display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;letter-spacing:5px;color:rgba(255,255,255,.7)}}
+.bgvig{{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 45%,transparent 45%,rgba(0,0,0,.6) 100%)}}
+.endk .elogo{{top:930px}}
+.dlist .dlin{{left:150px}}
+.dlist .dli{{font-size:78px}}
 """
 
 

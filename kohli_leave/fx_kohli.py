@@ -119,13 +119,13 @@ def release(header, last, start, dur, t_last, z=36, note=None):
     COVER.append((start, start + dur))
     EVENTS.append((start, "paper"))
     EVENTS.append((t_last + 0.4, "scratch"))
-    body = "".join(f'<i style="width:{w}%"></i>' for w in (96, 88, 93, 72, 95, 90, 84, 60, 92, 78))
+    body = "".join(f'<i style="width:{w}%"></i>' for w in (96, 88, 93, 72, 90, 60))
     n = f'<div class="prnote">{E(note)}</div>' if note else ""
     add(f'<div id="{i}" class="prel clip" data-start="{start}" data-duration="{dur}" style="z-index:{z}">'
         f'<div class="prsheet" id="{i}p"><div class="prh">{E(header)}</div><div class="prb">{body}</div>'
         f'<div class="prlast" id="{i}l"><span class="prmark" id="{i}m"></span><span class="prt">{E(last)}</span></div></div>{n}</div>', start, dur, z)
     anim(f'tl.fromTo("#{i}p",{{y:700,rotation:5}},{{y:0,rotation:-1,duration:0.8,ease:"expo.out"}},{start})')
-    anim(f'tl.fromTo("#{i}p",{{scale:1}},{{scale:1.18,transformOrigin:"50% 85%",duration:1.2,ease:"power2.inOut"}},{t_last})')
+    anim(f'tl.fromTo("#{i}p",{{scale:1}},{{scale:1.1,transformOrigin:"50% 85%",duration:1.2,ease:"power2.inOut"}},{t_last})')
     anim(f'tl.fromTo("#{i}l",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:0.5,ease:"expo.out"}},{t_last})')
     anim(f'tl.fromTo("#{i}m",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"power2.out"}},{t_last + 0.4})')
     out_(i, start, dur, 0.3)
@@ -236,6 +236,48 @@ def endk(start, dur, t_next, next_src, z=80):
     EVENTS.append((t_next, "whoosh"))
 
 
+def bg(src, start, dur, media_start=0.0, dim=0.5, blur=0, gray=0.0, tint=None, z=6, focus="50% 40%", push=(1.1, 1.0), quiet=True):
+    """Footage behind text (the 82-video look): full frame, darkened, optionally desaturated / blurred, with a vignette.
+    Close-ups with a crest or a channel bug always go in blurred."""
+    i = nid("bg")
+    COVER.append((start, start + dur))
+    rel = use(src)
+    video = src.endswith(".mp4")
+    if video:
+        check_len(src, media_start, dur)
+    if not quiet:
+        EVENTS.append((start, "cut"))
+    f = f"brightness({round(1 - dim, 2)}) contrast(1.08)" + (f" grayscale({gray})" if gray else "") + (f" blur({blur}px)" if blur else "")
+    st = f'style="object-position:{focus};filter:{f}"'
+    inner = (f'<video id="{i}m" src="{rel}" muted playsinline data-start="{start}" data-duration="{dur}" data-media-start="{media_start}" class="cover" {st}></video>'
+             if video else f'<img id="{i}m" src="{rel}" class="cover" {st}>')
+    t = f'<div class="full" style="background:{tint};mix-blend-mode:multiply"></div>' if tint else ""
+    add(f'<div id="{i}" class="full clip" data-start="{start}" data-duration="{dur}" style="z-index:{z}">{inner}{t}<div class="bgvig"></div></div>',
+        start, dur, z)
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.2}},{start})')
+    anim(f'tl.fromTo("#{i}m",{{scale:{push[0]}}},{{scale:{push[1]},duration:{dur},ease:"none"}},{start})')
+    out_(i, start, dur, 0.2)
+    return i
+
+
+def bgm(items, t0, dur, **kw):
+    """Back-to-back bg() shots filling [t0, t0+dur]; each clip gets time in proportion to its own length."""
+    import subprocess
+    items = [(x, 0.0) if isinstance(x, str) else x for x in items]
+    lens = []
+    for src, ms in items:
+        if src not in _DUR:
+            _DUR[src] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                              os.path.join(HERE, src)], capture_output=True, text=True).stdout.strip())
+        lens.append(_DUR[src] - ms)
+    k = dur / sum(lens)
+    t = t0
+    for n, ((src, ms), L) in enumerate(zip(items, lens)):
+        d = round(dur - (t - t0), 2) if n == len(items) - 1 else round(L * k, 2)
+        bg(src, round(t, 2), d, media_start=ms, quiet=n == 0 and kw.get("quiet", True), **{a: v for a, v in kw.items() if a != "quiet"})
+        t += d
+
+
 KCSS = """
 .typer{{position:absolute;left:0;right:0;top:330px;text-align:center;font-family:Anton;color:#fff;letter-spacing:8px}}
 .tycur{{color:{Y};font-weight:400;margin-left:6px}}
@@ -270,14 +312,14 @@ KCSS = """
 .sfr{{display:flex;align-items:center;gap:16px;margin-top:22px;font-size:34px;font-weight:700;color:#2a2620}}
 .sfr span{{flex:none;width:12px;height:12px;background:{RED};border-radius:2px}}
 .prel{{position:absolute;inset:0}}
-.prsheet{{position:absolute;left:520px;top:110px;width:880px;height:860px;background:#f3f1ec;border-radius:6px;padding:70px 80px;box-sizing:border-box;
+.prsheet{{position:absolute;left:520px;top:90px;width:880px;height:660px;background:#f3f1ec;border-radius:6px;padding:56px 72px;box-sizing:border-box;
   box-shadow:0 50px 120px rgba(0,0,0,.6)}}
 .prh{{font-size:24px;font-weight:900;letter-spacing:6px;color:#55534e;border-bottom:3px solid #c9c5bc;padding-bottom:22px;margin-bottom:34px}}
 .prb i{{display:block;height:16px;margin:0 0 22px;background:#d4d0c7;border-radius:3px}}
 .prlast{{position:relative;margin-top:36px;font-size:40px;line-height:1.3;font-weight:800;color:#121214}}
 .prmark{{position:absolute;left:-14px;right:-14px;top:4px;bottom:-4px;background:{Y};transform-origin:left center;z-index:0;border-radius:4px}}
 .prt{{position:relative;z-index:1}}
-.prnote{{position:absolute;left:0;right:0;top:996px;text-align:center;font-size:17px;font-weight:800;letter-spacing:3px;color:rgba(255,255,255,.55)}}
+.prnote{{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:17px;font-weight:800;letter-spacing:3px;color:rgba(255,255,255,.55)}}
 .faces4{{position:absolute;left:0;right:0;top:170px;display:flex;justify-content:center;gap:44px}}
 .f4t{{position:relative;width:360px}}
 .f4p{{width:360px;height:470px;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)}}
@@ -318,4 +360,8 @@ KCSS = """
 .ekntx b{{display:block;font-family:Anton;font-size:76px;line-height:1.02;color:#fff;font-weight:400}}
 .ekslot{{position:absolute;left:300px;top:390px;width:300px;height:300px;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35);
   display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;letter-spacing:5px;color:rgba(255,255,255,.7)}}
+.bgvig{{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 45%,transparent 45%,rgba(0,0,0,.6) 100%)}}
+.endk .elogo{{top:930px}}
+.dlist .dlin{{left:150px}}
+.dlist .dli{{font-size:78px}}
 """

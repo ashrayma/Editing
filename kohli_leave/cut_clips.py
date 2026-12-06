@@ -122,6 +122,20 @@ CLIPS = {
     "u95_crease": ("unknown95", 5.5, 4.0, "976:600:0:0"),
     "edg_field": ("edgbaston149", 63.5, 2.5, "720:405:0:438"),
     "nz24_team": ("nz24", 36.0, 4.0, "1268:620:0:0"),
+    # v2b: extra Kohli batting shots for the verdict section
+    "u95_cut": ("unknown95", 64.0, 4.0, "976:600:0:0"),
+    "u95_keep": ("unknown95", 104.0, 4.0, "976:600:0:0"),
+    "u95_hit": ("unknown95", 157.5, 3.5, "976:600:0:0"),
+    "u95_back": ("unknown95", 130.5, 3.5, "976:600:0:0"),
+    "u95_run": ("unknown95", 136.5, 3.5, "976:600:0:0"),
+    "u95_lean": ("unknown95", 74.0, 3.5, "976:600:0:0"),
+    "asia_hit": ("asia23_47th", 11.5, 4.0, "1278:640:0:0"),
+    "asia_run": ("asia23_47th", 35.0, 3.5, "1278:640:0:0"),
+    "edg_bat3": ("edgbaston149", 14.0, 4.0, "720:405:0:438"),
+    "edg_look": ("edgbaston149", 46.0, 4.0, "720:405:0:438"),
+    "edg_bat4": ("edgbaston149", 28.0, 3.5, "720:405:0:438"),
+    "wc23_wave": ("wc23_50th", 21.5, 3.0, "720:405:0:440"),
+    "wc23_arms2": ("wc23_50th", 31.5, 4.0, "720:405:0:440"),
 }
 for n, (src, ss, d, crop) in CLIPS.items():
     dst = f"footage/clips/{n}.mp4"
