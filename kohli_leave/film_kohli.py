@@ -53,7 +53,9 @@ def chap(after, n, title, year, frm):
 
 
 # ---------------------------------------------------------------- HOOK (no logo, no intro)
-full(A + "ai_typewriter.jpg", 0.0, to("k000"), dim=0.55, ai=True, quiet=True)
+# ---------------------------------------------------------------- COLD OPEN (slow motion, title by 0:01)
+cold(V("cold_slow"), 0.0, round(BEAT["k000"][0] - 0.05, 2), ["WHY DID", "KOHLI", "REALLY LEAVE?"])
+full(A + "ai_typewriter.jpg", b("k000"), to("k000"), dim=0.55, ai=True, quiet=True)
 typer("15 DEC 2021", b("k000", 0.0), to("k000"), sub="MUMBAI", size=200)
 C_("k000", "15 December 2021, *Mumbai*")
 tvcard(C + "presser_a.mp4", b("k001"), to("k001"), "right", label="THE VIRTUAL PRESS CONFERENCE", sub="15 Dec 2021")
@@ -65,9 +67,6 @@ C_("k002", "His face is calm. But there's *fire* in his voice.")
 full(A + "ai_tv_wall.jpg", b("k003"), to("k003"), dim=0.4, ai=True)
 head(["ONE LINE", "THAT SHOOK", "INDIAN CRICKET"], b("k003", 0.6), until("k003", 0.6), "left", 120, accent=(2,))
 C_("k003", "And then he says *one line* that shakes Indian cricket")
-full(A + "ai_mic.jpg", b("k004"), round(to("k004") - 0.25, 2), dim=0.55, ai=True)
-quote("I was contacted one and a half hours before the selection meeting.", "VIRAT KOHLI · 15 DEC 2021",
-      b("k004", 0.05), round(to("k004") - 0.3, 2), "center", 70, maxw=1400)
 clock(b("k005"), round(to("k005") - 0.55, 2))
 black(round(BEAT["k006"][0] - 0.55, 2), 0.55)
 C_("k005", "Just *90 minutes*?")
@@ -715,3 +714,8 @@ def gaps_in(t0, t1):
 
 for g0, g1 in gaps_in(0.0, TOTAL):
     space(g0, round(g1 - g0, 2), z=2)
+
+# ---------------------------------------------------------------- v3: the speakers in their own voices
+from bites import BITES  # noqa: E402
+for _bt in BITES:
+    bite(_bt)

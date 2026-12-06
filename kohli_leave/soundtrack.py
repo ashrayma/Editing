@@ -75,7 +75,10 @@ def main():
 
     cut = s("k006") - 0.55
     # hook: tense build that stops dead on the hard cut to black, then the stat slam
-    bed(reverb(pad(A_MINOR, cut + 2, 4.0, 1000), 2.0, 0.35) * 0.6 + norm(pulse(cut + 2, 92, lambda t: min(1, t / 14))) * 0.6, 0.0, cut, 0.2, 0.05, 0.62)
+    k0 = s("k000") - 0.4
+    # v3 cold open: slow-motion, a warm swell that dies into the hard cut (the riser/impact come from the "boom" event)
+    warm(0.0, k0, 0.7, 0.4, 0.15)
+    bed(reverb(pad(A_MINOR, cut + 2, 4.0, 1000), 2.0, 0.35) * 0.6 + norm(pulse(cut + 2, 92, lambda t: min(1, t / 14))) * 0.6, k0, cut, 0.4, 0.05, 0.62)
     tension(s("k006"), s("k023") - 3.0, 100, 132, 0.55, 0.05, 1.0)
     # 01 the rise
     groove(s("k023") - 3.0, s("k045") - 3.4)
@@ -107,6 +110,20 @@ def main():
     v = load_wav(os.path.join(HERE, "out", "vo_clean.wav"))
     i = int(ev["lead"] * SR)
     vo[i:i + len(v)] = v[: N - i]
+    # v3: interview / statement bites in the speaker's own voice, levelled to the VO
+    sys.path.insert(0, HERE)
+    from bites import BITES, PAD
+    vrms = np.sqrt(np.mean(v[np.abs(v) > 0.02] ** 2))
+    for bt in BITES:
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(bt["ss"]), "-i", os.path.join(HERE, bt["src"]), "-t", str(bt["dur"]),
+                              "-vn", "-af", "highpass=f=90,lowpass=f=9500,acompressor=threshold=-22dB:ratio=3:attack=10:release=120",
+                              "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
+        x = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+        x = x * (vrms / max(1e-6, np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2))))
+        f = int(0.08 * SR)
+        x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        t = int((B[bt["after"]][1] + PAD) * SR)
+        vo[t:t + len(x)] += x[: N - t]
 
     # ------------------------------------------------------------------ duck music under the voice (interludes stay up)
     hop = SR // 100

@@ -278,7 +278,74 @@ def bgm(items, t0, dur, **kw):
         t += d
 
 
+def cold(src, start, dur, lines, z=70):
+    """Cold open: slow-motion footage, graded, the title slams in at 1 s, hard cut to black at the end."""
+    i = nid("co")
+    COVER.append((start, start + dur))
+    check_len(src, 0.0, dur)
+    t = "".join(f'<div class="coln" id="{i}l{k}"{" style=color:" + Y if k == len(lines) - 1 else ""}>{E(x)}</div>' for k, x in enumerate(lines))
+    add(f'<div id="{i}" class="full clip" data-start="{start}" data-duration="{dur}" style="z-index:{z}">'
+        f'<video id="{i}m" src="{use(src)}" muted playsinline data-start="{start}" data-duration="{dur}" data-media-start="0" class="cover" '
+        f'style="object-position:50% 0%;filter:brightness(.8) contrast(1.12) saturate(.75)"></video><div class="bgvig"></div>'
+        f'<div class="coldt">{t}</div></div>', start, dur, z)
+    anim(f'tl.fromTo("#{i}m",{{scale:1.06,transformOrigin:"50% 0%"}},{{scale:1.0,duration:{dur},ease:"none"}},{start})')
+    for k in range(len(lines)):
+        tk = round(start + 1.0 + 0.35 * k, 2)
+        anim(f'tl.fromTo("#{i}l{k}",{{scale:1.6,opacity:0,filter:"blur(12px)"}},{{scale:1,opacity:1,filter:"blur(0px)",duration:0.45,ease:"expo.out"}},{tk})')
+        EVENTS.append((tk, "slam" if k == len(lines) - 1 else "tick"))
+    EVENTS.append((round(start + dur, 2), "boom"))
+    return i
+
+
+def _btwin(bt):
+    w, h = bt.get("win", (1120, 630))
+    if w > 1120:
+        w, h = 1120, 630
+    return f"left:{(1920 - w) // 2}px;top:{92 + (630 - h) // 2}px;width:{w}px;height:{h}px"
+
+
+def bite(bt, z=60):
+    """The speaker in their own voice: video-call window over a blurred copy of the shot, name label, subtitles.
+    Times come from bites.BITES; the window covers the whole gap (and the muted line it replaces)."""
+    from bites import PAD
+    order = sorted(BEAT, key=lambda k: BEAT[k][0])
+    nxt = order[order.index(bt.get("replaces") or bt["after"]) + 1]
+    t0 = round(BEAT[bt["after"]][1] + 0.05, 2)
+    t1 = round(BEAT[nxt][0] - 0.05, 2)
+    v0 = round(BEAT[bt["after"]][1] + PAD, 2)
+    i = nid("bt")
+    COVER.append((t0, t1))
+    EVENTS.append((t0, "cut"))
+    dur = round(t1 - t0, 2)
+    src, bsrc = C + bt["id"] + ".mp4", C + bt["id"] + "_bg.mp4"
+    ms = round(max(0.0, t0 - v0), 2)
+    check_len(src, 0.0, round(t1 - v0, 2))
+    add(f'<div id="{i}" class="full clip" data-start="{t0}" data-duration="{dur}" style="z-index:{z}">'
+        f'<video src="{use(bsrc)}" muted playsinline data-start="{v0}" data-duration="{round(t1 - v0, 2)}" data-media-start="0" class="cover" style="filter:brightness(.42)"></video>'
+        f'<div class="bgvig"></div>'
+        f'<div class="btw" id="{i}w" style="{_btwin(bt)}"><video src="{use(src)}" muted playsinline data-start="{v0}" data-duration="{round(t1 - v0, 2)}" data-media-start="0" class="cover"></video>'
+        f'<div class="btlive"><i></i>{E(bt.get("tag", "IN HIS OWN WORDS"))}</div></div>'
+        f'<div class="btl" id="{i}l" style="left:{(1920 - min(bt.get("win", (1120, 630))[0], 1120)) // 2 - 40}px"><b>{E(bt["who"])}</b><em>{E(bt["what"])}</em></div></div>', t0, dur, z)
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.25}},{t0})')
+    anim(f'tl.fromTo("#{i}w",{{scale:0.86,y:40,opacity:0}},{{scale:1,y:0,opacity:1,duration:0.7,ease:"expo.out"}},{t0})')
+    anim(f'tl.to("#{i}w",{{scale:1.04,duration:{max(0.5, dur - 0.7)},ease:"none"}},{t0 + 0.7})')
+    anim(f'tl.fromTo("#{i}l",{{x:-60,opacity:0}},{{x:0,opacity:1,duration:0.5,ease:"power3.out"}},{t0 + 0.45})')
+    out_(i, t0, dur, 0.25)
+    for a, e, txt in bt["subs"]:
+        cap(txt, round(v0 + a, 2), round(min(e, bt["dur"]) - a, 2))
+    return i
+
+
 KCSS = """
+.coldt{{position:absolute;right:110px;top:300px;text-align:right;font-family:Anton;font-size:150px;line-height:1.02;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.6)}}
+.coln{{transform-origin:right center}}
+.btw{{position:absolute;background:#000;border-radius:26px;overflow:hidden;border:3px solid rgba(254,222,92,.85);box-shadow:0 30px 90px rgba(0,0,0,.7)}}
+.btw .cover{{width:100%;height:100%;object-fit:cover}}
+.btlive{{position:absolute;left:24px;top:20px;display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:8px;background:rgba(0,0,0,.6);font-size:20px;font-weight:900;letter-spacing:3px;color:#fff}}
+.btlive i{{width:12px;height:12px;border-radius:50%;background:#ff4d4f;display:block}}
+.btl{{position:absolute;left:360px;top:676px;display:flex;flex-direction:column;gap:2px;padding:14px 26px;background:{Y};border-radius:6px}}
+.btl b{{font-family:Anton;font-size:44px;line-height:1;color:#0b0b0c;letter-spacing:2px}}
+.btl em{{font-style:normal;font-size:19px;font-weight:800;letter-spacing:3px;color:#0b0b0c}}
 .typer{{position:absolute;left:0;right:0;top:330px;text-align:center;font-family:Anton;color:#fff;letter-spacing:8px}}
 .tycur{{color:{Y};font-weight:400;margin-left:6px}}
 .tysub{{margin-top:18px;font-family:Inter;font-size:34px;font-weight:800;letter-spacing:12px;color:{Y}}}

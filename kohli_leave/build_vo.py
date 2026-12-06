@@ -7,6 +7,7 @@ stat interludes (music + on-screen text) that carry the fact-checked extras. Bea
 import json, os, subprocess
 import numpy as np
 from segs import load
+from bites import PRE, gaps as bite_gaps, muted
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 48000
@@ -21,6 +22,11 @@ def main():
                           "-f", "s16le", "-"], capture_output=True).stdout
     a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
     segs = load()
+    for _k, _g in bite_gaps(lambda k: segs[k + 1][0] - segs[k][0]).items():
+        GAPS[_k] = round(GAPS.get(_k, 0) + _g, 2)
+    a = a.copy()
+    for k in muted():                     # the speaker's own voice replaces this line
+        a[int(segs[k][0] * SR) - int(0.05 * SR):int(segs[k + 1][0] * SR) - int(0.05 * SR)] = 0
     hop = SR // 100
     env = np.sqrt(np.convolve(a ** 2, np.ones(hop) / hop, "same"))
 
@@ -39,17 +45,17 @@ def main():
         shift.append((t, g))
         pos = t
     out.append(a[int(pos * SR):])
-    y = np.concatenate(out)
+    y = np.concatenate([np.zeros(int(PRE * SR), np.float32)] + out)
 
     def mp(t):
-        return t + sum(g for s, g in shift if t >= s - 1e-6)
+        return PRE + t + sum(g for s, g in shift if t >= s - 1e-6)
 
     beats = []
     for k, (s, e, txt) in enumerate(segs):
         beats.append({"id": f"k{k:03d}", "start": round(mp(s), 3), "end": round(mp(e) if e <= next((s2 for s2, _ in shift if s2 >= s), 1e9) else mp(e), 3), "text": txt})
     # the silence after segment k sits at [z0, z0 + g]: beat k ends before it, beat k+1 starts after it
     for (t, g), k in zip(splits, sorted(GAPS)):
-        z0 = t + sum(g2 for s2, g2 in shift if s2 < t - 1e-6)
+        z0 = PRE + t + sum(g2 for s2, g2 in shift if s2 < t - 1e-6)
         beats[k]["end"] = round(min(beats[k]["end"], z0), 3)
         beats[k + 1]["start"] = round(max(beats[k + 1]["start"], z0 + g), 3)
     # a segment's end never runs into the gap after it
