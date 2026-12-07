@@ -1,40 +1,21 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Anton;src:url(assets/anton.woff2)}
-@font-face{font-family:Inter;font-weight:900;src:url(assets/inter900.woff2)}
 html,body{margin:0}
 #t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0b0b0d}
-/* one background: the photo's own stadium, blurred and stretched across the frame */
+/* one background across the frame: the photo's own stadium, blurred */
 .bg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;object-position:80% 30%;
-    filter:blur(26px) brightness(.72) saturate(1.15)}
-/* the photo on the left, its right edge melting into that background */
-.ph{position:absolute;left:-30px;top:-30px;height:790px;filter:contrast(1.06) saturate(1.08);
-    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%)}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.3) 62%,rgba(0,0,0,.38) 100%)}
-.vig{position:absolute;inset:0;background:radial-gradient(85% 100% at 30% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
-/* the full quote */
-.q{position:absolute;left:640px;top:70px;width:600px;font:400 120px/0.95 Anton;color:#fff;letter-spacing:1px;
-   text-shadow:0 8px 30px rgba(0,0,0,.75)}
-.q .s{display:block;font-size:96px;color:#e9e9ee}
+    filter:blur(26px) brightness(.62) saturate(1.15)}
+.vig{position:absolute;inset:0;background:radial-gradient(90% 100% at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6) 100%)}
+/* Kohli cut out, on the left */
+.ph{position:absolute;left:30px;bottom:-40px;height:780px;filter:contrast(1.06) saturate(1.08) drop-shadow(0 0 40px rgba(0,0,0,.55))}
+/* the quote, smaller */
+.q{position:absolute;left:660px;top:50%;transform:translateY(-50%);width:560px;font:400 86px/1 Anton;color:#fff;letter-spacing:1px;
+   text-shadow:0 6px 26px rgba(0,0,0,.75)}
 .q .y{color:#FEDE5C}
-.q .mk{position:absolute;left:-6px;top:-62px;font:400 140px/1 Anton;color:#FEDE5C}
-.bar{position:absolute;left:644px;top:478px;width:96px;height:6px;background:#FEDE5C}
-.who{position:absolute;left:644px;top:494px;font:900 28px Inter;color:#fff;letter-spacing:2px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
-.who span{display:block;font-size:19px;color:#c4c4cc;letter-spacing:3px;margin-top:6px}
-/* variant B: the doubt (kept clear of YouTube's bottom-right timestamp) */
-.really{display:none;position:absolute;left:640px;top:590px;font:400 70px/1 Anton;color:#121214;background:#FEDE5C;
-   padding:6px 22px 10px;transform:rotate(-3deg);box-shadow:0 14px 30px rgba(0,0,0,.6)}
-#t.b .really{display:block}
-.brand{position:absolute;left:22px;top:18px;font:900 18px Inter;color:rgba(255,255,255,.8);letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.brand:before{content:"";display:inline-block;width:5px;height:18px;background:#FEDE5C;margin-right:8px;vertical-align:-3px}
+.q .mk{display:block;font-size:110px;line-height:.6;color:#FEDE5C;margin-bottom:-48px}
 </style></head><body><div id="t">
 <img class="bg" src="assets/bye.jpg">
-<img class="ph" src="assets/bye.jpg">
-<div class="shade"></div><div class="vig"></div>
-<div class="q"><div class="mk">“</div><span class="s">IT'S NOT EASY —</span>BUT IT FEELS<br><span class="y">RIGHT.”</span></div>
-<div class="bar"></div>
-<div class="who">VIRAT KOHLI<span>ON QUITTING TESTS · 12 MAY 2025</span></div>
-<div class="really">REALLY?</div>
-<div class="brand">TheCricketLounge</div>
-</div>
-<script>if(location.hash=='#b')document.getElementById('t').className='b'</script>
-</body></html>
+<div class="vig"></div>
+<img class="ph" src="assets/bye.png">
+<div class="q"><span class="mk">“</span>IT'S NOT EASY —<br>BUT IT FEELS<br><span class="y">RIGHT.”</span></div>
+</div></body></html>
