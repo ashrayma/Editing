@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Format taken from the reference video's documentary recreation (#4, "Real Story of a Millionaire"):
+   big main face centre-right | the "before" figure smaller on the left | red number box + arrow to that figure |
+   real related background, darkened, glow behind the face | one white line at the bottom with dark shading behind it.
+   Ours: Kohli now (right) vs Kohli the Test captain (left) -> "40 TEST WINS" -> "WHY DID HE REALLY LEAVE?" */
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+html,body{margin:0}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0a0c10}
+/* real background: a Test crowd, blurred and darkened */
+.bg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;object-position:50% 40%;
+    filter:blur(14px) brightness(.38) saturate(.75)}
+.cool{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,16,30,.55) 0%,rgba(8,16,30,.2) 45%,rgba(0,0,0,.1) 100%)}
+/* left: the captain, smaller */
+.cap{position:absolute;left:-150px;bottom:-10px;height:600px;filter:brightness(1.05) contrast(1.05) drop-shadow(0 0 22px rgba(0,0,0,.7))}
+/* right: the face, with a warm glow behind it */
+.glow{position:absolute;left:470px;top:-40px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.42) 0,rgba(255,190,120,.16) 38%,rgba(0,0,0,0) 68%)}
+.face{position:absolute;left:560px;bottom:-130px;height:900px;filter:contrast(1.08) saturate(1.05) drop-shadow(0 0 34px rgba(0,0,0,.6))}
+/* red number box + arrow to the captain */
+.box{position:absolute;left:34px;top:34px;font:400 50px/1 Anton;color:#fff;background:#D7141A;padding:10px 22px 12px;letter-spacing:1px;
+     box-shadow:0 12px 30px rgba(0,0,0,.6);transform:rotate(-2deg)}
+.box small{display:block;font-size:24px;letter-spacing:2px;color:#FEDE5C;margin-top:4px}
+svg.arrow{position:absolute;left:262px;top:132px;width:120px;height:120px;overflow:visible;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+/* bottom line, with dark shading painted behind it */
+.shade{position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.82) 70%)}
+.title{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:400 92px/1 Anton;color:#fff;letter-spacing:1px;text-shadow:0 6px 26px rgba(0,0,0,.9)}
+.title span{color:#FEDE5C}
+</style></head><body><div id="t">
+<img class="bg" src="assets/stands.jpg"><div class="cool"></div>
+<div class="glow"></div>
+<img class="cap" src="assets/captain.png">
+<img class="face" src="assets/portrait.png">
+<div class="box">40 TEST WINS<small>INDIA'S MOST SUCCESSFUL CAPTAIN</small></div>
+<svg class="arrow" viewBox="0 0 120 120"><path d="M70 0 C80 40 70 70 34 84" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M44 66 L8 92 L50 102 Z" fill="#fff"/></svg>
+<div class="shade"></div>
+<div class="title">WHY DID HE <span>REALLY</span> LEAVE?</div>
+</div></body></html>
