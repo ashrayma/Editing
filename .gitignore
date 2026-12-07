@@ -159,3 +159,7 @@ kohli_leave/out/*.wav
 kohli_leave/out/*.mp4
 kohli_leave/out/*.log
 kohli_leave/final/
+sachin_vs_kohli/src/
+sachin_vs_kohli/out/
+sachin_vs_kohli/reel/media/
+sachin_vs_kohli/reel/.hyperframes/
