@@ -50,3 +50,9 @@ The death line has no detail of how he died (safe-messaging practice).
 - How he died.
 
 Photos: Albert Trott c.1905, Harry Trott and Monty Noble c.1905, all from Wikimedia Commons, public domain (taken before 1925).
+
+## Hinglish VO (generated, v2: `final/AlbertTrott_Reel_VO.mp4`)
+
+Lord's ke pavilion ke upar se sirf ek aadmi ne ball maari... aur mile sirf chaar run! Naam: Albert Trott, cricket ka sabse badkismat genius. Test debut pe number das pe aakar, adtees aur bahattar not out... aur phir ball se aath wicket! Phir bhi England tour ke liye nahi chune gaye. Aur captain kaun tha? Unka apna bhai, Harry! Toh Albert khud England chale gaye, aur Lord's ke ground staff mein naukri kar li. Aur wahan lagataar do season, hazaar run aur do sau wicket, aisa pehli baar hua tha. Sachche cricket fan ho toh follow karo! Iktees July, attharah sau ninyanve, Lord's. Bowler the Monty Noble. Trott ne ball pavilion ke upar se uda di! Chimney se takraayi, aur peeche gir gayi. Par us zamaane mein six tabhi milta tha jab ball ground se bahar jaaye. Ball andar thi... toh mile sirf chaar. Asli twist ab hai. Unnees sau saat, unka benefit match, yaani unki kamaai. Trott ne chaar ball mein chaar wicket le liye... aur usi innings mein hat-trick bhi! Match jaldi khatam, aur saari kamaai gayi. Mazaak mein kaha tha ki khud ko gareebi tak bowl kar gaye. Aur sirf iktalees saal ki umar mein, woh duniya chhod gaye. Toh aap batao, kya Lord's ko unhe woh six de dena chahiye? Haan ya na?
+
+Voice: Meta MMS Hindi TTS (facebook/mms-tts-hin), generated locally from the Devanagari text in `vo/tts.py`. Each line is fitted into its scene slot (atempo ≤1.35x). The workhouse line stays reported speech. No new facts were added beyond the verified list above.
