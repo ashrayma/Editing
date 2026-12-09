@@ -1106,14 +1106,14 @@ def build_scenes():
     glow(t_f, round(t_p - t_f, 2), GOLD)
     headline(["TRUE CRICKET FAN?", "FOLLOW."], t_f, round(t_p - t_f, 2), size=100, y=380)
     follow_tap(round(t_f + 0.2, 2), round(t_p - t_f - 0.2, 2), y=760)
-    p_end = SEG["q5"]["end"]
-    wide_clip("patil", t_p, round(p_end - t_p + 0.1, 2), y=330, h=1060)
+    wide_clip("patil", t_p, round(SEG["q5"]["start"] - t_p + 0.1, 2), y=330, h=1060)
     name_tag("SANDEEP PATIL", "Lifetime Achievement Award", round(t_p + 0.2, 2), round(SEG["q5"]["start"] - t_p, 2), y=1180)
     cues("v5", [(0, "THE MOST IMPORTANT,"), (4, "THE BIGGEST BOMB"), (7, "WAS STILL TO COME"), (11, "IF YOU'RE A TRUE CRICKET FAN"),
                 (18, "FOLLOW THIS PAGE"), (23, "SANDEEP PATIL"), (26, "CAME FOR HIS LIFETIME"), (29, "ACHIEVEMENT AWARD"), (32, "AND SAID")])
 
     # ---- Q5: Patil's line (creator reads it; reported wording on screen)
     q = SEG["q5"]
+    fb("patil", q["start"], round(q["end"] - q["start"] + 0.15, 2), blur=True)
     big_quote(["“THESE DAYS,", "EVEN DRAWING", "A SERIES IS", "CELEBRATED AS", "WINNING ONE!”"], q["start"], round(q["end"] - q["start"] + 0.1, 2),
               "SANDEEP PATIL · AS REPORTED", y=330, size=120)
 
@@ -1491,7 +1491,7 @@ html,body{{margin:0;background:{INK}}}
 .v2or{{text-align:center;font-size:70px;color:rgba(255,255,255,.7);line-height:1}}
 /* ---- gambhir roast additions ---- */
 .subt.quote{{color:{Y};font-size:60px;line-height:1.12}}
-.spk{{position:absolute;left:{BAND_X}px;top:205px;z-index:66;display:flex;align-items:center;gap:14px;background:rgba(10,10,12,.82);
+.spk{{position:absolute;left:{BAND_X}px;top:300px;z-index:66;display:flex;align-items:center;gap:14px;background:rgba(10,10,12,.82);
   border-left:8px solid {Y};padding:14px 24px 14px 18px;border-radius:6px;color:#fff;font:900 40px "Inter Display";letter-spacing:1px}}
 .spk .spsub{{font:500 28px "Inter Display";color:#c9c9cf;letter-spacing:0}}
 .spk .spdot{{display:none}}
