@@ -1,0 +1,23 @@
+/* ---- gambhir roast additions ---- */
+.subt.quote{{color:{Y};font-size:60px;line-height:1.12}}
+.spk{{position:absolute;left:{BAND_X}px;top:205px;z-index:66;display:flex;align-items:center;gap:14px;background:rgba(10,10,12,.82);
+  border-left:8px solid {Y};padding:14px 24px 14px 18px;border-radius:6px;color:#fff;font:900 40px "Inter Display";letter-spacing:1px}}
+.spk .spsub{{font:500 28px "Inter Display";color:#c9c9cf;letter-spacing:0}}
+.spk .spdot{{display:none}}
+.obadge{{position:absolute;right:{BAND_X}px;top:120px;z-index:66;display:flex;align-items:center;gap:10px;background:rgba(10,10,12,.75);
+  color:#fff;font:800 24px "Inter Display";letter-spacing:3px;padding:10px 16px;border-radius:30px}}
+.obadge .rec{{width:14px;height:14px;border-radius:50%;background:{RED};box-shadow:0 0 12px {RED}}}
+.wclip{{position:absolute;inset:0;z-index:10;background:#000;overflow:hidden}}
+.wclip .wback{{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) brightness(.45)}}
+.wfront{{position:absolute;left:0;right:0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.wfront video{{width:100%;height:100%;object-fit:cover}}
+.counter{{position:absolute;left:{BAND_X}px;right:{BAND_X}px;z-index:40;display:flex;flex-direction:column;gap:26px}}
+.crow{{display:flex;align-items:baseline;gap:36px}}
+.cnum{{font-size:260px;line-height:.9;color:{Y};min-width:170px;text-align:right}}
+.crow:nth-child(3) .cnum{{color:{RED}}}
+.clab{{font-size:120px;color:#fff;line-height:1}}
+.guests{{position:absolute;left:{BAND_X}px;right:{BAND_X}px;z-index:40;display:flex;flex-direction:column;gap:18px}}
+.gtitle{{font:900 34px "Inter Display";letter-spacing:8px;color:{Y};margin-bottom:10px}}
+.gname{{font-size:118px;color:#fff;line-height:1.02;border-left:10px solid {Y};padding-left:28px}}
+.vq{{position:absolute;left:0;right:0;bottom:430px;text-align:center;font:900 52px "Inter Display";color:#fff;z-index:5}}
+.vote .vname{{text-shadow:0 8px 30px rgba(0,0,0,.9)}}
