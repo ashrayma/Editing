@@ -199,7 +199,8 @@ td = ImageDraw.Draw(tag)
 td.rectangle([0, 0, 10, th], fill=YELLOW)
 td.rectangle([10, 0, tw + 10, th], fill=(26, 26, 28, 240))
 td.text((10 + 28 - l, 15 - t), TAG, font=tag_f, fill=WHITE)
-bg.alpha_composite(tag, (W // 2 - tag.width // 2 - 60, 42))
+# series tag removed on request
+# bg.alpha_composite(tag, (W // 2 - tag.width // 2 - 60, 42))
 
 # "WHY VIRAT"
 lay, pad = text_layer("WHY VIRAT", 190, WHITE)
