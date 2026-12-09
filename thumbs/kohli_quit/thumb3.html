@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* v3: torn-strip close-up (the style ranking #1 for "why kohli left test"). One face, cut into torn paper strips:
+   red duotone | halftone | full-colour eyes | blue duotone, slightly misaligned, white paper edges, one 2-3 word line. */
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(assets/inter900.woff2)}
+html,body{margin:0;background:#000}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#111}
+.band,.paper{position:absolute;inset:0}
+.paper{background:#f4f1ea;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.band{background-size:1280px 720px}
+.lines{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 6px)}
+.grid{background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:16px 16px}
+.shade{position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8))}
+.swoosh{position:absolute;left:30px;bottom:34px;height:150px;background:#E01B22;
+  clip-path:polygon(0 30%,6% 12%,3% 40%,10% 18%,100% 6%,98% 94%,8% 100%,2% 78%,7% 70%,0 62%)}
+.txt{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:400 158px/1 Anton;letter-spacing:2px;color:#fff;
+  -webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.55),0 0 40px rgba(0,0,0,.8)}
+.txt .y{color:#FFE600}
+.tag{position:absolute;right:26px;top:24px;font:400 46px/1 Anton;color:#fff;background:#E01B22;padding:8px 16px 6px;transform:rotate(3deg);box-shadow:0 10px 24px rgba(0,0,0,.7);letter-spacing:1px}
+.grain{position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<div id="t"><div id="bands"></div><div class="shade"></div><div class="swoosh" id="sw"></div><div class="txt" id="txt"></div><div class="tag" id="tag"></div><div class="grain"></div></div>
+<script>
+// jagged torn line between two y values across the width
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function tear(y0, y1, n = 46) { const p = []; for (let i = 0; i <= n; i++) { const x = 1280 * i / n; p.push([x, y0 + (y1 - y0) * i / n + (rnd() - .5) * 16]); } return p; }
+const L1 = tear(130, 95), L2 = tear(400, 440), L3 = tear(545, 515);
+const poly = (top, bot, dy = 0) => 'polygon(' + [...top.map(([x, y]) => `${x}px ${y - dy}px`), ...bot.slice().reverse().map(([x, y]) => `${x}px ${y + dy}px`)].join(',') + ')';
+const TOP = [[0, -20], [1280, -20]], BOT = [[0, 740], [1280, 740]];
+// [top edge, bottom edge, image, x offset, extra class]
+const B = [[TOP, L1, 'v3_red.jpg', 14, 'lines'], [L1, L2, 'v3_full.jpg', -10, ''], [L2, L3, 'v3_half.jpg', 18, ''], [L3, BOT, 'v3_blue.jpg', -8, 'grid']];
+const host = document.getElementById('bands');
+B.forEach(([a, b, img, dx, cls]) => {
+  const pp = document.createElement('div'); pp.className = 'paper'; pp.style.clipPath = poly(a, b, 7); host.appendChild(pp);
+  const d = document.createElement('div'); d.className = 'band ' + cls; d.style.clipPath = poly(a, b);
+  d.style.backgroundImage = (cls === 'lines' ? 'repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 6px),' : cls === 'grid' ? 'linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px),' : '') + `url(assets/${img})`;
+  if (cls) d.style.backgroundSize = (cls === 'grid' ? '16px 16px,16px 16px,' : '100% 6px,') + '1280px 720px';
+  d.style.backgroundPosition = (cls === 'grid' ? '0 0,0 0,' : cls ? '0 0,' : '') + `${dx}px 0`;
+  host.appendChild(d);
+});
+const V = {
+  a: {txt: 'WHO <span class="y">PUSHED</span> HIM?', tag: '770 SHORT', sw: [150, 560]},
+  b: {txt: '<span class="y">PUSHED</span> OUT?', tag: '770 SHORT', sw: [250, 540]},
+  c: {txt: '<span class="y">770</span> SHORT', tag: 'WHY?', sw: [290, 330]},
+}[location.hash.slice(1) || 'a'];
+document.getElementById('txt').innerHTML = V.txt; document.getElementById('tag').textContent = V.tag;
+document.fonts.ready.then(() => { const sw = document.getElementById('sw'), r = document.querySelector('#txt .y').getBoundingClientRect(); sw.style.left = (r.left - 34) + 'px'; sw.style.width = (r.width + 64) + 'px'; });
+</script></body></html>
