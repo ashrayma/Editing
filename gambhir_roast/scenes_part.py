@@ -20,13 +20,14 @@ def cues(sid, rows, end=None):
         anim(f'tl.fromTo("#{i}",{{scale:0.86,opacity:0}},{{scale:1,opacity:1,duration:0.18,ease:"back.out(2)"}},{s})')
 
 
-def quote_caps(t0, rows, end):
+def quote_caps(t0, rows, end, top=None):
     """Captions for original audio: what is actually said, in quote style. rows = [(offset, TEXT), ...]."""
     for k, (off, txt) in enumerate(rows):
         s = round(t0 + off, 2)
         e = round(t0 + rows[k + 1][0], 2) if k + 1 < len(rows) else end
         i = nid("qc")
-        add(f'<div id="{i}" class="subt quote clip" data-start="{s}" data-duration="{round(e - s, 2)}">{html.escape(txt)}</div>')
+        st = f' style="top:{top}px;background:rgba(10,10,12,.92);padding:22px 10px;border-radius:10px"' if top else ""
+        add(f'<div id="{i}" class="subt quote clip" data-start="{s}" data-duration="{round(e - s, 2)}"{st}>{html.escape(txt)}</div>')
         anim(f'tl.fromTo("#{i}",{{y:24,opacity:0}},{{y:0,opacity:1,duration:0.22,ease:"expo.out"}},{s})')
 
 
@@ -58,7 +59,7 @@ def wide_clip(slot, start, dur, y=470, h=714):
     anim(f'tl.fromTo("#{i}f",{{scale:1.08}},{{scale:1,duration:{dur},ease:"none"}},{start})')
 
 
-def clip_scene(sid, slot, name, sub, rows, wide=False):
+def clip_scene(sid, slot, name, sub, rows, wide=False, cap_top=None):
     s = seg(sid)
     a0, end = s["a0"], s["end"]
     d = round(end - a0 + 0.05, 2)
@@ -69,7 +70,7 @@ def clip_scene(sid, slot, name, sub, rows, wide=False):
     events.append((a0, "impact"))
     orig_badge(a0, d)
     speaker(name, sub, round(a0 + 0.1, 2), round(d - 0.1, 2))
-    quote_caps(a0, rows, round(end, 2))
+    quote_caps(a0, rows, round(end, 2), top=cap_top)
 
 
 def counter(start, dur, items, y=560):
@@ -161,7 +162,7 @@ def build_scenes():
                 (17, "HARSHA CAUGHT IT"), (21, "AND REPLIED")])
 
     # ---- C2: host like me
-    clip_scene("c2", "c2", "HARSHA BHOGLE", "on Rohit hosting", [(0.05, "“I CAN'T BAT LIKE HIM,"), (1.0, "SO WHY SHOULD HE HOST LIKE ME?”")], wide=True)
+    clip_scene("c2", "c2", "HARSHA BHOGLE", "on Rohit hosting", [(0.05, "“I CAN'T BAT LIKE HIM,"), (1.0, "SO WHY SHOULD HE HOST LIKE ME?”")], wide=True, cap_top=814)
 
     # ---- V3: not done -> Goenka introduces Gavaskar
     s = seg("v3")["start"]
