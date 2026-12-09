@@ -10,6 +10,9 @@ N = 4
 PW = W // N
 SK = int(34 * S)              # slant of the dividers
 GOLD = (247, 200, 76)
+SAFFRON = (255, 140, 30)
+GREEN = (30, 160, 60)
+NAVY = (20, 40, 140)
 OFFWHITE = (255, 252, 245)
 MONT = "fonts/Montserrat[wght].ttf"
 
@@ -87,8 +90,11 @@ for i, (name, fx, fy, zoom, label) in enumerate(PANELS):
 
 d = ImageDraw.Draw(canvas)
 for i in range(1, N):
-    d.line([(i * PW + SK, 0), (i * PW - SK, H)], fill=(8, 8, 16), width=int(8 * S))
-    d.line([(i * PW + SK, 0), (i * PW - SK, H)], fill=GOLD, width=int(2 * S))
+    # tricolour divider: saffron | white | green
+    d.line([(i * PW + SK, 0), (i * PW - SK, H)], fill=(8, 8, 16), width=int(14 * S))
+    for off, col in ((-4, SAFFRON), (0, (255, 255, 255)), (4, GREEN)):
+        o = off * S
+        d.line([(i * PW + SK + o, 0), (i * PW - SK + o, H)], fill=col, width=int(3 * S))
 canvas = canvas.convert("RGBA")
 
 
@@ -139,6 +145,27 @@ for i, (*_, label) in enumerate(PANELS):
     canvas.alpha_composite(pill)
     draw_spaced(canvas, cx, 30 * S, label, f_lab, OFFWHITE, 4, shadow=False)
 
+# ---------- tricolour glow + faint Ashoka Chakra behind the title ----------
+import math
+glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+gd = ImageDraw.Draw(glow)
+gd.ellipse([W * 0.18, 430 * S, W * 0.50, 760 * S], fill=SAFFRON + (90,))
+gd.ellipse([W * 0.50, 430 * S, W * 0.82, 760 * S], fill=GREEN + (90,))
+canvas.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90 * S)))
+
+R = 175 * S
+cx0, cy0 = W / 2, 575 * S
+ch = Image.new("RGBA", (W * 2, H * 2), (0, 0, 0, 0))
+cd = ImageDraw.Draw(ch)
+c2 = (cx0 * 2, cy0 * 2); r2 = R * 2
+col = (255, 255, 255, 34)
+cd.ellipse([c2[0] - r2, c2[1] - r2, c2[0] + r2, c2[1] + r2], outline=col, width=int(10 * S))
+cd.ellipse([c2[0] - r2 * .13, c2[1] - r2 * .13, c2[0] + r2 * .13, c2[1] + r2 * .13], fill=col)
+for k in range(24):
+    a = math.radians(k * 15)
+    cd.line([c2, (c2[0] + r2 * math.cos(a), c2[1] + r2 * math.sin(a))], fill=col, width=int(4 * S))
+canvas.alpha_composite(ch.resize((W, H), Image.LANCZOS))
+
 # ---------- title ----------
 f1 = font(66, 800)
 f2 = font(118, 900)
@@ -150,13 +177,20 @@ lw = spaced_width(d, "WHY VIRAT LEFT TEST", f1, 3 * S)
 ly = 492 * S
 for s in (-1, 1):
     x0 = W / 2 + s * (lw / 2 + 26 * S)
-    d.line([(x0, ly), (x0 + s * 80 * S, ly)], fill=GOLD, width=int(3 * S))
+    d.line([(x0, ly), (x0 + s * 80 * S, ly)], fill=SAFFRON if s < 0 else GREEN, width=int(4 * S))
+
+
 
 # ---------- gentle vignette (no grain, keeps it clean) ----------
 vig = Image.new("L", (W, H), 0)
 ImageDraw.Draw(vig).ellipse([-0.25 * W, -0.35 * H, 1.25 * W, 1.35 * H], fill=255)
 vig = vig.filter(ImageFilter.GaussianBlur(160 * S))
 canvas = Image.composite(canvas, Image.new("RGBA", (W, H), (0, 0, 0, 255)), vig.point(lambda v: 150 + int(v * 105 / 255)))
+
+# tricolour ribbon along the bottom edge
+bh = int(7 * S)
+for j, col in enumerate((SAFFRON, (255, 255, 255), GREEN)):
+    ImageDraw.Draw(canvas).rectangle([0, H - bh * (3 - j), W, H - bh * (2 - j)], fill=col)
 
 os.makedirs("out", exist_ok=True)
 out = canvas.convert("RGB")
