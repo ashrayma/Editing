@@ -87,8 +87,8 @@ def chakra(d):
     return im.resize((d, d), Image.LANCZOS)
 
 
-CH = 190
-bg.alpha_composite(chakra(CH), (950 - CH // 2, 485 - CH // 2))
+CH = 170
+bg.alpha_composite(chakra(CH), (1040 - CH // 2, 470 - CH // 2))
 
 
 # ---------------- 3. cut-outs ----------------
@@ -110,17 +110,19 @@ def soft_shadow(img, pos, blur=30, alpha=170, off=(14, 18)):
 
 
 # memory (B&W with a faint warm tint), fading out at the bottom
-mem = cut(MEMORY, 450)
+mem = cut(MEMORY, 500)
 g = ImageOps.grayscale(mem.convert("RGB"))
-g = ImageEnhance.Contrast(g).enhance(1.25)
-mem_rgb = ImageOps.colorize(g, black=(15, 15, 18), white=(250, 240, 220))
+g = ImageEnhance.Contrast(g).enhance(1.4)
+g = ImageEnhance.Brightness(g).enhance(1.08)
+mem_rgb = ImageOps.colorize(g, black=(8, 8, 10), white=(255, 250, 238))
 fade = Image.new("L", (1, mem.height))
 for y in range(mem.height):
-    fade.putpixel((0, y), int(255 * min(1, max(0, (mem.height - y) / (mem.height * 0.35)))))
+    fade.putpixel((0, y), int(255 * min(1, max(0, (mem.height - y) / (mem.height * 0.18)))))
 fade = fade.resize(mem.size)
 mem_rgb = mem_rgb.convert("RGBA")
 mem_rgb.putalpha(ImageChops.multiply(mem.getchannel("A"), fade))
-bg.alpha_composite(mem_rgb, (50, 95))
+soft_shadow(mem_rgb, (30, 25), blur=22, alpha=150, off=(10, 12))
+bg.alpha_composite(mem_rgb, (30, 25))
 
 # hero (colour, punchy)
 hero = cut(HERO, 1010)
@@ -180,7 +182,7 @@ def brush_banner(w, h):
     for side in (0, 1):                                    # speed lines
         for y in range(30, h + 10, 22):
             if random.random() < 0.75:
-                L = random.randint(20, sp - 5)
+                L = random.randint(20, sp - 5) if side == 0 else random.randint(8, 30)
                 th = random.randint(4, 9)
                 x0 = sp - L if side == 0 else sp + w
                 md.rectangle([x0, y, x0 + L, y + th], fill=255)
@@ -202,21 +204,63 @@ td.text((10 + 28 - l, 15 - t), TAG, font=tag_f, fill=WHITE)
 # series tag removed on request
 # bg.alpha_composite(tag, (W // 2 - tag.width // 2 - 60, 42))
 
-# "WHY VIRAT"
-lay, pad = text_layer("WHY VIRAT", 190, WHITE)
-bg.alpha_composite(lay, (62 - pad, 545 - pad))
+# ---- aligned type grid: every line shares the same left edge (X0) and right edge (X1) ----
+def ink(txt, size):
+    return F(size).getbbox(txt)            # (l, t, r, b) of the actual letters
 
-# red banner with "LEFT"
-ban, sp = brush_banner(560, 270)
-bg.alpha_composite(ban, (40 - sp + 30, 780))
-lay, pad = text_layer("LEFT", 250, WHITE, rough=0.12)
-bg.alpha_composite(lay, (40 + 30 + (560 - lay.width + pad * 2) // 2 - pad, 795 - pad))
 
-# side stack: TEST / SO EARLY?
-lay, pad = text_layer("TEST", 150, WHITE)
-bg.alpha_composite(lay, (690 - pad, 790 - pad))
-lay, pad = text_layer("SO EARLY?", 118, YELLOW)
-bg.alpha_composite(lay, (690 - pad, 955 - pad))
+X0 = 70
+L1 = "WHY VIRAT"
+s1 = 228
+l, t, r, b = ink(L1, s1)
+X1 = X0 + (r - l)                          # right edge of the whole block
+Y1 = 515                                   # top of line 1
+GAP = 34                                   # vertical gap between line 1 and the banner text
+BAN_PADX, BAN_PADY, COL_GAP, ROW_GAP = 30, 24, 46, 22
+
+# solve sizes so: LEFT banner + side stack fill X0..X1 exactly,
+# and the stack (TEST / SO EARLY?) is exactly as tall as the word LEFT
+best = None
+for sL in range(150, 320):
+    lL, tL, rL, bL = ink("LEFT", sL)
+    capL = bL - tL
+    ban_w = (rL - lL) + BAN_PADX * 2
+    stack_w = X1 - (X0 + ban_w + COL_GAP)
+    if stack_w <= 0:
+        break
+    # size for the stack lines from their combined height
+    for sS in range(60, 260):
+        capS = ink("TEST", sS)[3] - ink("TEST", sS)[1]
+        if capS * 2 + ROW_GAP >= capL:
+            break
+    w2 = ink("SO EARLY?", sS)[2] - ink("SO EARLY?", sS)[0]
+    err = abs(w2 - stack_w)
+    if best is None or err < best[0]:
+        best = (err, sL, sS)
+_, sL, sS = best
+
+# line 1
+lay, pad = text_layer(L1, s1, WHITE)
+bg.alpha_composite(lay, (X0 - pad, Y1 - pad))
+
+# banner + LEFT
+lL, tL, rL, bL = ink("LEFT", sL)
+capL = bL - tL
+ban_w, ban_h = (rL - lL) + BAN_PADX * 2, capL + BAN_PADY * 2
+ty = Y1 + (b - t) + GAP + BAN_PADY        # top of the LEFT letters
+ban, sp = brush_banner(ban_w, ban_h)
+bg.alpha_composite(ban, (X0 - sp, ty - BAN_PADY - 20))
+lay, pad = text_layer("LEFT", sL, WHITE, rough=0.12)
+bg.alpha_composite(lay, (X0 + BAN_PADX - pad, ty - pad))
+
+# side stack, top aligned to LEFT's top, bottom aligned to LEFT's bottom
+SX = X0 + ban_w + COL_GAP
+capS = ink("TEST", sS)[3] - ink("TEST", sS)[1]
+lay, pad = text_layer("TEST", sS, WHITE)
+bg.alpha_composite(lay, (SX - pad, ty - pad))
+lay, pad = text_layer("SO EARLY?", sS, YELLOW)
+bg.alpha_composite(lay, (SX - pad, ty + capL - capS - pad))
+print("sizes: LEFT", sL, "stack", sS, "block", X0, "->", X1)
 
 # ---------------- 5. finish: grain + edge darkening ----------------
 grain = Image.effect_noise((W, H), 40).convert("RGBA")
