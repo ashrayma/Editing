@@ -2,25 +2,25 @@
 
 Angle (v2, opens on the event): an award night that turned into a Gambhir roast; flashback to the press conference that caused it. Original angle: one press conference, and seven days later Indian cricket's biggest names answer it on one stage without naming him. Gambhir x Gavaskar is the legend pairing. Reference reel was a talking-head news recap; ours is VO + quote cards + photos, no broadcast footage.
 
-## VO (Hinglish, casual conversation) — final v2 (no NZ series / no Gambhir statement)
+## VO (Hinglish, crisp) — final v3 (~42 s)
 
-Bhai, CEAT Cricket Awards mein toh alag hi scene ho gaya yaar... award show tha, aur ban gaya poora Gautam Gambhir ka roast! Ek hi raat mein chhe taane, aur sabse mazedaar baat? Kisi ne Gambhir ka naam tak nahi liya. Dekho, host kaun tha? Harsha Bhogle. Aur chief adjudicator? Sunil Gavaskar. Ab stage pe Rohit, Jaiswal aur Shreyas ek game khel rahe the, toh Harsha ko bola gaya ki thodi commentary kar do. Aur Harsha kehte hain, "But Shreyas is holding a bat!" Bas, poora hall hans hans ke pagal. Aur yaar, Harsha yahin nahi ruke. Rohit hosting karne aaye, toh Harsha ne seedha bol diya, "If I can't bat like Rohit, why is Rohit hosting a show like mine?" Phir Harsh Goenka ne Gavaskar ko introduce kiya, "the resident Indian." Aur Gavaskar ne bhi speech khatam karte karte bol diya, "Be happy, don't be serious." Par ruko ruko, asli punch toh abhi aana baaki hai... aur haan, sachche cricket fan ho toh follow kar lo yaar! Sandeep Patil ko Lifetime Achievement mila, aur stage pe aake unhone kya bola? "These days, even drawing a series is being celebrated as winning one!" Aur last mein Ayaz Memon aate hain aur Harsha ke haath mein ek replica bat pakda dete hain. Matlab socho, kisi ne naam nahi liya... par message toh sabko mil gaya bhai. Toh ab tum batao, tum kiske saath ho? Gambhir ya Gavaskar?
+CEAT Cricket Awards... ya phir bolun, Gautam Gambhir ka roast show? Ek raat. Chhe taane. Aur naam? Ek baar bhi nahi! Host the Harsha Bhogle, chief adjudicator the Sunil Gavaskar... ab socho kya hua hoga. Rohit, Jaiswal aur Shreyas stage pe game khel rahe the, Harsha ko commentary ke liye bulaya, aur Harsha bole, "But Shreyas is holding a bat!" Hall hans hans ke lot-pot. Phir Rohit hosting karne aaye, aur Harsha ne pakad liya, "If I can't bat like Rohit, why is Rohit hosting a show like mine?" Harsh Goenka ne Gavaskar ko stage pe bulaya, "the resident Indian" bolke. Aur Gavaskar? Ek line mein khel khatam, "Be happy, don't be serious." Par sabse bada bomb abhi baaki hai... sachche cricket fan ho toh follow kar lo! Sandeep Patil aaye, Lifetime Achievement liya, aur bol gaye, "These days, even drawing a series is being celebrated as winning one!" Aur end mein? Ayaz Memon ne Harsha ke haath mein replica bat thama diya. Naam kisi ne nahi liya... par nishana sabko pata tha. Toh bolo, tum kiske saath ho? Gambhir ya Gavaskar?
 
-## Beat sheet / on-screen text (separate from VO, ~50 s)
+## Beat sheet / on-screen text (separate from VO, ~42 s)
 | Time | Visual | On-screen |
 |---|---|---|
 | 0:00 | Gambhir face, spotlight + award-stage lights | CEAT CRICKET AWARDS → GAMBHIR ROAST SHOW |
-| 0:03 | Counter flips | 1 NIGHT · 6 TAUNTS · 0 NAMES |
-| 0:06 | Role cards | HOST: BHOGLE · CHIEF ADJUDICATOR: GAVASKAR |
-| 0:10 | Taunt #1 card | "But Shreyas is holding a bat!" |
-| 0:16 | Taunt #2 | "…why is Rohit hosting a show like mine?" |
-| 0:22 | Taunt #3 | "THE RESIDENT INDIAN" (Goenka on Gavaskar) |
-| 0:25 | Taunt #4 | "Be happy, don't be serious." |
-| 0:29 | Follow card | TRUE CRICKET FAN? FOLLOW |
-| 0:33 | Taunt #5, biggest | "Even drawing a series is being celebrated as winning one!" (Patil) |
-| 0:39 | Taunt #6 | Replica bat handed to Bhogle (Memon) |
-| 0:43 | Split | NO NAMES. MESSAGE DELIVERED. |
-| 0:47 | Vote | GAMBHIR or GAVASKAR? COMMENT 👇 |
+| 0:02 | Counter flips | 1 NIGHT · 6 TAUNTS · 0 NAMES |
+| 0:05 | Role cards | HOST: BHOGLE · CHIEF ADJUDICATOR: GAVASKAR |
+| 0:08 | Taunt #1 card | "But Shreyas is holding a bat!" |
+| 0:13 | Taunt #2 | "…why is Rohit hosting a show like mine?" |
+| 0:18 | Taunt #3 | "THE RESIDENT INDIAN" (Goenka on Gavaskar) |
+| 0:21 | Taunt #4 | "Be happy, don't be serious." |
+| 0:24 | Follow card | TRUE CRICKET FAN? FOLLOW |
+| 0:27 | Taunt #5, biggest | "Even drawing a series is being celebrated as winning one!" (Patil) |
+| 0:33 | Taunt #6 | Replica bat handed to Bhogle (Memon) |
+| 0:36 | Split | NO NAMES. MESSAGE DELIVERED. |
+| 0:39 | Vote | GAMBHIR or GAVASKAR? COMMENT 👇 |
 
 ## Fact-check
 **Verified (multiple outlets, 1-9 Dec 2026)**
