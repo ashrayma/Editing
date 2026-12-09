@@ -135,27 +135,17 @@ def text_block(img, xy, txt, font, fill, stroke=8, stroke_fill=(10, 10, 30), sha
     return layer.size
 
 
-ANG = 3
-# "WHY VIRAT" – white with navy stroke
-text_block(bg, (30, 120), "WHY VIRAT", ImageFont.truetype(F_ANTON, 140), WHITE, stroke=9, stroke_fill=NAVY, angle=ANG)
-# "LEFT TEST" – gold, the key word
-text_block(bg, (22, 285), "LEFT TEST", ImageFont.truetype(F_ANTON, 170), (255, 214, 0), stroke=10, stroke_fill=(20, 10, 0), angle=ANG)
+# minimal headline: no tilt, no banner, thin outline + soft shadow
+# soft dark wash on the left so thin text stays readable
+wash = Image.new("L", (W, H), 0)
+ImageDraw.Draw(wash).ellipse([-380, 120, 720, 760], fill=120)
+wash = wash.filter(ImageFilter.GaussianBlur(110))
+bg = Image.composite(Image.new("RGBA", (W, H), (0, 0, 20, 255)), bg, wash)
 
-# red banner "CRICKET SO EARLY??"
-f_ban = ImageFont.truetype(F_ANTON, 78)
-txt = "CRICKET SO EARLY??"
-l, t, r, b = f_ban.getbbox(txt)
-bw, bh = r - l + 60, b - t + 34
-ban = Image.new("RGBA", (bw + 20, bh + 20), (0, 0, 0, 0))
-bd = ImageDraw.Draw(ban)
-bd.rounded_rectangle([10, 10, bw + 10, bh + 10], 14, fill=(215, 20, 30), outline=WHITE, width=5)
-bd.text((10 + 30 - l, 10 + 17 - t), txt, font=f_ban, fill=WHITE)
-ban = ban.rotate(ANG, resample=Image.BICUBIC, expand=True)
-shadow = Image.new("RGBA", ban.size, (0, 0, 0, 0))
-shadow.putalpha(ban.getchannel("A").point(lambda v: int(v * 0.6)))
-shadow = shadow.filter(ImageFilter.GaussianBlur(8))
-bg.alpha_composite(shadow, (40, 510))
-bg.alpha_composite(ban, (30, 500))
+X = 60
+text_block(bg, (X, 300), "WHY VIRAT LEFT", ImageFont.truetype(F_ANTON, 76), WHITE, stroke=3, stroke_fill=(0, 0, 0), shadow=8)
+text_block(bg, (X, 392), "TEST CRICKET", ImageFont.truetype(F_ANTON, 104), (255, 210, 0), stroke=3, stroke_fill=(0, 0, 0), shadow=8)
+text_block(bg, (X, 520), "SO EARLY??", ImageFont.truetype(F_ANTON, 76), WHITE, stroke=3, stroke_fill=(0, 0, 0), shadow=8)
 
 # ---------- 8. finishing: vignette + subtle grain ----------
 vig = Image.new("L", (W, H), 0)
