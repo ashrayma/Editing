@@ -137,9 +137,9 @@ def text_block(img, xy, txt, font, fill, stroke=8, stroke_fill=(10, 10, 30), sha
 
 ANG = 3
 # "WHY VIRAT" – white with navy stroke
-text_block(bg, (30, 85), "WHY VIRAT", ImageFont.truetype(F_ANTON, 132), WHITE, stroke=9, stroke_fill=NAVY, angle=ANG)
+text_block(bg, (30, 120), "WHY VIRAT", ImageFont.truetype(F_ANTON, 140), WHITE, stroke=9, stroke_fill=NAVY, angle=ANG)
 # "LEFT TEST" – gold, the key word
-text_block(bg, (22, 240), "LEFT TEST", ImageFont.truetype(F_ANTON, 160), (255, 214, 0), stroke=10, stroke_fill=(20, 10, 0), angle=ANG)
+text_block(bg, (22, 285), "LEFT TEST", ImageFont.truetype(F_ANTON, 170), (255, 214, 0), stroke=10, stroke_fill=(20, 10, 0), angle=ANG)
 
 # red banner "CRICKET SO EARLY??"
 f_ban = ImageFont.truetype(F_ANTON, 78)
@@ -154,27 +154,8 @@ ban = ban.rotate(ANG, resample=Image.BICUBIC, expand=True)
 shadow = Image.new("RGBA", ban.size, (0, 0, 0, 0))
 shadow.putalpha(ban.getchannel("A").point(lambda v: int(v * 0.6)))
 shadow = shadow.filter(ImageFilter.GaussianBlur(8))
-bg.alpha_composite(shadow, (40, 445))
-bg.alpha_composite(ban, (30, 435))
-
-# stat chip
-f_chip = ImageFont.truetype(F_BEBAS, 44)
-chip_txt = "123 TESTS  •  9230 RUNS  •  30 HUNDREDS"
-l, t, r, b = f_chip.getbbox(chip_txt)
-chip = Image.new("RGBA", (r - l + 40, b - t + 22), (0, 0, 0, 0))
-ImageDraw.Draw(chip).rounded_rectangle([0, 0, chip.width - 1, chip.height - 1], 10, fill=(0, 0, 90, 235), outline=(255, 214, 0), width=3)
-ImageDraw.Draw(chip).text((20 - l, 11 - t), chip_txt, font=f_chip, fill=WHITE)
-chip = chip.rotate(ANG, resample=Image.BICUBIC, expand=True)
-bg.alpha_composite(chip, (60, 590))
-
-# "END OF AN ERA" tag (top-left)
-f_tag = ImageFont.truetype(F_BEBAS, 46)
-tag = "END OF AN ERA"
-l, t, r, b = f_tag.getbbox(tag)
-tg = Image.new("RGBA", (r - l + 36, b - t + 20), (0, 0, 0, 0))
-ImageDraw.Draw(tg).rectangle([0, 0, tg.width, tg.height], fill=(10, 10, 30, 230))
-ImageDraw.Draw(tg).text((18 - l, 10 - t), tag, font=f_tag, fill=(255, 214, 0))
-bg.alpha_composite(tg, (28, 30))
+bg.alpha_composite(shadow, (40, 510))
+bg.alpha_composite(ban, (30, 500))
 
 # ---------- 8. finishing: vignette + subtle grain ----------
 vig = Image.new("L", (W, H), 0)
