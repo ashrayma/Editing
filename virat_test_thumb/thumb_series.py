@@ -1,26 +1,26 @@
 """Four-panel story thumbnail: PEAK / CONSISTENCY / LAST CENTURY / FAREWELL
-Title: "Why Virat left Test so early?"  -> out/thumbnail_series.png (1280x720)"""
+Title: "Why Virat left Test so early?"
+Rendered at 1920x1080 (YouTube HD) -> out/thumbnail_series.png / .jpg"""
 import os
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance, ImageOps, ImageChops
 
-W, H = 1280, 720
+S = 1.5                       # render scale: 1280x720 layout drawn at 1920x1080
+W, H = int(1280 * S), int(720 * S)
 N = 4
-PW = W // N          # 320 px per panel
-SK = 34              # slant of the dividers
-GOLD = (232, 190, 92)
-OFFWHITE = (246, 242, 234)
+PW = W // N
+SK = int(34 * S)              # slant of the dividers
+GOLD = (247, 200, 76)
+OFFWHITE = (255, 252, 245)
+MONT = "fonts/Montserrat[wght].ttf"
 
 
-def font(path, size, weight=None):
-    f = ImageFont.truetype(path, size)
-    if weight:
-        f.set_variation_by_axes([weight])
+def font(size, weight):
+    f = ImageFont.truetype(MONT, int(size * S))
+    f.set_variation_by_axes([weight])
     return f
 
 
-MONT = "fonts/Montserrat[wght].ttf"
-
-# (file, focus x, focus y, zoom, label, grade)
+# (file, focus x, focus y, zoom, label)
 PANELS = [
     ("roar",        0.58, 0.30, 1.00, "PEAK"),
     ("salute",      0.42, 0.30, 1.00, "CONSISTENCY"),
@@ -28,41 +28,31 @@ PANELS = [
     ("wave",        0.53, 0.30, 1.00, "FAREWELL"),
 ]
 
-
-# ---------- colour grades (split-toning: shadows tint / highlights tint) ----------
-def split_tone(img, shadow, highlight, sat=1.0, contrast=1.1, bright=1.0, mono=False):
-    img = img.convert("RGB")
-    if mono:
-        img = ImageOps.grayscale(img).convert("RGB")
-    img = ImageEnhance.Color(img).enhance(sat)
-    img = ImageEnhance.Contrast(img).enhance(contrast)
-    img = ImageEnhance.Brightness(img).enhance(bright)
-    lum = ImageOps.grayscale(img)
-    sh = Image.new("RGB", img.size, shadow)
-    hi = Image.new("RGB", img.size, highlight)
-    tint = Image.composite(hi, sh, lum)                 # dark->shadow colour, bright->highlight colour
-    out = ImageChopsSoftLight(ImageChopsSoftLight(img, tint), tint)   # double soft-light = stronger grade
-    return Image.blend(out, tint, 0.10)
-
-
-def ImageChopsSoftLight(a, b):
-    from PIL import ImageChops
-    return ImageChops.soft_light(a, b)
-
-
+# Light-touch grades: each keeps the photo natural and only shifts its mood.
+#   shadow / highlight tint, tint strength, saturation, contrast, brightness
 GRADES = {
-    "PEAK":         dict(shadow=(70, 30, 0),   highlight=(255, 200, 90),  sat=1.15, contrast=1.15),   # golden hour
-    "CONSISTENCY":  dict(shadow=(0, 45, 70),   highlight=(170, 235, 255), sat=0.95, contrast=1.12),   # steel teal
-    "LAST CENTURY": dict(shadow=(90, 20, 0),   highlight=(255, 150, 60),  sat=1.20, contrast=1.15),   # saffron fire
-    "FAREWELL":     dict(shadow=(10, 15, 45),  highlight=(205, 215, 240), sat=0.0,  contrast=1.18,
-                         bright=0.92, mono=True),                                                     # cold mono
+    "PEAK":         dict(shadow=(60, 35, 10),  highlight=(255, 215, 150), k=0.45, sat=1.10, con=1.06, bri=1.03),  # warm gold
+    "CONSISTENCY":  dict(shadow=(10, 40, 60),  highlight=(215, 240, 255), k=0.45, sat=1.00, con=1.06, bri=1.04),  # cool steel blue
+    "LAST CENTURY": dict(shadow=(70, 30, 5),   highlight=(255, 190, 120), k=0.40, sat=1.12, con=1.05, bri=1.03),  # saffron
+    "FAREWELL":     dict(shadow=(25, 40, 70),  highlight=(235, 240, 255), k=0.45, sat=0.85, con=1.05, bri=1.12),  # soft twilight blue
 }
-LABEL_COL = {"PEAK": (245, 196, 80), "CONSISTENCY": (120, 210, 235),
-             "LAST CENTURY": (255, 140, 50), "FAREWELL": (200, 205, 220)}
+LABEL_COL = {"PEAK": (247, 200, 76), "CONSISTENCY": (110, 200, 240),
+             "LAST CENTURY": (255, 145, 60), "FAREWELL": (170, 190, 240)}
+
+
+def grade(img, shadow, highlight, k, sat, con, bri):
+    img = img.convert("RGB")
+    img = ImageEnhance.Brightness(img).enhance(bri)
+    img = ImageEnhance.Contrast(img).enhance(con)
+    img = ImageEnhance.Color(img).enhance(sat)
+    lum = ImageOps.grayscale(img)
+    tint = Image.composite(Image.new("RGB", img.size, highlight), Image.new("RGB", img.size, shadow), lum)
+    toned = ImageChops.soft_light(img, tint)
+    return Image.blend(img, toned, k)        # partial blend keeps skin tones & detail
 
 
 def cover_crop(img, w, h, fx, fy, zoom):
-    """crop img to w:h around focus (fx, fy), zoom>1 crops tighter, then resize to w x h"""
+    """crop to w:h around focus point, then upscale cleanly"""
     iw, ih = img.size
     ratio = w / h
     ch = ih / zoom
@@ -70,110 +60,106 @@ def cover_crop(img, w, h, fx, fy, zoom):
     if cw > iw / zoom:
         cw = iw / zoom
         ch = cw / ratio
-    cx, cy = fx * iw, fy * ih + ch * 0.18      # keep the face in the upper third
+    cx, cy = fx * iw, fy * ih + ch * 0.18
     x0 = min(max(cx - cw / 2, 0), iw - cw)
     y0 = min(max(cy - ch / 2, 0), ih - ch)
-    out = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((w, h), Image.LANCZOS)
-    return ImageEnhance.Sharpness(out).enhance(1.6)
+    crop = img.convert("RGB").crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch)))
+    crop = crop.filter(ImageFilter.GaussianBlur(0.4))           # soften JPEG blocks before upscaling
+    out = crop.resize((w, h), Image.LANCZOS)
+    return out.filter(ImageFilter.UnsharpMask(radius=2.0 * S, percent=85, threshold=3))
 
 
-# ---------- background ----------
+# ---------- panels ----------
 canvas = Image.new("RGB", (W, H), (8, 10, 22))
-
 for i, (name, fx, fy, zoom, label) in enumerate(PANELS):
-    x_left = i * PW - SK
     box_w = PW + SK * 2
-    src = Image.open(f"assets/{name}.jpg")
-    tile = cover_crop(src, box_w, H, fx, fy, zoom)
-    tile = split_tone(tile, **GRADES[label])
-    # slanted mask: top edge shifted right by SK, bottom shifted left
-    mask = Image.new("L", (W, H), 0)
-    md = ImageDraw.Draw(mask)
+    tile = grade(cover_crop(Image.open(f"assets/{name}.jpg"), box_w, H, fx, fy, zoom), **GRADES[label])
     tl = i * PW + SK if i else -10
     tr = (i + 1) * PW + SK if i < N - 1 else W + 10
     bl = i * PW - SK if i else -10
     br = (i + 1) * PW - SK if i < N - 1 else W + 10
-    md.polygon([(tl, 0), (tr, 0), (br, H), (bl, H)], fill=255)
+    mask = Image.new("L", (W * 2, H * 2), 0)                     # 2x mask -> anti-aliased edges
+    ImageDraw.Draw(mask).polygon([(tl * 2, 0), (tr * 2, 0), (br * 2, H * 2), (bl * 2, H * 2)], fill=255)
+    mask = mask.resize((W, H), Image.LANCZOS)
     layer = Image.new("RGB", (W, H))
-    layer.paste(tile, (x_left, 0))
+    layer.paste(tile, (i * PW - SK, 0))
     canvas = Image.composite(layer, canvas, mask)
 
-# thin gold dividers
 d = ImageDraw.Draw(canvas)
 for i in range(1, N):
-    d.line([(i * PW + SK, 0), (i * PW - SK, H)], fill=(10, 10, 18), width=7)
-    d.line([(i * PW + SK, 0), (i * PW - SK, H)], fill=GOLD, width=2)
-
+    d.line([(i * PW + SK, 0), (i * PW - SK, H)], fill=(8, 8, 16), width=int(8 * S))
+    d.line([(i * PW + SK, 0), (i * PW - SK, H)], fill=GOLD, width=int(2 * S))
 canvas = canvas.convert("RGBA")
 
-# ---------- bottom cinematic gradient for the title ----------
-grad = Image.new("L", (1, H), 0)
-for y in range(H):
-    t = max(0.0, (y - 330) / (H - 330))
-    grad.putpixel((0, y), int(255 * min(1, t ** 1.3 * 1.15)))
-grad = grad.resize((W, H))
-canvas = Image.composite(Image.new("RGBA", (W, H), (6, 8, 18, 255)), canvas, grad)
 
-# top soft gradient so labels sit cleanly
-tg = Image.new("L", (1, H), 0)
-for y in range(110):
-    tg.putpixel((0, y), int(170 * (1 - y / 110) ** 1.5))
-canvas = Image.composite(Image.new("RGBA", (W, H), (6, 8, 18, 255)), canvas, tg.resize((W, H)))
+def vgrad(y0, y1, a0, a1, power=1.0):
+    g = Image.new("L", (1, H), 0)
+    for y in range(H):
+        t = min(max((y - y0) / (y1 - y0), 0), 1) ** power
+        g.putpixel((0, y), int(a0 + (a1 - a0) * t))
+    return g.resize((W, H))
 
+
+NAVY_BLACK = Image.new("RGBA", (W, H), (5, 7, 16, 255))
+canvas = Image.composite(NAVY_BLACK, canvas, vgrad(int(380 * S), int(640 * S), 0, 245, 1.2))   # title area
+canvas = Image.composite(NAVY_BLACK, canvas, vgrad(0, int(115 * S), 150, 0, 1.0))               # label area
+
+# ---------- text helpers ----------
+def spaced_width(draw, text, f, sp):
+    return sum(draw.textlength(c, font=f) for c in text) + sp * (len(text) - 1)
+
+
+def draw_spaced(img, cx, y, text, f, fill, sp, stroke=0, shadow=True):
+    sp = sp * S
+    dr = ImageDraw.Draw(img)
+    x = cx - spaced_width(dr, text, f, sp) / 2
+    if shadow:
+        sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sh)
+        xx = x
+        for c in text:
+            sd.text((xx, y + 5 * S), c, font=f, fill=(0, 0, 0, 230), stroke_width=int(3 * S), stroke_fill=(0, 0, 0, 230))
+            xx += sd.textlength(c, font=f) + sp
+        img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9 * S)))
+    for c in text:
+        dr.text((x, y), c, font=f, fill=fill, stroke_width=stroke, stroke_fill=(10, 10, 20))
+        x += dr.textlength(c, font=f) + sp
+
+
+# ---------- panel labels in small dark pills ----------
+f_lab = font(23, 800)
 d = ImageDraw.Draw(canvas)
-
-
-def spaced(draw, xy, text, f, fill, spacing, anchor_center=True):
-    widths = [draw.textlength(c, font=f) for c in text]
-    total = sum(widths) + spacing * (len(text) - 1)
-    x, y = xy
-    if anchor_center:
-        x -= total / 2
-    for c, w in zip(text, widths):
-        draw.text((x, y), c, font=f, fill=fill)
-        x += w + spacing
-    return total
-
-
-# ---------- panel labels (top) ----------
-f_lab = font(MONT, 22, 700)
-for i, (_, _, _, _, label) in enumerate(PANELS):
-    cx = i * PW + PW / 2 + SK * 0.8
-    w = spaced(d, (cx, 30), label, f_lab, OFFWHITE, 4)
-    d.line([(cx - 18, 66), (cx + 18, 66)], fill=LABEL_COL[label], width=3)
+for i, (*_, label) in enumerate(PANELS):
+    cx = i * PW + PW / 2 + SK * 0.75
+    tw = spaced_width(d, label, f_lab, 4 * S)
+    pill = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(pill).rounded_rectangle([cx - tw / 2 - 18 * S, 22 * S, cx + tw / 2 + 18 * S, 64 * S],
+                                           radius=int(21 * S), fill=(6, 8, 18, 175),
+                                           outline=LABEL_COL[label] + (255,), width=int(2 * S))
+    canvas.alpha_composite(pill)
+    draw_spaced(canvas, cx, 30 * S, label, f_lab, OFFWHITE, 4, shadow=False)
 
 # ---------- title ----------
-f1 = font(MONT, 56, 800)
-f2 = font(MONT, 92, 900)
+f1 = font(66, 800)
+f2 = font(118, 900)
+draw_spaced(canvas, W / 2, 448 * S, "WHY VIRAT LEFT TEST", f1, OFFWHITE, 3, stroke=int(1 * S))
+draw_spaced(canvas, W / 2, 532 * S, "SO EARLY?", f2, GOLD, 6, stroke=int(1 * S))
 
-
-def shadowed_text(img, xy, text, f, fill, spacing):
-    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    spaced(ImageDraw.Draw(sh), (xy[0], xy[1] + 4), text, f, (0, 0, 0, 200), spacing)
-    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
-    spaced(ImageDraw.Draw(img), xy, text, f, fill, spacing)
-
-
-shadowed_text(canvas, (W / 2, 488), "WHY VIRAT LEFT TEST", f1, OFFWHITE, 3)
-shadowed_text(canvas, (W / 2, 560), "SO EARLY?", f2, GOLD, 6)
-
-# thin gold rules either side of line 1
 d = ImageDraw.Draw(canvas)
-lw = d.textlength("WHY VIRAT LEFT TEST", font=f1) + 3 * 18
+lw = spaced_width(d, "WHY VIRAT LEFT TEST", f1, 3 * S)
+ly = 492 * S
 for s in (-1, 1):
-    x0 = W / 2 + s * (lw / 2 + 24)
-    d.line([(x0, 522), (x0 + s * 90, 522)], fill=GOLD, width=2)
+    x0 = W / 2 + s * (lw / 2 + 26 * S)
+    d.line([(x0, ly), (x0 + s * 80 * S, ly)], fill=GOLD, width=int(3 * S))
 
-# ---------- finish: vignette + fine grain ----------
+# ---------- gentle vignette (no grain, keeps it clean) ----------
 vig = Image.new("L", (W, H), 0)
-ImageDraw.Draw(vig).ellipse([-300, -250, W + 300, H + 250], fill=255)
-vig = vig.filter(ImageFilter.GaussianBlur(140))
-canvas = Image.composite(canvas, Image.new("RGBA", (W, H), (0, 0, 0, 255)), vig.point(lambda v: 110 + int(v * 145 / 255)))
-noise = Image.effect_noise((W, H), 22).convert("RGBA"); noise.putalpha(12)
-canvas.alpha_composite(noise)
+ImageDraw.Draw(vig).ellipse([-0.25 * W, -0.35 * H, 1.25 * W, 1.35 * H], fill=255)
+vig = vig.filter(ImageFilter.GaussianBlur(160 * S))
+canvas = Image.composite(canvas, Image.new("RGBA", (W, H), (0, 0, 0, 255)), vig.point(lambda v: 150 + int(v * 105 / 255)))
 
 os.makedirs("out", exist_ok=True)
 out = canvas.convert("RGB")
-out.save("out/thumbnail_series.png")
-out.save("out/thumbnail_series.jpg", quality=94)
-print("saved out/thumbnail_series.png")
+out.save("out/thumbnail_series.png", optimize=True)
+out.save("out/thumbnail_series.jpg", quality=95, subsampling=0)
+print("saved", out.size, os.path.getsize("out/thumbnail_series.jpg") // 1024, "KB jpg")
