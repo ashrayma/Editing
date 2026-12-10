@@ -18,3 +18,6 @@ ffmpeg -nostdin -v error -y -ss 24.5 -i src/v_henry_smith.mp4 -vf "crop=720:730:
 ffmpeg -nostdin -v error -y -ss 3.3 -i src/v_t20wc.mp4 -frames:v 1 -q:v 2 reel_assets/jam_face.jpg
 cp src/i_graphic.jpg reel_assets/graphic.jpg
 cp src/i_captains.jpg reel_assets/perth.jpg
+# front-foot clip: run-up at normal speed, landing at 1/4 speed, then hold the planted frame
+ffmpeg -nostdin -v error -y -i src/v_t20wc.mp4 -filter_complex "[0:v]trim=0.2:1.9,setpts=PTS-STARTPTS[a];[0:v]trim=1.9:2.05,setpts=(PTS-STARTPTS)*4[b];[0:v]trim=2.0:2.04,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=6[c];[a][b][c]concat=n=3:v=1,scale=720:1280,setsar=1,fps=30" -an -t 8 -c:v libx264 -crf 16 reel_assets/jam_foot.mp4
+ffmpeg -nostdin -v error -y -ss 2.0 -i src/v_t20wc.mp4 -frames:v 1 -q:v 2 reel_assets/jam_foot_still.jpg

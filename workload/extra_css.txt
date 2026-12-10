@@ -24,3 +24,18 @@
 .ptxt{{position:absolute;left:0;right:0;bottom:-90px;text-align:center;font:900 48px "Inter Display";letter-spacing:6px;color:#fff;text-shadow:0 4px 20px #000}}
 .vq{{position:absolute;left:0;right:0;bottom:430px;text-align:center;font:900 52px "Inter Display";color:#fff;z-index:5;text-shadow:0 6px 24px #000}}
 .vote .vname{{text-shadow:0 8px 30px rgba(0,0,0,.9)}}
+.gfx{{position:absolute;inset:0;z-index:12;background:#0b0d0c;overflow:hidden}}
+.gfx .gback{{position:absolute;inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(50px) brightness(.35)}}
+.gimg{{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 40px 120px rgba(0,0,0,.7)}}
+.gimg img{{width:100%;height:100%;display:block}}
+.gring{{position:absolute;border:12px solid {Y};border-radius:40px;box-shadow:0 0 40px rgba(254,222,92,.8),inset 0 0 30px rgba(254,222,92,.35)}}
+.gtag{{position:absolute;left:{BAND_X}px;top:170px;background:{Y};color:{INK};font:900 32px "Inter Display";letter-spacing:3px;padding:10px 18px;border-radius:8px;z-index:3}}
+.fzoom{{position:absolute;inset:0;z-index:12;background:#000;overflow:hidden}}
+.fzin{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;transform-origin:0 0}}
+.fzin video{{width:100%;height:100%;object-fit:cover}}
+.fring{{position:absolute;left:430px;top:1070px;width:220px;height:220px;border-radius:50%;border:12px solid {Y};box-shadow:0 0 40px rgba(254,222,92,.8)}}
+.ftag{{position:absolute;left:670px;top:1150px;background:{Y};color:{INK};font:900 40px "Inter Display";letter-spacing:3px;padding:10px 18px;border-radius:8px}}
+.farrow{{position:absolute;left:510px;top:640px;width:60px;height:420px;transform-origin:bottom}}
+.fshaft{{position:absolute;left:16px;top:80px;bottom:0;width:28px;background:{Y};box-shadow:0 0 30px rgba(254,222,92,.7)}}
+.fhead{{position:absolute;left:-30px;top:0;width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:90px solid {Y}}}
+.fatxt{{position:absolute;left:0;right:0;top:540px;text-align:center;font:900 54px "Inter Display";letter-spacing:6px;color:#fff;text-shadow:0 4px 24px #000}}
