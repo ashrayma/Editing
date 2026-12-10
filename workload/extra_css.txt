@@ -1,0 +1,26 @@
+/* ---- workload additions ---- */
+.carbig{{position:absolute;left:0;right:0;z-index:40;display:flex;flex-direction:column;align-items:center;gap:26px}}
+.caricon{{background:{CAR_URL} center/contain no-repeat;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}}
+.carlab{{font-size:88px;color:#fff}}
+.carsub{{font:800 36px "Inter Display";color:{Y};letter-spacing:2px}}
+.stack{{position:absolute;left:0;right:0;z-index:40;display:grid;justify-content:center;gap:6px 12px}}
+.scar,.pcar,.rcar{{background:{CAR_URL} center/contain no-repeat}}
+.scar{{height:62px}}
+.park{{position:absolute;left:0;right:0;z-index:40;display:grid;justify-content:center;gap:4px 4px}}
+.pcar{{height:26px}}
+.race{{position:absolute;left:{BAND_X}px;right:{BAND_X}px;z-index:46;display:flex;flex-direction:column;gap:60px}}
+.rrow{{display:flex;flex-direction:column;gap:14px}}
+.rname{{font-size:70px;color:#fff}}
+.ricons{{display:flex;flex-wrap:wrap;gap:6px;min-height:120px}}
+.rcar{{display:inline-block;width:72px;height:30px}}
+.rval{{font-size:150px;line-height:1}}
+.rkey{{font:600 26px "Inter Display";color:#aaa;letter-spacing:2px}}
+.calc{{position:absolute;left:{BAND_X}px;right:{BAND_X}px;z-index:46;display:flex;flex-direction:column;gap:10px}}
+.cline{{font-size:150px;line-height:1.05}}
+.parrow{{position:absolute;left:0;right:0;height:560px;z-index:40}}
+.pground{{position:absolute;left:{BAND_X}px;right:{BAND_X}px;bottom:0;height:10px;background:#fff;border-radius:5px}}
+.pshaft{{position:absolute;left:50%;margin-left:-14px;bottom:10px;width:28px;height:420px;background:{Y};transform-origin:bottom}}
+.phead{{position:absolute;left:50%;margin-left:-60px;bottom:420px;width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:90px solid {Y}}}
+.ptxt{{position:absolute;left:0;right:0;bottom:-90px;text-align:center;font:900 48px "Inter Display";letter-spacing:6px;color:#fff;text-shadow:0 4px 20px #000}}
+.vq{{position:absolute;left:0;right:0;bottom:430px;text-align:center;font:900 52px "Inter Display";color:#fff;z-index:5;text-shadow:0 6px 24px #000}}
+.vote .vname{{text-shadow:0 8px 30px rgba(0,0,0,.9)}}
