@@ -1008,7 +1008,7 @@ def foot_zoom(start, dur, zoom_at, arrow_at):
     rel, _ = asset("jam_foot")
     v = f'<video class="clip" src="{rel}" muted playsinline data-start="{start}" data-duration="{dur}" data-media-start="0"></video>'
     add(f'<div id="{i}" class="fzoom clip" data-start="{start}" data-duration="{dur}">'
-        f'<div class="fzin" id="{i}z">{v}</div>'
+        f'{v.replace('class="clip"', 'class="clip fback"')}<div class="fzin" id="{i}z">{v}</div>'
         f'<div class="fring" id="{i}r"></div><div class="ftag" id="{i}t">FRONT FOOT</div>'
         f'<div class="farrow" id="{i}a"><div class="fshaft"></div><div class="fhead"></div></div>'
         f'<div class="fatxt" id="{i}x">GROUND PUSHES BACK</div></div>')
@@ -1612,6 +1612,7 @@ html,body{{margin:0;background:{INK}}}
 .fshaft{{position:absolute;left:16px;top:80px;bottom:0;width:28px;background:{Y};box-shadow:0 0 30px rgba(254,222,92,.7)}}
 .fhead{{position:absolute;left:-30px;top:0;width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:90px solid {Y}}}
 .fatxt{{position:absolute;left:0;right:0;top:540px;text-align:center;font:900 54px "Inter Display";letter-spacing:6px;color:#fff;text-shadow:0 4px 24px #000}}
+.fzoom .fback{{position:absolute;inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(40px) brightness(.45)}}
 """
 
 
