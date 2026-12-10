@@ -137,7 +137,7 @@ def build_scenes():
     fb("hen_release", s, round(d * 0.45, 2))
     fb("jam_nets_bowl", round(s + d * 0.45, 2), round(d * 0.55, 2))
     headline(["FRONT FOOT", "LANDS…"], s, d, colors=["#fff", Y], size=120, y=300)
-    push_arrow(span("foot", 0.55), round(at("research") - span("foot", 0.55), 2), y=820)
+    push_arrow(span("foot", 0.55), round(at("research") - span("foot", 0.55), 2), y=640)
 
     # RESEARCH: 4-9x body weight
     s, d = at("research"), NB("research")
