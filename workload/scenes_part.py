@@ -75,7 +75,7 @@ def foot_zoom(start, dur, zoom_at, arrow_at):
     rel, _ = asset("jam_foot")
     v = f'<video class="clip" src="{rel}" muted playsinline data-start="{start}" data-duration="{dur}" data-media-start="0"></video>'
     add(f'<div id="{i}" class="fzoom clip" data-start="{start}" data-duration="{dur}">'
-        f'<div class="fzin" id="{i}z">{v}</div>'
+        f'{v.replace('class="clip"', 'class="clip fback"')}<div class="fzin" id="{i}z">{v}</div>'
         f'<div class="fring" id="{i}r"></div><div class="ftag" id="{i}t">FRONT FOOT</div>'
         f'<div class="farrow" id="{i}a"><div class="fshaft"></div><div class="fhead"></div></div>'
         f'<div class="fatxt" id="{i}x">GROUND PUSHES BACK</div></div>')
