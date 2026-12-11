@@ -3,9 +3,9 @@
 Target: 65–75 s story reel (YT Short first, IG cut ~60 s). Pair: **Kohli × Gambhir**.
 Shareable number: **2020: 0-2 → 2026: 0-0** (the two NZ Test series behind the "so-called great captains" dig).
 
-## VO (Hinglish, one flowing take) — v2, creator's opening
+## VO (Hinglish, one flowing take) — v3, merged
 
-Last press conference mein Gambhir ne ishaaron-ishaaron mein Virat ko "so-called great captain" bola tha na? Aaj usi so-called captain ke aage BCCI haath jod ke khadi hai, ki bhai, Gambhir ke baare mein kisi interview ya press conference mein kuch mat bol dena! Kyunki yeh Virat ki history hai. 2021 yaad hai? Ek press conference mein Virat ne seedha BCCI president Ganguly ki baat kaat di thi. Ab socho, Sri Lanka series mein Virat mic leke khada hoga, sawaal toh aayega hi, aur us waqt Virat ne sirf do shabd bhi bol diye, toh woh Gambhir ki poori press conference se bada headline ban jaayega. Par ruko, rule sirf Virat ke liye kyun? Gambhir ne pehle Rohit aur Virat ke 2027 future pe bol diya ki kuch pakka nahi, board ne kuch nahi kaha. Is baar former players pe line maari, toh bhi reports kehti hain sirf ek warning mili, koi action nahi. Agar aap sachche cricket fan ho, toh abhi follow karo, kyunki asli darr toh kuch aur hai, aur woh hai 2027 World Cup. Virat ab sirf ODI khelta hai, Tests aur T20 dono chhod chuka hai. Wahi Virat jisne 2023 World Cup mein 765 run banaye, ek World Cup ka sabse bada record, phir bhi Ahmedabad mein final haar gaya. Aur Gambhir ka contract bhi theek usi World Cup tak hai. Ab dressing room socho, ek taraf coach, ek taraf team ka sabse bada star, aur beech mein young captain Shubman Gill. Agar dono ke beech yeh thandi handshake tak hi ruk gayi, toh juniors kiski taraf dekhenge? Aisa tension World Cup haraane ke liye kaafi hai. Toh aap batao, 2027 jitaayega kaun? Kohli ya Gambhir?
+Last press conference mein Gambhir ne ishaaron-ishaaron mein Virat ko "so-called great captain" bola tha na? Aaj usi so-called captain ke aage BCCI haath jod ke khadi hai, ki bhai, Gambhir ke baare mein kisi interview ya press conference mein kuch mat bol dena! Aur problem yeh nahi hai ki Virat jaake Gambhir ke against kuch bol dega. Problem yeh hai ki Virat mic pe aayega toh sawaal toh pakka aayega, aur us waqt Virat ne sirf "I disagree" bhi bol diya, toh woh do shabd Gambhir ki poori press conference se badi controversy ban jaayenge. Aur yeh Virat ki history hai, 2021 mein ek press conference mein usne seedha BCCI president Ganguly ki baat kaat di thi. Par ruko, Gambhir ne pehle Rohit aur Virat ke 2027 future pe bol diya ki kuch pakka nahi, tab board ne kuch nahi kaha. Agar aap sachche cricket fan ho, toh abhi follow karo, kyunki ab jo hua woh pehle kabhi dekha nahi. Yaad karo, BCCI ne aaj tak kab kisi player ya commentator se maafi maangi? Lekin reports ke hisaab se is baar Gambhir ne press conference mein jin-jin pe line maari, BCCI ne unse jaake sorry bola, aur Gambhir ko sirf warning. Kyun? Kyunki is controversy se bhi bada goal agle saal aa raha hai, 2027 World Cup. Virat ab sirf ODI khelta hai, Tests aur T20 dono chhod chuka hai. 2023 World Cup mein 765 run, ek World Cup ka sabse bada record, phir bhi Ahmedabad mein final haar gaya. Aur Gambhir ka contract bhi theek usi World Cup tak hai. Ab dressing room socho, ek taraf coach, ek taraf team ka sabse bada star, aur beech mein young captain Shubman Gill. Agar dono ke beech yeh thandi handshake tak hi ruk gayi, toh juniors kiski taraf dekhenge? Aisa tension World Cup haraane ke liye kaafi hai. Toh aap batao, 2027 jitaayega kaun? Kohli ya Gambhir?
 
 ## Beat sheet (separate from VO)
 
@@ -13,25 +13,25 @@ Last press conference mein Gambhir ne ishaaron-ishaaron mein Virat ko "so-called
 |---|---|---|---|
 | 0:00 | "Last press conference mein…" | Gambhir at presser (sponsor board blurred), punch-in | "SO-CALLED GREAT CAPTAINS" |
 | 0:03 | "usi so-called captain ke aage…" | Hard cut to Kohli close-up | BOARD: "PLEASE DON'T SPEAK" |
-| 0:07 | "interview ya press conference" | Mic icon + Kohli presentation clip | NO COMMENT ON GG |
-| 0:10 | "2021 yaad hai?" | Archive Kohli presser Dec 2021, sepia | DEC 2021 · KOHLI vs GANGULY |
-| 0:15 | "mic leke khada hoga" | Kohli walking to mic, slow-mo | SL SERIES · MIC ON |
-| 0:18 | "sirf do shabd" | Freeze + "2 WORDS" counter pop | **2 WORDS = HEADLINE** |
-| 0:24 | "rule sirf Virat ke liye kyun?" | Split: Kohli muted icon vs Gambhir mic | ONE RULE? |
-| 0:27 | "2027 future… kuch pakka nahi" | Gambhir clip | "NOTHING CERTAIN" |
-| 0:31 | "sirf ek warning" | Stamp WARNING, no ACTION crossed | WARNING ✓ ACTION ✗ |
-| 0:35 | Follow line | Follow tap | FOLLOW · REAL FEAR NEXT |
-| 0:39 | "2027 World Cup" | Trophy silhouette (generic, no ICC marks) | **2027 WORLD CUP** |
-| 0:43 | "sirf ODI khelta hai" | Kohli ODI action | TESTS ✗ T20Is ✗ ODIs ✓ |
-| 0:47 | "765 run" | Kohli 2023 WC celebration, big number odometer | **765 — MOST IN ONE WC** |
-| 0:52 | "Ahmedabad… final" | 2023 final dejection clip | 19 NOV 2023 |
-| 0:55 | "contract… usi World Cup tak" | Gambhir clip + timeline bar to 2027 | GG CONTRACT → WC 2027 |
-| 0:59 | "dressing room…" | 3-way layout: Gambhir / Gill / Kohli | COACH · CAPTAIN · STAR |
-| 1:05 | "thandi handshake" | Vizag handshake, freeze + zoom | VIZAG · 10 DEC |
-| 1:09 | "tournament haraane ke liye kaafi" | Darken, slow push | COST: A WORLD CUP? |
-| 1:13 | "Kohli ya Gambhir?" | Face-off split | KOHLI or GAMBHIR? |
+| 0:07 | "problem yeh nahi…" | Kohli walking to mic, slow-mo | NOT THE PROBLEM ✗ |
+| 0:11 | "sawaal toh pakka aayega" | Mic + reporters' hands | THE QUESTION WILL COME |
+| 0:14 | "I disagree" | Freeze on Kohli, typewriter text | **"I DISAGREE" = BIGGER THAN THE PRESSER** |
+| 0:20 | "2021… Ganguly" | Archive Kohli presser Dec 2021, sepia | DEC 2021 · KOHLI vs GANGULY |
+| 0:25 | "2027 future… kuch nahi kaha" | Gambhir clip | "NOTHING CERTAIN" · BOARD: SILENT |
+| 0:30 | Follow line | Follow tap | FOLLOW · NEVER SEEN BEFORE |
+| 0:34 | "kab kisi… maafi maangi?" | Dark card, question mark pulse | BCCI SAYS SORRY? |
+| 0:38 | "jin-jin pe line maari… sorry" | Card: BOARD → FORMER PLAYERS, "SORRY" stamp | **BOARD APOLOGISED · COACH WARNED** |
+| 0:44 | "Kyun? … 2027 World Cup" | Trophy silhouette (generic, no ICC marks), whoosh | **2027 WORLD CUP** |
+| 0:48 | "sirf ODI khelta hai" | Kohli ODI action | TESTS ✗ T20Is ✗ ODIs ✓ |
+| 0:51 | "765 run" | Kohli 2023 WC celebration, odometer | **765 — MOST IN ONE WC** |
+| 0:55 | "Ahmedabad… final" | 2023 final dejection | 19 NOV 2023 |
+| 0:58 | "contract… usi World Cup tak" | Timeline bar to 2027 | GG CONTRACT → WC 2027 |
+| 1:01 | "dressing room…" | 3-way layout: Gambhir / Gill / Kohli | COACH · CAPTAIN · STAR |
+| 1:07 | "thandi handshake" | Vizag handshake, freeze + zoom | VIZAG · 10 DEC |
+| 1:11 | "World Cup haraane ke liye kaafi" | Darken, slow push | COST: A WORLD CUP? |
+| 1:15 | "Kohli ya Gambhir?" | Face-off split | KOHLI or GAMBHIR? |
 
-Music: royalty-free tense bed, hits on 2 WORDS / 765 / COST. Upload Unlisted first. (v1 VO kept in git history.)
+Music: royalty-free tense bed, hits on I DISAGREE / SORRY / 765 / COST. Upload Unlisted first. (v1/v2 VO in git history.)
 
 ## Fact-check
 
@@ -57,10 +57,15 @@ Music: royalty-free tense bed, hits on 2 WORDS / 765 / COST. Upload Unlisted fir
 - "BCCI haath jod ke khadi hai" kept as your hook's exaggeration; on screen it's "BOARD: PLEASE DON'T SPEAK", never a fake quote card.
 - The dressing-room and "cost us the WC" parts are framed as opinion ("agar… toh", "socho"), not as reported fact.
 
+**Added in v3 (your points)**
+- "Even 'I disagree' becomes the controversy": framed as the risk, not something Virat said.
+- BCCI apology: reported (India Today via The Federal, SportsTak, CricTracker, Business Today), not officially confirmed, so the VO says "reports ke hisaab se". Who exactly got it differs between reports, so no names.
+- "BCCI ne aaj tak kabhi maafi nahi maangi": can't be proven as an absolute, so it's asked as a question ("Yaad karo, kab…?") instead of stated as fact.
+- "Because of the 2027 WC": this is our reading of the motive, voiced as "Kyun? Kyunki…" analysis; no report quotes the BCCI saying it.
+
 **Dropped (from v1 and the refs)**
 - ref1's "so-called **Test captain**" wording: the reported phrase is "so-called great captains".
-- ref2's "BCCI has never in history apologised to anyone": unprovable superlative.
-- ref2's "BCCI did it because of the 2027 World Cup": a creator's opinion, not reported fact.
+- ref2's "BCCI has never in history apologised" as a flat fact (kept only as a question).
 - ref1's "BCCI is folding hands before Kohli": exaggeration, not in any report.
 - Who exactly received the apology (names): reports differ, so no names on screen.
 - News-site screenshots (as in ref1): we build our own brand cards instead.
