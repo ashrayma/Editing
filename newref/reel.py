@@ -1058,7 +1058,7 @@ def build_scenes():
     words(["…GOT A SORRY", "FROM THE BOARD"], round(t_line + 0.95, 2), round(t_warn - t_line - 0.95, 2), HB, size=110, colors=["#fff", Y], align="band", z=45)
     stamp("SORRY", round(t_sorry + 0.6, 2), round(t_warn - t_sorry - 0.6, 2), 460, color=Y, rot=-6, size=150)
     fb("p_silent", t_warn, round(at("why") - t_warn, 2))
-    stamp("WARNING ONLY", round(t_warn + 0.4, 2), round(at("why") - t_warn - 0.4, 2), 520, rot=-7, size=110)
+    stamp("WARNING ONLY", round(t_warn + 0.4, 2), round(at("why") - t_warn - 0.4, 2), 360, rot=-7, size=110)
 
     # WHY — "Kyun?" -> the bigger goal -> 2027 World Cup
     s = at("why")
@@ -1092,7 +1092,7 @@ def build_scenes():
     fb("wc_arms", t_765, round(t_rec - t_765, 2), pos="50% 30%")
     odo("765", round(t_765 + 0.2, 2), round(t_ahm - t_765 - 0.2, 2), HB - 290, size=300, label="RUNS · 2023 WORLD CUP")
     fb("wc_roar", t_rec, round(t_ahm - t_rec, 2), pos="50% 30%")
-    label("MOST EVER IN ONE WORLD CUP", round(t_rec + 0.05, 2), round(t_ahm - t_rec - 0.05, 2), HB + 230, color=INK, bg=Y, size=40, band=True)
+    label("MOST EVER IN ONE WORLD CUP", round(t_rec + 0.05, 2), round(t_ahm - t_rec - 0.05, 2), HB + 160, color=INK, bg=Y, size=40, band=True)
     fb("ai_empty_stands", t_ahm, round(t_con - t_ahm, 2), extra_mono=True)
     words(["AND STILL", "LOST THE FINAL"], round(t_ahm + 0.05, 2), round(t_con - t_ahm - 0.05, 2), HB, size=120, colors=["#fff", RED], align="band", z=45)
     label("AHMEDABAD · 19 NOV 2023", round(t_ahm + 0.3, 2), round(t_con - t_ahm - 0.3, 2), HB - 70, color=INK, bg=Y, size=34, band=True)
