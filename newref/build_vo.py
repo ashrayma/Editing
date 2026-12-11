@@ -16,7 +16,7 @@ LINES = [
     # take 4 "Last press conference mein Gautam Gambhir" + take 1 "ne ishaaron-ishaaron mein Virat ko" + take 4 "so-called great captain bol diya"
     ("hook", [(10.0, 11.97, .02), (3.70, 5.06, .02), (13.04, 14.98, .04)]),
     ("board", [(15.0, 22.72)]),
-    ("problem", [(22.7, 25.85), (29.7, 49.3)]),      # "mic ke saamne jaayenge toh aawaz" fumble cut
+    ("problem", [(22.7, 25.85), (29.7, 41.98, .05), (46.38, 49.3, .05)]),  # "mic ke saamne… aawaz" fumble + "ye do shabd… controversy" restart cut
     ("history", [(50.2, 58.0)]),
     ("follow", [(62.0, 69.3)]),
     ("apology", [(91.3, 103.7, .04)]),                     # take 2 (scripted "yaad karo… reports ke hisaab se"); take 1 flat claim + false starts dropped
