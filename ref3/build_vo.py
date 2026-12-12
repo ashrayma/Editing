@@ -10,16 +10,16 @@ SR, LEAD, GAP, SPEED, SNAP = 44100, 0.10, 0.07, 1.06, 0.06
 T2 = 100.0
 LINES = [
     ("hook",     [(1.9, 4.72, .04), (5.80, 9.5, .04)]),     # "12 different leagues" dropped (fact: 11)
-    ("changes",  [(9.4, 21.6)]),
+    ("changes",  [(9.4, 22.15, .03)]),                       # runs to "…cross karne lage"
     ("never",    [(23.18, 29.45, .03)]),                    # "But in 15…" restart dropped
     ("start",    [(29.3, 32.09, .02), (34.12, 41.45, .03)]),# repeated "West Indian spinner" dropped
     ("twist",    [(41.55, 52.4)]),
-    ("ball",     [(52.5, 57.6), (58.05, 60.45)]),
+    ("ball",     [(52.5, 54.84, .0), (56.6, 57.95, .03), (58.05, 60.45)]),   # first "wahi ball…" dropped, second kept
     ("notdo",    [(T2 + 5.2, T2 + 7.75)]),
     ("follow",   [(T2 + 8.3, T2 + 14.75)]),
     ("comeback", [(T2 + 19.05, T2 + 35.35, .04)]),          # "Narine ne / Narine ne" restart dropped
     ("still",    [(T2 + 35.4, T2 + 39.89, .0)]),            # ends "…8 ke neeche hi" (slip after it dropped)
-    ("end",      [(T2 + 41.7, T2 + 52.7)]),
+    ("end",      [(T2 + 41.7, T2 + 46.75, .04), (T2 + 48.45, T2 + 52.7, .04)]),  # "toh aap batao tu…" restart dropped
 ]
 def snap(x, t, r):
     if r <= 0: return t
