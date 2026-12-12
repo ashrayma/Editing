@@ -39,6 +39,18 @@ B = json.load(open(os.path.join(HERE, "out", "beats.json")))
 L = {k: tuple(v) for k, v in B["lines"].items()}
 TOTAL = round(B["vo_end"] + END_HOLD, 2)
 
+_ANC = [(0, 0), (16.53, 16.53), (16.59, 17.16), (41.65, 42.22), (43.8, 44.42), (45.6, 45.78), (47.71, 47.74),
+        (73.46, 73.49), (77.6, 77.63), (77.8, 78.3), (79.45, 79.12), (81.4, 80.45), (82.6, 81.6), (90, 89)]
+
+
+def M(t):
+    """v1 timeline -> current VO timeline (piecewise linear between word anchors)."""
+    for (a0, b0), (a1, b1) in zip(_ANC, _ANC[1:]):
+        if t <= a1:
+            return round(b0 + (t - a0) * (b1 - b0) / (a1 - a0), 2)
+    return t
+
+
 els, js, events = [], [], []
 _n = [0]
 
@@ -70,6 +82,8 @@ def media(name):
            "stumps": "ai_stumps", "spin": "ai_dubai", "ground": "ai_empty_test"}
     if name in lib:
         src = os.path.join(ROOT, "kohli_leave", "assets", "ai", lib[name] + ".jpg")
+    if name.startswith("u_"):
+        src = os.path.join(A, "u", name[2:] + ".jpg")
     src = src or os.path.join(A, "ai", name + ".jpg")
     ext = os.path.splitext(src)[1]
     dst = os.path.join(MEDIA, name + ext)
@@ -99,14 +113,14 @@ def still(name, start, dur, dim=0.45, blur=0, push=(1.14, 1.0), drift=(0, -40), 
     return i
 
 
-def card(name, start, dur, x, y, w, h, rot=-12, z=20, tag=None, enter="right", pos="50% 30%", glow=False, out="back"):
+def card(name, start, dur, x, y, w, h, rot=-12, z=20, tag=None, enter="right", pos="50% 30%", glow=False, out="back", filt=""):
     """Tilted 3D photo card: swings in with blur, drifts while on screen, pushes back on exit."""
     i = nid("cd")
     events.append((start, "whoosh"))
     tg = f'<div class="ctag">{html.escape(tag)}</div>' if tag else ""
     gl = " glow" if glow else ""
     box(i, start, dur, f"card{gl}", f"left:{x}px;top:{y}px;width:{w}px;height:{h}px;z-index:{z}",
-        f'<div class="cin"><img id="{i}i" src="{media(name)}" style="object-position:{pos}"></div>{tg}')
+        f'<div class="cin"><img id="{i}i" src="{media(name)}" style="object-position:{pos};{filt}"></div>{tg}')
     sx = {"right": 520, "left": -520, "up": 0}[enter]
     sy = 380 if enter == "up" else 60
     anim(f'tl.fromTo("#{i}",{{x:{sx},y:{sy},rotationY:{rot * 3},rotationZ:{-rot / 4},opacity:0,filter:"blur(18px)"}},'
@@ -335,11 +349,13 @@ def scorecard(start, dur, hi_at):
 def vote(start, dur, t_left, t_right):
     i = nid("vt")
     box(i, start, dur, "vote", "z-index:40",
-        f'<div class="vh l" id="{i}l"><div class="vn anton">NARINE</div></div><div class="vor anton" id="{i}o">OR</div>'
-        f'<div class="vh r" id="{i}r"><div class="vn anton">RASHID</div></div>')
+        f'<div class="vh l" id="{i}l"><img src="{media("u_narine_kkr_bowl")}" style="object-position:85% 30%"><div class="vg"></div><div class="vn anton">NARINE</div></div>'
+        f'<div class="vor anton" id="{i}o">OR</div>'
+        f'<div class="vh r" id="{i}r"><img src="{media("u_rashid")}" style="object-position:45% 25%"><div class="vg"></div><div class="vn anton">RASHID</div></div>')
     anim(f'tl.fromTo("#{i}l",{{xPercent:-100}},{{xPercent:0,duration:0.6,ease:"expo.out"}},{r2(t_left)})')
     anim(f'tl.fromTo("#{i}r",{{xPercent:100}},{{xPercent:0,duration:0.6,ease:"expo.out"}},{r2(t_right)})')
     anim(f'tl.fromTo("#{i}o",{{scale:0,rotation:-20}},{{scale:1,rotation:0,duration:0.5,ease:"back.out(2.5)"}},{r2(t_right + 0.25)})')
+    anim(f'tl.fromTo("#{i} .vh img",{{scale:1.15}},{{scale:1,duration:{r2(dur)},ease:"none"}},{r2(start)})')
     anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.2}},{r2(start)})')
     events.extend([(t_left, "whoosh"), (t_right, "whoosh"), (t_right + 0.25, "impact")])
 
@@ -350,7 +366,7 @@ CAPS = [
     (0.10, "15 years. 55 *franchise* seasons."), (2.50, "And one thing never changed:"), (4.45, "Sunil Narine's *economy*."),
     (6.00, "Think about it."), (6.85, "Bowling rules got *tougher*,"), (8.45, "batters started to *rule*,"),
     (10.55, "bats got *heavier*,"), (11.55, "boundaries got *shorter*,"), (12.85, "the *Impact Player* arrived,"),
-    (14.55, "and T20 scores crossed *250*."), (16.60, "But in 55 seasons,"), (18.75, "his economy never went above *8*."),
+    (14.55, "and T20 scores crossed *250*."), (16.62, "But in 55 seasons,"), (18.75, "his economy never went above *8*."),
     (21.00, "Not even *once*."), (22.15, "Now go back to the start."), (23.25, "*2012*: an unknown West Indian spinner"),
     (25.95, "arrives in the IPL,"), (26.85, "wins *MVP* in his first season,"), (28.85, "and gets one name:"),
     (30.45, "the *mystery spinner*."), (31.55, "But wait. Here's the *twist*."), (33.85, "2014 Champions League: action *reported*."),
@@ -368,9 +384,10 @@ CAPS = [
 
 
 def captions():
-    for k, (t, txt) in enumerate(CAPS):
-        nxt = CAPS[k + 1][0] if k + 1 < len(CAPS) else TOTAL
-        end = min(nxt, t + 3.2) if k + 1 < len(CAPS) else 82.55
+    caps = [(M(t), x) for t, x in CAPS]
+    for k, (t, txt) in enumerate(caps):
+        nxt = caps[k + 1][0] if k + 1 < len(caps) else TOTAL
+        end = min(nxt, t + 3.2) if k + 1 < len(caps) else M(82.55)
         i = nid("cp")
         ws = []
         for j, w in enumerate(txt.split()):
@@ -385,38 +402,39 @@ def captions():
 # ----------------------------------------------------------------------------- the edit
 
 def build_scenes():
+    """All times are written on the v1 timeline and mapped with M() onto the current VO cut."""
     s = lambda k: L[k][0]  # noqa: E731
-    # base: drifting glow on near-black (always there under everything)
     box("glowbg", 0, TOTAL, "glowbg", "", '<div id="gb1"></div><div id="gb2"></div>')
     anim(f'tl.to("#gb1",{{x:260,y:520,duration:{TOTAL / 2:.1f},yoyo:true,repeat:1,ease:"sine.inOut"}},0)')
     anim(f'tl.to("#gb2",{{x:-300,y:-420,duration:{TOTAL / 2:.1f},yoyo:true,repeat:1,ease:"sine.inOut"}},0)')
 
-    # ---------------- HOOK 0 - 5.96: face at frame 0, numbers roll, leagues orbit, the 8.00 line
-    still("lights", 0, 6.1, dim=0.62, blur=5, push=(1.2, 1.05), fin=0.01)
+    # ---------------- HOOK: action at frame 0, numbers roll, he is everywhere (leagues + cards), the 8.00 line
+    still("u_stadium", 0, M(6.1), dim=0.7, blur=7, push=(1.2, 1.05), fin=0.01)
     c = nid("hero")
-    box(c, 0, 6.05, "card glow", "left:170px;top:330px;width:740px;height:820px;z-index:20",
-        f'<div class="cin heroin"><img id="{c}i" src="{media("cut")}" style="object-fit:contain;object-position:50% 100%"></div>'
-        f'<div class="ctag">SUNIL NARINE</div>')
-    anim(f'tl.fromTo("#{c}",{{rotationY:-16,scale:1.04}},{{rotationY:-4,scale:1,duration:6,ease:"sine.out"}},0)')
-    anim(f'tl.fromTo("#{c}i",{{scale:1.12}},{{scale:1.0,duration:6,ease:"none"}},0)')
-    anim(f'tl.to("#{c}",{{scale:0.8,opacity:0,z:-400,filter:"blur(10px)",duration:0.35,ease:"power2.in"}},5.7)')
+    box(c, 0, 2.5, "card glow", "left:90px;top:300px;width:900px;height:860px;z-index:20",
+        f'<div class="cin"><img id="{c}i" src="{media("u_narine_kkr_bowl")}" style="object-position:82% 40%"></div><div class="ctag">SUNIL NARINE</div>')
+    anim(f'tl.fromTo("#{c}",{{rotationY:-14}},{{rotationY:-5,duration:2.5,ease:"sine.out"}},0)')
+    anim(f'tl.fromTo("#{c}i",{{scale:1.25}},{{scale:1.05,duration:2.5,ease:"none"}},0)')
+    anim(f'tl.to("#{c}",{{scale:0.8,opacity:0,z:-400,filter:"blur(10px)",duration:0.3,ease:"power2.in"}},2.2)')
     counter(15, 0.10, 2.3, 1180, "YEARS", size=150, roll=0.6, x=80, w=300)
     counter(55, 1.15, 1.25, 1180, "SEASONS", size=150, roll=0.9, x=390, w=300)
     counter(11, 1.85, 0.55, 1180, "LEAGUES", size=150, roll=0.4, x=700, w=300)
-    chips([n for n, _ in LEAGUES], 2.45, 2.0, cy=650, rx=470, ry=420)
-    # the motif: a yellow 8.00 line slicing the frame on "economy"
+    card("u_narine_surrey", 2.4, 2.1, 60, 300, 560, 760, rot=12, tag="ENGLAND", enter="left", pos="50% 25%", out="cut")
+    card("u_narine_wi", 2.65, 1.85, 400, 640, 640, 460, rot=-12, tag="WEST INDIES", enter="right", pos="60% 30%", out="cut", z=24)
+    events.append((2.5, "pops"))
+    card("u_wkts_shot", 4.4, 1.6, 110, 360, 860, 800, rot=-8, enter="up", pos="55% 30%", glow=True)
     ln = nid("ln")
-    box(ln, 4.4, 1.6, "sliceline", "top:1260px", '<div class="sl"></div><div class="slab anton">ECONOMY · 8.00</div>')
+    box(ln, 4.4, 1.6, "sliceline", "top:1250px", '<div class="sl"></div><div class="slab anton">ECONOMY · 8.00</div>')
     anim(f'tl.fromTo("#{ln} .sl",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"expo.inOut"}},4.45)')
     anim(f'tl.fromTo("#{ln} .slab",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.4}},4.9)')
     anim(f'tl.to("#{ln}",{{opacity:0,duration:0.25}},5.75)')
     events.append((5.45, "impact"))
 
-    # ---------------- CHANGES 5.96 - 16.53: T20 changed around him (stacked tilted cards, 1 per claim)
-    still("crowd", 5.9, 10.8, dim=0.72, blur=10, push=(1.1, 1.25), drift=(0, 0))
+    # ---------------- CHANGES: T20 changed around him
+    still("u_crowd", 5.9, M(16.6) - 5.9, dim=0.72, blur=10, push=(1.1, 1.25), drift=(0, 0))
     card("pitch", 5.95, 2.65, 150, 380, 780, 900, rot=-14, tag="BOWLING RULES TIGHTER", enter="right")
-    card("crowd", 8.45, 2.25, 150, 380, 780, 900, rot=12, tag="BATTERS IN CHARGE", enter="left")
-    card("bat", 10.55, 1.15, 150, 380, 780, 900, rot=-12, tag="HEAVIER BATS", enter="right", out="cut")
+    card("u_batter_srh", 8.45, 2.25, 150, 380, 780, 900, rot=12, tag="BATTERS IN CHARGE", enter="left", pos="50% 30%")
+    card("u_dhoni_slog", 10.55, 1.15, 150, 380, 780, 900, rot=-12, tag="HEAVIER BATS", enter="right", pos="55% 25%", out="cut")
     gr = nid("gr")
     box(gr, 11.55, 1.4, "ground", "z-index:28",
         '<svg viewBox="0 0 800 900" width="800" height="900"><ellipse cx="400" cy="450" rx="370" ry="420" fill="#1f5a2c" stroke="#2f7a3e" stroke-width="6"/>'
@@ -426,7 +444,6 @@ def build_scenes():
     anim(f'tl.fromTo("#grb",{{attr:{{rx:350,ry:400}}}},{{attr:{{rx:255,ry:300}},duration:0.8,ease:"power3.inOut"}},11.85)')
     anim(f'tl.to("#{gr}",{{opacity:0,duration:0.2}},12.75)')
     events.append((11.55, "whoosh"))
-    # impact player: a substitution board
     ip = nid("ip")
     box(ip, 12.85, 1.8, "subboard", "z-index:30",
         '<div class="sbin anton">IN</div><div class="sbarrow">⇅</div><div class="sbout anton">OUT</div><div class="sbt">IMPACT PLAYER · SINCE 2023</div>')
@@ -434,100 +451,105 @@ def build_scenes():
     anim(f'tl.fromTo("#{ip} .sbarrow",{{rotation:0}},{{rotation:180,duration:0.8,ease:"power2.inOut"}},13.4)')
     anim(f'tl.to("#{ip}",{{opacity:0,duration:0.25}},14.4)')
     events.append((12.85, "whoosh"))
-    counter(287, 14.55, 2.0, 560, "SRH v RCB · IPL 2024", size=330, roll=1.3, suffix="/3")
+    card("u_score287", 14.55, M(16.6) - 14.55, 70, 400, 940, 560, rot=-8, tag="SRH v RCB · IPL 2024", enter="up", pos="45% 60%", glow=True)
+    counter(250, 15.7, M(16.6) - 15.7, 1040, "RUNS", size=200, roll=0.7, frm=200, suffix="+")
     events.append((15.9, "impact"))
 
-    # ---------------- NEVER 16.59 - 22.09: the shareable shot
-    econ_chart(16.55, 5.6, line_at=18.7, glow_at=20.15, zero_at=21.0)
+    # ---------------- NEVER: the shareable shot
+    econ_chart(M(16.6), M(22.15) - M(16.6), line_at=M(18.7), glow_at=M(20.15), zero_at=M(21.0))
 
-    # ---------------- CHAPTER 1 · THE MYSTERY 22.15 - 31.46
+    # ---------------- CHAPTER 1 · THE MYSTERY
     flash(s("start"))
-    kicker(1, "THE MYSTERY", s("start"), 9.35)
-    still("caribbean", 22.15, 4.9, dim=0.5, push=(1.25, 1.08), drift=(-60, 0))
-    big("2012", 23.25, 3.0, 520, size=330, color=Y, outline=True)
-    card("narine", 24.35, 4.4, 200, 360, 680, 760, rot=14, tag="WEST INDIES · OFF-SPINNER", enter="right", pos="50% 20%")
+    kicker(1, "THE MYSTERY", s("start"), s("twist") - s("start"))
+    still("caribbean", s("start"), 2.4, dim=0.5, push=(1.25, 1.08), drift=(-60, 0))
+    big("2012", M(23.25), 1.6, 520, size=330, color=Y, outline=True)
+    card("u_narine_wi", M(24.35), 2.55, 90, 380, 900, 720, rot=14, tag="WEST INDIES · SPINNER", enter="right", pos="60% 30%")
+    still("u_champs2012", M(26.85), 2.0, dim=0.55, blur=8, push=(1.2, 1.1))
+    card("u_champs2012", M(26.85), 2.0, 60, 420, 960, 560, rot=-10, tag="KKR · IPL 2012", enter="up", pos="50% 40%")
     md = nid("mvp1")
-    box(md, 26.85, 2.0, "mvpbadge", "", '<div class="mring"><div class="mv anton">MVP</div><div class="my">IPL 2012</div></div>')
-    anim(f'tl.fromTo("#{md}",{{scale:0,rotation:-30}},{{scale:1,rotation:-8,duration:0.6,ease:"back.out(2)"}},26.85)')
-    anim(f'tl.to("#{md}",{{opacity:0,duration:0.25}},28.6)')
-    events.append((26.85, "impact"))
-    still("stumps", 28.75, 2.9, dim=0.35, push=(1.0, 1.22), drift=(0, 30), fin=0.3)
+    box(md, M(27.2), 1.65, "mvpbadge", "", '<div class="mring"><div class="mv anton">MVP</div><div class="my">IPL 2012</div></div>')
+    anim(f'tl.fromTo("#{md}",{{scale:0,rotation:-30}},{{scale:0.8,rotation:-8,duration:0.6,ease:"back.out(2)"}},{M(27.2)})')
+    anim(f'tl.to("#{md}",{{opacity:0,duration:0.25}},{M(28.6)})')
+    events.append((M(27.2), "impact"))
+    still("stumps", M(28.75), 2.9, dim=0.35, push=(1.0, 1.22), drift=(0, 30), fin=0.3)
     qm = nid("qm")
-    box(qm, 29.3, 2.2, "qmark anton", "", "?")
-    anim(f'tl.fromTo("#{qm}",{{scale:0.4,opacity:0,rotation:-25}},{{scale:1,opacity:0.9,rotation:8,duration:0.7,ease:"back.out(2)"}},29.3)')
-    anim(f'tl.to("#{qm}",{{rotation:-6,duration:1.2,ease:"sine.inOut"}},30.0)')
-    anim(f'tl.to("#{qm}",{{opacity:0,duration:0.25}},31.25)')
+    box(qm, M(29.3), 2.2, "qmark anton", "", "?")
+    anim(f'tl.fromTo("#{qm}",{{scale:0.4,opacity:0,rotation:-25}},{{scale:1,opacity:0.9,rotation:8,duration:0.7,ease:"back.out(2)"}},{M(29.3)})')
+    anim(f'tl.to("#{qm}",{{rotation:-6,duration:1.2,ease:"sine.inOut"}},{M(30.0)})')
+    anim(f'tl.to("#{qm}",{{opacity:0,duration:0.25}},{M(31.25)})')
 
-    # ---------------- CHAPTER 2 · THE BAN 31.53 - 47.71 (cold grade, red accents)
+    # ---------------- CHAPTER 2 · THE BAN (cold grade, red accents)
     flash(s("twist"), "rgba(229,72,77,.8)")
-    kicker(2, "THE BAN", s("twist"), 16.15)
-    tw = cutout(31.55, 2.4, 210, 470, 900, z=24, rim=False, enter="pop")
-    anim(f'tl.fromTo("#{tw} img",{{filter:"grayscale(0) drop-shadow(0 0 0 rgba(229,72,77,0))"}},{{filter:"grayscale(1) drop-shadow(0 0 40px rgba(229,72,77,.8))",duration:1.0}},32.0)')
-    still("storm", 31.5, 10.2, dim=0.68, blur=3, push=(1.08, 1.22), drift=(0, -30), grade="grayscale(.6)")
-    timeline(32.0, 9.65, [(33.85, "2014", "CHAMPIONS LEAGUE", "Action reported", False),
-                          (36.65, "2015", "WORLD CUP", "Misses the tournament", False),
-                          (38.65, "APR 2015", "BCCI", "Off-break banned", True)])
-    events.append((40.8, "stamp"))
-    shake(40.8, 16)
-    news(41.65, 2.25, "ESPNcricinfo · April 2015", "BCCI bans Narine from bowling off-breaks", "Headline, verbatim")
-    g2 = still("stumps", 43.75, 4.0, dim=0.45, push=(1.05, 1.3), drift=(0, -20), grade="grayscale(1)", fin=0.2)
+    kicker(2, "THE BAN", s("twist"), s("comeback") - s("twist") - 4.9)
+    tw = card("u_narine_serious", s("twist"), 2.4, 60, 420, 960, 700, rot=-6, enter="up", pos="50% 30%")
+    anim(f'tl.fromTo("#{tw}i",{{filter:"grayscale(0)"}},{{filter:"grayscale(1) contrast(1.15)",duration:1.0}},{M(32.0)})')
+    anim(f'tl.to("#{tw} .cin",{{boxShadow:"0 70px 140px rgba(0,0,0,.7),0 0 0 3px rgba(229,72,77,.9),0 0 90px rgba(229,72,77,.4)",duration:0.8}},{M(32.0)})')
+    still("storm", M(31.5), M(41.7) - M(31.5), dim=0.68, blur=3, push=(1.08, 1.22), drift=(0, -30), grade="grayscale(.6)")
+    timeline(M(33.6), M(41.65) - M(33.6), [(M(33.85), "2014", "CHAMPIONS LEAGUE", "Action reported", False),
+                                           (M(36.65), "2015", "WORLD CUP", "Misses the tournament", False),
+                                           (M(38.65), "APR 2015", "BCCI", "Off-break banned", True)])
+    events.append((M(40.8), "stamp"))
+    shake(M(40.8), 16)
+    news(M(41.65), M(43.75) - M(41.65), "ESPNcricinfo · April 2015", "BCCI bans Narine from bowling off-breaks", "Headline, verbatim")
+    g2 = still("stumps", M(43.75), M(47.75) - M(43.75), dim=0.45, push=(1.05, 1.3), drift=(0, -20), grade="grayscale(1)", fin=0.2)
     x = nid("xx")
-    box(x, 43.85, 3.9, "bigx", "", '<div class="xa"></div><div class="xb"></div>')
-    anim(f'tl.fromTo("#{x} .xa",{{scaleX:0,rotation:38}},{{scaleX:1,rotation:38,duration:0.25,ease:"power3.out"}},44.6)')
-    anim(f'tl.fromTo("#{x} .xb",{{scaleX:0,rotation:-38}},{{scaleX:1,rotation:-38,duration:0.25,ease:"power3.out"}},44.8)')
-    anim(f'tl.to("#{x}",{{opacity:0,duration:0.3}},47.4)')
-    tag("OFF-BREAK", 44.0, 3.6, 360, 520, color=RED, ink="#fff", size=46)
-    events.extend([(44.6, "stamp"), (44.8, "stamp")])
-    anim(f'tl.to("#{g2}",{{filter:"brightness(.35)",duration:1.6}},45.7)')
-    # NOT-DO 47.77: colour snaps back, Narine returns with a yellow rim
-    flash(47.78)
-    cutout(47.78, 1.85, 210, 520, 900, enter="pop")
-    shake(47.8, 12)
+    box(x, M(43.85), M(47.7) - M(43.85), "bigx", "", '<div class="xa"></div><div class="xb"></div>')
+    anim(f'tl.fromTo("#{x} .xa",{{scaleX:0,rotation:38}},{{scaleX:1,rotation:38,duration:0.25,ease:"power3.out"}},{M(44.6)})')
+    anim(f'tl.fromTo("#{x} .xb",{{scaleX:0,rotation:-38}},{{scaleX:1,rotation:-38,duration:0.25,ease:"power3.out"}},{M(44.8)})')
+    anim(f'tl.to("#{x}",{{opacity:0,duration:0.3}},{M(47.4)})')
+    tag("OFF-BREAK", M(44.0), M(47.6) - M(44.0), 360, 520, color=RED, ink="#fff", size=46)
+    events.extend([(M(44.6), "stamp"), (M(44.8), "stamp")])
+    anim(f'tl.to("#{g2}",{{filter:"brightness(.35)",duration:1.6}},{M(45.7)})')
+    # NOT-DO: colour snaps back, Narine bowling again
+    flash(s("notdo"))
+    card("u_narine_surrey", s("notdo"), s("follow") - s("notdo") + 0.1, 170, 340, 740, 980, rot=10, enter="up", pos="50% 20%", glow=True)
+    shake(s("notdo") + 0.05, 12)
 
-    # ---------------- FOLLOW 49.59 - 54.46
-    still("lights", 49.55, 5.1, dim=0.78, blur=8, push=(1.0, 1.15))
-    follow_cta(49.7, 4.75)
+    # ---------------- FOLLOW
+    still("u_stadium", s("follow") - 0.05, s("comeback") - s("follow") + 0.15, dim=0.72, blur=6, push=(1.0, 1.15))
+    follow_cta(s("follow") + 0.1, s("comeback") - s("follow") - 0.15)
 
-    # ---------------- CHAPTER 3 · THE COMEBACK 54.53 - 69.29
+    # ---------------- CHAPTER 3 · THE COMEBACK
     flash(s("comeback"))
-    kicker(3, "THE COMEBACK", s("comeback"), 14.8)
-    still("spin", 54.5, 4.2, dim=0.55, blur=2, push=(1.3, 1.05), drift=(0, -20))
-    meters(54.55, 2.05, 55.05, 55.75)
-    card("narine", 56.45, 2.15, 200, 380, 680, 760, rot=-14, tag="ACTION REBUILT", enter="left", pos="50% 20%")
-    still("trophy", 58.6, 6.0, dim=0.6, push=(1.2, 1.0))
-    medals(58.65, 5.9, [58.9, 59.5, 61.6])
-    tag("MOST MVPs IN IPL HISTORY", 62.75, 1.8, 250, 1140, size=40)
-    still("stumps", 64.5, 4.9, dim=0.62, push=(1.25, 1.05), drift=(0, -40))
-    cutout(64.5, 4.85, 210, 290, 700, z=18)
-    counter(200, 65.9, 3.45, 930, "IPL WICKETS", size=300, roll=1.2, sub="3 MAY 2026")
-    tag("FIRST OVERSEAS BOWLER", 67.35, 1.95, 290, 850, size=40)
-    events.append((67.1, "impact"))
-    shake(67.1, 10)
+    kicker(3, "THE COMEBACK", s("comeback"), s("still") - s("comeback"))
+    still("u_crowd", s("comeback"), M(58.65) - s("comeback"), dim=0.6, blur=3, push=(1.3, 1.05), drift=(0, -20))
+    meters(s("comeback"), M(56.45) - s("comeback") + 0.1, M(55.05), M(55.75))
+    card("u_narine_kkr_bowl", M(56.45), M(58.6) - M(56.45), 60, 400, 960, 720, rot=-12, tag="ACTION REBUILT", enter="left", pos="82% 40%")
+    still("u_champs2024", M(58.6), M(64.5) - M(58.6), dim=0.66, blur=6, push=(1.2, 1.0))
+    card("u_mvp2024_trophy", M(58.6), M(61.5) - M(58.6), 150, 300, 780, 660, rot=10, tag="MVP · 2024", enter="right", pos="50% 30%", glow=True, out="cut")
+    card("u_champs2024", M(61.5), M(64.5) - M(61.5), 60, 300, 960, 640, rot=-8, tag="KKR · CHAMPIONS 2024", enter="up", pos="50% 50%", glow=True)
+    md = medals(M(58.65), M(64.5) - M(58.65), [M(58.9), M(59.5), M(61.6)])
+    anim(f'tl.set("#{md}",{{top:1000,scale:0.78}},{M(58.65)})')
+    tag("MOST MVPs IN IPL HISTORY", M(62.75), M(64.5) - M(62.75), 250, 1250, size=40)
+    still("u_wkts_shot", M(64.5), s("still") - M(64.5), dim=0.7, blur=8, push=(1.2, 1.05))
+    card("u_wkts_shot", M(64.5), s("still") - M(64.5), 110, 290, 860, 540, rot=-8, enter="up", pos="55% 30%", glow=True)
+    counter(200, M(65.9), s("still") - M(65.9), 930, "IPL WICKETS", size=300, roll=1.2, sub="3 MAY 2026")
+    tag("FIRST OVERSEAS BOWLER", M(67.35), s("still") - M(67.35), 290, 850, size=40)
+    events.append((M(67.1), "impact"))
+    shake(M(67.1), 10)
 
-    # ---------------- STILL 69.36 - 73.40: everything changed, he didn't
-    for k, n in enumerate(["bat", "ground", "crowd", "pitch"]):
-        still(n, 69.35 + 0.42 * k, 0.5, dim=0.5, push=(1.2, 1.0), fin=0.05, fout=0.05)
-    events.append((69.35, "whoosh"))
-    econ_chart(71.05, 2.6, line_at=71.3, glow_at=72.45, zero_at=None, y0=430, compact=True)
-    tag("STILL UNDER 8", 72.5, 1.1, 330, 1270, size=54)
+    # ---------------- STILL: everything changed, he didn't
+    for k, n in enumerate(["u_batter_srh", "u_dhoni_slog", "u_score287", "u_stadium"]):
+        still(n, s("still") + 0.42 * k, 0.5, dim=0.45, blur=2 if n == "u_stadium" else 0, push=(1.2, 1.0), fin=0.05, fout=0.05)
+    events.append((s("still"), "whoosh"))
+    econ_chart(M(71.05), s("end") - M(71.05), line_at=M(71.3), glow_at=M(72.45), zero_at=None, y0=430, compact=True)
+    tag("STILL UNDER 8", M(72.5), s("end") - M(72.5), 330, 1270, size=54)
 
-    # ---------------- END 73.46 - TOTAL: the name on the scorecard, then the vote
+    # ---------------- END: the name on the scorecard, then the vote
     flash(s("end"))
-    still("lights", 73.45, 4.4, dim=0.7, blur=6)
-    scorecard(73.5, 4.2, 75.05)
+    still("u_stadium", s("end"), M(77.85) - s("end"), dim=0.72, blur=6)
+    scorecard(s("end"), M(77.75) - s("end"), M(75.05))
     sp = nid("sp")
-    box(sp, 76.05, 1.6, "sparks", "", "".join(f'<i style="left:{random.Random(k).randint(160, 900)}px;top:{random.Random(k + 50).randint(520, 860)}px"></i>' for k in range(14)))
-    anim(f'tl.fromTo("#{sp} i",{{scale:0,opacity:0}},{{scale:1,opacity:1,duration:0.3,stagger:0.05,ease:"back.out(3)"}},76.9)')
-    anim(f'tl.to("#{sp}",{{opacity:0,duration:0.3}},77.4)')
-    events.append((77.0, "ding"))
-    vote(77.75, TOTAL - 77.75, 77.9, 81.4)
-    cutout(78.1, TOTAL - 78.1, -20, 700, 640, z=41, rim=False)
+    box(sp, M(76.05), 1.6, "sparks", "", "".join(f'<i style="left:{random.Random(k).randint(160, 900)}px;top:{random.Random(k + 50).randint(520, 860)}px"></i>' for k in range(14)))
+    anim(f'tl.fromTo("#{sp} i",{{scale:0,opacity:0}},{{scale:1,opacity:1,duration:0.3,stagger:0.05,ease:"back.out(3)"}},{M(76.9)})')
+    anim(f'tl.to("#{sp}",{{opacity:0,duration:0.3}},{M(77.4)})')
+    events.append((M(77.0), "ding"))
+    vote(M(77.75), TOTAL - M(77.75), M(77.9), M(81.4))
     ec = nid("ec")
-    box(ec, 82.6, TOTAL - 82.6, "endq", "", '<div class="eqq">COMMENT ONE NAME</div><div class="eqf">FOLLOW FOR MORE</div>')
-    events.append((82.6, "ding"))
-    anim(f'tl.fromTo("#{ec}",{{y:60,opacity:0}},{{y:0,opacity:1,duration:0.5,ease:"expo.out"}},82.6)')
+    box(ec, M(82.6), TOTAL - M(82.6), "endq", "", '<div class="eqq">COMMENT ONE NAME</div><div class="eqf">FOLLOW FOR MORE</div>')
+    events.append((M(82.6), "ding"))
+    anim(f'tl.fromTo("#{ec}",{{y:60,opacity:0}},{{y:0,opacity:1,duration:0.5,ease:"expo.out"}},{M(82.6)})')
 
-    # chapter progress (top) and grain (always)
     marks = [0, s("start"), s("twist"), s("comeback"), s("end"), TOTAL]
     ticks = "".join(f'<i style="left:{(m / TOTAL) * 100:.2f}%"></i>' for m in marks[1:-1])
     box("prog", 0, TOTAL, "prog", "", f'<div id="progf"></div>{ticks}')
@@ -649,11 +671,16 @@ html,body{{margin:0;background:{INK}}}
 .sparks{{inset:0;z-index:45}}
 .sparks i{{position:absolute;width:22px;height:22px;background:{Y};border-radius:50%;box-shadow:0 0 30px 10px rgba(254,222,92,.7)}}
 .vote{{inset:0}}
-.vh{{position:absolute;left:0;right:0;height:440px;display:flex;align-items:center;padding:0 80px}}
-.vh.l{{top:330px;background:linear-gradient(90deg,{Y},#f3c93a);color:{INK};justify-content:flex-end}}
-.vh.r{{top:800px;background:linear-gradient(90deg,#f5f5f5,#cfd2d8);color:{INK};justify-content:flex-end}}
+.vh{{position:absolute;left:0;right:0;height:460px;display:flex;align-items:center;padding:0 70px;overflow:hidden}}
+.vh img{{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover}}
+.vg{{position:absolute;inset:0}}
+.vn{{position:relative}}
+.vh.l{{top:310px;background:{Y};color:{INK};justify-content:flex-end}}
+.vh.l .vg{{background:linear-gradient(90deg,rgba(254,222,92,0) 25%,{Y} 60%)}}
+.vh.r{{top:800px;background:#f2f2f2;color:{INK};justify-content:flex-end}}
+.vh.r .vg{{background:linear-gradient(90deg,rgba(242,242,242,0) 25%,#f2f2f2 60%)}}
 .vn{{font-size:200px;line-height:1}}
-.vor{{position:absolute;left:0;right:0;top:700px;text-align:center;font-size:120px;color:#fff;z-index:3;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
+.vor{{position:absolute;left:0;right:0;top:705px;text-align:center;font-size:120px;color:#fff;z-index:3;text-shadow:0 10px 40px rgba(0,0,0,.6)}}
 .endq{{left:0;right:0;top:1400px;text-align:center;z-index:46}}
 .eqq{{font:900 46px I;letter-spacing:5px;color:#fff}}
 .eqf{{display:inline-block;margin-top:20px;background:{Y};color:{INK};font:900 34px I;letter-spacing:5px;padding:12px 26px;border-radius:10px}}
@@ -740,7 +767,7 @@ def build_audio():
         music.add(fx, cache[name], max(0, t), g)
 
     put("riser", s("comeback") - 2.0, 0.09)
-    put("riser", 59.45 - 2.0, 0.08)
+    put("riser", M(59.45) - 2.0, 0.08)
     gains = {"whoosh": ("whoosh", -0.12, 0.07), "impact": ("impact", 0.0, 0.14), "stamp": ("impact", 0.0, 0.17),
              "pop": ("pop", 0.0, 0.07), "ding": ("ding", 0.0, 0.07), "flash": ("whoosh", -0.2, 0.09)}
     for t, kind in events:
