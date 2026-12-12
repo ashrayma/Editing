@@ -12,7 +12,7 @@ Videos reviewed (user uploads, low-res copies):
 | Text layers on screen | 1 | 1 | 2 (headline + subtitle) |
 | Palette | navy/teal + cyan | navy/white + cyan, red brand word | black + yellow + red + blue glows |
 
-Pace is not our problem. **Polish and motion design are.**
+Caveat: these are **long-form, face-cam** videos; our reel is a **faceless short**. The pace numbers aren't a like-for-like comparison (see "Two corrections" below). The design lessons still apply.
 
 ## What they do that looks "professional"
 1. **One design system.** Same background family, one font, one accent colour, small kicker label above every title ("STEP 1 · THE INTERFACE"), thin progress line along the bottom.
@@ -52,3 +52,15 @@ Their face-cam = our player clips. Everything else carries over:
 - Music (8–10 royalty-free tracks) + a free SFX pack. YouTube Audio Library is the safest.
 - 1–3 **cricket/faceless** references too (these two are talking-head videos), so we match a sports pace.
 - Optional: AI B-roll if you have Higgsfield / Google Flow (I can't generate video here); I'll write the prompts.
+
+## Two corrections (creator's note, 12 Dec)
+**1. Short vs long.** Their numbers are long-form pacing.
+- **Daily Shorts/Reels:** keep our pace, a new visual every 2–3 s (playbook rule 6). Copy only their polish: one design system, one text layer, graphics that build with the words.
+- **Twice-weekly documentaries:** use their pace, 12–15 visual changes a minute (about every 4–5 s), with slower drift moves, longer B-roll holds, chapter cards and re-hooks at 2:00 and 4:00.
+
+**2. Faceless vs face-cam.** Their face is the base layer that everything pops over, and gives the viewer something to come back to. We have none, so:
+- The **player clip / cut-out is our "face"**: return to it between graphics, never more than 2 graphic beats in a row.
+- **The voice carries the video**: clean VO (we already have the chain), with expressive delivery and pauses for reveals.
+- **Motion on every still**: drift, parallax and depth. A still picture with no camera move reads as a slideshow.
+- **One recurring visual anchor** in place of a host: the Lounge "desk" frame, the yellow kicker and the progress bar, so every video is recognisably ours.
+- **References**: find faceless sports channels (shorts and documentaries) to match, not face-cam creators.
