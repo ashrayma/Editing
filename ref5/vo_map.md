@@ -12,7 +12,6 @@
 | — | **FOLLOW LINE (missing, needs a new ElevenLabs line)** | Insert at 89.7, before "asli moment" |
 | 89.7–111.7 | century: aggressive, helmet off, bat point; 136/96, 14×4 6×6, 87th | Keep. "Helmet utaara" stays only if the clip shows it |
 | 112.0–124.6 | BCCI denied; Kohli never confirmed | Keep |
-| 124.6–~130 | first "ab aap batao…" | CUT (duplicate ending) |
-| ~130–146.9 | "…usual celebration ho, lekin… mic nahi, bat uthaya. Ab aap batao…" | Keep as the ending |
+| 124.6–146.9 | "Lekin timing dekho… usual celebration ho… mic nahi, bat uthaya. Ab aap batao… jawab?" | Keep as the ending (matches the creator's script; no duplicate) |
 
-Target after cutting and tightening: about 115 s. Playbook stories run 60–90 s, so I'll offer a 90 s IG cut too.
+Target after tightening pauses (no lines cut): about 135 s. Playbook stories run 60–90 s, so I'll offer a 90 s IG cut too.
