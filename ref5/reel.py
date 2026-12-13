@@ -34,9 +34,12 @@ FOL = B["follow"]
 
 
 def R(t):
-    """original ElevenLabs time -> reel time (follow pickup inserted at B['cut'], sped up)."""
-    t = t + (B["ins"] if t >= B["cut"] else 0)
-    return round(t / B["speed"] + B["lead"], 2)
+    """original ElevenLabs time -> reel time. Times inside a cut snap to the next kept piece."""
+    for a, b, n in B["map"]:
+        if t < b:
+            return round((n + max(0.0, t - a)) / B["speed"] + B["lead"], 2)
+    a, b, n = B["map"][-1]
+    return round((n + b - a) / B["speed"] + B["lead"], 2)
 
 
 M = R
@@ -350,19 +353,19 @@ CAPS = [
     (0.0, "Gambhir *indirectly* challenged Virat Kohli."), (4.1, "BCCI *reportedly* told Kohli:"), (6.2, "say *nothing* about it."),
     (8.7, "And Virat replied…"), (10.0, "*136* runs off *96* balls!"), (14.1, "But the best part isn't the *136*…"),
     (18.7, "it's the *two celebrations*"), (21.3, "that got the cricket world *talking*."),
-    (25.0, "It started in *New Zealand*."), (27.1, "Test series *drawn*,"), (29.3, "and at the press conference, Gambhir"),
-    (31.5, "was defending *Shubman Gill's* captaincy."), (34.0, "Then he said:"),
+    (29.2, "At the press conference, *Gambhir*:"),
+    
     (35.6, "*“So-called great captains* have come here and lost series.”"), (39.1, "He took *no names*,"),
-    (41.5, "but fans connected the dots *instantly*."), (45.2, "India's last Test series loss in NZ:"),
-    (48.2, "*0-2*, under *Virat Kohli*."), (51.3, "Then reports said BCCI asked Kohli"), (55.6, "not to react *publicly*."),
+    (41.5, "but fans connected the dots *instantly*."), 
+    (51.3, "Then reports said BCCI asked Kohli"), (55.6, "not to react *publicly*."),
     (59.0, "Think about it."), (60.2, "The world knows his *aggression*."), (62.4, "A statement that big,"),
     (65.5, "and he said *not one word*."), (67.5, "No interview. No statement."), (70.3, "He just reached *Vizag*"),
-    (72.9, "and walked out in the *1st ODI* v Sri Lanka."), (76.4, "What came wasn't just a century."),
+    (72.9, "and walked out in the *1st ODI* v Sri Lanka."), 
     (79.5, "Fifty in *41 balls*,"), (82.7, "and he pointed straight at his *bat*."), (86.8, "As if to say: the *answer* is here."),
     ("F", "True cricket fan? *Follow* now,"), ("F2", "the *real* moment is next."),
-    (89.8, "Then came the *real* moment."), (91.9, "He reached his *century*,"), (94.1, "and the celebration got *fiercer*."),
+    (91.9, "He reached his *century*,"), (94.1, "and the celebration got *fiercer*."),
     (97.1, "Helmet off. Pointing at the *bat*."), (99.9, "The familiar *angry Kohli*."), (102.8, "*136* runs. Just *96* balls."),
-    (106.1, "*14* fours. *6* sixes."), (108.5, "His *87th* international century."), (111.8, "But understand one thing."),
+    (106.1, "*14* fours. *6* sixes."), (108.5, "His *87th* international century."), 
     (114.3, "BCCI later *denied* the gag-order reports,"), (119.6, "and Kohli never confirmed the celebration"),
     (122.4, "was about *Gambhir*."), (124.9, "But look at the *timing*."), (126.4, "A statement. Then *silence*."),
     (128.2, "Then *this* on the field."), (130.0, "Maybe it was just his *usual* celebration."),
@@ -512,7 +515,7 @@ def build_scenes():
     anim(f'tl.to("#{c}i",{{filter:"grayscale(0) brightness(1)",duration:0.3}},{R(8.7) - 0.3})')
     anim(f'tl.to("#{c}",{{scale:0.8,opacity:0,z:-400,filter:"blur(10px)",duration:0.3,ease:"power2.in"}},{R(8.6) - 0.3})')
     tag("“SO-CALLED GREAT CAPTAINS”", R(1.0), R(4.0) - R(1.0), 90, 1170, size=40, color="#fff")
-    tag("GAMBHIR → KOHLI?", R(2.3), R(4.0) - R(2.3), 90, 1250, size=34)
+    tag("AIMED AT KOHLI?", R(2.3), R(4.0) - R(2.3), 90, 1250, size=34)
     tag("REPORT: “SAY NOTHING”", R(4.4), R(8.5) - R(4.4), 90, 1170, color=RED, ink="#fff", size=40)
     mute(R(6.2), R(8.5) - R(6.2), x=780, y=250)
     flash(R(8.7))
@@ -532,27 +535,19 @@ def build_scenes():
     card("hundred_tv", R(19.6), R(25.0) - R(19.6), 520, 560, 520, 640, rot=-12, tag="#2 · HUNDRED", enter="right", pos="55% 30%", out="cut", z=24, glow=True)
     tag("CELEBRATION… OR REPLY?", R(21.3), R(25.0) - R(21.3), 200, 1290, size=44)
 
-    # ---------------- CHAPTER 1 · THE REMARK
-    flash(R(25.0))
-    kicker(1, "THE REMARK", R(25.0), R(51.2) - R(25.0))
-    still("s_nz2020", R(25.0), R(29.3) - R(25.0), dim=0.6, blur=4, push=(1.2, 1.05))
-    big("NEW ZEALAND", R(25.4), R(29.2) - R(25.4), 520, size=150, color="#fff")
-    big("0-0", R(27.1), R(29.2) - R(27.1), 700, size=330, color=Y)
-    tag("TEST SERIES DRAWN", R(28.0), R(29.2) - R(28.0), 300, 1090, size=44)
-    still("gambhir_still", R(29.3), R(45.2) - R(29.3), dim=0.75, blur=14, push=(1.1, 1.2), drift=(0, 0))
-    vwin("drew", R(29.3), R(31.5) - R(29.3), 40, 420, 1000, 552, tag="GAMBHIR · PRESS CONFERENCE", rot=-8)
-    card("gg_gill_test", R(31.5), R(34.0) - R(31.5), 140, 360, 800, 720, rot=10, tag="CAPTAIN · SHUBMAN GILL", enter="right", pos="50% 30%")
-    vwin("captains", R(34.0), R(39.1) - R(34.0), 40, 330, 1000, 552, rot=-6, glow=True, mstart=0.0)
-    quote(R(34.4), R(41.4) - R(34.4), (R(35.6), R(38.9)), y=960)
-    stamp("NO NAMES", R(39.6), R(41.4) - R(39.6), 300, 580, rot=-10)
-    card("kohli_portrait", R(41.5), R(45.2) - R(41.5), 260, 330, 560, 720, rot=-10, tag="FANS READ: KOHLI", enter="up", pos="50% 30%", glow=True)
+    # ---------------- CHAPTER 1 · THE PRESS CONFERENCE (v2: no NZ build-up, straight to the line)
+    flash(R(29.2))
+    kicker(1, "THE PRESS CONFERENCE", R(29.2), R(51.2) - R(29.2))
+    still("gambhir_still", R(29.2), R(45.1) - R(29.2), dim=0.75, blur=14, push=(1.1, 1.2), drift=(0, 0))
+    vwin("drew", R(29.2), R(35.6) - R(29.2), 40, 380, 1000, 552, tag="GAMBHIR · PRESS CONFERENCE", rot=-8)
+    vwin("captains", R(35.6), R(39.1) - R(35.6), 40, 330, 1000, 552, rot=-6, glow=True)
+    quote(R(35.6), R(41.4) - R(35.6), (R(35.7), R(38.9)), y=960)
+    stamp("NO NAMES", R(39.4), R(41.4) - R(39.4), 300, 580, rot=-10)
+    card("kohli_portrait", R(41.5), R(45.1) - R(41.5), 260, 330, 560, 720, rot=-10, tag="FANS READ: KOHLI", enter="up", pos="50% 30%", glow=True)
     ln = nid("dl")
-    box(ln, R(42.4), R(45.1) - R(42.4), "dots", "z-index:30", '<svg width="1080" height="1920"><path id="dlp" d="M200 1300 C 300 1150, 320 1120, 420 1060" '
+    box(ln, R(42.4), R(45.0) - R(42.4), "dots", "z-index:30", '<svg width="1080" height="1920"><path id="dlp" d="M200 1300 C 300 1150, 320 1120, 420 1060" '
         'stroke="#FEDE5C" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round" fill="none"/></svg>')
     anim(f'tl.fromTo("#{ln}",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.8}},{R(42.4)})')
-    # 2020
-    still("s_nz2020", R(45.2), R(51.3) - R(45.2), dim=0.45, push=(1.05, 1.2), drift=(0, -30))
-    compare(R(46.0), R(51.3) - R(46.0), R(46.3), R(49.6))
     # BCCI reports
     still("ai_boardroom", R(51.3), R(59.0) - R(51.3), dim=0.62, blur=3, push=(1.15, 1.02))
     news(R(51.3), R(59.0) - R(51.3), "MEDIA REPORTS · DEC 2026", "BCCI asks Kohli not to react publicly to Gambhir’s remarks", "Reported, citing BCCI sources", y=420)
@@ -575,9 +570,7 @@ def build_scenes():
     still("fifty_crowd", R(70.3), R(76.4) - R(70.3), dim=0.7, blur=8, push=(1.2, 1.05))
     vwin("handshake", R(70.3), R(72.9) - R(70.3), 190, 330, 700, 843, tag="VIZAG · PRACTICE", rot=-6)
     card("fifty_crowd", R(72.9), R(76.4) - R(72.9), 200, 320, 680, 1000, rot=10, tag="1st ODI · v SRI LANKA", enter="right", pos="50% 60%")
-    big("NOT JUST", R(76.4), R(79.4) - R(76.4), 560, size=200, color="#fff")
-    big("A CENTURY", R(76.9), R(79.4) - R(76.9), 780, size=200, color=Y)
-    still("fifty_crowd", R(79.5), R(86.8) - R(79.5), dim=0.7, blur=8, push=(1.05, 1.2))
+    still("fifty_crowd", R(79.5), FOL[0] - R(79.5), dim=0.7, blur=8, push=(1.05, 1.2))
     counter(50, R(79.5), R(82.6) - R(79.5), 520, "RUNS", size=360, roll=1.0, sub="41 BALLS")
     card("fifty_tv_a", R(82.7), R(86.8) - R(82.7), 140, 290, 800, 1000, rot=-8, enter="up", pos="50% 35%", glow=True)
     ring(R(84.9), R(86.7) - R(84.9), 430, 300, 250, 780)
@@ -589,15 +582,13 @@ def build_scenes():
     follow_cta(FOL[0] + 0.05, R(89.8) - FOL[0] - 0.1)
 
     # ---------------- CHAPTER 3 · THE HUNDRED
-    flash(R(89.8))
-    kicker(3, "THE HUNDRED", R(89.8), R(111.8) - R(89.8))
-    still("hundred_tv", R(89.8), R(91.9) - R(89.8), dim=0.75, blur=12, push=(1.3, 1.1))
-    big("100", R(89.9), R(91.8) - R(89.9), 640, size=420, color=Y, outline=True)
+    kicker(3, "THE HUNDRED", R(91.9), R(111.7) - R(91.9))
     flash(R(91.9), "rgba(255,255,255,.9)")
     shake(R(91.95), 20)
     events.append((R(91.95), "impact"))
     still("hundred_tv", R(91.9), R(97.1) - R(91.9), dim=0.25, push=(1.05, 1.32), drift=(-40, -60), fin=0.05)
     tag("REPLY #2", R(92.3), R(97.0) - R(92.3), 80, 330, size=44)
+    big("100", R(92.4), R(94.1) - R(92.4), 1020, size=300, color=Y)
     stamp("FIERCER", R(95.8), R(97.0) - R(95.8), 520, 1180, color=Y, rot=-8)
     still("hundred_photo", R(97.1), R(99.9) - R(97.1), dim=0.2, push=(1.0, 1.25), drift=(0, 60), fin=0.05)
     ring(R(98.1), R(99.8) - R(98.1), 700, 120, 300, 1200)
@@ -653,7 +644,7 @@ def build_scenes():
     events.append((R(146.4), "ding"))
     anim(f'tl.fromTo("#{ec}",{{y:60,opacity:0}},{{y:0,opacity:1,duration:0.5,ease:"expo.out"}},{R(146.4)})')
 
-    marks = [0, R(25.0), R(70.3), R(89.8), R(111.8), TOTAL]
+    marks = [0, R(29.2), R(70.3), R(91.9), R(114.2), TOTAL]
     ticks = "".join(f'<i style="left:{(m / TOTAL) * 100:.2f}%"></i>' for m in marks[1:-1])
     box("prog", 0, TOTAL, "prog", "", f'<div id="progf"></div>{ticks}')
     anim(f'tl.fromTo("#progf",{{scaleX:0}},{{scaleX:1,duration:{TOTAL},ease:"none"}},0)')
@@ -859,7 +850,7 @@ def build_audio():
     v = load_vo()
     vo[: min(n, len(v))] = v[:n]
     seg = lambda x, a, b, fi=0.6, fo=0.8: section(x[: int(SR * (b - a))], a, TOTAL, fi, fo)[:n]  # noqa: E731
-    T = {k: R(v) for k, v in dict(bcci=51.3, vizag=70.3, real=89.8, hund=91.9, other=111.8, timing=124.9, end=140.1).items()}
+    T = {k: R(v) for k, v in dict(bcci=51.3, vizag=70.3, real=91.9, hund=91.9, other=111.8, timing=124.9, end=140.1).items()}
     tense = norm(reverb(pad(A_MINOR, T["real"] + 2, bar=2.0, cutoff=1300), 2.0, 0.35))
     m = seg(tense, 0, T["real"] + 0.5, 0.05, 0.8) * 0.55
     m += seg(norm(pulse(T["bcci"], 104, lambda t: min(1, 0.4 + t / 30))), 0.0, T["bcci"], 0.05, 1.2) * 0.55
@@ -888,7 +879,7 @@ def build_audio():
         music.add(fx, cache[name], max(0, t), g)
 
     put("riser", T["hund"] - 2.0, 0.10)
-    put("riser", R(25.0) - 1.6, 0.06)
+    put("riser", R(29.2) - 1.6, 0.06)
     put("riser", T["end"] - 1.8, 0.07)
     gains = {"whoosh": ("whoosh", -0.12, 0.07), "impact": ("impact", 0.0, 0.14), "stamp": ("impact", 0.0, 0.17),
              "pop": ("pop", 0.0, 0.07), "ding": ("ding", 0.0, 0.07), "flash": ("whoosh", -0.2, 0.09)}
