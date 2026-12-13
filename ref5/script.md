@@ -1,41 +1,37 @@
-# Kohli — "Two Lives, 136 Runs" (spicy reel, ~55 s)
+# Kohli — "Let the Bat Do the Talking" (angry-celebration reel, ~50 s)
 
-Reference: a 91 s face-cam reel, "The Angry King is Back", about Kohli's 136 at Vizag.
+Angle: Gambhir's "so-called great captains" jab, then reports that the BCCI asked Kohli to stay silent, then Kohli's answer: no words, just 136 off 96 and bat-point celebrations.
 
 ## Script (VO, Hinglish)
 
-Sri Lanka ne Virat Kohli ko do-do zindagiyaan di, aur badle mein khaaye 136 runs, sirf 96 balls mein. Pehle ek LBW appeal reject hua, phir Chameera ne third man pe seedha catch tapka diya, aur bas wahi ek galti poori Sri Lanka ko bhaari pad gayi. Kyunki uske baad jo Virat aaya na, woh koi 38 saal ka senior player nahi lag raha tha, woh wahi purana bhooka Kohli tha. Fifty aayi sirf 41 balls mein, aur seedha bat ki taraf ishaara. Hundred aayi, phir se bat ki taraf ishaara. Aur ye ishaara khaali nahi tha yaar, kyunki pichhle kuch dinon se Gambhir ke "great captains" wale remark se lekar BCCI ki chuppi wali reports tak, har jagah sirf Kohli ki baat ho rahi thi, aur Virat ne ek word nahi bola. Flick se shuru kiya, phir cover drives, phir seedha ground ke neeche, aur end tak 14 chauke, 6 chhakke, strike rate 141. Ab agar aap sachche cricket fan ho toh follow karo, kyunki asli baat ab aati hai. Kab se sawaal uth rahe the ki 2027 World Cup tak Virat khelega bhi ya nahi, umar ho gayi, time aa gaya. Aur Virat ne jawaab diya, South Africa wale World Cup se theek ek saal pehle, apni 87th international century ke saath. Main ye nahi keh raha ki ye sab Gambhir ke liye tha, lekin ek baat pakki hai, jab Virat chup ho jaata hai na, tab uska bat sabse zyada shor machata hai. Toh aap batao, 2027 World Cup mein Virat Kohli, haan ya na?
+Gambhir ne bola "so-called great captains", BCCI ne reportedly bola chup raho… aur Virat Kohli ne jawab diya, 96 balls mein 136 runs maar ke. New Zealand series draw hone ke baad press conference mein Gambhir ne bina kisi ka naam liye "so-called great captains" pe taana maara, aur poore India ne ek hi naam socha, Virat Kohli. Phir reports aayi ki BCCI ne Virat se request ki hai ki is remark pe public mein ek word bhi mat bolna. Aur Virat ne sach mein ek word nahi bola. Na statement, na interview. Bas Vizag aaye, Sri Lanka ke against pad pehne, aur bat utha liya. Aur phir jo hua na, woh dekhne layak tha. 41 balls mein fifty, aur celebration mein seedha apne bat ki taraf ishaara, jaise keh rahe ho, sun lo, ab ye bolega. Ab agar aap sachche cricket fan ho toh follow karo, kyunki asli scene toh hundred pe hua. Century aayi, aur angry Kohli wapas aa gaya, wahi aankhein, wahi aag, aur phir se bat ki taraf ishaara. 14 chauke, 6 chhakke, 136 runs, aur ye uski 87th international century thi. BCCI ne baad mein in reports ko deny bhi kiya, lekin farak kya padta hai, Virat ko jo kehna tha woh usne 22 yards pe keh diya. Main ye nahi keh raha ki ye celebration Gambhir ke liye tha, par timing dekho, mahaul dekho, aur woh aankhein dekho. Muh se ek word nahi bola, bas bat ko baat karne di. Toh aap batao, ye celebration tha ya jawab?
 
 ---
 
 ## Beat sheet (not part of the VO)
 | ~Time | VO | On screen (English) |
 |---|---|---|
-| 0:00 | "do-do zindagiyaan" | Bat-point clip on frame 0. Two "LIFE" hearts pop in. Kicker: SL GAVE HIM 2 LIVES |
-| 0:03 | "136 runs, 96 balls" | Glow counter 136, "OFF 96" (the shareable number) |
-| 0:05 | LBW, Chameera drop | LBW ✕ NOT OUT chip, then the drop clip with a red ring. Hearts crack one by one |
-| 0:11 | "38 saal ka…" | Age counter 38 struck through, HUNGRY stamped instead |
-| 0:15 | fifty / hundred | 50 badge "41 BALLS" + clip; 100 badge + clip; POINTS TO THE BAT ×2 |
-| 0:21 | Gambhir remark, BCCI reports | Headline chips: "GREAT CAPTAINS" REMARK · REPORT: STAY SILENT. Kohli card: 0 WORDS |
-| 0:28 | flick, cover drive, down the ground | Three-shot wagon wheel draws itself; chips 14×4 · 6×6 · SR 141.67 |
-| 0:34 | follow line | Follow CTA, then a riser |
-| 0:37 | 2027 question | Calendar flips DEC 2026 to WC 2027 · SOUTH AFRICA, with a "TOO OLD?" stamp |
-| 0:42 | "87th international century" | Counter 87, stamp gets crossed out |
-| 0:47 | "jab Virat chup…" | Slow-mo bat point. WHEN HE'S QUIET, THE BAT IS LOUD |
-| 0:52 | question | Vote band: HAAN / NA. "KOHLI IN 2027?" |
+| 0:00 | "Gambhir ne bola… BCCI ne bola chup raho…" | Angry bat-point at the 100 on frame 0, slow-mo. Quote chips stack on top: "SO-CALLED GREAT CAPTAINS" · "STAY SILENT" |
+| 0:04 | "136 runs" | Glow counter 136, "OFF 96" (the shareable number) |
+| 0:06 | the presser | Gambhir presser clip in a framed window. Caption: HE NAMED NO ONE. Arrow points to a KOHLI card with "?" |
+| 0:12 | BCCI reports | News card: REPORT · BCCI ASKS KOHLI NOT TO REPLY |
+| 0:16 | "ek word nahi bola" | STATEMENT ✕ · INTERVIEW ✕, then a mute icon over Kohli |
+| 0:20 | fifty | 50 badge "41 BALLS" + bat-point clip. Kicker: REPLY #1 |
+| 0:26 | follow line | Follow CTA, then a riser |
+| 0:29 | century | Hit on the beat: 100 badge, angry celebration clip, shake + flash. Kicker: REPLY #2 |
+| 0:34 | 14×4 · 6×6 · 87th | Stat chips, counter 87 "INTERNATIONAL HUNDREDS" |
+| 0:38 | BCCI denial | Second news card slams over the first: BCCI DENIES ANY INSTRUCTION |
+| 0:42 | "22 yards pe keh diya" | Pitch graphic, 22 YARDS. Kohli and Gambhir cards on either side |
+| 0:45 | "bat ko baat karne di" | Title card: LET THE BAT DO THE TALKING (on-screen title, not a Kohli quote) |
+| 0:48 | question | Vote band: CELEBRATION / JAWAB. "COMMENT ONE WORD" |
 
 ## Fact-check
 **Verified:**
-- 136 off 96, 14×4, 6×6, SR 141.67, in the 1st ODI v SL at Visakhapatnam (Free Press Journal, CricTracker).
-- An LBW appeal was turned down, and Chameera dropped him at third man (Free Press Journal). The reports disagree on his score at the time of the drop (5 or 13), so no number is used.
-- Fifty in 41 balls (myKhel).
-- 56th ODI hundred and 87th international hundred (Deccan Herald / NewsX).
-- Bat-point celebration at the 50 and the 100.
-- Kohli is 38 (born 5 Nov 1988).
-- The 2027 ODI World Cup is in South Africa (co-hosts Zimbabwe and Namibia), Oct–Nov 2027.
+- After the NZ series draw, Gambhir's "so-called great captains" remark, naming no one, was widely read as aimed at Kohli.
+- Reports (NDTV) said the BCCI asked Kohli not to respond publicly; the BCCI later denied it (Times Now via Outlook).
+- 136 off 96, 14×4, 6×6; fifty in 41 balls; 87th international hundred; bat-point celebration at the 50 and the 100 (Free Press Journal, myKhel, NewsX, Inquisitr).
 
-**Dropped:**
-- "Angry celebration." No report describes it as angry, so the script says "bhooka" instead.
-- The reference's "he talks about my bat…" lines, which read as if Kohli said them (no fake quotes).
-- The match result (not confirmed).
-- The reports that the BCCI asked Kohli to stay silent are referred to only as "reports", because the BCCI denied them.
+**Handled carefully:**
+- "Let the bat do the talking" is said by the narrator and shown as a title. It is never presented as Kohli's words, because he made no statement (no fake quotes).
+- "Angry Kohli": no report calls the celebration angry. The script uses it as our reading of the clip ("wahi aankhein, wahi aag"). If the century clip shows a calm celebration, soften the line to "wahi purana fire".
+- The BCCI denial stays in, in one line, so the gag-order claim isn't presented as fact.
