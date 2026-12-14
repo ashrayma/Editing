@@ -60,6 +60,40 @@ def bgcopy(rel):
     return b
 
 
+
+# ---------------------------------------------------------------- faces: centred, never cut
+# out/faces.json (faces.py) gives the main face per asset. Every full-frame shot is positioned so that face sits as close
+# to the middle as the crop allows, the slow zoom grows from the face, and a still taller than the frame scrolls so the
+# face comes down into place (the creator's note: faces centred, not cut; big images scroll, face comes down).
+FACES = json.load(open(os.path.join(HERE, "out", "faces.json")))
+FACES = {k: v for k, v in FACES.items() if not k.startswith(A)}   # AI stills: no real faces (hits were chess pieces etc.)
+FACES.pop(P + "gg_watson_bowden.jpg", None)                         # hit the players' legs; default framing is right
+FACES[P + "kohli_kiss.jpg"] = [0.5, 0.16, 0.2]                      # detector took the jersey; the face is at the top
+_full0 = full
+
+
+def full(src, start, dur, media_start=0.0, dim=0.0, ai=False, push=(1.08, 1.0), z=8, focus="50% 40%", quiet=False):  # noqa: F811
+    f = FACES.get(src)
+    vid = src.endswith(".mp4")
+    if f and f[2] < (0.1 if vid else 0.07):
+        f = None                                   # small hits are crowd noise
+    if not f:
+        return _full0(src, start, dur, media_start, dim, ai, push, z, focus, quiet)
+    w, h = size(src)
+    k = max(W / w, H / h)
+    ox, oy = w * k - W, h * k - H
+    px = min(100, max(0, (f[0] * w * k - W / 2) / ox * 100)) if ox > 1 else 50
+    py = min(100, max(0, (f[1] * h * k - H / 2) / oy * 100)) if oy > 1 else 50
+    i = _full0(src, start, dur, media_start, dim, ai, push, z, f"{px:.1f}% {py:.1f}%", quiet)
+    fx = (f[0] * w * k - px / 100 * ox) / W * 100      # face position on screen -> zoom origin
+    fy = (f[1] * h * k - py / 100 * oy) / H * 100
+    anim(f'tl.set("#{i}m",{{transformOrigin:"{fx:.1f}% {fy:.1f}%"}},{start})')
+    if not vid and oy > 0.12 * H:
+        p0 = min(100.0, py + 45)
+        anim(f'tl.fromTo("#{i}m",{{objectPosition:"{px:.1f}% {p0:.1f}%"}},{{objectPosition:"{px:.1f}% {py:.1f}%",duration:{round(min(dur, 3.2), 2)},ease:"power2.out"}},{start})')
+    return i
+
+
 AI_PHOTOS = {"s_rain.jpg", "s_book.jpg", "s_comm.jpg"}   # AI stills that live in the photos folder
 STATS = []
 
