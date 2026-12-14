@@ -10,6 +10,7 @@ render() {  # render t e -> appends chunk names to $D/list
   local t=$1 e=$2 f="$D/c_${1}_${2}_$Q.mp4"
   if [ ! -s "$f" ]; then
     local prev; prev=$(ls "$D"/c_${t}_*_$Q.mp4 2>/dev/null | grep -v "c_${t}_${e}_$Q.mp4" | head -1)
+    (cd "$HERE" && HF_RANGE=$t,$e python3 gen.py > /dev/null)
     if [ -n "$prev" ] || ! npx hyperframes render -o "$f" -q $Q -w 3 --frames-cache-dir off --video-frame-format jpg --quiet --start $t --end $e > "$HERE/out/render_c.log" 2>&1; then
       clean; rm -f "$f"
       if awk "BEGIN{exit !($e - $t > 6)}"; then
@@ -37,4 +38,5 @@ done
 while read -r f; do ffmpeg -nostdin -v error -i "$f" -c:v copy -bsf:v h264_mp4toannexb -f h264 - >> "$D/all.h264"; done < "$D/list"
 ffmpeg -v error -y -framerate 30 -f h264 -i "$D/all.h264" -c:v copy "$OUT"
 rm -f "$D/all.h264"
+(cd "$HERE" && python3 gen.py > /dev/null)   # back to the full page
 echo "joined $(wc -l < "$D/list") chunks -> $OUT"

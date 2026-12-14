@@ -27,6 +27,13 @@ helpers = old_film[:old_film.index("# ------------------------------------------
 helpers = helpers[helpers.index("def C_("):]
 page = rep(page, 'data-start="45" data-duration="{round(TOTAL - TAIL - 45, 2)}"', 'data-start="30" data-duration="{round(TOTAL - TAIL - 30, 2)}"')
 page = rep(page, 'def build():', 'CSS += CSS_EXTRA\n\n\ndef build():')
+# HF_RANGE=t0,t1 python3 gen.py -> a page holding only what overlaps that span (the renderer pre-extracts frames for
+# every video on the page, which does not fit the disk for a 25-minute film; render_chunks.sh renders span by span)
+page = rep(page, '    for start, dur, z, h in sorted(els, key=lambda e: e[0]):',
+           '    rng = [float(x) for x in os.environ["HF_RANGE"].split(",")] if os.environ.get("HF_RANGE") else None\n'
+           '    for start, dur, z, h in sorted(els, key=lambda e: e[0]):\n'
+           '        if rng and (start > rng[1] + 1 or start + dur < rng[0] - 1):\n'
+           '            continue')
 head = rep(head, 'TAIL = 20.0 ', 'TAIL = 0.5  ')
 open(os.path.join(HERE, "gen.py"), "w").write(head + FILM_MARK + "\n" + helpers + "\n" + film + "\n" + PAGE_MARK + page)
 print("gen.py written")
