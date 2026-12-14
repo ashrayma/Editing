@@ -205,3 +205,8 @@ ref5/out/
 ref5/assets/
 ref5/final/
 ref5/reel/
+gg_doc/footage/
+gg_doc/node_modules
+gg_doc/hf/
+gg_doc/out_*.log
+gg_doc/gen.py
