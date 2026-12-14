@@ -16,7 +16,7 @@ seq(53.0, 55.7, [(PR(205), {"bleed": True, "dim": 0.35})])
 head(["WAS GAUTAM", "GAMBHIR RIGHT?"], T(53.2), round(T(55.5) - T(53.2), 2), side="center", size=150, accent=(1,))
 board("THE DEBATE", "Three questions", [("01", "Is he ending India's superstar culture?", "?", "yellow"),
       ("02", "Is team-first what India really needs?", "?", "yellow"),
-      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.6) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0, cls="q")
+      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.95) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0, cls="q")
 seq(71.7, 83.27, [(K("gg23"), {"lb": True}), K("gg_23c"), (Pp("scg_2019"), {"dim": 0.3})])
 vs("KOHLI", "GAMBHIR", T(72.0), 4.5, ltag="THE SUPERSTAR", rtag="THE COACH")
 head(["SHOULD THE TEAM BE BIGGER", "THAN ITS SUPERSTARS?"], T(78.4), 4.7, side="center", size=104, accent=(1,))

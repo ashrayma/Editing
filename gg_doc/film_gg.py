@@ -247,6 +247,8 @@ def _emit_card(src, start, dur, dim, z=8):
     cx = {"center": W / 2, "right": 1330, "left": 590}[side]
     left, top = round(cx - cw / 2), round(110 + (bh - chh) / 2)
     rel = use(src)
+    if "center" in over:   # a centred title sits on top: the card steps back so the words read cleanly
+        dim = max(dim, 0.5)
     shade = f'<div class="full" style="background:rgba(6,6,7,{dim})"></div>' if dim else ""
     add(f'<div id="{i}" class="full clip" data-start="{start}" data-duration="{dur}" style="z-index:{z};background:#060607">'
         f'<img src="{rel}" class="cover" id="{i}b" style="filter:blur(38px) brightness(.34) saturate(.9);transform:scale(1.3)">'
@@ -573,7 +575,7 @@ seq(53.0, 55.7, [(PR(205), {"bleed": True, "dim": 0.35})])
 head(["WAS GAUTAM", "GAMBHIR RIGHT?"], T(53.2), round(T(55.5) - T(53.2), 2), side="center", size=150, accent=(1,))
 board("THE DEBATE", "Three questions", [("01", "Is he ending India's superstar culture?", "?", "yellow"),
       ("02", "Is team-first what India really needs?", "?", "yellow"),
-      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.6) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0, cls="q")
+      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.95) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0, cls="q")
 seq(71.7, 83.27, [(K("gg23"), {"lb": True}), K("gg_23c"), (Pp("scg_2019"), {"dim": 0.3})])
 vs("KOHLI", "GAMBHIR", T(72.0), 4.5, ltag="THE SUPERSTAR", rtag="THE COACH")
 head(["SHOULD THE TEAM BE BIGGER", "THAN ITS SUPERSTARS?"], T(78.4), 4.7, side="center", size=104, accent=(1,))
