@@ -32,7 +32,7 @@ page = rep(page, 'def build():', 'CSS += CSS_EXTRA\n\n\ndef build():')
 page = rep(page, '    for start, dur, z, h in sorted(els, key=lambda e: e[0]):',
            '    rng = [float(x) for x in os.environ["HF_RANGE"].split(",")] if os.environ.get("HF_RANGE") else None\n'
            '    for start, dur, z, h in sorted(els, key=lambda e: e[0]):\n'
-           '        if rng and (start > rng[1] + 1 or start + dur < rng[0] - 1):\n'
+           '        if rng and (start >= rng[1] or start + dur <= rng[0] + 0.02):\n'
            '            continue')
 head = rep(head, 'TAIL = 20.0 ', 'TAIL = 0.5  ')
 open(os.path.join(HERE, "gen.py"), "w").write(head + FILM_MARK + "\n" + helpers + "\n" + film + "\n" + PAGE_MARK + page)
