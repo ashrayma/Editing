@@ -25,6 +25,8 @@ head = ('#!/usr/bin/env python3\n"""HyperFrames composition for \\"Was Gautam Ga
 # keep the old film's small helpers (C_, span, mont, chap ...) but none of its scenes
 helpers = old_film[:old_film.index("# ---------------------------------------------------------------- HOOK")]
 helpers = helpers[helpers.index("def C_("):]
-page = rep(page, 'data-start="45"', 'data-start="30"')
+page = rep(page, 'data-start="45" data-duration="{round(TOTAL - TAIL - 45, 2)}"', 'data-start="30" data-duration="{round(TOTAL - TAIL - 30, 2)}"')
+page = rep(page, 'def build():', 'CSS += CSS_EXTRA\n\n\ndef build():')
+head = rep(head, 'TAIL = 20.0 ', 'TAIL = 0.5  ')
 open(os.path.join(HERE, "gen.py"), "w").write(head + FILM_MARK + "\n" + helpers + "\n" + film + "\n" + PAGE_MARK + page)
 print("gen.py written")
