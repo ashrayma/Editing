@@ -632,10 +632,10 @@ head(["NO INDIVIDUAL BIGGER", "THAN INDIAN CRICKET"], T(242.9), 3.2, side="cente
 chap_at(2, "THE SUPERSTAR CULTURE QUESTION")
 
 # ================================================================= CH 2 · SUPERSTAR CULTURE
-seq(246.18, 276.5, [(Ai("press_room"), {"dim": 0.35}), PR(48), (Ai("locker"), {"dim": 0.5}), Pp("kohli_kiss"), K("k_dressing")])
+seq(246.18, 276.5, [(Ai("press_room"), {"dim": 0.35}), PR(48), (Ai("locker"), {"dim": 0.5}), Pp("kohli_kiss"), (K("k_dressing"), {"push": (1.42, 1.38)})])
 L("INDIAN EXPRESS · IDEA EXCHANGE", "SEPTEMBER 2022", 251.0, 5.0)
 quote("Don't create monsters in the dressing room. Indian cricket should be the only monster.",
-      "GAUTAM GAMBHIR · 2022 · PARAPHRASED", T(258.8), 6.6, size=62)
+      "GAUTAM GAMBHIR · 2022 · PARAPHRASED", T(258.8), round(T(264.9) - T(258.8), 2), size=62)
 seq(276.5, 294.4, [Pp("helmet_raise"), (K("k_shot_c"), {"push": (1.42, 1.38)}), (K("k_shot_d"), {"push": (1.42, 1.38)}), (K("k_shot_e"), {"push": (1.42, 1.38)}), Pp("wc_arms")])
 L("VIRAT KOHLI · 122* (61)", "ASIA CUP 2022 · HIS FIRST T20I HUNDRED", 277.0, 5.0)
 board("ASIA CUP 2022 · INDIA vs AFGHANISTAN", "Same match. Two stories.", [
