@@ -56,7 +56,8 @@ board("2 APRIL 2011 · WANKHEDE", "The team behind the six", [
     ("KOHLI", "83-run stand with Gambhir", "35 (49)", "grey"),
     ("DHONI", "promoted himself · finished it", "91* (79)", "yellow"),
     ("ZAHEER · YUVRAJ", "two wickets each with the ball", "2/60 · 2/49", "grey")], T(165.5), round(T(174.9) - T(165.5), 2))
-seq(174.9, 194.7, [K("gb_coach"), Pp("gg_icc2009"), (Pp("champions23"), {"dim": 0.5}), K("gg_fine")])
+seq(174.9, 178.1, [K("gb_coach")])
+seq(178.1, 194.7, [Pp("gg_icc2009"), (Pp("champions23"), {"dim": 0.5}), K("gg_fine")])
 L("ICC TEST PLAYER OF THE YEAR", "2009", 178.2, 4.2)
 num("2", T(182.4), 3.0, side="center", size=260, label="IPL TITLES AS KKR CAPTAIN · 2012 · 2014")
 chips(["vs SHAHID AFRIDI", "vs SHANE WATSON", "vs KAMRAN AKMAL", ("vs VIRAT KOHLI", "yellow")], T(186.0), 8.6, side="left", y=760, gap=1.6)
