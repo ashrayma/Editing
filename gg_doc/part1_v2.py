@@ -76,8 +76,8 @@ head(["NO INDIVIDUAL BIGGER", "THAN INDIAN CRICKET"], T(242.9), 3.2, side="cente
 chap_at(2, "THE SUPERSTAR CULTURE QUESTION")
 
 # ================================================================= CH 2 · SUPERSTAR CULTURE
-seq(246.18, 276.5, [(Ai("press_room"), {"dim": 0.35}), PR(48), (Ai("locker"), {"dim": 0.5}), Pp("kohli_kiss"), (K("k_dressing"), {"push": (1.42, 1.38)})])
-L("INDIAN EXPRESS · IDEA EXCHANGE", "SEPTEMBER 2022", 251.0, 5.0)
+seq(246.18, 276.5, [(Ai("press_room"), {"dim": 0.35}), PR(48), (Ai("locker"), {"dim": 0.5}), Pp("kohli_kiss"), (K("k_dressing"), {"push": (1.46, 1.40), "focus": "62% 60%"})])
+L("INDIAN EXPRESS · IDEA EXCHANGE", "SEPTEMBER 2022", 251.0, 3.4)
 quote("Don't create monsters in the dressing room. Indian cricket should be the only monster.",
       "GAUTAM GAMBHIR · 2022 · PARAPHRASED", T(258.8), round(T(264.9) - T(258.8), 2), size=62)
 seq(276.5, 294.4, [Pp("wc_arms"), K("wc23_arms2"), K("wc23_bow")])
