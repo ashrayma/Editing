@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Clean the 27-min narration (src/vo1.m4a) -> out/vo_clean.wav + out/vo_map.json.
+CUTS = retakes / fumbles / dead air (original seconds), found from the transcript; each edge snaps to the quietest
+20 ms frame within +-0.35 s. Pauses inside kept audio longer than 0.75 s shrink to 0.5 s. 15 ms fades on every join.
+map = [[o_start, o_end, n_start], ...] to move any original time onto the clean timeline."""
+import json, subprocess, numpy as np, wave
+SR = 48000
+CUTS = [
+    (25.45, 29.50),    # "aur December 2026 ... tri-" fumble, restarted
+    (35.30, 39.50),    # "unki ce-" fumble, restarted
+    (94.20, 106.95),   # two false starts of "Gambhir ko samajhne ke liye..."
+    (224.30, 228.95),  # Kohli altercation said twice
+    (250.50, 252.40),  # "jinhe Gambhir ne dispute kiya" twice
+    (260.00, 272.90),  # three attempts at the established-fact line, last one kept
+    (392.70, 401.80),  # Rohit line false start + dead air
+    (407.50, 410.10),  # "commercial ecosystem" twice
+    (476.30, 481.00),  # rotation line twice
+    (503.90, 514.90),  # dead air
+    (596.90, 599.60),  # dead air
+    (741.20, 748.05),  # off-stump line, two false starts
+    (863.00, 866.90),  # "important factor tha, family" twice
+    (872.30, 878.30),  # family-helps line twice
+    (959.20, 967.90),  # transition-period line twice
+    (1009.90, 1018.30),  # the fans' question twice
+    (1028.20, 1035.90),  # "sirf is wajah se" twice
+    (1223.20, 1231.90),  # widely-seen line twice
+    (1310.40, 1316.90),  # handle-criticism line twice
+    (1472.00, 1478.60),  # controversy-centre line twice
+    (1500.60, 1506.10),  # right-about-the-problem line twice (paused take kept)
+    (1511.90, 1517.10),  # Kohli-vs-Gambhir line twice
+    (1573.70, 1585.60),  # "real test" fumble + dead air
+    (1610.30, 1614.75),  # next-few-years line twice
+]
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "src/vo1.m4a", "-ac", "1", "-ar", str(SR), "-af",
+                      "highpass=f=70,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=8:release=120",
+                      "-f", "f32le", "-"], capture_output=True).stdout
+a = np.frombuffer(raw, np.float32).copy()
+N = len(a) / SR
+F = int(0.02 * SR)
+rms = np.sqrt(np.convolve(a ** 2, np.ones(F) / F, mode="same"))
+
+
+def snap(t, r=0.35):
+    i0, i1 = int(max(0, t - r) * SR), int(min(N, t + r) * SR)
+    return (i0 + int(np.argmin(rms[i0:i1:240])) * 240) / SR
+
+
+keep, t = [], 0.0
+for s, e in CUTS:
+    keep.append((t, snap(s))); t = snap(e)
+keep.append((t, N))
+# split kept pieces at long pauses (> 0.75 s) and shrink them to 0.5 s
+quiet = rms < 0.012
+pieces = []
+for s, e in keep:
+    i, i1 = int(s * SR), int(e * SR)
+    seg_s = s
+    j = i
+    while j < i1:
+        if quiet[j]:
+            k = j
+            while k < i1 and quiet[k]:
+                k += 240
+            if (k - j) / SR > 0.75:
+                mid = (j + k) / 2 / SR
+                pieces.append((seg_s, mid - 0.25)); seg_s = mid + 0.25
+            j = k
+        else:
+            j += 240
+    pieces.append((seg_s, e))
+out, mp, n = [], [], 0.0
+fade = int(0.015 * SR)
+for s, e in pieces:
+    seg = a[int(s * SR): int(e * SR)].copy()
+    if len(seg) < 2 * fade:
+        continue
+    seg[:fade] *= np.linspace(0, 1, fade); seg[-fade:] *= np.linspace(1, 0, fade)
+    mp.append([round(s, 3), round(e, 3), round(n, 3)])
+    out.append(seg); n += len(seg) / SR
+y = np.concatenate(out)
+y = y / max(1e-6, np.abs(y).max()) * 0.89
+import os
+os.makedirs("out", exist_ok=True)
+with wave.open("out/vo_clean.wav", "wb") as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((y * 32767).astype(np.int16).tobytes())
+json.dump({"map": mp, "duration": round(n, 3), "orig": round(N, 3)}, open("out/vo_map.json", "w"))
+print(f"{N:.1f}s -> {n:.1f}s ({len(mp)} pieces)")
