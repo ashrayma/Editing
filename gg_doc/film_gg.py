@@ -249,7 +249,7 @@ def _emit_card(src, start, dur, dim, z=8):
     cx = {"center": W / 2, "right": 1545, "left": 375}[side]
     left, top = round(cx - cw / 2), round(110 + (bh - chh) / 2)
     rel = use(src)
-    if "center" in over:   # a centred title sits on top: the card steps back so the words read cleanly
+    if "center" in over or ("left" in over and "right" in over):   # a centred title sits on top: the card steps back so the words read cleanly
         dim = max(dim, 0.5)
     shade = f'<div class="full" style="background:rgba(6,6,7,{dim})"></div>' if dim else ""
     add(f'<div id="{i}" class="full clip" data-start="{start}" data-duration="{dur}" style="z-index:{z};background:#060607">'
@@ -701,7 +701,7 @@ board("NEW ZEALAND IN INDIA · 2024", "0-3", [
     ("2ND TEST · PUNE", "series gone inside two Tests", "LOST · 113 RUNS", "red"),
     ("3RD TEST · MUMBAI", "chasing 147, all out for 121", "LOST · 25 RUNS", "red")], T(545.1), round(T(556.2) - T(545.1), 2),
     bg=Pp("nz24_out"), foot="India's <b>first home Test series defeat since 2012</b>")
-seq(556.2, 622.73, [(K("nz24_team"), {"push": BUG}), PR(174), (Pp("s_nz2020"), {"dim": 0.3}), (K("nz20_bat"), {"push": BUG}), PR(188),
+seq(556.2, 622.73, [PR(174), (Pp("s_nz2020"), {"dim": 0.3}), (K("nz20_bat"), {"push": BUG}), PR(188),
                     (Pp("shastri"), {"dim": 0.4}), (K("nz20_bat2"), {"push": BUG}), PR(202), Pp("s_mcg_point"), (Pp("ganguly_a"), {"dim": 0.3}), PR(216)])
 chips(["PITCHES?", "TEAM COMBINATION?", "SENIORS' FORM?", ("COACHING APPROACH?", "yellow")], T(556.2), 8.0, side="left", y=780, gap=0.9)
 glass("THE REVIEW MEETING", ["Rohit Sharma · Gautam Gambhir · Ajit Agarkar", "Selection, preparation, performance"], T(565.0), 20.0, side="right", badge="i")
