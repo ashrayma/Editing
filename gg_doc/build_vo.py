@@ -26,15 +26,20 @@ CUTS = [
     (428.75, 432.00),  # v2: "jab kisi player ko uske naam ki-" broke off, retaken
     (440.08, 443.45),  # v2: "aur jab criticism ko..." said twice
     (462.98, 466.95),  # v2: "Sachin ko ek match mein rest" said twice
-    (538.60, 541.15),  # v2: "toh criticism bhi aapko-" broke off, retaken
+    (538.60, 544.60),  # v2: criticism line, two earlier takes; third kept
+    (566.75, 569.90),  # v2: "KKR ke mentor ke roop mein 2024-" broke off, retaken
+    (592.90, 600.00),  # v2: "ek aisi team thi jisme kuchh-" broke off + dead air, retaken
+    (619.10, 624.00),  # v2: "par unka tenure shuru hote hi-" broke off, retaken
+    (660.30, 672.55),  # v2: review-meeting line, three takes; last kept
+    (731.35, 736.65),  # v2: batting-problems line twice
+    (741.25, 754.65, 0.2),  # v2: off-stump line, three broken takes; fourth kept
+    (678.85, 682.40),  # v2: "Chief selector Ajit Agarkar bhi shamil the" said twice
     (250.50, 252.40),  # "jinhe Gambhir ne dispute kiya" twice
     (260.00, 272.90),  # three attempts at the established-fact line, last one kept
     (392.70, 401.80),  # Rohit line false start + dead air
     (407.60, 412.40),  # "commercial ecosystem" twice (v2: whole first take; v1 left its tail)
     (476.30, 481.00),  # rotation line twice
     (503.90, 514.90),  # dead air
-    (596.90, 599.60),  # dead air
-    (741.20, 748.05),  # off-stump line, two false starts
     (863.00, 866.90),  # "important factor tha, family" twice
     (872.30, 878.30),  # family-helps line twice
     (959.20, 967.90),  # transition-period line twice
