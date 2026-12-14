@@ -34,6 +34,17 @@ CUTS = [
     (731.35, 736.65),  # v2: batting-problems line twice
     (741.25, 754.65, 0.2),  # v2: off-stump line, three broken takes; fourth kept
     (678.85, 682.40),  # v2: "Chief selector Ajit Agarkar bhi shamil the" said twice
+    (819.75, 821.90),  # v2: "Kohli ne Test cricket se-" broke off, retaken
+    (1005.30, 1012.95),  # v2: fans' question, first take broke off (v1 cut kept the broken one)
+    (1025.35, 1032.05),  # v2: "sirf is wajah se" line twice; keep the second take whole
+    (1045.50, 1049.75),  # v2: "ab ek aise angle se" three starts
+    (1073.15, 1077.60),  # v2: "unki popularity ka commercial value" false starts + aside
+    (1119.90, 1122.45),  # v2: "aur jab dono interests" two false starts
+    (1148.00, 1152.50),  # v2: noise + dead air
+    (1164.20, 1172.40),  # v2: Oval line, two broken takes
+    (1177.85, 1179.98),  # v2: "video mein Gam-" broke off, retaken
+    (1231.20, 1240.80),  # v2: widely-seen line twice (first take complete) + "aur phir CEAT" false start
+    (1245.30, 1247.10),  # v2: "Harsha Bhogle ne j-" false start
     (250.50, 252.40),  # "jinhe Gambhir ne dispute kiya" twice
     (260.00, 272.90),  # three attempts at the established-fact line, last one kept
     (392.70, 401.80),  # Rohit line false start + dead air
@@ -43,9 +54,6 @@ CUTS = [
     (863.00, 866.90),  # "important factor tha, family" twice
     (872.30, 878.30),  # family-helps line twice
     (959.20, 967.90),  # transition-period line twice
-    (1009.90, 1018.30),  # the fans' question twice
-    (1028.20, 1035.90),  # "sirf is wajah se" twice
-    (1223.20, 1231.90),  # widely-seen line twice
     (1310.40, 1316.90),  # handle-criticism line twice
     (1472.00, 1478.60),  # controversy-centre line twice
     (1500.60, 1506.10),  # right-about-the-problem line twice (paused take kept)
