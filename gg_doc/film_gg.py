@@ -380,7 +380,7 @@ CSS_V2 = """
 .bdr em{font-style:normal;font-size:31px;font-weight:900;letter-spacing:2px;padding:10px 22px;border-radius:999px;background:#2a2a2e;color:#fff}
 .bdr em.red{background:#E5484D}.bdr em.yellow{background:#FEDE5C;color:#121214}.bdr em.grey{background:#3a3a40;color:#ddd}
 .bdbox.five{transform:translate(-50%,-50%)}.bdbox.five .bdt{font-size:92px;margin:8px 0 20px}.bdbox.five .bdr{padding:19px 36px;margin-top:12px}
-.bdbox.q{transform:translate(-50%,-44%)}.bdbox.q .bdr{padding:36px 40px;margin-top:24px}.bdbox.q .bdt{font-size:128px;margin:14px 0 44px}
+.bdbox.q{transform:translate(-50%,-52%)}.bdbox.q .bdr{padding:36px 40px;margin-top:24px}.bdbox.q .bdt{font-size:128px;margin:14px 0 44px}
 .bdbox.q .bdr b{min-width:96px;color:#FEDE5C;font-family:Anton;font-weight:400;font-size:54px}.bdbox.q .bdr span{font-size:48px;color:#fff;font-weight:700}
 .glass{background:linear-gradient(160deg,rgba(24,24,28,.86),rgba(10,10,12,.80))!important;border:1px solid rgba(255,255,255,.10)}
 .bdf{margin-top:34px;font-family:Inter;font-size:34px;font-weight:600;color:#e6e6ea}.bdf b{color:#FEDE5C}
