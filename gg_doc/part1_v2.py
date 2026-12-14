@@ -1,12 +1,13 @@
 # ================================================================= HOOK
 cold(V("w11_walk"), 0.0, T(5.0), ["WAS GAUTAM", "GAMBHIR", "RIGHT?"])
-seq(5.0, 14.1, [K("wc23_cele"), K("wc23_arms"), K("gb_lion")])
+seq(5.0, 9.4, [K("wc23_cele"), K("wc23_arms")])
+seq(9.4, 14.1, [K("gb_lion")])
 L("VIRAT KOHLI · ROHIT SHARMA", "THE SUPERSTARS", 5.3, 3.8)
 L("GAUTAM GAMBHIR", "\"NO INDIVIDUAL IS BIGGER THAN THE TEAM\"", 9.6, 4.2)
 seq(14.1, 17.7, [K("gb_extra")])
 calendar([("MAY", "7", "ROHIT"), ("MAY", "12", "KOHLI")], "5 DAYS", T(17.7), round(T(24.9) - T(17.7), 2), bg=Pp("kohli_walk"),
          kicker="2025 · TWO TEST RETIREMENTS")
-seq(24.9, 37.6, [PR(191), K("gb_quote"), K("gb_card")])
+seq(24.9, 37.6, [(PR(191), {"bleed": True, "dim": 0.25}), K("gb_quote"), K("gb_card")])
 datecard("DECEMBER 2026", "NZ vs INDIA · DRAWN 0-0", T(25.3), 4.6, sub="THE PRESS CONFERENCE AFTER THE SERIES")
 L("GAMBHIR · DECEMBER 2026", "ON COMMENTATORS AND THEIR CREDIBILITY", 31.2, 5.0)
 seq(37.6, 53.0, [V("ceat_broll_patil"), Pp("bhogle"), Pp("gavaskar"), K("rohit_note")])

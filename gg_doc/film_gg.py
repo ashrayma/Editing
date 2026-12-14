@@ -390,7 +390,7 @@ CSS_V2 += """
 """
 
 
-def window(src, start, dur, z=8, tag=None, media_start=0.0):
+def window(src, start, dur, z=8, tag=None, media_start=0.0, left=400):
     """Low-res footage in a framed window over a blurred, darkened copy of itself."""
     i = nid("wn")
     COVER.append((start, start + dur))
@@ -401,7 +401,7 @@ def window(src, start, dur, z=8, tag=None, media_start=0.0):
     tg = f'<div class="btlive"><i></i>{E(tag)}</div>' if tag else ""
     add(f'<div id="{i}" class="full clip" data-start="{start}" data-duration="{dur}" style="z-index:{z};background:#050506">'
         f'<video src="{bgcopy(rel)}" {vv} style="filter:blur(30px) brightness(.35);transform:scale(1.25)"></video><div class="bgvig"></div>'
-        f'<div class="btw" id="{i}w" style="left:400px;top:135px;width:1120px;height:630px"><video src="{rel}" {vv}></video>{tg}</div></div>',
+        f'<div class="btw" id="{i}w" style="left:{left}px;top:135px;width:1120px;height:630px"><video src="{rel}" {vv}></video>{tg}</div></div>',
         start, dur, z)
     anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.18}},{start})')
     anim(f'tl.fromTo("#{i}w",{{scale:0.97}},{{scale:1.03,duration:{dur},ease:"none"}},{start})')
@@ -425,8 +425,8 @@ def seq(c0, c1, items, dim=0.0):
     for n, (s, o) in enumerate(its):
         vid = s.endswith(".mp4")
         d = round(t1 - t, 2) if n == len(its) - 1 else round((dur_of(s) - o.get("ms", 0.0)) * k if vid else st, 2)
-        if vid and "/pr_" in s:
-            window(s, round(t, 2), d, media_start=o.get("ms", 0.0))
+        if vid and "/pr_" in s and not o.get("bleed"):
+            window(s, round(t, 2), d, media_start=o.get("ms", 0.0), left=o.get("wleft", 400))
         elif not vid and lowres(s) and not o.get("bleed"):
             still_card(s, round(t, 2), d, dim=o.get("dim", dim) * 0.5)
         else:
@@ -556,13 +556,14 @@ add(f'<div class="look clip" data-start="0" data-duration="{TOTAL}" style="z-ind
 
 # ================================================================= HOOK
 cold(V("w11_walk"), 0.0, T(5.0), ["WAS GAUTAM", "GAMBHIR", "RIGHT?"])
-seq(5.0, 14.1, [K("wc23_cele"), K("wc23_arms"), K("gb_lion")])
+seq(5.0, 9.4, [K("wc23_cele"), K("wc23_arms")])
+seq(9.4, 14.1, [K("gb_lion")])
 L("VIRAT KOHLI · ROHIT SHARMA", "THE SUPERSTARS", 5.3, 3.8)
 L("GAUTAM GAMBHIR", "\"NO INDIVIDUAL IS BIGGER THAN THE TEAM\"", 9.6, 4.2)
 seq(14.1, 17.7, [K("gb_extra")])
 calendar([("MAY", "7", "ROHIT"), ("MAY", "12", "KOHLI")], "5 DAYS", T(17.7), round(T(24.9) - T(17.7), 2), bg=Pp("kohli_walk"),
          kicker="2025 · TWO TEST RETIREMENTS")
-seq(24.9, 37.6, [PR(191), K("gb_quote"), K("gb_card")])
+seq(24.9, 37.6, [(PR(191), {"bleed": True, "dim": 0.25}), K("gb_quote"), K("gb_card")])
 datecard("DECEMBER 2026", "NZ vs INDIA · DRAWN 0-0", T(25.3), 4.6, sub="THE PRESS CONFERENCE AFTER THE SERIES")
 L("GAMBHIR · DECEMBER 2026", "ON COMMENTATORS AND THEIR CREDIBILITY", 31.2, 5.0)
 seq(37.6, 53.0, [V("ceat_broll_patil"), Pp("bhogle"), Pp("gavaskar"), K("rohit_note")])
