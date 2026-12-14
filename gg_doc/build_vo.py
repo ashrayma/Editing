@@ -13,8 +13,14 @@ CUTS = [
     (90.45, 92.00, 0.15),    # v2: "Should the team be... team... bigger": stumble cut to "be bigger"
     (94.20, 105.72, 0.12),   # v2: two incomplete takes; the third, complete take starts 105.84 (v1 cut into it)
     (109.60, 113.10),  # v2: "unki personality ko sam-" broke off; retaken in full
-    (182.15, 183.55),  # v2: "Yeh sirf ek tweet nahi tha" said twice
-    (224.30, 228.95),  # Kohli altercation said twice
+    (181.90, 183.52),  # v2: "Yeh sirf ek tweet nahi tha" said twice
+    (227.50, 232.75),  # v2: Kohli altercation line complete in take 1 (223.1-227.4); the retake broke off, so cut the retake instead
+    (130.35, 132.50),  # v2: "India ko 275 r-" broke off, retaken
+    (145.40, 148.60),  # v2: "jiske baad India cricket-" false start
+    (171.20, 172.90),  # v2: "2011 W-" false start in the tweet read
+    (188.30, 192.90),  # v2: muttered aside + dead air
+    (199.90, 202.90),  # v2: muttered aside + dead air
+    (295.75, 298.90),  # v2: "Gambhir ki test-" false start
     (250.50, 252.40),  # "jinhe Gambhir ne dispute kiya" twice
     (260.00, 272.90),  # three attempts at the established-fact line, last one kept
     (392.70, 401.80),  # Rohit line false start + dead air
@@ -51,7 +57,7 @@ def snap(t, r=0.35):
 
 
 keep, t = [], 0.0
-for c in CUTS:
+for c in sorted(CUTS):
     s, e, r = (c + (0.35,))[:3]
     keep.append((t, snap(s, r))); t = snap(e, r)
 keep.append((t, N))
