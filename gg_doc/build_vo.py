@@ -8,7 +8,12 @@ SR = 48000
 CUTS = [
     (25.45, 29.50),    # "aur December 2026 ... tri-" fumble, restarted
     (35.30, 39.50),    # "unki ce-" fumble, restarted
-    (94.20, 106.95),   # two false starts of "Gambhir ko samajhne ke liye..."
+    (49.95, 52.55),    # v2: "CEAT award show mein" said, then retaken as "CEAT awards mein"
+    (70.85, 72.30),    # v2: "kya un-" false start before "kya unka team-first approach"
+    (90.45, 92.00, 0.15),    # v2: "Should the team be... team... bigger": stumble cut to "be bigger"
+    (94.20, 105.72, 0.12),   # v2: two incomplete takes; the third, complete take starts 105.84 (v1 cut into it)
+    (109.60, 113.10),  # v2: "unki personality ko sam-" broke off; retaken in full
+    (182.15, 183.55),  # v2: "Yeh sirf ek tweet nahi tha" said twice
     (224.30, 228.95),  # Kohli altercation said twice
     (250.50, 252.40),  # "jinhe Gambhir ne dispute kiya" twice
     (260.00, 272.90),  # three attempts at the established-fact line, last one kept
@@ -46,8 +51,9 @@ def snap(t, r=0.35):
 
 
 keep, t = [], 0.0
-for s, e in CUTS:
-    keep.append((t, snap(s))); t = snap(e)
+for c in CUTS:
+    s, e, r = (c + (0.35,))[:3]
+    keep.append((t, snap(s, r))); t = snap(e, r)
 keep.append((t, N))
 # split kept pieces at long pauses (> 0.75 s) and shrink them to 0.5 s
 quiet = rms < 0.012

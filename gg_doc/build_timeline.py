@@ -45,6 +45,23 @@ INS = [
     (1316.93, "end", [("pause", CH)]),
     (1422.73, "cta3+cta4", [("pause", 1.2), cta(37.3, 44.0), ("pause", 0.8), cta(47.7, 54.4), ("pause", 6.0)]),
 ]
+# v2: insert points are written in v1 clean seconds; move them onto the current clean track
+_M1 = json.load(open("out/vo_map_v1.json"))["map"]; _M2 = json.load(open("out/vo_map.json"))["map"]
+
+
+def _remap(c):
+    for a, b, n in _M1:
+        if c <= n + (b - a) + 1e-6:
+            o = a + max(0.0, c - n); break
+    for a, b, n in _M2:
+        if o < a:
+            return n
+        if o <= b:
+            return n + (o - a)
+    return _M2[-1][2] + _M2[-1][1] - _M2[-1][0]
+
+
+INS = [(round(_remap(t), 3), lab, pcs) for t, lab, pcs in INS]
 w = wave.open("out/vo_clean.wav"); assert w.getframerate() == SR
 vo = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 out, ins, chapters, pos, shift = [], [], {}, 0, 0.0

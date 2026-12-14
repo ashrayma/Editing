@@ -96,12 +96,12 @@ def main():
     hop = SR // 100
     env = np.abs(vo[: N // hop * hop]).reshape(-1, hop).max(1)
     env = np.convolve(env > 0.03, np.ones(25), "same") > 0
-    duck = np.repeat(np.where(env, 0.36, 1.0), hop)
+    duck = np.repeat(np.where(env, 0.30, 1.0), hop)
     duck = np.convolve(duck, np.ones(SR // 8) / (SR // 8), "same")
     m[: len(duck)] *= duck
     up = np.ones(N)
     for k, t in ch.items():                                      # chapter breathers: music comes up
-        up[int(t * SR):int((t + 2.2) * SR)] = 1.6
+        up[int(t * SR):int((t + 1.75) * SR)] = 1.4   # v2: smaller swell, back down before the voice returns
     end_t = tl["ins"][-1][4] + lead
     up[int(end_t * SR):] = 1.5
     up = np.convolve(up, np.ones(SR // 2) / (SR // 2), "same")
@@ -116,19 +116,22 @@ def main():
         add(fx, cache[name], max(0, t), g)
 
     last = {}
-    G = {"whoosh": [("whoosh", -0.12, 0.14)], "cut": [("whoosh", -0.10, 0.07)], "tick": [("tick", 0, 0.12)],
-         "slam": [("impact", 0, 0.22)], "pop": [("pop", 0, 0.12)], "stamp": [("impact", 0, 0.22)],
-         "boom": [("riser", -1.8, 0.16), ("impact", 0, 0.36)], "flip": [("camera_shutter", 0.1, 0.12), ("camera_shutter", 0.28, 0.1)],
-         "swell": [("riser", -1.5, 0.12), ("impact", 0.05, 0.18)], "click": [("tick", 0, 0.3)], "ding": [("ding", 0, 0.22)]}
+    # v2 sound policy: plain cuts are silent; one soft whoosh at most every 8 s (cards/reveals only); pops/ticks low.
+    G = {"whoosh": [("whoosh", -0.12, 0.065)], "tick": [("tick", 0, 0.06)],
+         "slam": [("impact", 0, 0.14)], "pop": [("pop", 0, 0.05)], "stamp": [("impact", 0, 0.14)],
+         "boom": [("riser", -1.8, 0.12), ("impact", 0, 0.24)], "flip": [("camera_shutter", 0.1, 0.07)],
+         "swell": [("riser", -1.5, 0.09), ("impact", 0.05, 0.12)], "click": [("tick", 0, 0.12)], "ding": [("ding", 0, 0.12)]}
+    GAP = {"whoosh": 8.0, "pop": 2.0, "tick": 1.0, "slam": 6.0, "stamp": 6.0, "swell": 10.0, "boom": 20.0}
     for t, kind in ev["events"]:
-        gap = 0.5 if kind == "cut" else 0.12
-        if kind not in G or t - last.get(kind, -9) < gap:
+        if kind not in G or t - last.get(kind, -99) < GAP.get(kind, 1.0):
+            continue
+        if kind == "whoosh" and t - max(last.get("swell", -99), last.get("boom", -99)) < 3.0:
             continue
         last[kind] = t
         for name, off, g in G[kind]:
             put(name, t + off, g)
 
-    mix = vo * 0.95 + m * 0.22 + fx * 0.5
+    mix = vo * 1.0 + m * 0.2 + fx * 0.5
     mix = np.tanh(mix * 1.05) / np.tanh(1.05)
     mix = mix / max(1e-6, np.abs(mix).max()) * 0.9
     st = np.stack([mix, mix], 1)

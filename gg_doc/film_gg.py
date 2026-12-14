@@ -97,6 +97,298 @@ def full(src, start, dur, media_start=0.0, dim=0.0, ai=False, push=(1.08, 1.0), 
 AI_PHOTOS = {"s_rain.jpg", "s_book.jpg", "s_comm.jpg"}   # AI stills that live in the photos folder
 STATS = []
 
+# ================================================================ v2 design system (creator notes, 14 Dec)
+# 1. Voice recut: film times stay written in the v1 clean timeline; T() remaps them (v1 clean -> original -> v2 clean).
+# 2. Every headline sits on a scrim (readable on any footage). One text layer at a time.
+# 3. Low-res or portrait photos never go full-bleed: framed card over a blurred copy, placed away from the text.
+# 4. Chapter cards: title wraps inside the frame, giant outline number, light sweep.
+_M1 = json.load(open(os.path.join(HERE, "out", "vo_map_v1.json")))["map"]
+_M2 = json.load(open(os.path.join(HERE, "out", "vo_map.json")))["map"]
+
+
+def o2c(o):
+    """Original vo1 seconds -> current clean seconds (inside a cut: the next kept audio)."""
+    for a, b, n in _M2:
+        if o < a:
+            return n
+        if o <= b:
+            return n + (o - a)
+    return _M2[-1][2] + (_M2[-1][1] - _M2[-1][0])
+
+
+def c1o(c):
+    """v1 clean seconds -> original vo1 seconds."""
+    for a, b, n in _M1:
+        if c <= n + (b - a) + 1e-6:
+            return a + max(0.0, c - n)
+    a, b, n = _M1[-1]
+    return a + (c - n)
+
+
+def remap(c):
+    return round(o2c(c1o(c)), 3)
+
+
+def Tc(c, after=True):
+    """Current clean time -> final timeline."""
+    sh = sum(x[1] for x in INS if x[0] < c - 1e-6 or (after and abs(x[0] - c) < 1e-6))
+    return round(c + sh + LEAD, 2)
+
+
+def T(c, after=True):  # noqa: F811  v1 clean time (as written in this file) -> final
+    return Tc(remap(c), after)
+
+
+def To(o, after=False):
+    """Original vo1 time -> final (captions are timed off the original transcript)."""
+    return Tc(o2c(o), after)
+
+
+SIDES = []   # (start, end, side) of every text overlay, so photo cards can sit on the other side
+
+
+def _reg(side, start, dur):
+    SIDES.append((start, start + dur, side))
+
+
+def scrim(start, dur, side="left", z=29, k=1.0):
+    i = nid("sc")
+    g = {"left": f"linear-gradient(90deg,rgba(5,5,7,{.82 * k}) 0%,rgba(5,5,7,{.6 * k}) 40%,rgba(5,5,7,0) 72%)",
+         "right": f"linear-gradient(270deg,rgba(5,5,7,{.82 * k}) 0%,rgba(5,5,7,{.6 * k}) 40%,rgba(5,5,7,0) 72%)",
+         "center": f"radial-gradient(ellipse 75% 60% at 50% 46%,rgba(5,5,7,{.74 * k}) 0%,rgba(5,5,7,{.42 * k}) 62%,rgba(5,5,7,{.15 * k}) 100%)"}[side]
+    add(f'<div id="{i}" class="clip" data-start="{start}" data-duration="{dur}" style="position:absolute;inset:0;background:{g};z-index:{z}"></div>',
+        start, dur, z)
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.35}},{start})')
+    out_(i, start, dur, 0.35)
+
+
+_head0, _glass0, _num0, _chips0, _quote0, _date0, _year0, _vs0 = head, glass, num, chips, quote, datecard, yearcard, vs
+
+
+def head(lines, start, dur, side="left", size=120, **kw):  # noqa: F811
+    _reg(side, start, dur)
+    scrim(start, dur, side)
+    return _head0(lines, start, dur, side=side, size=min(size, 150), **kw)
+
+
+def glass(title, lines, start, dur, side="right", **kw):  # noqa: F811
+    _reg(side, start, dur)
+    return _glass0(title, lines, start, dur, side=side, **kw)
+
+
+def num(text, start, dur, side="center", **kw):  # noqa: F811
+    _reg(side, start, dur)
+    scrim(start, dur, side, k=0.8)
+    return _num0(text, start, dur, side=side, **kw)
+
+
+def chips(items, start, dur, side="left", **kw):  # noqa: F811
+    _reg(side, start, dur)
+    return _chips0(items, start, dur, side=side, **kw)
+
+
+QUOTES = []
+
+
+def quote(text, who, start, dur, side="center", **kw):  # noqa: F811
+    _reg("center", start, dur)
+    QUOTES.append((start, start + dur))
+    scrim(start, dur, "center", k=1.15)
+    return _quote0(text, who, start, dur, side=side, **kw)
+
+
+def datecard(l1, l2, start, dur, **kw):  # noqa: F811
+    _reg("left", start, dur)
+    scrim(start, dur, "left")
+    return _date0(l1, l2, start, dur, **kw)
+
+
+def yearcard(year, start, dur, **kw):  # noqa: F811
+    _reg("center", start, dur)
+    return _year0(year, start, dur, **kw)
+
+
+def vs(left, right, start, dur, **kw):  # noqa: F811
+    _reg("center", start, dur)
+    scrim(start, dur, "center", k=1.1)
+    return _vs0(left, right, start, dur, **kw)
+
+
+def lowres(src):
+    if src.endswith(".mp4") or src.startswith(A) or os.path.basename(src) in AI_PHOTOS:
+        return False
+    w, h = size(src)
+    return w < 1300 or h > w * 0.92
+
+
+CARDS = []
+
+
+def still_card(src, start, dur, dim=0.0):
+    CARDS.append((src, start, dur, dim))
+
+
+def _emit_card(src, start, dur, dim, z=8):
+    i = nid("pc")
+    COVER.append((start, start + dur))
+    over = [s for a, b, s in SIDES if a < start + dur - 0.3 and b > start + 0.3]
+    w, h = size(src)
+    if "center" in over or ("left" in over and "right" in over):
+        side, bw = "center", 1180
+    elif "left" in over:
+        side, bw = "right", 900
+    elif "right" in over:
+        side, bw = "left", 900
+    else:
+        side, bw = "center", 1280
+    bh = 740
+    k = min(bw / w, bh / h, 1.8)   # never blow a small photo up past 1.8x (stays sharp)
+    cw, chh = round(w * k), round(h * k)
+    cx = {"center": W / 2, "right": 1330, "left": 590}[side]
+    left, top = round(cx - cw / 2), round(110 + (bh - chh) / 2)
+    rel = use(src)
+    shade = f'<div class="full" style="background:rgba(6,6,7,{dim})"></div>' if dim else ""
+    add(f'<div id="{i}" class="full clip" data-start="{start}" data-duration="{dur}" style="z-index:{z};background:#060607">'
+        f'<img src="{rel}" class="cover" id="{i}b" style="filter:blur(38px) brightness(.34) saturate(.9);transform:scale(1.3)">'
+        f'<div class="bgvig"></div><div class="pcard" id="{i}c" style="left:{left}px;top:{top}px;width:{cw}px;height:{chh}px">'
+        f'<img src="{rel}" id="{i}m" style="width:100%;height:100%;object-fit:cover;display:block"></div>{shade}</div>', start, dur, z)
+    rot = {"center": 0, "right": -7, "left": 7}[side]
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.25}},{start})')
+    anim(f'tl.fromTo("#{i}c",{{y:46,scale:0.94,rotationY:{rot},opacity:0}},{{y:0,scale:1,rotationY:{rot / 2},opacity:1,duration:0.8,ease:"expo.out"}},{start})')
+    anim(f'tl.to("#{i}c",{{y:-14,scale:1.035,rotationY:0,duration:{round(max(0.5, dur - 0.8), 2)},ease:"none"}},{round(start + 0.8, 2)})')
+    anim(f'tl.fromTo("#{i}b",{{scale:1.3}},{{scale:1.42,duration:{dur},ease:"none"}},{start})')
+    out_(i, start, dur, 0.25)
+
+
+def emit_cards():
+    for c in CARDS:
+        _emit_card(*c)
+
+
+def chapter(numtxt, title, start, dur=2.4, z=70):  # noqa: F811
+    """v2 chapter sting: kicker, rule, title in wrapped lines (never off-frame), giant outline number, light sweep."""
+    COVER.append((start, start + dur))
+    i = nid("cv")
+    EVENTS.append((start, "swell"))
+    words, lines, cur = title.split(), [], ""
+    for wd in words:
+        if len(cur) + len(wd) + 1 > 22 and cur:
+            lines.append(cur)
+            cur = wd
+        else:
+            cur = (cur + " " + wd).strip()
+    lines.append(cur)
+    fs = 112 if len(lines) <= 2 else 96
+    rows = "".join(f'<div class="mask"><div class="c2l" id="{i}l{k}" style="font-size:{fs}px">{E(ln)}</div></div>' for k, ln in enumerate(lines))
+    add(f'<div id="{i}" class="chap2 clip" data-start="{start}" data-duration="{dur}" style="z-index:{z}">'
+        f'<div class="c2num" id="{i}n">{E(numtxt)}</div><div class="c2sweep" id="{i}s"></div>'
+        f'<div class="c2box"><div class="c2k" id="{i}k">CHAPTER {E(numtxt)}</div><div class="c2rule" id="{i}r"></div>{rows}</div></div>',
+        start, dur, z)
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.25}},{start})')
+    anim(f'tl.fromTo("#{i}n",{{x:160,opacity:0}},{{x:0,opacity:1,duration:1.4,ease:"expo.out"}},{start})')
+    anim(f'tl.to("#{i}n",{{x:-50,duration:{round(dur - 1.4, 2)},ease:"none"}},{round(start + 1.4, 2)})')
+    anim(f'tl.fromTo("#{i}s",{{xPercent:-120}},{{xPercent:420,duration:1.8,ease:"power2.inOut"}},{start + 0.1})')
+    anim(f'tl.fromTo("#{i}k",{{opacity:0,letterSpacing:"20px"}},{{opacity:1,letterSpacing:"10px",duration:0.7,ease:"expo.out"}},{start + 0.1})')
+    anim(f'tl.fromTo("#{i}r",{{scaleX:0}},{{scaleX:1,duration:0.7,ease:"expo.out"}},{start + 0.2})')
+    for k in range(len(lines)):
+        anim(f'tl.fromTo("#{i}l{k}",{{yPercent:110}},{{yPercent:0,duration:0.8,ease:"expo.out"}},{round(start + 0.3 + 0.1 * k, 2)})')
+    out_(i, start, dur, 0.35)
+
+
+def _stage(i, start, dur, z, bg=None, inner=""):
+    """Full-frame designed scene: blurred photo (or dark gradient) behind, content on top."""
+    COVER.append((start, start + dur))
+    sty = 'style="filter:blur(26px) brightness(.28) saturate(.8);transform:scale(1.2)"'
+    if bg and bg.endswith(".mp4"):
+        check_len(bg, 0.0, dur)
+        b = (f'<video src="{use(bg)}" muted playsinline data-start="{start}" data-duration="{dur}" data-media-start="0" '
+             f'class="cover" id="{i}g" {sty}></video>')
+    else:
+        b = f'<img src="{use(bg)}" class="cover" id="{i}g" {sty}>' if bg else ""
+    add(f'<div id="{i}" class="full clip v2st" data-start="{start}" data-duration="{dur}" style="z-index:{z}">{b}<div class="bgvig"></div>{inner}</div>',
+        start, dur, z)
+    anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.3}},{start})')
+    if bg:
+        anim(f'tl.fromTo("#{i}g",{{scale:1.2}},{{scale:1.32,duration:{dur},ease:"none"}},{start})')
+    out_(i, start, dur, 0.3)
+
+
+def board(kicker, title, rows, start, dur, bg=None, foot=None, z=40, per=None):
+    """Results board: kicker + title, then one row per match sliding in (label · detail · coloured result pill)."""
+    i = nid("bd")
+    _reg("center", start, dur)
+    per = per or min(1.2, max(0.45, (dur - 2.0) / max(1, len(rows))))
+    rr = "".join(f'<div class="bdr" id="{i}r{k}"><b>{E(a)}</b><span>{E(b)}</span><em class="{c}">{E(r)}</em></div>'
+                 for k, (a, b, r, c) in enumerate(rows))
+    ft = f'<div class="bdf" id="{i}f">{foot}</div>' if foot else ""
+    _stage(i, start, dur, z, bg, f'<div class="bdbox"><div class="bdk" id="{i}k">{E(kicker)}</div><div class="bdt" id="{i}t">{E(title)}</div>'
+                                 f'<div class="bdrows">{rr}</div>{ft}</div>')
+    EVENTS.append((start, "whoosh"))
+    anim(f'tl.fromTo("#{i}k",{{opacity:0,letterSpacing:"18px"}},{{opacity:1,letterSpacing:"8px",duration:0.6,ease:"expo.out"}},{start + 0.1})')
+    anim(f'tl.fromTo("#{i}t",{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.7,ease:"expo.out"}},{start + 0.2})')
+    for k in range(len(rows)):
+        t = round(start + 0.9 + per * k, 2)
+        EVENTS.append((t, "pop"))
+        anim(f'tl.fromTo("#{i}r{k}",{{x:-60,opacity:0}},{{x:0,opacity:1,duration:0.55,ease:"expo.out"}},{t})')
+        anim(f'tl.fromTo("#{i}r{k} em",{{scale:0.6,opacity:0}},{{scale:1,opacity:1,duration:0.45,ease:"back.out(2.2)"}},{round(t + 0.2, 2)})')
+    if foot:
+        anim(f'tl.fromTo("#{i}f",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.6,ease:"expo.out"}},{round(start + 1.1 + per * len(rows), 2)})')
+
+
+def calendar(tiles, gap_label, start, dur, bg=None, kicker=None, z=40):
+    """Two (or more) date tiles joined by a line that draws, with the gap counted in the middle."""
+    i = nid("cl")
+    _reg("center", start, dur)
+    tl_ = "".join(f'<div class="clt" id="{i}t{k}"><small>{E(m)}</small><b>{E(d)}</b><em>{E(w)}</em></div>' + (
+        f'<div class="clline" id="{i}l{k}"><span id="{i}g{k}">{E(gap_label)}</span></div>' if k < len(tiles) - 1 else "")
+        for k, (m, d, w) in enumerate(tiles))
+    kk = f'<div class="bdk" id="{i}k" style="text-align:center">{E(kicker)}</div>' if kicker else ""
+    _stage(i, start, dur, z, bg, f'<div class="clbox">{kk}<div class="clrow">{tl_}</div></div>')
+    EVENTS.append((start, "whoosh"))
+    if kicker:
+        anim(f'tl.fromTo("#{i}k",{{opacity:0}},{{opacity:1,duration:0.5}},{start})')
+    for k in range(len(tiles)):
+        t = round(start + 0.2 + 1.1 * k, 2)
+        EVENTS.append((t, "pop"))
+        anim(f'tl.fromTo("#{i}t{k}",{{y:60,rotationX:40,opacity:0}},{{y:0,rotationX:0,opacity:1,duration:0.7,ease:"expo.out"}},{t})')
+        if k < len(tiles) - 1:
+            anim(f'tl.fromTo("#{i}l{k}",{{scaleX:0}},{{scaleX:1,duration:0.8,ease:"power2.inOut"}},{round(t + 0.5, 2)})')
+            anim(f'tl.fromTo("#{i}g{k}",{{opacity:0,y:10}},{{opacity:1,y:0,duration:0.5,ease:"expo.out"}},{round(t + 1.1, 2)})')
+
+
+CSS_V2 = """
+.capw{bottom:58px !important}.capb{font-size:36px !important;padding:12px 28px !important;background:rgba(10,10,12,.82) !important}
+.v2st{background:radial-gradient(ellipse 90% 80% at 50% 40%,#17171a 0%,#09090b 70%)}
+.bdbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:1240px}
+.bdk{font-family:Inter;font-weight:800;font-size:24px;letter-spacing:8px;color:#FEDE5C}
+.bdt{font-family:Anton;font-size:92px;color:#fff;line-height:1.05;margin:12px 0 34px;text-transform:uppercase}
+.bdr{display:flex;align-items:center;gap:28px;padding:22px 30px;margin-top:14px;border-radius:18px;background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+ box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;font-family:Inter;color:#fff}
+.bdr b{font-size:40px;font-weight:800;min-width:300px}.bdr span{flex:1;font-size:30px;font-weight:500;color:#c9c9cf}
+.bdr em{font-style:normal;font-size:28px;font-weight:900;letter-spacing:2px;padding:10px 22px;border-radius:999px;background:#2a2a2e;color:#fff}
+.bdr em.red{background:#E5484D}.bdr em.yellow{background:#FEDE5C;color:#121214}.bdr em.grey{background:#3a3a40;color:#ddd}
+.bdf{margin-top:30px;font-family:Inter;font-size:30px;font-weight:600;color:#e6e6ea}.bdf b{color:#FEDE5C}
+.clbox{position:absolute;left:0;right:0;top:50%;transform:translateY(-56%)}
+.clrow{display:flex;align-items:center;justify-content:center;gap:0;margin-top:40px;perspective:900px}
+.clt{width:330px;border-radius:26px;overflow:hidden;background:#f2f0ea;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);font-family:Inter}
+.clt small{display:block;background:#E5484D;color:#fff;font-size:30px;font-weight:900;letter-spacing:6px;padding:14px 0}
+.clt b{display:block;font-family:Anton;font-weight:400;font-size:190px;line-height:1.1;color:#121214}
+.clt em{display:block;font-style:normal;font-size:34px;font-weight:900;letter-spacing:4px;color:#121214;padding:0 0 22px}
+.clline{position:relative;width:300px;height:6px;background:#FEDE5C;transform-origin:0 50%;margin:0 10px}
+.clline span{position:absolute;left:50%;top:-74px;transform:translateX(-50%);white-space:nowrap;font-family:Anton;font-size:56px;color:#FEDE5C}"""
+CSS_V2 += """
+.pcard{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.14);transform-style:preserve-3d}
+.bgvig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
+.chap2{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 72% 42%,#1d1b13 0%,#0b0b0d 62%,#070708 100%)}
+.c2num{position:absolute;right:70px;top:calc(50% - 330px);font-family:Anton;font-size:660px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(254,222,92,.2)}
+.c2box{position:absolute;left:170px;top:50%;transform:translateY(-50%);max-width:1300px}
+.c2k{font-family:Inter;font-weight:800;font-size:26px;letter-spacing:10px;color:#FEDE5C}
+.c2rule{width:110px;height:4px;background:#FEDE5C;margin:24px 0 30px;transform-origin:0 50%}
+.c2box .mask{overflow:hidden;padding-bottom:.04em}
+.c2l{font-family:Anton;line-height:1.04;color:#fff;text-transform:uppercase;letter-spacing:1px}
+.c2sweep{position:absolute;top:-20%;bottom:-20%;left:0;width:26%;background:linear-gradient(90deg,rgba(254,222,92,0),rgba(254,222,92,.09),rgba(254,222,92,0));transform:skewX(-18deg)}
+"""
+
 
 def window(src, start, dur, z=8, tag=None, media_start=0.0):
     """Low-res footage in a framed window over a blurred, darkened copy of itself."""
@@ -135,6 +427,8 @@ def seq(c0, c1, items, dim=0.0):
         d = round(t1 - t, 2) if n == len(its) - 1 else round((dur_of(s) - o.get("ms", 0.0)) * k if vid else st, 2)
         if vid and "/pr_" in s:
             window(s, round(t, 2), d, media_start=o.get("ms", 0.0))
+        elif not vid and lowres(s) and not o.get("bleed"):
+            still_card(s, round(t, 2), d, dim=o.get("dim", dim) * 0.5)
         else:
             pp = o.get("push") or ((1.0, 1.07) if vid else (1.12, 1.0))
             full(s, round(t, 2), d, media_start=o.get("ms", 0.0), dim=o.get("dim", dim), ai=s.startswith(A) or os.path.basename(s) in AI_PHOTOS, push=pp,
@@ -241,7 +535,7 @@ S = lambda n: SC + n + ".mp4"           # noqa: E731
 PR = lambda n: C + f"pr_{n}.mp4"        # noqa: E731
 Pp = lambda n: P + n + ".jpg"           # noqa: E731
 Ai = lambda n: A + "ai_" + n + ".jpg"   # noqa: E731
-CSS_EXTRA = """
+CSS_EXTRA = CSS_V2 + """
 .full video,.full img{filter:contrast(1.08) saturate(.88) brightness(.97)}
 .look{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,50,70,.22),rgba(0,0,0,0) 45%,rgba(255,140,40,.12));mix-blend-mode:soft-light}
 .lbox{position:absolute;inset:0;pointer-events:none}.lbox i{position:absolute;left:0;right:0;height:132px;background:#000;display:block}.lbt{top:0}.lbb{bottom:0}
@@ -265,18 +559,19 @@ cold(V("w11_walk"), 0.0, T(5.0), ["WAS GAUTAM", "GAMBHIR", "RIGHT?"])
 seq(5.0, 14.1, [K("wc23_cele"), K("wc23_arms"), K("gb_lion")])
 L("VIRAT KOHLI · ROHIT SHARMA", "THE SUPERSTARS", 5.3, 3.8)
 L("GAUTAM GAMBHIR", "\"NO INDIVIDUAL IS BIGGER THAN THE TEAM\"", 9.6, 4.2)
-seq(14.1, 24.9, [K("gb_extra"), K("rohit_note"), Pp("kohli_walk")])
-datecard("MAY 2025", "TWO TEST RETIREMENTS", T(18.0), 6.4, sub="ROHIT · 7 MAY   ·   KOHLI · 12 MAY")
-seq(24.9, 37.6, [Pp("s_rain"), K("gb_quote"), K("gb_card")])
-chips([("DEC 2026 · NZ vs INDIA", "yellow"), "TEST SERIES DRAWN 0-0"], T(25.3), 4.6, side="left", y=780)
-L("GAMBHIR · DECEMBER 2026", "PRESS CONFERENCE AFTER THE DRAWN SERIES", 30.5, 5.5)
-seq(37.6, 53.0, [V("ceat_broll_hall"), Pp("bhogle"), Pp("gavaskar"), V("ceat_broll_patil")])
-head(["THE CEAT AWARDS"], T(38.6), 4.6, side="left", size=110, kicker="AND THEN…", kcolor=Y)
-seq(53.0, 71.7, [(Pp("gambhir_still"), {"dim": 0.45}), (PR(191), {"dim": 0.3}), (K("k_crowd"), {"dim": 0.5}), (K("k_hcrowd"), {"dim": 0.5}), (K("wc23_crowd"), {"dim": 0.5})])
-head(["WAS GAUTAM", "GAMBHIR RIGHT?"], T(53.2), 6.2, side="center", size=170, accent=(1,))
+seq(14.1, 17.7, [K("gb_extra")])
+calendar([("MAY", "7", "ROHIT"), ("MAY", "12", "KOHLI")], "5 DAYS", T(17.7), round(T(24.9) - T(17.7), 2), bg=Pp("kohli_walk"),
+         kicker="2025 · TWO TEST RETIREMENTS")
+seq(24.9, 37.6, [PR(191), K("gb_quote"), K("gb_card")])
+datecard("DECEMBER 2026", "NZ vs INDIA · DRAWN 0-0", T(25.3), 4.6, sub="THE PRESS CONFERENCE AFTER THE SERIES")
+L("GAMBHIR · DECEMBER 2026", "ON COMMENTATORS AND THEIR CREDIBILITY", 31.2, 5.0)
+seq(37.6, 53.0, [V("ceat_broll_patil"), Pp("bhogle"), Pp("gavaskar"), K("rohit_note")])
+head(["THE CEAT AWARDS"], T(38.0), 4.6, side="left", size=110, kicker="AND THEN…", kcolor=Y)
+seq(53.0, 71.7, [(PR(205), {"dim": 0.2}), (K("k_crowd"), {"dim": 0.5}), (V("w11_fan"), {"dim": 0.5}), (K("k_hcrowd"), {"dim": 0.5}), (K("wc23_crowd"), {"dim": 0.5}), (Pp("s_rain"), {"dim": 0.5})])
+head(["WAS GAUTAM", "GAMBHIR RIGHT?"], T(53.2), 3.6, side="center", size=150, accent=(1,))
 glass("THREE QUESTIONS", ["Is he ending India's superstar culture?", "Is team-first what India really needs?",
-                          "Or is he becoming the problem he wants to fix?"], T(59.6), 11.8, side="center", badge="?")
-seq(71.7, 83.27, [(K("gg23"), {"lb": True}), K("gg_23c"), (Pp("scg_2019"), {"dim": 0.4})])
+                          "Or is he becoming the problem he wants to fix?"], T(57.0), 14.4, side="center", badge="?")
+seq(71.7, 83.27, [(K("gg23"), {"lb": True}), K("gg_23c"), (Pp("scg_2019"), {"dim": 0.3})])
 vs("KOHLI", "GAMBHIR", T(72.0), 4.5, ltag="THE SUPERSTAR", rtag="THE COACH")
 head(["SHOULD THE TEAM BE BIGGER", "THAN ITS SUPERSTARS?"], T(78.4), 4.7, side="center", size=104, accent=(1,))
 
@@ -288,24 +583,35 @@ subscribe_card(round(_cs + 0.3, 2), round(_cd - 0.4, 2))
 chap_at(1, "THE MAN WHO NEVER BELIEVED IN HERO WORSHIP")
 
 # ================================================================= CH 1 · THE PLAYER
-seq(83.27, 103.5, [Pp("gg_suit"), V("w07_open"), V("w07_drive"), V("w07_yuvi"), (V("w07_six"), {"lb": True})])
+seq(83.27, 95.6, [Pp("gg_suit"), Pp("gambhir_still")])
 yearcard("2007", T(90.6), 4.4, sub="T20 WORLD CUP FINAL · INDIA vs PAKISTAN", kicker="JOHANNESBURG")
+seq(95.6, 103.5, [V("w07_drive"), V("w07_yuvi"), (V("w07_six"), {"lb": True})])
 num("75", T(99.6), 3.8, side="right", size=260, label="GAMBHIR · 54 BALLS · TOP SCORE IN THE FINAL")
-seq(103.5, 125.2, [V("w11_wide"), V("w11_fan"), V("w11_close"), (V("w11_dhoni"), {"lb": True}), Pp("wc2011_trophy")])
+seq(103.5, 107.0, [V("w11_wide")])
+board("WANKHEDE · 2 APRIL 2011", "Chasing 275", [
+    ("SEHWAG", "lbw, second ball of the chase", "0", "red"),
+    ("TENDULKAR", "caught behind off Malinga", "18", "red"),
+    ("INDIA", "two down, early", "31/2", "grey")], T(107.0), round(T(113.0) - T(107.0), 2))
 yearcard("2011", T(103.6), 3.0, sub="WORLD CUP FINAL · WANKHEDE", kicker="MUMBAI")
-num("275", T(106.8), 3.4, side="right", size=220, label="TARGET · SRI LANKA 274/6")
-num("97", T(114.2), 3.6, side="right", size=260, label="GAMBHIR · 122 BALLS")
+seq(113.0, 117.5, [V("w11_close")])
+num("97", T(113.4), 3.6, side="right", size=260, label="GAMBHIR · 122 BALLS")
+seq(117.5, 125.2, [(V("w11_dhoni"), {"lb": True}), Pp("wc2011_trophy")])
 L("MS DHONI · 91*", "THE SIX THAT WON THE WORLD CUP", 117.8, 4.0)
 seq(125.2, 143.0, [Pp("dhoni"), V("w11_bowled"), V("w11_walk2"), V("w11_dress")])
 L("PLAYER OF THE MATCH", "MS DHONI", 125.6, 3.6)
 datecard("2 APRIL 2020", "NINE YEARS LATER", T(138.4), 4.6, sub="THE ANNIVERSARY OF THE FINAL")
-seq(143.0, 174.9, [(V("w11_ovation"), {"dim": 0.55}), (Pp("gambhir_still2"), {"dim": 0.5}), PR(205), PR(219), V("w11_back5"), V("w11_bat"), V("w11_stance"), V("w11_sanga")])
+seq(143.0, 165.5, [(V("w11_ovation"), {"dim": 0.55}), (Pp("gambhir_still2"), {"dim": 0.4}), (V("w11_back5"), {"dim": 0.55}), V("w11_bat"), V("w11_stance"), V("w11_sanga")])
 quote("#WorldCup2011 was won by entire India, entire Indian team & all support staff. High time you hit your obsession for a 'six'.",
       "GAUTAM GAMBHIR · ON TWITTER (NOW X) · 2 APRIL 2020", T(143.2), 11.6, size=56)
-head(["NOT A TWEET.", "A STATEMENT."], T(157.0), 4.5, side="left", size=120, accent=(1,))
+head(["NOT A TWEET.", "A STATEMENT."], T(155.4), 6.0, side="left", size=120, accent=(1,))
+board("2 APRIL 2011 · WANKHEDE", "The team behind the six", [
+    ("GAMBHIR", "steadied the chase from 31/2", "97 (122)", "yellow"),
+    ("KOHLI", "83-run stand with Gambhir", "35 (49)", "grey"),
+    ("DHONI", "promoted himself · finished it", "91* (79)", "yellow"),
+    ("ZAHEER · YUVRAJ", "two wickets each with the ball", "2/60 · 2/49", "grey")], T(165.5), round(T(174.9) - T(165.5), 2))
 seq(174.9, 194.7, [K("gb_coach"), Pp("gg_icc2009"), (Pp("champions23"), {"dim": 0.5}), K("gg_fine")])
 L("ICC TEST PLAYER OF THE YEAR", "2009", 178.2, 4.2)
-num("2", T(182.4), 3.6, side="center", size=260, label="IPL TITLES AS KKR CAPTAIN · 2012 · 2014")
+num("2", T(182.4), 3.0, side="center", size=260, label="IPL TITLES AS KKR CAPTAIN · 2012 · 2014")
 chips(["vs SHAHID AFRIDI", "vs SHANE WATSON", "vs KAMRAN AKMAL", ("vs VIRAT KOHLI", "yellow")], T(186.0), 8.6, side="left", y=760, gap=1.6)
 seq(194.7, 230.4, [(K("gg13"), {"lb": True}), Pp("gg_watson_elbow"), Pp("gg_watson_bowden"), (Ai("cracked_pitch"), {"dim": 0.4}),
                    V("w11_replay"), Pp("sree_media"), V("w11_slcele")])
@@ -320,39 +626,51 @@ head(["NO INDIVIDUAL BIGGER", "THAN INDIAN CRICKET"], T(242.9), 3.2, side="cente
 chap_at(2, "THE SUPERSTAR CULTURE QUESTION")
 
 # ================================================================= CH 2 · SUPERSTAR CULTURE
-seq(246.18, 276.5, [(Ai("press_room"), {"dim": 0.35}), PR(48), (Ai("locker"), {"dim": 0.5}), PR(62), Pp("kohli_kiss"), K("k_dressing")])
+seq(246.18, 276.5, [(Ai("press_room"), {"dim": 0.35}), PR(48), (Ai("locker"), {"dim": 0.5}), Pp("kohli_kiss"), K("k_dressing")])
 L("INDIAN EXPRESS · IDEA EXCHANGE", "SEPTEMBER 2022", 251.0, 5.0)
 quote("Don't create monsters in the dressing room. Indian cricket should be the only monster.",
       "GAUTAM GAMBHIR · 2022 · PARAPHRASED", T(258.8), 6.6, size=62)
-seq(276.5, 308.6, [Pp("helmet_raise"), K("k_shot_c"), K("k_shot_d"), (Ai("spotlight_trophy"), {"dim": 0.35}), K("k_shot_e"), Pp("wc_arms")])
-vs("KOHLI 122*", "BHUVI 5/4", T(277.0), 9.0, ltag="ASIA CUP 2022 · vs AFGHANISTAN", rtag="SAME MATCH · 4 OVERS")
-head(["DO WE IGNORE THE REST", "OF THE TEAM?"], T(305.4), 3.2, side="center", size=100, accent=(1,))
-seq(308.6, 344.9, [Pp("s_trio"), PR(569), Pp("dhoni_test"), PR(583), K("wc23_arms2"), K("wc23_bow"), (Ai("tv_wall"), {"dim": 0.25})])
-head(["THE OTHER ANGLE"], T(323.0), 3.6, side="left", size=110, kicker="BUT", kcolor=Y)
+seq(276.5, 294.4, [Pp("helmet_raise"), K("k_shot_c"), K("k_shot_d"), K("k_shot_e"), Pp("wc_arms")])
+L("VIRAT KOHLI · 122* (61)", "ASIA CUP 2022 · HIS FIRST T20I HUNDRED", 277.0, 5.0)
+board("ASIA CUP 2022 · INDIA vs AFGHANISTAN", "Same match. Two stories.", [
+    ("KOHLI", "first T20I hundred · 71st international hundred", "122* (61)", "yellow"),
+    ("BHUVNESHWAR", "five wickets in his four overs", "5/4", "yellow"),
+    ("RESULT", "India won", "BY 101 RUNS", "grey")], T(294.4), round(T(305.4) - T(294.4), 2), bg=Ai("spotlight_trophy"))
+seq(305.4, 314.6, [K("wc23_arms2"), K("wc23_bow"), K("u95_wide")])
+head(["DO WE IGNORE THE REST", "OF THE TEAM?"], T(305.6), 3.4, side="center", size=100, accent=(1,))
+seq(314.6, 344.9, [Pp("s_trio"), Pp("dhoni_test"), K("wc23_walk"), K("wc23_wave"), (Ai("tv_wall"), {"dim": 0.25})])
+chips(["BOWLERS", "FIELDERS", ("THE OTHER BATTERS", "yellow")], T(318.6), 4.4, side="left", y=780, gap=0.8)
+head(["THE OTHER ANGLE"], T(323.2), 3.4, side="left", size=110, kicker="BUT", kcolor=Y)
 chips(["PERFORMANCES", "RECORDS", "CONSISTENCY", ("FAN FOLLOWING", "yellow")], T(326.8), 5.8, side="left", y=780, gap=0.9)
-seq(344.9, 387.32, [(Ai("boardroom"), {"dim": 0.4}), (K("pace_a"), {"push": BUG}), PR(76), (Ai("clipboard"), {"dim": 0.4}), K("wc23_walk"),
-                    PR(90), K("wc23_wave"), Pp("kohli_portrait"), PR(104)])
+seq(344.9, 387.32, [(Ai("boardroom"), {"dim": 0.4}), (K("pace_a"), {"push": BUG}), (Ai("clipboard"), {"dim": 0.4}), PR(76),
+                    Pp("kohli_portrait"), PR(90)])
 head(["IS SUPERSTAR CULTURE", "COMPLETELY WRONG?"], T(353.4), 4.2, side="center", size=104, accent=(1,), sub="NOT NECESSARILY")
 vs("POPULARITY", "PERFORMANCE", T(357.8), 12.4, ltag="WHEN THIS DECIDES…", rtag="…INSTEAD OF THIS")
 head(["CAN HE FOLLOW IT", "HIMSELF?"], T(382.6), 4.2, side="left", size=120, accent=(1,))
 chap_at(3, "THE CONTRADICTION IN GAMBHIR'S OWN CAREER")
 
 # ================================================================= CH 3 · ROTATION 2012
-seq(387.32, 461.99, [K("u95_cap"), K("u95_wide"), (Ai("chess_king"), {"dim": 0.35}), K("u95_pitch"), K("u95_run"), PR(118),
-                     (Ai("empty_test"), {"dim": 0.4}), (Pp("s_pataudi"), {"dim": 0.5}), PR(132), (Ai("two_chairs"), {"dim": 0.4}),
-                     K("k_shot_f"), Pp("kumble_presser"), PR(146), Pp("gg_gill_nets"), Pp("kohli_mic_aus"), PR(160)])
+seq(387.32, 419.2, [(Ai("chess_king"), {"dim": 0.35}), K("u95_cap"), PR(104), (Ai("empty_test"), {"dim": 0.4})])
 yearcard("2012", T(388.6), 5.4, sub="CB SERIES · AUSTRALIA · THE ROTATION POLICY", kicker="ODIs")
-num("92", T(400.6), 4.4, side="right", size=240, label="GAMBHIR · ADELAIDE · vs SRI LANKA")
+board("2012 · CB SERIES", "Two of three openers per game", [
+    ("SACHIN TENDULKAR", "rested in turn", "ROTATED", "grey"),
+    ("VIRENDER SEHWAG", "rested in turn", "ROTATED", "grey"),
+    ("GAUTAM GAMBHIR", "92 at Adelaide · backed the policy", "92", "yellow")], T(395.0), 9.2, bg=Ai("two_chairs"))
 glass("ROTATION, IN HIS WORDS", ["Busy international schedule", "Players have to be rotated", "Depth + chances for others"], T(408.6), 9.0, side="right", badge="✓")
+seq(419.2, 461.99, [(Pp("s_pataudi"), {"dim": 0.5}), K("k_shot_f"), Pp("kumble_presser"), PR(118), Pp("gg_gill_nets"), Pp("kohli_mic_aus"), PR(132)])
 chips([("ROTATION ≠ DISRESPECT", "yellow"), "DROPPING ≠ TEAM-FIRST"], T(422.0), 9.6, side="left", y=760, gap=4.2)
 vs("AS A PLAYER", "AS A COACH", T(436.6), 5.2, ltag="DEMAND ACCOUNTABILITY", rtag="DELIVER IT")
 chap_at(4, "THE COACH WHO WANTED TO CHANGE INDIAN CRICKET")
 
 # ================================================================= CH 4 · APPOINTMENT
-seq(461.99, 537.33, [Pp("gg_gill_test"), K("wc19_ro"), K("wc19_dhoni"), PR(174), (Ai("empty_stands"), {"dim": 0.4}), Pp("virat18"),
-                     Pp("roar_2018"), K("edg_raise"), PR(188), K("edg_roar"), (Ai("phone"), {"dim": 0.35}), Pp("wtc_roar"), K("bgt_team"), PR(202)])
+seq(461.99, 469.2, [Pp("gg_gill_test")])
 datecard("JULY 2024", "HEAD COACH, INDIA", T(462.2), 5.4, sub="AFTER RAHUL DRAVID")
-glass("THE DRAVID ERA", ["2023 ODI World Cup final", "World Test Championship final", "2024 T20 World Cup · champions"], T(469.4), 8.4, side="right", badge="✓")
+board("THE DRAVID ERA", "A hard act to follow", [
+    ("2023", "ODI World Cup", "FINAL", "grey"),
+    ("2023", "World Test Championship", "FINAL", "grey"),
+    ("2024", "T20 World Cup", "CHAMPIONS", "yellow")], T(469.2), round(T(478.1) - T(469.2), 2))
+seq(478.1, 537.33, [K("wc19_dhoni"), PR(146), (Ai("empty_stands"), {"dim": 0.4}), Pp("virat18"), Pp("roar_2018"), K("edg_raise"),
+                    K("edg_roar"), (Ai("phone"), {"dim": 0.35}), Pp("wtc_roar"), K("bgt_team"), PR(160)])
 glass("COACHING CV", ["Mentor, LSG · 2022-23", "Mentor, KKR · IPL champions 2024"], T(480.2), 9.0, side="left", badge="★")
 chips(["SENIORS", "YOUNGSTERS", "SELECTORS", "BCCI", ("FANS", "yellow")], T(496.8), 6.0, side="left", y=790, gap=0.6)
 chips(["ROHIT", "KOHLI", "JADEJA", "ASHWIN", ("THE NEXT GEN", "yellow")], T(515.2), 6.2, side="left", y=790, gap=0.7)
@@ -360,11 +678,15 @@ head(["TAKE THE TEAM FORWARD.", "NOT ONE MAN."], T(527.0), 5.6, side="left", siz
 chap_at(5, "THE 0-3 SHOCK")
 
 # ================================================================= CH 5 · NZ 0-3
-seq(537.33, 622.73, [K("nz24_bowler"), (K("nz24_cele"), {"lb": True}), K("nz24_young"), Pp("nz24_out"), K("nz24_team"),
-                     (Pp("s_nz2020"), {"dim": 0.3}), K("nz24_walk"), PR(216), (Pp("shastri"), {"dim": 0.4}), K("nz20_bat"), PR(230),
-                     K("nz20_bat2"), Pp("s_mcg_point"), PR(244), (Pp("ganguly_a"), {"dim": 0.3}), PR(258), PR(233), PR(247)])
+seq(537.33, 545.1, [K("nz24_bowler"), (K("nz24_cele"), {"lb": True})])
 datecard("OCTOBER 2024", "NEW ZEALAND IN INDIA", T(537.6), 5.0, sub="BENGALURU · PUNE · MUMBAI")
-num("0-3", T(545.2), 5.0, side="center", size=300, label="INDIA'S FIRST HOME WHITEWASH IN A 3-TEST SERIES", color=RED)
+board("NEW ZEALAND IN INDIA · 2024", "0-3", [
+    ("1ST TEST · BENGALURU", "India bowled out for 46 in the first innings", "LOST · 8 WKTS", "red"),
+    ("2ND TEST · PUNE", "series gone inside two Tests", "LOST · 113 RUNS", "red"),
+    ("3RD TEST · MUMBAI", "chasing 147, all out for 121", "LOST · 25 RUNS", "red")], T(545.1), round(T(556.2) - T(545.1), 2),
+    bg=Pp("nz24_out"), foot="India's <b>first home Test series defeat since 2012</b>")
+seq(556.2, 622.73, [K("nz24_young"), K("nz24_team"), K("nz24_walk"), PR(174), (Pp("s_nz2020"), {"dim": 0.3}), K("nz20_bat"), PR(188),
+                    (Pp("shastri"), {"dim": 0.4}), K("nz20_bat2"), PR(202), Pp("s_mcg_point"), (Pp("ganguly_a"), {"dim": 0.3}), PR(216)])
 chips(["PITCHES?", "TEAM COMBINATION?", "SENIORS' FORM?", ("COACHING APPROACH?", "yellow")], T(556.2), 8.0, side="left", y=780, gap=0.9)
 glass("THE REVIEW MEETING", ["Rohit Sharma · Gautam Gambhir · Ajit Agarkar", "Selection, preparation, performance"], T(565.0), 20.0, side="right", badge="i")
 tagpill("REPORTEDLY", T(565.0), 20.0)
@@ -372,14 +694,18 @@ head(["THE HEAD COACH", "OWNS THE RESULT"], T(607.6), 6.0, side="left", size=110
 chap_at(6, "AUSTRALIA: WHEN THE OLD GUARD STARTED CRACKING")
 
 # ================================================================= CH 6 · BGT 2024-25
-seq(622.73, 700.06, [Pp("bgt_trophy"), K("perth_sky"), (K("perth_arms"), {"lb": True}), K("perth_back"), K("edge_ade"), K("edge_mel"),
-                     K("edge_syd"), K("edge_walk"), Pp("perth2024"), PR(272), Pp("s_shush"), K("edge_close"), (Pp("kohli_mic19"), {"dim": 0.3}),
-                     K("bgt_tro2"), PR(286), PR(261), PR(275)])
-datecard("2024-25", "BORDER-GAVASKAR TROPHY", T(623.2), 5.0, sub="AUSTRALIA")
-num("1-3", T(630.6), 5.0, side="center", size=300, label="SERIES LOST · AUSTRALIA REGAIN THE TROPHY", color=RED)
+board("BORDER-GAVASKAR TROPHY · 2024-25", "1-3", [
+    ("PERTH", "Bumrah leads, Kohli 100*", "WON · 295 RUNS", "yellow"),
+    ("ADELAIDE", "pink-ball Test", "LOST · 10 WKTS", "red"),
+    ("BRISBANE", "rain", "DRAWN", "grey"),
+    ("MELBOURNE", "", "LOST · 184 RUNS", "red"),
+    ("SYDNEY", "Australia regain the trophy", "LOST · 6 WKTS", "red")], T(622.73), round(T(638.1) - T(622.73), 2), bg=Pp("bgt_trophy"), per=1.5)
+seq(638.1, 653.9, [K("perth_sky"), (K("perth_arms"), {"lb": True}), K("edge_ade"), K("edge_mel"), K("edge_syd")])
 L("VIRAT KOHLI · 100*", "PERTH · FIRST TEST", 638.4, 4.0)
-chips(["OUTSIDE OFF STUMP", "AGAIN", ("AND AGAIN", "yellow")], T(642.6), 7.0, side="left", y=790, gap=1.4)
+num("190", T(645.0), 5.4, side="right", size=240, label="KOHLI'S RUNS IN THE SERIES · AVERAGE 23.75")
+seq(653.9, 700.06, [K("edge_walk"), Pp("perth2024"), Pp("s_shush"), K("edge_close"), (Pp("kohli_mic19"), {"dim": 0.3}), PR(230), K("perth_back"), PR(244)])
 glass("THE SENIOR CORE", ["Rohit sits out the Sydney Test", "Ashwin retires mid-series", "Kohli's future in question"], T(653.8), 9.6, side="right", badge="!")
+tagpill("MEDIA REPORTS", T(676.4), 12.0)
 head(["WHAT NEXT FOR", "VIRAT KOHLI?"], T(691.4), 8.0, side="center", size=150, accent=(1,))
 
 # CTA 2: follow, then chapter 7
@@ -513,6 +839,16 @@ _c4 = piece("cta3+cta4", "cta")[1][0]
 comment_card(_t, round(_c4 - _t, 2))
 end_screen(_c4, round(TOTAL - _c4, 2), Pp("next_kohli"))
 
+# ---------------------------------------------------------------- captions (every VO line; skipped under quote cards)
+exec(open(os.path.join(HERE, "captions_p1.py")).read())
+_CAPS = [(T(c), t) for c, t in CAPS_P1]
+for _k, (_s, _tx) in enumerate(_CAPS):
+    _e = _CAPS[_k + 1][0] if _k + 1 < len(_CAPS) else _s + 4.0
+    _e = min(_e - 0.08, _s + 6.0)
+    if _e - _s < 0.5 or any(a < _s + 0.3 and b > _s + 0.3 for a, b in QUOTES):
+        continue
+    cap(_tx, round(_s, 2), round(_e - _s, 2))
+emit_cards()
 print("SEQ c0 / span / clips / stills / still_len / clip_k")
 for _s in STATS:
     flag = "  <-- LONG STILLS" if _s[4] > 7.5 else ("  <-- CLIPS SQUEEZED" if _s[5] < 0.75 else ("  <-- SHORT (freeze)" if _s[3] == 0 and _s[2] < _s[1] - 0.3 else ""))
