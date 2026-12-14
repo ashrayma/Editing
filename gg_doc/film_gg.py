@@ -583,7 +583,7 @@ head(["SHOULD THE TEAM BE BIGGER", "THAN ITS SUPERSTARS?"], T(78.4), 4.7, side="
 # CTA 1: subscribe ask, then chapter 1
 _t, _d = INSAT("cta1+ch1")
 _cs, _cd = piece("cta1+ch1", "cta")[0]
-bgm([V("w07_crowd"), PR(51), V("w07_flags"), PR(65), K("k_claps")], _t, round(_cs + _cd - _t + 0.3, 2), dim=0.55, blur=6)
+bgm([V("w07_crowd"), V("w07_flags"), K("k_claps")], _t, round(_cs + _cd - _t + 0.3, 2), dim=0.55, blur=6)
 subscribe_card(round(_cs + 0.3, 2), round(_cd - 0.4, 2))
 chap_at(1, "THE MAN WHO NEVER BELIEVED IN HERO WORSHIP")
 
