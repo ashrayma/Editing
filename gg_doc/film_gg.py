@@ -703,7 +703,7 @@ board("NEW ZEALAND IN INDIA · 2024", "0-3", [
     ("3RD TEST · MUMBAI", "chasing 147, all out for 121", "LOST · 25 RUNS", "red")], T(545.1), round(T(556.2) - T(545.1), 2),
     bg=Pp("nz24_out"), foot="India's <b>first home Test series defeat since 2012</b>")
 seq(556.2, 622.73, [PR(174), (Pp("s_nz2020"), {"dim": 0.3}), (K("nz20_bat"), {"push": BUG}), PR(188),
-                    (Ai("boardroom"), {"dim": 0.4}), (K("nz20_bat2"), {"push": BUG}), PR(202), Pp("s_mcg_point"), (Pp("perth2024"), {"dim": 0.3}), PR(216)])
+                    (Pp("s_rain"), {"dim": 0.4}), (K("nz20_bat2"), {"push": BUG}), PR(202), Pp("s_mcg_point"), (Pp("bgt_trophy"), {"dim": 0.3}), PR(216)])
 chips(["PITCHES?", "TEAM COMBINATION?", "SENIORS' FORM?", ("COACHING APPROACH?", "yellow")], T(556.2), 8.0, side="left", y=780, gap=0.9)
 glass("THE REVIEW MEETING", ["Rohit Sharma · Gautam Gambhir · Ajit Agarkar", "Selection, preparation, performance"], T(565.0), 20.0, side="right", badge="i")
 tagpill("REPORTEDLY", T(565.0), 20.0)
@@ -715,8 +715,8 @@ board("BORDER-GAVASKAR TROPHY · 2024-25", "1-3", [
     ("PERTH", "Bumrah leads, Kohli 100*", "WON · 295 RUNS", "yellow"),
     ("ADELAIDE", "pink-ball Test", "LOST · 10 WKTS", "red"),
     ("BRISBANE", "rain", "DRAWN", "grey"),
-    ("MELBOURNE", "", "LOST · 184 RUNS", "red"),
-    ("SYDNEY", "Australia regain the trophy", "LOST · 6 WKTS", "red")], T(622.73), round(T(638.1) - T(622.73), 2), bg=K("edge_mel"), per=1.5, cls="five")
+    ("MELBOURNE", "Boxing Day Test", "LOST · 184 RUNS", "red"),
+    ("SYDNEY", "Australia regain the trophy", "LOST · 6 WKTS", "red")], T(622.73), round(T(638.1) - T(622.73), 2), per=1.5, cls="five")
 seq(638.1, 653.9, [K("perth_sky"), (K("perth_arms"), {"lb": True}), K("edge_ade"), K("edge_mel"), K("edge_syd")])
 L("VIRAT KOHLI · 100*", "PERTH · FIRST TEST", 638.4, 4.0)
 num("190", T(645.0), 5.4, side="right", size=240, label="KOHLI'S RUNS IN THE SERIES · AVERAGE 23.75")
