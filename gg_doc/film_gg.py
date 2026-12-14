@@ -264,9 +264,17 @@ def _emit_card(src, start, dur, dim, z=8):
     out_(i, start, dur, 0.25)
 
 
+WINS = []
+
+
 def emit_cards():
     for c in CARDS:
         _emit_card(*c)
+    for src, t, d, ms in WINS:
+        if any(a < t + d - 0.3 and b > t + 0.3 for a, b, _ in SIDES):
+            full(src, t, d, media_start=ms, dim=0.35, push=(1.0, 1.07))
+        else:
+            window(src, t, d, media_start=ms)
 
 
 def chapter(numtxt, title, start, dur=2.4, z=70):  # noqa: F811
@@ -432,7 +440,7 @@ def seq(c0, c1, items, dim=0.0):
         vid = s.endswith(".mp4")
         d = round(t1 - t, 2) if n == len(its) - 1 else round((dur_of(s) - o.get("ms", 0.0)) * k if vid else st, 2)
         if vid and "/pr_" in s and not o.get("bleed"):
-            window(s, round(t, 2), d, media_start=o.get("ms", 0.0), left=o.get("wleft", 400))
+            WINS.append((s, round(t, 2), d, o.get("ms", 0.0)))   # decided at the end: framed, or full-frame if text sits on it
         elif not vid and lowres(s) and not o.get("bleed"):
             still_card(s, round(t, 2), d, dim=o.get("dim", dim) * 0.5)
         else:
