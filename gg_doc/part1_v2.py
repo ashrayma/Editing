@@ -76,7 +76,7 @@ seq(246.18, 276.5, [(Ai("press_room"), {"dim": 0.35}), PR(48), (Ai("locker"), {"
 L("INDIAN EXPRESS · IDEA EXCHANGE", "SEPTEMBER 2022", 251.0, 5.0)
 quote("Don't create monsters in the dressing room. Indian cricket should be the only monster.",
       "GAUTAM GAMBHIR · 2022 · PARAPHRASED", T(258.8), 6.6, size=62)
-seq(276.5, 294.4, [Pp("helmet_raise"), K("k_shot_c"), K("k_shot_d"), K("k_shot_e"), Pp("wc_arms")])
+seq(276.5, 294.4, [Pp("helmet_raise"), (K("k_shot_c"), {"push": (1.42, 1.38)}), (K("k_shot_d"), {"push": (1.42, 1.38)}), (K("k_shot_e"), {"push": (1.42, 1.38)}), Pp("wc_arms")])
 L("VIRAT KOHLI · 122* (61)", "ASIA CUP 2022 · HIS FIRST T20I HUNDRED", 277.0, 5.0)
 board("ASIA CUP 2022 · INDIA vs AFGHANISTAN", "Same match. Two stories.", [
     ("KOHLI", "first T20I hundred · 71st international hundred", "122* (61)", "yellow"),
@@ -103,7 +103,7 @@ board("2012 · CB SERIES", "Two of three openers per game", [
     ("VIRENDER SEHWAG", "rested in turn", "ROTATED", "grey"),
     ("GAUTAM GAMBHIR", "92 at Adelaide · backed the policy", "92", "yellow")], T(395.0), 9.2, bg=Ai("two_chairs"))
 glass("ROTATION, IN HIS WORDS", ["Busy international schedule", "Players have to be rotated", "Depth + chances for others"], T(408.6), 9.0, side="right", badge="✓")
-seq(419.2, 461.99, [(Pp("s_pataudi"), {"dim": 0.5}), K("k_shot_f"), Pp("kumble_presser"), PR(118), Pp("gg_gill_nets"), Pp("kohli_mic_aus"), PR(132)])
+seq(419.2, 461.99, [(Pp("s_pataudi"), {"dim": 0.5}), (K("k_shot_f"), {"push": (1.42, 1.38)}), Pp("kumble_presser"), PR(118), Pp("gg_gill_nets"), Pp("kohli_mic_aus"), PR(132)])
 chips([("ROTATION ≠ DISRESPECT", "yellow"), "DROPPING ≠ TEAM-FIRST"], T(422.0), 9.6, side="left", y=760, gap=4.2)
 vs("AS A PLAYER", "AS A COACH", T(436.6), 5.2, ltag="DEMAND ACCOUNTABILITY", rtag="DELIVER IT")
 chap_at(4, "THE COACH WHO WANTED TO CHANGE INDIAN CRICKET")
@@ -131,8 +131,8 @@ board("NEW ZEALAND IN INDIA · 2024", "0-3", [
     ("2ND TEST · PUNE", "series gone inside two Tests", "LOST · 113 RUNS", "red"),
     ("3RD TEST · MUMBAI", "chasing 147, all out for 121", "LOST · 25 RUNS", "red")], T(545.1), round(T(556.2) - T(545.1), 2),
     bg=Pp("nz24_out"), foot="India's <b>first home Test series defeat since 2012</b>")
-seq(556.2, 622.73, [K("nz24_young"), K("nz24_team"), K("nz24_walk"), PR(174), (Pp("s_nz2020"), {"dim": 0.3}), K("nz20_bat"), PR(188),
-                    (Pp("shastri"), {"dim": 0.4}), K("nz20_bat2"), PR(202), Pp("s_mcg_point"), (Pp("ganguly_a"), {"dim": 0.3}), PR(216)])
+seq(556.2, 622.73, [(K("nz24_team"), {"push": BUG}), PR(174), (Pp("s_nz2020"), {"dim": 0.3}), (K("nz20_bat"), {"push": BUG}), PR(188),
+                    (Pp("shastri"), {"dim": 0.4}), (K("nz20_bat2"), {"push": BUG}), PR(202), Pp("s_mcg_point"), (Pp("ganguly_a"), {"dim": 0.3}), PR(216)])
 chips(["PITCHES?", "TEAM COMBINATION?", "SENIORS' FORM?", ("COACHING APPROACH?", "yellow")], T(556.2), 8.0, side="left", y=780, gap=0.9)
 glass("THE REVIEW MEETING", ["Rohit Sharma · Gautam Gambhir · Ajit Agarkar", "Selection, preparation, performance"], T(565.0), 20.0, side="right", badge="i")
 tagpill("REPORTEDLY", T(565.0), 20.0)
