@@ -49,3 +49,32 @@ Re-hooks: the script already has them at Chapter 2's end ("Kya woh khud is philo
 - Stills of Gavaskar, Bhogle, Shastri, Dhoni, Ganguly and Kohli.
 - Kohli Perth 100, Adelaide, SCG team and BGT trophy (socalled/).
 - AI stills: press room, boardroom, newspapers, empty dressing room, TV wall.
+
+## VO timeline → clip map (vo1.m4a, whisper small; times ±2 s)
+| VO time | What the VO says | Visual (have = in repo, NEED = user sends) |
+|---|---|---|
+| 0:00–1:00 | Hook: Rohit + Kohli quit Tests within days, Dec 2026 presser, the question | have: rohit_retire, presser clips (gambhir/p_*), Kohli WC23 stills · NEED: Kohli Test retirement post (screenshot, no logo) |
+| 1:02–1:37 | "Was Gautam Gambhir right?" — superstar culture / team-first / part of the problem | have: gb_quote, gb_stare, AI boardroom |
+| ~1:37 | **CTA 1 (vo3 6.5–20.2)** subscribe | brand card |
+| 1:37–3:20 | Personality: 2007 WT20 final 75, 2011 WC final 97, "Dhoni's six but whole team" | have: sreesanth t20_* (2007 final crowd/catch/hug), wc2011_trophy · NEED: GG batting 2007 + 2011, 2020 "SIX" tweet screenshot |
+| 3:27–4:04 | 2009 ICC Test Player, KKR titles 2012/14, Afridi clash, Watson | NEED: ICC award photo, KKR trophy 2012/14, Afridi clash, Watson clash |
+| 4:04–4:35 | Tiwary spat, Sreesanth Legends League row + allegations | have: sreesanth stills · NEED: Tiwary clip, LLC 2023 photo |
+| 4:37–5:00 | "No individual bigger than Indian cricket" = team-first | have: gb_lion, gb_coach |
+| 5:00–5:58 | (VO muddy — check) | — |
+| 5:58–7:01 | Superstar culture: Kohli, Rohit sixes, Dhoni brand | have: k_roar, wc_arms, s_* Kohli, dhoni stills · NEED: Rohit six clip |
+| 7:01–7:35 | Selection by name vs performance — "is he part of the problem?" | AI stills: selection table, newspapers |
+| 7:35–8:35 | Adelaide 2012 rotation, Sachin rested, GG 92 | NEED: Adelaide 2012 GG batting / Sachin-rested headline |
+| 8:35–9:07 | Principle → coaching: accountability | have: gb_coach |
+| 9:07–10:10 | July 2024 appointed, replaces Dravid | NEED: appointment photo/BCCI-free headline |
+| 10:10–11:48 | NZ Oct 2024 3-0 whitewash (Bengaluru, Pune, Mumbai) | have: kohli_leave nz24 (66 s), nz24_cele, nz24_walk |
+| 11:48–12:49 | GG takes responsibility; BGT 2024-25 lost 1-3 | have: perth24_100, s_bgt_trophy, s_perth100 · NEED: Sydney loss clip |
+| 12:49–13:29 | Senior core vs transition, dressing-room reports | AI: empty dressing room |
+| ~13:29 | **CTA 2 (vo3 22.4–28.8)** before Kohli chapter | brand card |
+| 13:29–16:11 | Kohli Test retirement: no farewell Test, 123/9,230/30, reports, announced himself | have: kohli_walk, kohli_mic19, kohli_kiss, wc_kneel |
+| 16:11–17:24 | Rohit's Test career ends; "end of an era"; did team-first mean seniors out? | have: rohit_retire, rohit_note |
+| 17:24–18:54 | Other angle: BCCI needs superstars too, conflicting interests | AI: boardroom, TV wall (no BCCI logo) |
+| 18:54–20:08 | Answering critics; GG speaking | have: presser p_* clips, gambhir_roast CEAT clips |
+| 20:08–21:19 | Commentators, Sandeep Patil on series | have: gavaskar, bhogle, shastri stills · NEED: Sandeep Patil photo |
+| 21:19–22:13 | Coach's right to pick vs accountability | have: gb_quote, presser |
+| 22:13–23:31 | Trophies: CT 2025, Asia Cup 2025, T20 WC 2026 (player + coach) | NEED: CT 2025 lift, Asia Cup 2025, T20 WC 2026 final |
+| 23:31–end | Verdict: "Was GG right?" + my view | (tail transcript pending) |
