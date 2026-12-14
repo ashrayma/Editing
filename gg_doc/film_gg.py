@@ -50,6 +50,16 @@ def dur_of(src):
     return _DUR[src]
 
 
+def bgcopy(rel):
+    """Second name for the same clip (hard link): the renderer extracts frames once per src, so the blurred background
+    copy of a windowed clip needs its own file name."""
+    b = rel[:-4] + "_bg.mp4"
+    dst, src = os.path.join(OUT, b), os.path.join(OUT, rel)
+    if not os.path.exists(dst):
+        os.link(src, dst)
+    return b
+
+
 STATS = []
 
 
@@ -63,7 +73,7 @@ def window(src, start, dur, z=8, tag=None, media_start=0.0):
     vv = f'muted playsinline data-start="{start}" data-duration="{dur}" data-media-start="{media_start}" class="cover"'
     tg = f'<div class="btlive"><i></i>{E(tag)}</div>' if tag else ""
     add(f'<div id="{i}" class="full clip" data-start="{start}" data-duration="{dur}" style="z-index:{z};background:#050506">'
-        f'<video src="{rel}" {vv} style="filter:blur(30px) brightness(.35);transform:scale(1.25)"></video><div class="bgvig"></div>'
+        f'<video src="{bgcopy(rel)}" {vv} style="filter:blur(30px) brightness(.35);transform:scale(1.25)"></video><div class="bgvig"></div>'
         f'<div class="btw" id="{i}w" style="left:400px;top:135px;width:1120px;height:630px"><video src="{rel}" {vv}></video>{tg}</div></div>',
         start, dur, z)
     anim(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.18}},{start})')
@@ -138,7 +148,7 @@ def gbite(src, name, who, what, subs, vertical=False, k=0, z=60):
     rel = use(src)
     vv = f'muted playsinline data-start="{t0}" data-duration="{dur}" data-media-start="0" class="cover"'
     add(f'<div id="{i}" class="full clip" data-start="{t0}" data-duration="{dur}" style="z-index:{z};background:#050506">'
-        f'<video src="{rel}" {vv} style="filter:blur(30px) brightness(.35);transform:scale(1.25)"></video><div class="bgvig"></div>'
+        f'<video src="{bgcopy(rel)}" {vv} style="filter:blur(30px) brightness(.35);transform:scale(1.25)"></video><div class="bgvig"></div>'
         f'<div class="btw" id="{i}w" style="left:{left}px;top:{top}px;width:{w}px;height:{h}px"><video src="{rel}" {vv}></video>'
         f'<div class="btlive"><i></i>IN THEIR OWN WORDS</div></div>'
         f'<div class="btl" id="{i}l" style="left:{lx}px;top:{ly}px"><b>{E(who)}</b><em>{E(what)}</em></div></div>', t0, dur, z)
