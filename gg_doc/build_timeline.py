@@ -89,3 +89,8 @@ with wave.open("out/vo_full.wav", "wb") as o:
     o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((y * 32767).astype(np.int16).tobytes())
 json.dump({"ins": ins, "chapters": chapters, "duration": round(len(y) / SR, 3)}, open("out/timeline.json", "w"), indent=0)
 print(f"{len(y) / SR:.1f}s", chapters)
+
+
+# gen.py reads the film length from out/vo_timeline.json: keep it in step with this timeline
+json.dump({"duration": round(len(y) / SR, 3), "beats": [{"id": "all", "start": 0.0, "end": round(len(y) / SR, 3), "text": ""}]},
+          open("out/vo_timeline.json", "w"))
