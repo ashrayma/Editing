@@ -76,13 +76,13 @@ seq(246.18, 276.5, [(Ai("press_room"), {"dim": 0.35}), PR(48), (Ai("locker"), {"
 L("INDIAN EXPRESS · IDEA EXCHANGE", "SEPTEMBER 2022", 251.0, 5.0)
 quote("Don't create monsters in the dressing room. Indian cricket should be the only monster.",
       "GAUTAM GAMBHIR · 2022 · PARAPHRASED", T(258.8), round(T(264.9) - T(258.8), 2), size=62)
-seq(276.5, 294.4, [Pp("helmet_raise"), (K("k_shot_c"), {"push": (1.42, 1.38)}), (K("k_shot_d"), {"push": (1.42, 1.38)}), (K("k_shot_e"), {"push": (1.42, 1.38)}), Pp("wc_arms")])
+seq(276.5, 294.4, [Pp("wc_arms"), K("wc23_arms2"), K("wc23_bow")])
 L("VIRAT KOHLI · 122* (61)", "ASIA CUP 2022 · HIS FIRST T20I HUNDRED", 277.0, 5.0)
 board("ASIA CUP 2022 · INDIA vs AFGHANISTAN", "Same match. Two stories.", [
     ("KOHLI", "first T20I hundred · 71st international hundred", "122* (61)", "yellow"),
     ("BHUVNESHWAR", "five wickets in his four overs", "5/4", "yellow"),
     ("RESULT", "India won", "BY 101 RUNS", "grey")], T(294.4), round(T(305.4) - T(294.4), 2), bg=Ai("spotlight_trophy"))
-seq(305.4, 314.6, [K("wc23_arms2"), K("wc23_bow"), K("u95_wide")])
+seq(305.4, 314.6, [Pp("helmet_raise"), K("u95_wide")])
 head(["DO WE IGNORE THE REST", "OF THE TEAM?"], T(305.6), 3.4, side="center", size=100, accent=(1,))
 seq(314.6, 344.9, [Pp("s_trio"), Pp("dhoni_test"), K("wc23_walk"), K("wc23_wave"), (Ai("tv_wall"), {"dim": 0.25})])
 chips(["BOWLERS", "FIELDERS", ("THE OTHER BATTERS", "yellow")], T(318.6), 4.4, side="left", y=780, gap=0.8)
