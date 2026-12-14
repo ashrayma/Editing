@@ -433,7 +433,7 @@ def seq(c0, c1, items, dim=0.0):
     nst = sum(1 for s, _ in its if not s.endswith(".mp4"))
     span, vsum = t1 - t0, sum(vids)
     k = 1.0
-    if vsum + 2.6 * nst > span:
+    if vsum and vsum + 2.6 * nst > span:
         k = (span - 2.6 * nst) / vsum
     st = (span - vsum * k) / nst if nst else 0.0
     STATS.append((c0, round(span, 1), round(vsum, 1), nst, round(st, 1), round(k, 2)))
