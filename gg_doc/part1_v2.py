@@ -61,8 +61,10 @@ seq(178.1, 194.7, [Pp("gg_icc2009"), (Pp("champions23"), {"dim": 0.5}), K("gg_fi
 L("ICC TEST PLAYER OF THE YEAR", "2009", 178.2, 4.2)
 num("2", T(182.4), 3.0, side="center", size=260, label="IPL TITLES AS KKR CAPTAIN · 2012 · 2014")
 chips(["vs SHAHID AFRIDI", "vs SHANE WATSON", "vs KAMRAN AKMAL", ("vs VIRAT KOHLI", "yellow")], T(186.0), 8.6, side="left", y=760, gap=1.6)
-seq(194.7, 230.4, [(K("gg13"), {"lb": True}), Pp("gg_watson_elbow"), Pp("gg_watson_bowden"), (Ai("cracked_pitch"), {"dim": 0.4}),
-                   V("w11_replay"), Pp("sree_media"), V("w11_slcele")])
+seq(194.7, 197.4, [(K("gg13"), {"lb": True})])
+seq(197.4, 203.6, [Pp("gg_watson_elbow"), Pp("gg_watson_bowden")])
+seq(203.6, 215.6, [(Ai("cracked_pitch"), {"dim": 0.4}), (PR(233), {"bleed": True, "dim": 0.4})])
+seq(215.6, 230.4, [Pp("sree_media"), (PR(247), {"bleed": True, "dim": 0.4})])
 datecard("DELHI · 2008", "BANNED FOR ONE TEST", T(197.4), round(T(203.45) - T(197.4), 2), sub="AFTER ELBOWING SHANE WATSON")
 glass("2015 · RANJI TROPHY", ["Delhi vs Bengal", "Gambhir vs Manoj Tiwary", "Both players fined"], T(203.6), 10.0, side="right", badge="!")
 glass("2023 · LEGENDS LEAGUE", ["Heated exchange with Sreesanth", "Sreesanth alleged he was called a 'fixer'", "Gambhir never confirmed it"],
