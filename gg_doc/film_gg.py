@@ -184,6 +184,8 @@ def num(text, start, dur, side="center", **kw):  # noqa: F811
 
 def chips(items, start, dur, side="left", **kw):  # noqa: F811
     _reg(side, start, dur)
+    if kw.get("y") is not None:   # keep the whole stack clear of the caption band
+        kw["y"] = min(kw["y"], 905 - len(items) * 92)
     return _chips0(items, start, dur, side=side, **kw)
 
 
