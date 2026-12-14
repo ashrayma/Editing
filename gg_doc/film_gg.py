@@ -238,15 +238,15 @@ def _emit_card(src, start, dur, dim, z=8):
     if "center" in over or ("left" in over and "right" in over):
         side, bw = "center", 1180
     elif "left" in over:
-        side, bw = "right", 780
+        side, bw = "right", 660
     elif "right" in over:
-        side, bw = "left", 780
+        side, bw = "left", 660
     else:
         side, bw = "center", 1280
     bh = 740
     k = min(bw / w, bh / h, 1.8)   # never blow a small photo up past 1.8x (stays sharp)
     cw, chh = round(w * k), round(h * k)
-    cx = {"center": W / 2, "right": 1400, "left": 520}[side]
+    cx = {"center": W / 2, "right": 1545, "left": 375}[side]
     left, top = round(cx - cw / 2), round(110 + (bh - chh) / 2)
     rel = use(src)
     if "center" in over:   # a centred title sits on top: the card steps back so the words read cleanly
