@@ -30,8 +30,8 @@ subscribe_card(round(_cs + 0.3, 2), round(_cd - 0.4, 2))
 chap_at(1, "THE MAN WHO NEVER BELIEVED IN HERO WORSHIP")
 
 # ================================================================= CH 1 · THE PLAYER
-seq(83.27, 95.6, [Pp("gg_suit"), Pp("gambhir_still")])
-yearcard("2007", T(90.6), 4.4, sub="T20 WORLD CUP FINAL · INDIA vs PAKISTAN", kicker="JOHANNESBURG")
+seq(83.27, 90.8, [Pp("gg_suit"), Pp("gambhir_still")])
+yearcard("2007", T(90.6), round(T(95.6) - T(90.6), 2), sub="T20 WORLD CUP FINAL · INDIA vs PAKISTAN", kicker="JOHANNESBURG")
 seq(95.6, 103.5, [V("w07_drive"), V("w07_yuvi"), (V("w07_six"), {"lb": True})])
 num("75", T(99.6), 3.8, side="right", size=260, label="GAMBHIR · 54 BALLS · TOP SCORE IN THE FINAL")
 seq(103.5, 107.0, [V("w11_wide")])
