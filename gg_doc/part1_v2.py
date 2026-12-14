@@ -10,13 +10,13 @@ calendar([("MAY", "7", "ROHIT"), ("MAY", "12", "KOHLI")], "5 DAYS", T(17.7), rou
 seq(24.9, 37.6, [(PR(191), {"bleed": True, "dim": 0.25}), K("gb_quote"), K("gb_card")])
 datecard("DECEMBER 2026", "NZ vs INDIA · DRAWN 0-0", T(25.3), 4.6, sub="THE PRESS CONFERENCE AFTER THE SERIES")
 L("GAMBHIR · DECEMBER 2026", "ON COMMENTATORS AND THEIR CREDIBILITY", 31.2, 5.0)
-seq(37.6, 53.0, [V("ceat_broll_patil"), Pp("bhogle"), Pp("gavaskar"), K("rohit_note")])
+seq(37.6, 53.0, [V("ceat_broll_patil"), Pp("bhogle"), Pp("gavaskar")])
 head(["THE CEAT AWARDS"], T(38.0), 4.6, side="left", size=110, kicker="AND THEN…", kcolor=Y)
-seq(53.0, 55.7, [(PR(205), {"dim": 0.2})])
+seq(53.0, 55.7, [(PR(205), {"bleed": True, "dim": 0.35})])
 head(["WAS GAUTAM", "GAMBHIR RIGHT?"], T(53.2), round(T(55.5) - T(53.2), 2), side="center", size=150, accent=(1,))
 board("THE DEBATE", "Three questions", [("01", "Is he ending India's superstar culture?", "?", "yellow"),
       ("02", "Is team-first what India really needs?", "?", "yellow"),
-      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.6) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0)
+      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.6) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0, cls="q")
 seq(71.7, 83.27, [(K("gg23"), {"lb": True}), K("gg_23c"), (Pp("scg_2019"), {"dim": 0.3})])
 vs("KOHLI", "GAMBHIR", T(72.0), 4.5, ltag="THE SUPERSTAR", rtag="THE COACH")
 head(["SHOULD THE TEAM BE BIGGER", "THAN ITS SUPERSTARS?"], T(78.4), 4.7, side="center", size=104, accent=(1,))

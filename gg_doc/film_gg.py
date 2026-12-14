@@ -313,7 +313,7 @@ def _stage(i, start, dur, z, bg=None, inner=""):
     out_(i, start, dur, 0.3)
 
 
-def board(kicker, title, rows, start, dur, bg=None, foot=None, z=40, per=None):
+def board(kicker, title, rows, start, dur, bg=None, foot=None, z=40, per=None, cls=""):
     """Results board: kicker + title, then one row per match sliding in (label · detail · coloured result pill)."""
     i = nid("bd")
     _reg("center", start, dur)
@@ -321,7 +321,7 @@ def board(kicker, title, rows, start, dur, bg=None, foot=None, z=40, per=None):
     rr = "".join(f'<div class="bdr" id="{i}r{k}"><b>{E(a)}</b><span>{E(b)}</span><em class="{c}">{E(r)}</em></div>'
                  for k, (a, b, r, c) in enumerate(rows))
     ft = f'<div class="bdf" id="{i}f">{foot}</div>' if foot else ""
-    _stage(i, start, dur, z, bg, f'<div class="bdbox"><div class="bdk" id="{i}k">{E(kicker)}</div><div class="bdt" id="{i}t">{E(title)}</div>'
+    _stage(i, start, dur, z, bg, f'<div class="bdbox {cls}"><div class="bdk" id="{i}k">{E(kicker)}</div><div class="bdt" id="{i}t">{E(title)}</div>'
                                  f'<div class="bdrows">{rr}</div>{ft}</div>')
     EVENTS.append((start, "whoosh"))
     anim(f'tl.fromTo("#{i}k",{{opacity:0,letterSpacing:"18px"}},{{opacity:1,letterSpacing:"8px",duration:0.6,ease:"expo.out"}},{start + 0.1})')
@@ -367,6 +367,7 @@ CSS_V2 = """
 .bdr b{font-size:46px;font-weight:800;min-width:360px}.bdr span{flex:1;font-size:33px;font-weight:500;color:#c9c9cf}
 .bdr em{font-style:normal;font-size:31px;font-weight:900;letter-spacing:2px;padding:10px 22px;border-radius:999px;background:#2a2a2e;color:#fff}
 .bdr em.red{background:#E5484D}.bdr em.yellow{background:#FEDE5C;color:#121214}.bdr em.grey{background:#3a3a40;color:#ddd}
+.bdbox.q .bdr b{min-width:96px;color:#FEDE5C;font-family:Anton;font-weight:400;font-size:54px}.bdbox.q .bdr span{font-size:48px;color:#fff;font-weight:700}
 .bdf{margin-top:34px;font-family:Inter;font-size:34px;font-weight:600;color:#e6e6ea}.bdf b{color:#FEDE5C}
 .clbox{position:absolute;left:0;right:0;top:50%;transform:translateY(-56%)}
 .clrow{display:flex;align-items:center;justify-content:center;gap:0;margin-top:40px;perspective:900px}
@@ -566,13 +567,13 @@ calendar([("MAY", "7", "ROHIT"), ("MAY", "12", "KOHLI")], "5 DAYS", T(17.7), rou
 seq(24.9, 37.6, [(PR(191), {"bleed": True, "dim": 0.25}), K("gb_quote"), K("gb_card")])
 datecard("DECEMBER 2026", "NZ vs INDIA · DRAWN 0-0", T(25.3), 4.6, sub="THE PRESS CONFERENCE AFTER THE SERIES")
 L("GAMBHIR · DECEMBER 2026", "ON COMMENTATORS AND THEIR CREDIBILITY", 31.2, 5.0)
-seq(37.6, 53.0, [V("ceat_broll_patil"), Pp("bhogle"), Pp("gavaskar"), K("rohit_note")])
+seq(37.6, 53.0, [V("ceat_broll_patil"), Pp("bhogle"), Pp("gavaskar")])
 head(["THE CEAT AWARDS"], T(38.0), 4.6, side="left", size=110, kicker="AND THEN…", kcolor=Y)
-seq(53.0, 55.7, [(PR(205), {"dim": 0.2})])
+seq(53.0, 55.7, [(PR(205), {"bleed": True, "dim": 0.35})])
 head(["WAS GAUTAM", "GAMBHIR RIGHT?"], T(53.2), round(T(55.5) - T(53.2), 2), side="center", size=150, accent=(1,))
 board("THE DEBATE", "Three questions", [("01", "Is he ending India's superstar culture?", "?", "yellow"),
       ("02", "Is team-first what India really needs?", "?", "yellow"),
-      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.6) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0)
+      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.6) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0, cls="q")
 seq(71.7, 83.27, [(K("gg23"), {"lb": True}), K("gg_23c"), (Pp("scg_2019"), {"dim": 0.3})])
 vs("KOHLI", "GAMBHIR", T(72.0), 4.5, ltag="THE SUPERSTAR", rtag="THE COACH")
 head(["SHOULD THE TEAM BE BIGGER", "THAN ITS SUPERSTARS?"], T(78.4), 4.7, side="center", size=104, accent=(1,))
