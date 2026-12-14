@@ -571,9 +571,9 @@ add(f'<div class="look clip" data-start="0" data-duration="{TOTAL}" style="z-ind
 
 # ================================================================= HOOK
 cold(V("w11_walk"), 0.0, T(5.0), ["WAS GAUTAM", "GAMBHIR", "RIGHT?"])
-seq(5.0, 9.4, [K("wc23_cele"), K("wc23_arms")])
-seq(9.4, 14.1, [K("gb_lion")])
-L("VIRAT KOHLI · ROHIT SHARMA", "THE SUPERSTARS", 5.3, 3.8)
+seq(5.0, 8.3, [K("wc23_cele"), K("wc23_arms")])
+seq(8.3, 14.1, [K("gb_lion")])
+L("VIRAT KOHLI · ROHIT SHARMA", "THE SUPERSTARS", 5.3, 2.9)
 L("GAUTAM GAMBHIR", "\"NO INDIVIDUAL IS BIGGER THAN THE TEAM\"", 9.6, 4.2)
 seq(14.1, 17.7, [K("gb_extra")])
 calendar([("MAY", "7", "ROHIT"), ("MAY", "12", "KOHLI")], "5 DAYS", T(17.7), round(T(24.9) - T(17.7), 2), bg=Pp("kohli_walk"),
