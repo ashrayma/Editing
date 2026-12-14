@@ -115,7 +115,7 @@ board("THE DRAVID ERA", "A hard act to follow", [
     ("2023", "ODI World Cup", "FINAL", "grey"),
     ("2023", "World Test Championship", "FINAL", "grey"),
     ("2024", "T20 World Cup", "CHAMPIONS", "yellow")], T(469.2), round(T(478.1) - T(469.2), 2))
-seq(478.1, 537.33, [K("wc19_dhoni"), PR(146), (Ai("empty_stands"), {"dim": 0.4}), Pp("virat18"), Pp("roar_2018"), K("edg_raise"),
+seq(478.1, 537.33, [(PR(569), {"bleed": True, "dim": 0.3}), PR(146), (Ai("empty_stands"), {"dim": 0.4}), Pp("virat18"), Pp("roar_2018"), K("edg_raise"),
                     K("edg_roar"), (Ai("phone"), {"dim": 0.35}), Pp("wtc_roar"), K("bgt_team"), PR(160)])
 glass("COACHING CV", ["Mentor, LSG · 2022-23", "Mentor, KKR · IPL champions 2024"], T(480.2), 9.0, side="left", badge="★")
 chips(["SENIORS", "YOUNGSTERS", "SELECTORS", "BCCI", ("FANS", "yellow")], T(496.8), 6.0, side="left", y=790, gap=0.6)
