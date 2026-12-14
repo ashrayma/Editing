@@ -39,7 +39,7 @@ CLIPS = {
     "w07_six":     ("v_wc2007_75", 191.0, 2.5, W07.format(x=110), 2),
     "w07_crowd6":  ("v_wc2007_75", 184.0, 4.0, W07.format(x=120), 1),
     "w07_walk":    ("v_wc2007_75", 215.0, 4.0, W07.format(x=150), 1),
-    "w07_75":      ("v_wc2007_75", 223.0, 5.0, W07.format(x=150), 1),
+    "w07_75":      ("v_wc2007_75", 223.0, 5.0, "436:245:219:115", 1),  # tighter: drops the 75 (54) name super
     # Champions Trophy 2025
     "ct_hand":     ("v_ct2025", 15.5, 4.5, V.format(y=230), 1),
     "ct_jump":     ("v_ct2025", 24.5, 2.5, V.format(y=560), 2),
