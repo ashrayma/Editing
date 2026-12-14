@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Graeme Smith: England's captain forgot his name. 9:16 reel, HyperFrames composition.
+"""Kohli: the next generation will only read about this. 9:16 reel, HyperFrames composition.
 
     python3 reel.py   ->  hf/index.html (+ hf/media/) and out/events.json (SFX cue list for soundtrack.py)
 
@@ -1795,118 +1795,88 @@ def edit():
     def seg(t0, t1):
         return round(t0, 3), round(t1 - t0, 3)
     W_ = word
-    # ---------------- COLD OPEN: the remark that cost Hussain the captaincy
-    a, b = 0, W_("h0", 6) - 0.05
-    dimbg("nh_toss", *seg(a, b))
-    quote("NASSER HUSSAIN", "What's his name… Greg?", *seg(a + 0.05, b), y=1200)
-    a, b = b, s("h1", -0.03)
-    cp("nh_tv", a, b, side="right")
-    serif("lost his captaincy.", *seg(W_("h0", 8) - 0.05, b), y=1215, size=110)
-    # ---------------- HOOK (no names until the reveal)
-    a, b = s("h1", -0.03), W_("h1", 8) - 0.05
-    cp("nh_toss", a, b, side=None, push=(1.0, 1.1))
-    ltag("ENGLAND'S CAPTAIN", *seg(W_("h1", 1) - 0.05, b), y=1150, gold=True)
-    a, b = b, W_("h1", 12) - 0.05
-    dimbg("gs_edg", *seg(a, b))
-    serif("couldn't remember", *seg(a + 0.03, b), y=1150, size=100, color="#fff")
-    serif("his name.", *seg(a + 0.25, b), y=1265, size=110)
+    # ---------------- HOOK (face + claim in frame 1)
+    a, b = 0, W_("h1", 7) - 0.05
+    cp("k_wank_leap", a, b, BCCI, side=None, push=(1.0, 1.1))
+    ltag("VIRAT KOHLI", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("broke Sachin's record.", *seg(W_("h1", 3) - 0.05, b), y=1215, size=88)
     a, b = b, s("f1", -0.03)
-    cp("gs_edg", a, b, side="right")
-    serif("never forget it again.", *seg(W_("h1", 16) - 0.05, b), y=1215, size=100)
+    cp("k_2012_up", a, b, BCCI, side="right")
+    serif("only ever read about it.", *seg(W_("h1", 11) - 0.05, b), y=1215, size=82)
     # ---------------- CTA
-    a, b = b, s("s1", -0.03)
-    dimbg("gs_lords", *seg(a, b))
+    a, b = b, s("v1", -0.03)
+    dimbg("k_wank_leap", *seg(a, b), BCCI)
     serif("True cricket fan?", *seg(a + 0.05, b), y=1215, size=110)
-    follow_card(*seg(a + 0.1, b), t_follow=W_("f1", 13))
-    ltag("STAY TILL THE END FOR THE REVEAL", *seg(W_("f1", 16) - 0.05, b), y=1360, gold=True)
+    follow_card(*seg(a + 0.1, b), t_follow=W_("f1", 15))
     cta_off = (a, b)
-    # ---------------- 2003
-    a, b = b, W_("s1", 8) - 0.05
-    dimbg("gs_lords", *seg(a, b))
-    ltag("SOUTH AFRICA TOUR ENGLAND", *seg(a + 0.03, b), y=1150, gold=True)
-    serif("Summer 2003", *seg(a + 0.15, b), y=1215, size=120)
-    a, b = b, W_("s1", 20) - 0.05
-    cp("gs_edg", a, b, side="up", push=(1.15, 1.0))
-    ltag("SOUTH AFRICA'S NEW CAPTAIN", *seg(a + 0.05, b), y=1150, gold=True)
-    serif("just 22.", *seg(W_("s1", 12) - 0.1, b), y=1215, size=120)
+    # ---------------- VIZAG: the record
+    a, b = b, W_("v1", 7) - 0.05
+    dimbg("k_dubai", *seg(a, b), BCCI)
+    ltag("VIZAG · 13 DEC 2026", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("56th ODI hundred", *seg(W_("v1", 4) - 0.1, b), y=1215, size=110)
+    a, b = b, W_("v1", 12) - 0.05
+    dimbg("k_wank_leap", *seg(a, b), BCCI)
+    ltag("OFF JUST 96 BALLS", *seg(W_("v1", 10) - 0.05, b), y=1150, gold=True)
+    serif("136", *seg(a + 0.05, b), y=1215, size=170)
+    a, b = b, s("v2", -0.03)
+    dimbg("k_hobart_fist", *seg(a, b), BCCI)
+    ltag("MOST LIST A HUNDREDS EVER", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("61", *seg(W_("v1", 13) - 0.1, b), y=1215, size=170)
+    a, b = b, s("v3", -0.03)
+    cp("sachin_bat", a, b, GETTY, side="right")
+    ltag("SACHIN TENDULKAR", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("60", *seg(a + 0.1, b), y=1215, size=170)
+    # ---------------- THE CHASES
+    a, b = b, s("c1", -0.03)
+    dimbg("k_mcg_back", *seg(a, b), GETTY)
+    serif("watch him chase.", *seg(W_("v3", 10) - 0.05, b), y=1215, size=120)
+    a, b = b, s("c2", -0.03)
+    cp("k_hobart_fist", a, b, GETTY, side="right")
+    ltag("HOBART · 2012", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("133* off 86", *seg(W_("c1", 2) - 0.1, b), y=1215, size=130)
+    a, b = b, s("c3", -0.03)
+    cp("k_mohali_knees", a, b, GETTY, side="left")
+    ltag("MOHALI · 2016 · vs AUSTRALIA", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("82*", *seg(W_("c2", 2) - 0.1, b), y=1215, size=170)
+    a, b = b, W_("c3", 7) - 0.05
+    cp("k_mcg_back", a, b, GETTY, side="up")
+    ltag("MELBOURNE · 2022 · vs PAKISTAN", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("82*", *seg(W_("c3", 2) - 0.1, b), y=1215, size=170)
+    a, b = b, s("c4", -0.03)
+    cp("k_mcg_back", a, b, GETTY, side=None, push=(1.12, 1.25))
+    serif("the greatest T20I innings.", *seg(a + 0.05, b), y=1215, size=80)
+    a, b = b, W_("c4", 6) - 0.05
+    cp("k_wank_leap", a, b, GETTY, side="right")
+    ltag("WANKHEDE · 2023 · WORLD CUP SEMI", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("50th ODI hundred", *seg(W_("c4", 3) - 0.1, b), y=1215, size=110)
+    a, b = b, s("c5", -0.03)
+    cp("k_wank_bow", a, b, GETTY, side="left")
+    serif("in front of Sachin.", *seg(a + 0.05, b), y=1215, size=110)
     a, b = b, s("q1", -0.03)
-    cp("nh_tv", a, b, side="right")
-    ltag("NASSER HUSSAIN · ENGLAND CAPTAIN", *seg(W_("s1", 28) - 0.05, b), y=1150, gold=True)
-    a, b = b, s("s2", -0.03)
-    dimbg("nh_toss", *seg(a, b))
-    quote("NASSER HUSSAIN", "What's his name… Greg?", *seg(W_("q1", 10) - 0.1, b), y=1200)
-    # ---------------- EDGBASTON
-    a, b = b, W_("s2", 7) - 0.05
-    dimbg("gs_edg", *seg(a, b))
-    ltag("1st TEST", *seg(a + 0.03, b), y=1150, gold=True)
-    serif("Edgbaston.", *seg(W_("s2", 6) - 0.1, b), y=1215, size=120)
-    a, b = b, W_("s2", 20) - 0.05
-    cp("gs_tired", a, b, side="up")
-    serif("does not leave.", *seg(W_("s2", 16) - 0.05, b), y=1215, size=120)
-    a, b = b, s("s3", -0.03)
-    cp("gs_edg", a, b, side="right", push=(1.0, 1.15))
-    ltag("9+ HOURS AT THE CREASE", *seg(a + 0.05, b), y=1150, gold=True)
-    serif("277", *seg(W_("s2", 27) - 0.1, b), y=1215, size=170)
-    a, b = b, s("l1", -0.03)
-    cp("nh_toss_gilly", a, b, side="left")
-    ltag("NASSER HUSSAIN", *seg(a + 0.05, b), y=1150, gold=True)
-    serif("steps down.", *seg(W_("s3", 6) - 0.05, b), y=1215, size=120)
-    # ---------------- LORD'S
-    a, b = b, W_("l1", 14) - 0.05
-    dimbg("gs_lords", *seg(a, b))
-    ltag("2nd TEST · THE HOME OF CRICKET", *seg(a + 0.03, b), y=1150, gold=True)
-    serif("Lord's.", *seg(W_("l1", 4) - 0.1, b), y=1215, size=120)
-    a, b = b, s("l2", -0.03)
-    cp("gs_lords", a, b, side="up")
-    serif("259", *seg(a + 0.05, b), y=1215, size=170)
-    ltag("HIGHEST BY A VISITOR AT LORD'S", *seg(W_("l1", 17) - 0.05, b), y=1150, gold=True)
-    a, b = b, W_("l2", 5) - 0.05
-    cp("bradman", a, b, side="right")
-    ltag("DON BRADMAN · 1930", *seg(a + 0.05, b), y=1150, gold=True)
-    serif("254", *seg(W_("l2", 4) - 0.1, b), y=1215, size=170)
-    a, b = b, W_("l2", 13) - 0.05
-    dimbg("bradman", *seg(a, b))
-    ltag("A RECORD THAT STOOD FOR", *seg(a + 0.03, b), y=1150, gold=True)
-    serif("73 years", *seg(W_("l2", 11) - 0.1, b), y=1215, size=150)
-    a, b = b, W_("l2", 24) - 0.05
-    cp("gs_lords", a, b, side="left", push=(1.15, 1.0))
-    serif("Lord's stood up.", *seg(a + 0.05, b), y=1215, size=120)
-    ltag("SOUTH AFRICA WIN BY AN INNINGS", *seg(W_("l2", 18) - 0.05, b), y=1150, gold=True)
-    a, b = b, s("y1", -0.03)
-    dimbg("gs_sydney", *seg(a, b))
-    serif("one more clue…", *seg(a + 0.03, b), y=1215, size=120, color="#fff")
-    # ---------------- SYDNEY
-    a, b = b, W_("y1", 12) - 0.05
-    cp("gs_sydney", a, b, side="up")
-    ltag("SYDNEY · 2009", *seg(a + 0.05, b), y=1150, gold=True)
-    serif("number 11", *seg(W_("y1", 10) - 0.1, b), y=1215, size=120)
-    a, b = b, s("r1", -0.03)
-    cp("gs_sydney", a, b, side="right", push=(1.2, 1.05))
-    serif("a broken hand.", *seg(a + 0.05, b), y=1215, size=120)
-    # ---------------- REVEAL
-    a, b = b, W_("r1", 5) - 0.05
-    dimbg("gs_100", *seg(a, b), dim=0.15)
-    serif("guessed him yet?", *seg(a + 0.03, b), y=1215, size=120, color="#fff")
-    a, b = b, s("r2", -0.03)
-    cp("gs_100", a, b, side=None, push=(1.0, 1.1))
-    flash(a, color="#fff", peak=0.5)
-    serif("Graeme Smith.", *seg(a + 0.05, b), y=1215, size=120)
-    a, b = b, W_("r2", 4) - 0.05
-    dimbg("gs_lords", *seg(a, b))
-    serif("117 Tests", *seg(a + 0.03, b), y=1150, size=110)
-    serif("9,265 runs", *seg(W_("r2", 2) - 0.1, b), y=1265, size=110, color="#fff")
-    a, b = b, s("r3", -0.03)
-    cp("gs_smile", a, b, side="up")
-    ltag("THE ONLY MAN TO CAPTAIN", *seg(a + 0.05, b), y=1150)
-    serif("100+ Tests", *seg(W_("r2", 15) - 0.05, b), y=1215, size=170)
-    a, b = b, s("r4", -0.03)
-    cp("gs_100", a, b, side="right", push=(1.15, 1.0))
-    serif("cricket never will.", *seg(W_("r3", 5) - 0.05, b), y=1215, size=120)
-    a, b = b, e("r4", 0.1)
-    dimbg("gs_lords", *seg(a, b))
-    ltag("SHARE THIS 👇", *seg(W_("r4", 1) - 0.05, b), y=1080, gold=True)
-    serif("Ever been", *seg(a + 0.05, b), y=1150, size=100, color="#fff")
-    serif("underestimated?", *seg(a + 0.25, b), y=1265, size=100)
+    cp("k_dubai", a, b, BCCI, side="up")
+    ltag("DUBAI · 2025 · vs PAKISTAN", *seg(a + 0.05, b), y=1150, gold=True)
+    serif("100*", *seg(W_("c5", 2) - 0.1, b), y=1215, size=170)
+    # ---------------- CLASS IS PERMANENT
+    a, b = b, W_("q1", 8) - 0.05
+    dimbg("k_2012_up", *seg(a, b), BCCI)
+    ltag("FORM IS TEMPORARY", *seg(a + 0.05, b), y=1150)
+    serif("class is permanent.", *seg(W_("q1", 5) - 0.05, b), y=1215, size=120)
+    a, b = b, s("q2", -0.03)
+    dimbg("k_hobart_jump", *seg(a, b), GETTY)
+    serif("almost nobody proves it.", *seg(a + 0.05, b), y=1215, size=80, color="#fff")
+    a, b = b, s("q3", -0.03)
+    cp("k_hobart_jump", a, b, GETTY, side="right")
+    serif("15 years.", *seg(W_("q2", 5) - 0.1, b), y=1215, size=150)
+    a, b = b, W_("q3", 12) - 0.05
+    cp("k_wank_bow", a, b, GETTY, side="up", push=(1.12, 1.0))
+    ltag("2027 · HIS LAST WORLD CUP FOR INDIA", *seg(a + 0.05, b), y=1150, gold=True)
+    a, b = b, s("q4", -0.03)
+    cp("k_dubai", a, b, BCCI, side="right", push=(1.0, 1.12))
+    serif("don't miss a single innings.", *seg(a + 0.05, b), y=1215, size=74)
+    a, b = b, e("q4", 0.15)
+    dimbg("sachin_99", *seg(a, b), GETTY)
+    ltag("TELL ME IN THE COMMENTS 👇", *seg(W_("q4", 3) - 0.05, b), y=1150, gold=True)
+    serif("Kohli or Sachin?", *seg(a + 0.05, b), y=1215, size=120)
     video3d("logo", b, TOTAL - b)
     ctaline(0.3, cta_off[0] - 0.3)
     ctaline(cta_off[1], b - cta_off[1])
