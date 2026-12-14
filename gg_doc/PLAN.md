@@ -77,4 +77,7 @@ Re-hooks: the script already has them at Chapter 2's end ("Kya woh khud is philo
 | 20:08–21:19 | Commentators, Sandeep Patil on series | have: gavaskar, bhogle, shastri stills · NEED: Sandeep Patil photo |
 | 21:19–22:13 | Coach's right to pick vs accountability | have: gb_quote, presser |
 | 22:13–23:31 | Trophies: CT 2025, Asia Cup 2025, T20 WC 2026 (player + coach) | NEED: CT 2025 lift, Asia Cup 2025, T20 WC 2026 final |
-| 23:31–end | Verdict: "Was GG right?" + my view | (tail transcript pending) |
+| 23:31–24:28 | Verdict: GG's basic point right — name < performance (Kohli, Rohit, Dhoni, young players) | have: gb_quote, k_roar, dhoni, s_trio montage |
+| 24:28–25:40 | But: challenging superstar culture needs ownership + nurturing, not just cutting | have: AI empty dressing room, gill stills (gg_gill_nets/test) |
+| 25:40–26:40 | Kohli & Rohit Test careers over, contribution not; GG's role in Indian cricket | have: kohli_kiss, wc_kneel, rohit_note, presser p_* |
+| 26:40–27:25 | Close + **CTA 3 (vo3 37.3–44.0)** "sahi ya galat"; **CTA 4 (vo3 47.7–54.4)** over end screen | brand end card |
