@@ -145,7 +145,7 @@ board("BORDER-GAVASKAR TROPHY · 2024-25", "1-3", [
     ("ADELAIDE", "pink-ball Test", "LOST · 10 WKTS", "red"),
     ("BRISBANE", "rain", "DRAWN", "grey"),
     ("MELBOURNE", "", "LOST · 184 RUNS", "red"),
-    ("SYDNEY", "Australia regain the trophy", "LOST · 6 WKTS", "red")], T(622.73), round(T(638.1) - T(622.73), 2), bg=Pp("bgt_trophy"), per=1.5)
+    ("SYDNEY", "Australia regain the trophy", "LOST · 6 WKTS", "red")], T(622.73), round(T(638.1) - T(622.73), 2), bg=K("edge_mel"), per=1.5, cls="five")
 seq(638.1, 653.9, [K("perth_sky"), (K("perth_arms"), {"lb": True}), K("edge_ade"), K("edge_mel"), K("edge_syd")])
 L("VIRAT KOHLI · 100*", "PERTH · FIRST TEST", 638.4, 4.0)
 num("190", T(645.0), 5.4, side="right", size=240, label="KOHLI'S RUNS IN THE SERIES · AVERAGE 23.75")

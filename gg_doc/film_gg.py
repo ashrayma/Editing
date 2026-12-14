@@ -379,6 +379,7 @@ CSS_V2 = """
 .bdr b{font-size:46px;font-weight:800;min-width:360px}.bdr span{flex:1;font-size:33px;font-weight:500;color:#c9c9cf}
 .bdr em{font-style:normal;font-size:31px;font-weight:900;letter-spacing:2px;padding:10px 22px;border-radius:999px;background:#2a2a2e;color:#fff}
 .bdr em.red{background:#E5484D}.bdr em.yellow{background:#FEDE5C;color:#121214}.bdr em.grey{background:#3a3a40;color:#ddd}
+.bdbox.five{transform:translate(-50%,-50%)}.bdbox.five .bdt{font-size:92px;margin:8px 0 20px}.bdbox.five .bdr{padding:19px 36px;margin-top:12px}
 .bdbox.q .bdr b{min-width:96px;color:#FEDE5C;font-family:Anton;font-weight:400;font-size:54px}.bdbox.q .bdr span{font-size:48px;color:#fff;font-weight:700}
 .glass{background:linear-gradient(160deg,rgba(24,24,28,.86),rgba(10,10,12,.80))!important;border:1px solid rgba(255,255,255,.10)}
 .bdf{margin-top:34px;font-family:Inter;font-size:34px;font-weight:600;color:#e6e6ea}.bdf b{color:#FEDE5C}
@@ -715,7 +716,7 @@ board("BORDER-GAVASKAR TROPHY · 2024-25", "1-3", [
     ("ADELAIDE", "pink-ball Test", "LOST · 10 WKTS", "red"),
     ("BRISBANE", "rain", "DRAWN", "grey"),
     ("MELBOURNE", "", "LOST · 184 RUNS", "red"),
-    ("SYDNEY", "Australia regain the trophy", "LOST · 6 WKTS", "red")], T(622.73), round(T(638.1) - T(622.73), 2), bg=Pp("bgt_trophy"), per=1.5)
+    ("SYDNEY", "Australia regain the trophy", "LOST · 6 WKTS", "red")], T(622.73), round(T(638.1) - T(622.73), 2), bg=K("edge_mel"), per=1.5, cls="five")
 seq(638.1, 653.9, [K("perth_sky"), (K("perth_arms"), {"lb": True}), K("edge_ade"), K("edge_mel"), K("edge_syd")])
 L("VIRAT KOHLI · 100*", "PERTH · FIRST TEST", 638.4, 4.0)
 num("190", T(645.0), 5.4, side="right", size=240, label="KOHLI'S RUNS IN THE SERIES · AVERAGE 23.75")
