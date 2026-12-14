@@ -21,10 +21,16 @@ CUTS = [
     (188.30, 192.90),  # v2: muttered aside + dead air
     (199.90, 202.90),  # v2: muttered aside + dead air
     (295.75, 298.90),  # v2: "Gambhir ki test-" false start
+    (328.10, 339.45),  # v2: three broken starts of the Asia Cup 2022 line, fourth take kept
+    (367.60, 368.95),  # v2: "Cricket ek-" false start
+    (428.75, 432.00),  # v2: "jab kisi player ko uske naam ki-" broke off, retaken
+    (440.08, 443.45),  # v2: "aur jab criticism ko..." said twice
+    (462.98, 466.95),  # v2: "Sachin ko ek match mein rest" said twice
+    (538.60, 541.15),  # v2: "toh criticism bhi aapko-" broke off, retaken
     (250.50, 252.40),  # "jinhe Gambhir ne dispute kiya" twice
     (260.00, 272.90),  # three attempts at the established-fact line, last one kept
     (392.70, 401.80),  # Rohit line false start + dead air
-    (407.50, 410.10),  # "commercial ecosystem" twice
+    (407.60, 412.40),  # "commercial ecosystem" twice (v2: whole first take; v1 left its tail)
     (476.30, 481.00),  # rotation line twice
     (503.90, 514.90),  # dead air
     (596.90, 599.60),  # dead air
