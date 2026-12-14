@@ -60,6 +60,7 @@ def bgcopy(rel):
     return b
 
 
+AI_PHOTOS = {"s_rain.jpg", "s_book.jpg", "s_comm.jpg"}   # AI stills that live in the photos folder
 STATS = []
 
 
@@ -102,7 +103,7 @@ def seq(c0, c1, items, dim=0.0):
             window(s, round(t, 2), d, media_start=o.get("ms", 0.0))
         else:
             pp = o.get("push") or ((1.0, 1.07) if vid else (1.12, 1.0))
-            full(s, round(t, 2), d, media_start=o.get("ms", 0.0), dim=o.get("dim", dim), ai=s.startswith(A), push=pp,
+            full(s, round(t, 2), d, media_start=o.get("ms", 0.0), dim=o.get("dim", dim), ai=s.startswith(A) or os.path.basename(s) in AI_PHOTOS, push=pp,
                  focus=o.get("focus", "50% 40%"))
         if o.get("lb"):
             lbox(round(t, 2), d)
@@ -227,7 +228,7 @@ add(f'<div class="look clip" data-start="0" data-duration="{TOTAL}" style="z-ind
 
 # ================================================================= HOOK
 cold(V("w11_walk"), 0.0, T(5.0), ["WAS GAUTAM", "GAMBHIR", "RIGHT?"])
-seq(5.0, 14.1, [K("wc23_cele"), (K("rohit_smile"), {"push": BUG}), K("gb_lion")])
+seq(5.0, 14.1, [K("wc23_cele"), K("wc23_arms"), K("gb_lion")])
 L("VIRAT KOHLI · ROHIT SHARMA", "THE SUPERSTARS", 5.3, 3.8)
 L("GAUTAM GAMBHIR", "\"NO INDIVIDUAL IS BIGGER THAN THE TEAM\"", 9.6, 4.2)
 seq(14.1, 24.9, [K("gb_extra"), K("rohit_note"), Pp("kohli_walk")])
@@ -292,7 +293,7 @@ quote("Don't create monsters in the dressing room. Indian cricket should be the 
 seq(276.5, 308.6, [Pp("helmet_raise"), K("k_shot_c"), K("k_shot_d"), (Ai("spotlight_trophy"), {"dim": 0.35}), K("k_shot_e"), Pp("wc_arms")])
 vs("KOHLI 122*", "BHUVI 5/4", T(277.0), 9.0, ltag="ASIA CUP 2022 · vs AFGHANISTAN", rtag="SAME MATCH · 4 OVERS")
 head(["DO WE IGNORE THE REST", "OF THE TEAM?"], T(305.4), 3.2, side="center", size=100, accent=(1,))
-seq(308.6, 344.9, [Pp("s_trio"), K("wc23_arms"), (K("rohit_bat"), {"push": BUG}), Pp("dhoni_test"), K("wc23_arms2"), K("wc23_bow"), (Ai("tv_wall"), {"dim": 0.25})])
+seq(308.6, 344.9, [Pp("s_trio"), PR(569), Pp("dhoni_test"), PR(583), K("wc23_arms2"), K("wc23_bow"), (Ai("tv_wall"), {"dim": 0.25})])
 head(["THE OTHER ANGLE"], T(323.0), 3.6, side="left", size=110, kicker="BUT", kcolor=Y)
 chips(["PERFORMANCES", "RECORDS", "CONSISTENCY", ("FAN FOLLOWING", "yellow")], T(326.8), 5.8, side="left", y=780, gap=0.9)
 seq(344.9, 387.32, [(Ai("boardroom"), {"dim": 0.4}), (K("pace_a"), {"push": BUG}), PR(76), (Ai("clipboard"), {"dim": 0.4}), K("wc23_walk"),

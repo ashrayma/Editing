@@ -11,7 +11,7 @@ render() {  # render t e -> appends chunk names to $D/list
   if [ ! -s "$f" ]; then
     local prev; prev=$(ls "$D"/c_${t}_*_$Q.mp4 2>/dev/null | grep -v "c_${t}_${e}_$Q.mp4" | head -1)
     (cd "$HERE" && HF_RANGE=$t,$e python3 gen.py > /dev/null)
-    if [ -n "$prev" ] || ! npx hyperframes render -o "$f" -q $Q -w 3 --frames-cache-dir off --video-frame-format jpg --quiet --start $t --end $e > "$HERE/out/render_c.log" 2>&1; then
+    if [ -n "$prev" ] || ! npx hyperframes render -o "$f" -q $Q -w 4 --frames-cache-dir off --video-frame-format jpg --quiet --start $t --end $e > "$HERE/out/render_c.log" 2>&1; then
       clean; rm -f "$f"
       if awk "BEGIN{exit !($e - $t > 6)}"; then
         local m; m=$(awk "BEGIN{printf \"%.2f\", ($t+$e)/2}")
