@@ -636,7 +636,7 @@ chips(["vs SHAHID AFRIDI", "vs SHANE WATSON", "vs KAMRAN AKMAL", ("vs VIRAT KOHL
 seq(194.7, 197.4, [(K("gg13"), {"lb": True})])
 seq(197.4, 203.6, [Pp("gg_watson_elbow"), Pp("gg_watson_bowden")])
 seq(203.6, 215.6, [(Ai("cracked_pitch"), {"dim": 0.4}), (PR(233), {"bleed": True, "dim": 0.4})])
-seq(215.6, 230.4, [Pp("sree_media"), (PR(247), {"bleed": True, "dim": 0.4})])
+seq(215.6, 230.4, [Pp("sree_media"), (PR(247), {"bleed": True, "dim": 0.4, "ms": 0.6})])
 datecard("DELHI · 2008", "BANNED FOR ONE TEST", T(197.4), round(T(203.45) - T(197.4), 2), sub="AFTER ELBOWING SHANE WATSON")
 glass("2015 · RANJI TROPHY", ["Delhi vs Bengal", "Gambhir vs Manoj Tiwary", "Both players fined"], T(203.6), 10.0, side="right", badge="!")
 glass("2023 · LEGENDS LEAGUE", ["Heated exchange with Sreesanth", "Sreesanth alleged he was called a 'fixer'", "Gambhir never confirmed it"],
