@@ -45,6 +45,19 @@ CUTS = [
     (1177.85, 1179.98),  # v2: "video mein Gam-" broke off, retaken
     (1231.20, 1240.80),  # v2: widely-seen line twice (first take complete) + "aur phir CEAT" false start
     (1245.30, 1247.10),  # v2: "Harsha Bhogle ne j-" false start
+    (1275.50, 1277.25),  # v2: "lekin context sabko-" false start
+    (1300.60, 1306.50),  # v2: breaths/noise + dead air
+    (1340.95, 1345.05),  # v2: "aur 2026 T20-" false start
+    (1388.28, 1390.78),  # v2: "lekin coach ki role / coach ke" stumble
+    (1416.80, 1419.55),  # v2: muttered aside + "mere" false start
+    (1440.55, 1442.60),  # v2: "Team first cul-" broke off, retaken
+    (1472.62, 1478.95),  # controversy-centre line twice (v2: cut the whole first take, keep the lead-in)
+    (1534.30, 1536.00),  # v2: "har kisi ka apna ro-" false start
+    (1556.85, 1558.30),  # v2: "superstar I-" false start
+    (1587.35, 1588.95),  # v2: "unki real test" -> "unka real test" stumble
+    (1609.30, 1615.15),  # v2: "This is, that is the question..." stumble; clean retake kept
+    (1618.60, 1623.75),  # v2: "And perhaps the most important line..." broke off, retaken
+    (1636.90, 1638.25, 0.1),  # v2: "and no coach is-" broke off, retaken
     (250.50, 252.40),  # "jinhe Gambhir ne dispute kiya" twice
     (260.00, 272.90),  # three attempts at the established-fact line, last one kept
     (392.70, 401.80),  # Rohit line false start + dead air
@@ -55,11 +68,9 @@ CUTS = [
     (872.30, 878.30),  # family-helps line twice
     (959.20, 967.90),  # transition-period line twice
     (1310.40, 1316.90),  # handle-criticism line twice
-    (1472.00, 1478.60),  # controversy-centre line twice
     (1500.60, 1506.10),  # right-about-the-problem line twice (paused take kept)
     (1511.90, 1517.10),  # Kohli-vs-Gambhir line twice
     (1573.70, 1585.60),  # "real test" fumble + dead air
-    (1610.30, 1614.75),  # next-few-years line twice
 ]
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "src/vo1.m4a", "-ac", "1", "-ar", str(SR), "-af",
                       "highpass=f=70,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=3:attack=8:release=120",
