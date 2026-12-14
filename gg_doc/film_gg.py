@@ -359,15 +359,15 @@ def calendar(tiles, gap_label, start, dur, bg=None, kicker=None, z=40):
 CSS_V2 = """
 .capw{bottom:58px !important}.capb{font-size:36px !important;padding:12px 28px !important;background:rgba(10,10,12,.82) !important}
 .v2st{background:radial-gradient(ellipse 90% 80% at 50% 40%,#17171a 0%,#09090b 70%)}
-.bdbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:1240px}
-.bdk{font-family:Inter;font-weight:800;font-size:24px;letter-spacing:8px;color:#FEDE5C}
-.bdt{font-family:Anton;font-size:92px;color:#fff;line-height:1.05;margin:12px 0 34px;text-transform:uppercase}
-.bdr{display:flex;align-items:center;gap:28px;padding:22px 30px;margin-top:14px;border-radius:18px;background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+.bdbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);width:1420px}
+.bdk{font-family:Inter;font-weight:800;font-size:27px;letter-spacing:8px;color:#FEDE5C}
+.bdt{font-family:Anton;font-size:112px;color:#fff;line-height:1.05;margin:14px 0 38px;text-transform:uppercase}
+.bdr{display:flex;align-items:center;gap:28px;padding:27px 36px;margin-top:16px;border-radius:20px;background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;font-family:Inter;color:#fff}
-.bdr b{font-size:40px;font-weight:800;min-width:300px}.bdr span{flex:1;font-size:30px;font-weight:500;color:#c9c9cf}
-.bdr em{font-style:normal;font-size:28px;font-weight:900;letter-spacing:2px;padding:10px 22px;border-radius:999px;background:#2a2a2e;color:#fff}
+.bdr b{font-size:46px;font-weight:800;min-width:360px}.bdr span{flex:1;font-size:33px;font-weight:500;color:#c9c9cf}
+.bdr em{font-style:normal;font-size:31px;font-weight:900;letter-spacing:2px;padding:10px 22px;border-radius:999px;background:#2a2a2e;color:#fff}
 .bdr em.red{background:#E5484D}.bdr em.yellow{background:#FEDE5C;color:#121214}.bdr em.grey{background:#3a3a40;color:#ddd}
-.bdf{margin-top:30px;font-family:Inter;font-size:30px;font-weight:600;color:#e6e6ea}.bdf b{color:#FEDE5C}
+.bdf{margin-top:34px;font-family:Inter;font-size:34px;font-weight:600;color:#e6e6ea}.bdf b{color:#FEDE5C}
 .clbox{position:absolute;left:0;right:0;top:50%;transform:translateY(-56%)}
 .clrow{display:flex;align-items:center;justify-content:center;gap:0;margin-top:40px;perspective:900px}
 .clt{width:330px;border-radius:26px;overflow:hidden;background:#f2f0ea;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);font-family:Inter}
@@ -567,10 +567,11 @@ datecard("DECEMBER 2026", "NZ vs INDIA · DRAWN 0-0", T(25.3), 4.6, sub="THE PRE
 L("GAMBHIR · DECEMBER 2026", "ON COMMENTATORS AND THEIR CREDIBILITY", 31.2, 5.0)
 seq(37.6, 53.0, [V("ceat_broll_patil"), Pp("bhogle"), Pp("gavaskar"), K("rohit_note")])
 head(["THE CEAT AWARDS"], T(38.0), 4.6, side="left", size=110, kicker="AND THEN…", kcolor=Y)
-seq(53.0, 71.7, [(PR(205), {"dim": 0.2}), (K("k_crowd"), {"dim": 0.5}), (V("w11_fan"), {"dim": 0.5}), (K("k_hcrowd"), {"dim": 0.5}), (K("wc23_crowd"), {"dim": 0.5}), (Pp("s_rain"), {"dim": 0.5})])
-head(["WAS GAUTAM", "GAMBHIR RIGHT?"], T(53.2), 3.6, side="center", size=150, accent=(1,))
-glass("THREE QUESTIONS", ["Is he ending India's superstar culture?", "Is team-first what India really needs?",
-                          "Or is he becoming the problem he wants to fix?"], T(57.0), 14.4, side="center", badge="?")
+seq(53.0, 55.7, [(PR(205), {"dim": 0.2})])
+head(["WAS GAUTAM", "GAMBHIR RIGHT?"], T(53.2), round(T(55.5) - T(53.2), 2), side="center", size=150, accent=(1,))
+board("THE DEBATE", "Three questions", [("01", "Is he ending India's superstar culture?", "?", "yellow"),
+      ("02", "Is team-first what India really needs?", "?", "yellow"),
+      ("03", "Or is he becoming the problem he wants to fix?", "?", "red")], T(55.6), round(T(71.6) - T(55.6), 2), bg=K("k_hcrowd"), per=4.0)
 seq(71.7, 83.27, [(K("gg23"), {"lb": True}), K("gg_23c"), (Pp("scg_2019"), {"dim": 0.3})])
 vs("KOHLI", "GAMBHIR", T(72.0), 4.5, ltag="THE SUPERSTAR", rtag="THE COACH")
 head(["SHOULD THE TEAM BE BIGGER", "THAN ITS SUPERSTARS?"], T(78.4), 4.7, side="center", size=104, accent=(1,))
