@@ -855,6 +855,10 @@ for _k, (_s, _tx) in enumerate(_CAPS):
         continue
     cap(_tx, round(_s, 2), round(_e - _s, 2))
 emit_cards()
+_S = sorted(SIDES)   # text overlays that collide after a recut: report them so they get trimmed
+for _a, _b in zip(_S, _S[1:]):
+    if _a[1] > _b[0] + 0.15:
+        print("TEXT OVERLAP", round(_a[0], 2), round(_a[1], 2), _a[2], "|", round(_b[0], 2), round(_b[1], 2), _b[2])
 print("SEQ c0 / span / clips / stills / still_len / clip_k")
 for _s in STATS:
     flag = "  <-- LONG STILLS" if _s[4] > 7.5 else ("  <-- CLIPS SQUEEZED" if _s[5] < 0.75 else ("  <-- SHORT (freeze)" if _s[3] == 0 and _s[2] < _s[1] - 0.3 else ""))
