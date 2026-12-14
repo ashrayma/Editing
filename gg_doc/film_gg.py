@@ -728,7 +728,7 @@ head(["WHAT NEXT FOR", "VIRAT KOHLI?"], T(691.4), 8.0, side="center", size=150, 
 # CTA 2: follow, then chapter 7
 _t, _d = INSAT("cta2+ch7")
 _cs, _cd = piece("cta2+ch7", "cta")[0]
-bgm([V("w07_crowd6"), V("ct_smoke")], _t, round(_cs + _cd - _t + 0.3, 2), dim=0.55, blur=6)
+bgm([V("w07_crowd6")], _t, round(_cs + _cd - _t + 0.3, 2), dim=0.55, blur=6)
 subscribe_card(round(_cs + 0.2, 2), round(_cd - 0.3, 2))
 chap_at(7, "THE KOHLI RETIREMENT MYSTERY")
 
