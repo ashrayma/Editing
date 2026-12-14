@@ -650,10 +650,10 @@ seq(314.6, 344.9, [Pp("s_trio"), Pp("dhoni_test"), K("wc23_walk"), K("wc23_wave"
 chips(["BOWLERS", "FIELDERS", ("THE OTHER BATTERS", "yellow")], T(318.6), 4.4, side="left", y=780, gap=0.8)
 head(["THE OTHER ANGLE"], T(323.2), 3.4, side="left", size=110, kicker="BUT", kcolor=Y)
 chips(["PERFORMANCES", "RECORDS", "CONSISTENCY", ("FAN FOLLOWING", "yellow")], T(326.8), 5.8, side="left", y=780, gap=0.9)
-seq(344.9, 387.32, [(Ai("boardroom"), {"dim": 0.4}), (K("pace_a"), {"push": BUG}), (Ai("clipboard"), {"dim": 0.4}), PR(76),
+seq(344.9, 387.32, [(Ai("boardroom"), {"dim": 0.4}), (K("pace_a"), {"push": BUG}), (Ai("clipboard"), {"dim": 0.4}), (PR(76), {"bleed": True, "dim": 0.3}),
                     Pp("kohli_portrait"), PR(90)])
 head(["IS SUPERSTAR CULTURE", "COMPLETELY WRONG?"], T(353.4), 4.2, side="center", size=104, accent=(1,), sub="NOT NECESSARILY")
-vs("POPULARITY", "PERFORMANCE", T(357.8), 12.4, ltag="WHEN THIS DECIDES…", rtag="…INSTEAD OF THIS")
+vs("POPULARITY", "PERFORMANCE", T(357.8), round(T(366.6) - T(357.8), 2), ltag="WHEN THIS DECIDES…", rtag="…INSTEAD OF THIS")
 head(["CAN HE FOLLOW IT", "HIMSELF?"], T(382.6), 4.2, side="left", size=120, accent=(1,))
 chap_at(3, "THE CONTRADICTION IN GAMBHIR'S OWN CAREER")
 
