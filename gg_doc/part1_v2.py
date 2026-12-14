@@ -38,7 +38,7 @@ board("WANKHEDE · 2 APRIL 2011", "Chasing 275", [
     ("SEHWAG", "lbw, second ball of the chase", "0", "red"),
     ("TENDULKAR", "caught behind off Malinga", "18", "red"),
     ("INDIA", "two down, early", "31/2", "grey")], T(107.0), round(T(113.0) - T(107.0), 2))
-yearcard("2011", T(103.6), 3.0, sub="WORLD CUP FINAL · WANKHEDE", kicker="MUMBAI")
+yearcard("2011", T(103.6), round(T(106.95) - T(103.6), 2), sub="WORLD CUP FINAL · WANKHEDE", kicker="MUMBAI")
 seq(113.0, 117.5, [V("w11_close")])
 num("97", T(113.4), 3.6, side="right", size=260, label="GAMBHIR · 122 BALLS")
 seq(117.5, 125.2, [Pp("dhoni")])
@@ -48,8 +48,8 @@ L("PLAYER OF THE MATCH", "MS DHONI", 125.6, 3.6)
 datecard("2 APRIL 2020", "NINE YEARS LATER", T(138.4), 4.6, sub="THE ANNIVERSARY OF THE FINAL")
 seq(143.0, 165.5, [(V("w11_ovation"), {"dim": 0.55, "ms": 1.4}), (Pp("gambhir_still2"), {"dim": 0.4}), (V("w11_back5"), {"dim": 0.55}), V("w11_bat"), V("w11_stance"), V("w11_sanga")])
 quote("#WorldCup2011 was won by entire India, entire Indian team & all support staff. High time you hit your obsession for a 'six'.",
-      "GAUTAM GAMBHIR · ON TWITTER (NOW X) · 2 APRIL 2020", T(143.2), 11.6, size=56)
-head(["NOT A TWEET.", "A STATEMENT."], T(155.4), 6.0, side="left", size=120, accent=(1,))
+      "GAUTAM GAMBHIR · ON TWITTER (NOW X) · 2 APRIL 2020", T(143.2), round(T(155.25) - T(143.2), 2), size=56)
+head(["NOT A TWEET.", "A STATEMENT."], T(155.4), round(T(165.35) - T(155.4), 2), side="left", size=120, accent=(1,))
 board("2 APRIL 2011 · WANKHEDE", "The team behind the six", [
     ("GAMBHIR", "steadied the chase from 31/2", "97 (122)", "yellow"),
     ("KOHLI", "83-run stand with Gambhir", "35 (49)", "grey"),
@@ -61,12 +61,12 @@ num("2", T(182.4), 3.0, side="center", size=260, label="IPL TITLES AS KKR CAPTAI
 chips(["vs SHAHID AFRIDI", "vs SHANE WATSON", "vs KAMRAN AKMAL", ("vs VIRAT KOHLI", "yellow")], T(186.0), 8.6, side="left", y=760, gap=1.6)
 seq(194.7, 230.4, [(K("gg13"), {"lb": True}), Pp("gg_watson_elbow"), Pp("gg_watson_bowden"), (Ai("cracked_pitch"), {"dim": 0.4}),
                    V("w11_replay"), Pp("sree_media"), V("w11_slcele")])
-datecard("DELHI · 2008", "BANNED FOR ONE TEST", T(197.4), 5.6, sub="AFTER ELBOWING SHANE WATSON")
+datecard("DELHI · 2008", "BANNED FOR ONE TEST", T(197.4), round(T(203.45) - T(197.4), 2), sub="AFTER ELBOWING SHANE WATSON")
 glass("2015 · RANJI TROPHY", ["Delhi vs Bengal", "Gambhir vs Manoj Tiwary", "Both players fined"], T(203.6), 10.0, side="right", badge="!")
 glass("2023 · LEGENDS LEAGUE", ["Heated exchange with Sreesanth", "Sreesanth alleged he was called a 'fixer'", "Gambhir never confirmed it"],
       T(215.6), 10.2, side="left", badge="!")
 tagpill("CLAIM", T(219.8), 6.0)
-seq(230.4, 246.18, [K("gambhir_bite"), (Pp("s_book"), {"dim": 0.35}), V("w07_walk")])
+seq(230.4, 246.18, [K("gambhir_bite"), (Pp("s_book"), {"dim": 0.35}), (PR(219), {"bleed": True, "dim": 0.4})])
 head(["NOT AFRAID TO SPEAK.", "NEVER WITH THE CROWD."], T(230.6), 6.8, side="left", size=96, accent=(1,), kicker="A PATTERN", kcolor=Y)
 head(["NO INDIVIDUAL BIGGER", "THAN INDIAN CRICKET"], T(242.9), 3.2, side="center", size=118, accent=(1,))
 chap_at(2, "THE SUPERSTAR CULTURE QUESTION")
