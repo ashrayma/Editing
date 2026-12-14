@@ -615,7 +615,7 @@ yearcard("2011", T(103.6), round(T(106.95) - T(103.6), 2), sub="WORLD CUP FINAL 
 seq(113.0, 117.5, [V("w11_close")])
 num("97", T(113.4), 3.6, side="right", size=260, label="GAMBHIR · 122 BALLS")
 seq(117.5, 125.2, [Pp("dhoni")])
-L("MS DHONI · 91*", "THE SIX THAT WON THE WORLD CUP", 117.8, 6.6)
+L("MS DHONI · 91*", "THE SIX THAT WON THE WORLD CUP", 117.8, round(T(125.6) - T(117.8) - 0.4, 2))
 seq(125.2, 143.0, [Pp("wc2011_trophy"), (V("w11_dhoni"), {"lb": True}), V("w11_walk2"), V("w11_dress")])
 L("PLAYER OF THE MATCH", "MS DHONI", 125.6, 3.6)
 datecard("2 APRIL 2020", "NINE YEARS LATER", T(138.4), 4.6, sub="THE ANNIVERSARY OF THE FINAL")
