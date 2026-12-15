@@ -211,3 +211,9 @@ gg_doc/hf/
 gg_doc/out_*.log
 gg_doc/gen.py
 kohli_slcoach/src/
+kohli_slcoach/final/
+kohli_slcoach/out/
+kohli_slcoach/reel/media/
+kohli_slcoach/assets/v/
+kohli_slcoach/assets/
+kohli_slcoach/reel/
