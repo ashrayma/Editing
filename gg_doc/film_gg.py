@@ -764,7 +764,7 @@ chap_at(8, "ROHIT SHARMA: THE OTHER BIG EXIT")
 
 # ================================================================= CH 8 · ROHIT
 seq(829.16, 893.98, [V("ct_hand"), V("ct_trophy"), K("ade20_bowled_c"), K("u95_ump"), K("u95_head"), PR(356), K("u95_back"), K("u95_bat"),
-                     K("u95_bat2"), PR(370), K("u95_drive"), K("u95_close"), K("u95_crease"), PR(384), K("bgt_ishant"), PR(398), PR(79)])
+                     K("u95_bat2"), PR(370), K("u95_drive"), K("u95_close"), K("u95_crease"), PR(384), PR(398), PR(79)])
 datecard("7 MAY 2025", "ROHIT SHARMA RETIRES FROM TESTS", T(829.4), 5.6, sub="FIVE DAYS BEFORE KOHLI")
 head(["TWO GIANTS.", "ONE WEEK."], T(835.4), 4.4, side="left", size=130, accent=(1,))
 glass("IMAGINE THE SITUATION", ["A new coach", "0-3 at home", "1-3 in Australia", "England next, without both seniors"], T(850.4), 13.4, side="right", badge="!")
