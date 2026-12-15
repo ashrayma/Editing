@@ -741,7 +741,7 @@ subscribe_card(round(_cs + 0.2, 2), round(_cd - 0.3, 2))
 chap_at(7, "THE KOHLI RETIREMENT MYSTERY")
 
 # ================================================================= CH 7 · KOHLI
-seq(700.06, 829.16, [Pp("ring_kiss"), K("edg_cele"), K("edg_bat"), K("edg_bat2"), K("edg_drive"), K("bgt_trophy_v"), Pp("wc_kneel"), PR(289),
+seq(700.06, 829.16, [Pp("ring_kiss"), K("adl_bat1"), K("edg_cele"), K("edg_bat"), K("edg_bat2"), K("edg_drive"), K("bgt_trophy_v"), Pp("wc_kneel"), PR(289),
                      K("edg_look"), PR(300), PR(303), Pp("sarandeep_kohli"), K("edg_walk"), K("edg_field"), (PR(314), {"ms": 0.6}), K("edg_alone"), PR(317), Pp("wc_roar"), PR(331),
                      K("bgt_cele"), K("bgt_paine"), PR(328), Pp("paine"), K("perth_bat"), K("ade20_starc"), PR(342), PR(345), PR(359)])
 chips(["NO FAREWELL SERIES", "NO FAREWELL TEST", ("NO STADIUM GOODBYE", "yellow")], T(700.6), 8.8, side="left", y=790, gap=1.6)
