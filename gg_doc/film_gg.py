@@ -148,7 +148,8 @@ SIDES = []   # (start, end, side) of every text overlay, so photo cards can sit 
 
 
 def _reg(side, start, dur):
-    SIDES.append((start, start + dur, side))
+    import traceback
+    SIDES.append((start, start + dur, side, traceback.extract_stack()[-3].lineno))
 
 
 def scrim(start, dur, side="left", z=29, k=1.0):
@@ -233,7 +234,7 @@ def still_card(src, start, dur, dim=0.0):
 def _emit_card(src, start, dur, dim, z=8):
     i = nid("pc")
     COVER.append((start, start + dur))
-    over = [s for a, b, s in SIDES if a < start + dur - 0.3 and b > start + 0.3]
+    over = [s for a, b, s, *_ in SIDES if a < start + dur - 0.3 and b > start + 0.3]
     w, h = size(src)
     if "center" in over or ("left" in over and "right" in over):
         side, bw = "center", 1180
@@ -271,7 +272,7 @@ def emit_cards():
     for c in CARDS:
         _emit_card(*c)
     for src, t, d, ms in WINS:
-        if any(a < t + d - 0.3 and b > t + 0.3 for a, b, _ in SIDES):
+        if any(a < t + d - 0.3 and b > t + 0.3 for a, b, *_ in SIDES):
             full(src, t, d, media_start=ms, dim=0.35, push=(1.0, 1.07))
         else:
             window(src, t, d, media_start=ms)
@@ -744,10 +745,10 @@ seq(700.06, 829.16, [Pp("ring_kiss"), K("edg_cele"), K("edg_bat"), K("edg_bat2")
                      K("edg_look"), PR(300), PR(303), Pp("sarandeep_kohli"), K("edg_walk"), K("edg_field"), (PR(314), {"ms": 0.6}), K("edg_alone"), PR(317), Pp("wc_roar"), PR(331),
                      K("bgt_cele"), K("bgt_paine"), PR(328), Pp("paine"), K("perth_bat"), K("ade20_starc"), PR(342), PR(345), PR(359)])
 chips(["NO FAREWELL SERIES", "NO FAREWELL TEST", ("NO STADIUM GOODBYE", "yellow")], T(700.6), 8.8, side="left", y=790, gap=1.6)
-datecard("12 MAY 2025", "KOHLI QUITS TEST CRICKET", T(709.6), 5.4)
-num("123", T(715.8), 4.0, side="left", size=220, label="TESTS")
-num("9,230", T(717.4), 2.6, side="center", size=200, label="RUNS")
-num("30", T(718.8), 3.0, side="right", size=220, label="HUNDREDS")
+datecard("12 MAY 2025", "KOHLI QUITS TEST CRICKET", T(709.6), round(T(715.8) - T(709.6) - 0.1, 2))
+num("123", T(715.8), round(T(720.0) - T(715.8), 2), side="left", size=220, label="TESTS")
+num("9,230", T(717.4), round(T(720.0) - T(717.4), 2), side="center", size=200, label="RUNS")
+num("30", T(718.8), round(T(720.0) - T(718.8), 2), side="right", size=220, label="HUNDREDS")
 vs("68", "40", T(720.0), 7.0, ltag="TESTS AS CAPTAIN", rtag="WINS")
 head(["THE ENGLAND TOUR", "WAS NEXT"], T(727.0), 6.0, side="left", size=110, accent=(1,), kicker="THE TIMING", kcolor=Y)
 glass("THE INDIAN EXPRESS REPORTED", ["Kohli told the BCCI in early April 2025", "The board asked him to reconsider", "He stayed firm"], T(735.2), 12.0, side="right", badge="i")
@@ -776,7 +777,7 @@ seq(893.98, 981.35, [(K("pace_b"), {"push": BUG}), (K("pace_c"), {"push": BUG}),
                      (K("pace_e"), {"push": BUG}), (K("pace_f"), {"push": BUG}), PR(412), PR(387), (K("pace_g"), {"push": BUG}), (K("pace_h"), {"push": BUG}),
                      (Ai("newspapers"), {"dim": 0.35}), PR(401), (K("pace_i"), {"push": BUG}), (K("pace_j"), {"push": BUG}), (K("pace_k"), {"push": BUG}),
                      PR(426), K("u95_cut"), K("u95_hit"), K("u95_keep"), K("u95_lean"), PR(440), PR(415), PR(429)])
-head(["IT'S NOT JUST A SPORT.", "IT'S A BUSINESS."], T(894.4), 9.0, side="center", size=110, accent=(1,))
+head(["IT'S NOT JUST A SPORT.", "IT'S A BUSINESS."], T(894.4), round(T(904.4) - T(894.4) - 0.1, 2), side="center", size=110, accent=(1,))
 chips(["BROADCAST RIGHTS", "SPONSORSHIPS", "ADVERTISING", "TICKETS", ("IPL FRANCHISES", "yellow")], T(904.4), 13.0, side="left", y=780, gap=1.1)
 head(["STARDOM HAS", "A PRICE TAG"], T(918.0), 8.0, side="left", size=120, accent=(1,), kicker="KOHLI · ROHIT", kcolor=Y)
 glass("THE INDIAN EXPRESS REPORTED", ["BCCI officials asked Kohli to reconsider", "Hard to call that pushing him out"], T(936.8), 12.0, side="right", badge="i")
@@ -812,7 +813,7 @@ seq(1101.17, 1145.71, [PR(111), PR(125), PR(139), V("w11_msd_in"), PR(153), PR(1
 L("SANDEEP PATIL", "FORMER INDIA CHIEF SELECTOR", 1099.4, 4.6)
 head(["NOBODY NAMED HIM.", "EVERYBODY KNEW."], T(1104.8), 5.6, side="center", size=120, accent=(1,))
 vs("COACH'S RIGHT", "CRITICS' RIGHT", T(1120.4), 9.6, ltag="TO DEFEND HIS CALLS", rtag="TO ASK QUESTIONS")
-head(["CRITICISM IS NOT ALWAYS AN ATTACK.", "DISAGREEMENT IS NOT DISRESPECT."], T(1131.0), 7.4, side="center", size=84, accent=(1,))
+head(["CRITICISM IS NOT ALWAYS AN ATTACK.", "DISAGREEMENT IS NOT DISRESPECT."], T(1131.0), round(T(1139.4) - T(1131.0) - 0.1, 2), side="center", size=84, accent=(1,))
 head(["IF THE COACH CAN'T", "HANDLE CRITICISM…"], T(1139.4), 5.8, side="left", size=110, accent=(1,))
 chap_at(11, "THE OTHER SIDE: GAMBHIR CAN WIN TOO")
 
@@ -821,7 +822,7 @@ seq(1145.71, 1227.38, [V("ct_a"), V("ct_gill"), V("ct_fire"), (V("ct_lift"), {"l
                        V("t26_photo"), V("t26_fire"), V("t26_hardik"), (V("t26_final"), {"lb": True}), PR(279), V("w07_fifty"), V("w07_75"),
                        (V("w07_helmet"), {"lb": True}), S("t20_catch"), S("t20_hug"), S("t20_lap"), PR(293), PR(149)])
 datecard("MARCH 2025", "CHAMPIONS TROPHY", T(1153.2), 5.6, sub="BEAT NEW ZEALAND IN THE FINAL")
-datecard("SEPTEMBER 2025", "ASIA CUP", T(1159.0), 5.4, sub="BEAT PAKISTAN IN THE FINAL")
+datecard("SEPTEMBER 2025", "ASIA CUP", T(1159.0), round(T(1164.6) - T(1159.0) - 0.1, 2), sub="BEAT PAKISTAN IN THE FINAL")
 num("96", T(1164.6), 8.0, side="right", size=260, label="RUNS · WINNING MARGIN · T20 WORLD CUP 2026 FINAL")
 head(["BACK-TO-BACK", "T20 WORLD CUPS"], T(1175.2), 6.0, side="left", size=130, accent=(1,), sub="2024 · 2026")
 vs("2007", "2026", T(1182.4), 10.0, ltag="WON IT AS A PLAYER", rtag="WON IT AS HEAD COACH")
@@ -847,12 +848,12 @@ chap_at("end", "RIGHT ABOUT THE PROBLEM, BUT CAN HE BECOME THE SOLUTION?")
 seq(1316.93, 1422.73, [PR(461), (V("w07_h"), {"lb": True}), V("w07_a"), PR(475), V("w07_b"), V("w07_c"), PR(489), V("w07_d"), V("w07_e"),
                        PR(503), V("w07_f"), V("w07_g"), PR(517), V("w07_j"), V("w11_a"), PR(531), (V("w11_d"), {"lb": True}), V("w11_e"),
                        PR(545), V("w11_f"), S("t20_misbah"), PR(559), S("t20_scoop"), K("edge_bri"), PR(573), PR(587), PR(601), PR(615), PR(629), PR(527), PR(541)])
-vs("KOHLI", "GAMBHIR", T(1317.0), 4.4, ltag="TOO EASY TO MAKE IT…", rtag="…JUST THIS")
+vs("KOHLI", "GAMBHIR", T(1317.0), round(T(1321.2) - T(1317.0) - 0.1, 2), ltag="TOO EASY TO MAKE IT…", rtag="…JUST THIS")
 chips(["PLAYERS", "COACH", "CAPTAIN", "SELECTORS", ("BCCI · MEDIA · BROADCASTERS · FANS", "yellow")], T(1321.2), 12.0, side="left", y=790, gap=1.6)
 head(["SHOULD ANY INDIVIDUAL BE", "BIGGER THAN THE TEAM?"], T(1339.0), 6.0, side="center", size=100, accent=(1,))
 head(["NO."], T(1345.2), 3.4, side="center", size=300)
 head(["SUPERSTARS MAKE INDIAN CRICKET BIGGER.", "INDIAN CRICKET IS BIGGER THAN THEM."], T(1355.4), 12.4, side="center", size=78, accent=(1,))
-glass("THE REAL TEST", ["Superstars held accountable", "Young players valued", "A coach answerable for his calls"], T(1372.2), 15.0, side="right", badge="★")
+glass("THE REAL TEST", ["Superstars held accountable", "Young players valued", "A coach answerable for his calls"], T(1372.2), round(T(1387.6) - T(1372.2) - 0.1, 2), side="right", badge="★")
 head(["RIGHT ABOUT THE PROBLEM.", "CAN HE BE THE SOLUTION?"], T(1387.6), 7.0, side="center", size=110, accent=(1,))
 glass("IN THE END", ["No player is bigger than Indian cricket", "No coach is bigger than Indian cricket", "No controversy is bigger than the game"],
       T(1410.4), 12.0, side="center", badge="★")
@@ -876,7 +877,7 @@ emit_cards()
 _S = sorted(SIDES)   # text overlays that collide after a recut: report them so they get trimmed
 for _a, _b in zip(_S, _S[1:]):
     if _a[1] > _b[0] + 0.15:
-        print("TEXT OVERLAP", round(_a[0], 2), round(_a[1], 2), _a[2], "|", round(_b[0], 2), round(_b[1], 2), _b[2])
+        print("TEXT OVERLAP", round(_a[0], 2), round(_a[1], 2), _a[2], "|", round(_b[0], 2), round(_b[1], 2), _b[2], "| film lines", _a[3:], _b[3:])
 print("SEQ c0 / span / clips / stills / still_len / clip_k")
 for _s in STATS:
     flag = "  <-- LONG STILLS" if _s[4] > 7.5 else ("  <-- CLIPS SQUEEZED" if _s[5] < 0.75 else ("  <-- SHORT (freeze)" if _s[3] == 0 and _s[2] < _s[1] - 0.3 else ""))
