@@ -8,11 +8,23 @@ SR = 48000
 CUTS = [
     (25.45, 29.50),    # "aur December 2026 ... tri-" fumble, restarted
     (35.30, 39.50),    # "unki ce-" fumble, restarted
-    (49.95, 52.55),    # v2: "CEAT award show mein" said, then retaken as "CEAT awards mein"
+    (49.07, 52.25, 0.02),  # v3: drops the stray "hain" too ("khatam nahi hoti hain" -> "hoti")
+#(49.95, 52.55),    # v2: "CEAT award show mein" said, then retaken as "CEAT awards mein"
     (70.85, 72.30),    # v2: "kya un-" false start before "kya unka team-first approach"
-    (90.45, 92.00, 0.15),    # v2: "Should the team be... team... bigger": stumble cut to "be bigger"
+    (90.42, 92.08, 0.03),    # v2: "Should the team be... team... bigger": stumble cut to "be bigger" (v3: end tightened, stray "team" left)
+    (54.86, 56.46, 0.1),     # v3: "aur doosre cricket le-" broke off, retaken
+    (121.05, 122.72, 0.05),  # v3: "ek young" said twice
+    (363.85, 365.84, 0.05),  # v3: "And that is a fair question" said twice
+    (531.10, 533.64, 0.03),  # v3: "aur jab aapka decision se li-" and "aur aapke decis-" broke off; third take kept
+    (772.48, 774.20, 0.05),  # v3: "senior core mein" said twice
+    (833.40, 834.86, 0.04),  # v3 P2: "number extraordinary" said twice
+    (1251.20, 1254.08, 0.03),  # v3 P2: "Shreyas has held a bat before" first take broke off; retake kept
+    (1256.25, 1259.76, 0.04),  # v3 P2: "Harsh Goenka ne" three takes, last kept
+    (1436.28, 1438.33, 0.04),  # v3 P2: "But here is where it-" broke off
+    (1494.85, 1496.72, 0.04),  # v3 P2: "dressing room management par" said twice
     (94.20, 105.72, 0.12),   # v2: two incomplete takes; the third, complete take starts 105.84 (v1 cut into it)
-    (109.60, 113.10),  # v2: "unki personality ko sam-" broke off; retaken in full
+    (109.68, 113.10, 0.05),  # v3: tightened so no mumble of the broken take is left
+#(109.60, 113.10),  # v2: "unki personality ko sam-" broke off; retaken in full
     (181.90, 183.52),  # v2: "Yeh sirf ek tweet nahi tha" said twice
     (227.50, 232.75),  # v2: Kohli altercation line complete in take 1 (223.1-227.4); the retake broke off, so cut the retake instead
     (130.35, 132.50),  # v2: "India ko 275 r-" broke off, retaken
