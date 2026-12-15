@@ -680,7 +680,7 @@ board("2012 · CB SERIES", "Two of three openers per game", [
     ("SACHIN TENDULKAR", "rested in turn", "ROTATED", "grey"),
     ("VIRENDER SEHWAG", "rested in turn", "ROTATED", "grey"),
     ("GAUTAM GAMBHIR", "92 at Adelaide · backed the policy", "92", "yellow")], T(395.0), 9.2, bg=Ai("two_chairs"))
-glass("ROTATION, IN HIS WORDS", ["Busy international schedule", "Players have to be rotated", "Depth + chances for others"], T(408.6), 9.0, side="right", badge="✓")
+glass("HIS ARGUMENT IN 2012", ["Busy international schedule", "Players have to be rotated", "Depth + chances for others"], T(408.6), 9.0, side="right", badge="✓")
 seq(419.2, 461.99, [(Pp("s_pataudi"), {"dim": 0.5}), (K("k_shot_f"), {"push": (1.42, 1.38)}), Pp("kumble_presser"), PR(118), Pp("gg_gill_nets"), Pp("kohli_mic_aus"), PR(132)])
 chips([("ROTATION ≠ DISRESPECT", "yellow"), "DROPPING ≠ TEAM-FIRST"], T(422.0), 9.6, side="left", y=760, gap=4.2)
 vs("AS A PLAYER", "AS A COACH", T(436.6), 5.2, ltag="DEMAND ACCOUNTABILITY", rtag="DELIVER IT")
