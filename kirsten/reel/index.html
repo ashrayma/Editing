@@ -1,0 +1,629 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(media/anton.woff2)}
+@font-face{font-family:Playfair;font-style:italic;font-weight:400;src:url(media/playfair-i.woff2)}
+html,body{margin:0;background:#121214}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#121214;font-family:"Inter Display","Inter",sans-serif;perspective:1600px}
+.anton{font-family:Anton,"Inter Display",sans-serif}
+.bg{position:absolute;inset:0;z-index:1;overflow:hidden}
+.bg.dark{background:radial-gradient(120% 75% at 50% 38%,#26262b,#0d0d0f)}
+.bg.yellow{background:#FEDE5C}
+.band{position:absolute;left:-20%;right:-20%;top:58%;height:30%;transform:rotate(-8deg);background:rgba(0,0,0,.07)}
+.bg.dark .band{background:rgba(254,222,92,.05)}
+.brand{position:absolute;left:50%;top:232px;transform:translateX(-50%);z-index:80;background:rgba(18,18,20,.88);padding:12px 22px;border-radius:12px}
+.brand img{width:210px;display:block}
+.photo{position:absolute}
+.pframe{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#222;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 8px #fff}
+.pframe img,.pframe video{width:100%;height:100%;object-fit:cover;display:block}
+.ptag{position:absolute;left:28px;top:-26px;background:#FEDE5C;color:#121214;font:900 30px "Inter Display";letter-spacing:2px;padding:10px 18px;border-radius:8px}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:repeating-linear-gradient(45deg,#2a2a2f 0 22px,#232327 22px 44px);color:rgba(255,255,255,.75);font:800 28px "Inter Display";text-align:center;padding:24px;box-sizing:border-box}
+.ph svg{width:42%;fill:rgba(255,255,255,.18)}
+.ph.cut{background:rgba(0,0,0,.18);border:4px dashed rgba(0,0,0,.35);border-radius:30px;color:rgba(0,0,0,.6)}
+.ph.cut svg{fill:rgba(0,0,0,.25)}
+.fb{position:absolute;inset:0;z-index:12;overflow:hidden;background:#0d0d0f}
+.fbcover{position:absolute;inset:0}
+.fbcover video,.fbcover img,.fbcover .ph{width:100%;height:100%;object-fit:cover;display:block}
+.fbback{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(38px) brightness(.45) saturate(1.2)}
+.fbfront{position:absolute;left:0;right:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 72%,transparent 100%)}
+.fbfront img,.fbfront video,.fbfront .ph{width:100%;height:100%;object-fit:cover;display:block}
+.fbshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,15,.75) 0%,rgba(13,13,15,0) 22%,rgba(13,13,15,0) 52%,rgba(13,13,15,.92) 78%,rgba(13,13,15,.96) 100%)}
+.fbshade.cover{background:linear-gradient(180deg,rgba(13,13,15,.55) 0%,rgba(13,13,15,0) 18%,rgba(13,13,15,0) 55%,rgba(13,13,15,.55) 75%,rgba(13,13,15,.8) 100%)}
+.fbtag{position:absolute;left:60px;top:340px;background:#FEDE5C;color:#121214;font:900 34px "Inter Display";letter-spacing:2px;padding:12px 20px;border-radius:8px}
+.cutout{position:absolute;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.words{position:absolute;left:50px;right:50px;line-height:.98;letter-spacing:-0.01em}
+.words.anton{text-transform:uppercase}
+.words.serif{font-family:Playfair,serif;font-style:italic;letter-spacing:-0.02em;line-height:1.02}
+.words .mask{overflow:hidden;padding:0 .04em .06em}
+.words .ln{display:block}
+.label{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Inter Display";font-weight:900;letter-spacing:4px}
+.squad{position:absolute;left:110px;width:860px;background:#F4EFE3;border-radius:22px;padding:40px 46px 30px;box-sizing:border-box;
+  box-shadow:0 40px 90px rgba(0,0,0,.45);text-align:center;color:#121214;z-index:20}
+.shead{font:400 110px Anton;line-height:1}
+.sev{font:900 30px "Inter Display";letter-spacing:3px;margin-top:12px}
+.sfmt{display:inline-block;margin-top:14px;background:#121214;color:#FEDE5C;font:900 26px "Inter Display";letter-spacing:3px;padding:6px 16px;border-radius:6px}
+.sbody{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+.srow{border:3px dashed rgba(0,0,0,.35);border-radius:12px;padding:22px;font:400 58px Anton;letter-spacing:2px;position:relative}
+.srow.cap,.srow.vc,.srow.in{border-style:solid;border-color:#121214}
+.cb{position:absolute;right:-22px;top:50%;transform:translateY(-50%);background:#FEDE5C;color:#121214;border:4px solid #121214;border-radius:50%;
+  min-width:62px;height:62px;line-height:54px;font:900 30px "Inter Display";box-sizing:border-box;padding:0 8px}
+.cb.in{background:#33c27a;color:#fff;border-radius:31px}
+.stamp{position:absolute;left:50%;top:58%;margin-left:-330px;width:660px;text-align:center;font:400 120px Anton;color:#E5484D;
+  border:10px solid #E5484D;border-radius:16px;background:rgba(244,239,227,.92);letter-spacing:4px}
+.sfoot{margin-top:22px;font:800 22px "Inter Display";letter-spacing:8px;opacity:.45}
+.sqtag{position:absolute;left:-14px;top:-30px;background:#121214;color:#fff;font:900 30px "Inter Display";letter-spacing:2px;padding:12px 20px;border-radius:10px}
+.bign{position:absolute;left:0;right:0;text-align:center;z-index:30}
+.bnum{line-height:1}
+.bsub{font:900 54px "Inter Display";letter-spacing:14px;color:rgba(255,255,255,.85);margin-top:10px}
+.strike{position:absolute;left:170px;right:170px;top:46%;height:26px;border-radius:13px;background:#E5484D;transform-origin:left;transform:scaleX(0) rotate(-8deg)}
+.ruler{position:absolute;left:0;right:0;height:170px;z-index:30;overflow:hidden}
+.rtrack{position:absolute;left:0;top:0;height:100%}
+.tk{position:absolute;top:30px;width:6px;height:70px;background:currentColor;margin-left:-3px;color:#fff}
+.tk span{position:absolute;top:84px;left:50%;transform:translateX(-50%);font:400 60px Anton}
+.tm{position:absolute;top:44px;width:4px;height:42px;background:rgba(255,255,255,.45);margin-left:-2px}
+.bg.yellow ~ .ruler .tk{color:#121214}
+.rmark{position:absolute;left:50%;top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 8px rgba(229,72,77,.25)}
+.tiles{position:absolute;left:90px;right:90px;display:flex;gap:30px;z-index:30;perspective:1200px}
+.tile{flex:1;height:420px;border-radius:24px;background:#F4EFE3;color:#121214;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;transform-origin:left center;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.tt{font-size:130px;line-height:1}
+.ts{font:900 28px "Inter Display";letter-spacing:3px;margin-top:14px;opacity:.7}
+.tick{position:absolute;top:-30px;right:-24px;width:84px;height:84px;border-radius:50%;background:#121214;color:#FEDE5C;font:900 52px "Inter Display";
+  display:flex;align-items:center;justify-content:center;transform:scale(0)}
+.check{position:absolute;left:110px;right:110px;display:flex;flex-direction:column;gap:40px;z-index:30}
+.crow{display:flex;align-items:center;gap:34px;background:rgba(255,255,255,.07);border-radius:24px;padding:34px 40px}
+.cm{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 70px "Inter Display";flex:none}
+.ct{font:400 92px Anton;color:#fff;letter-spacing:1px}
+.crow.ok .cm{background:#FEDE5C;color:#121214}
+.crow.no .cm{background:#E5484D;color:#fff}
+.crow.no .ct{text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:10px;color:rgba(255,255,255,.55)}
+.subt{position:absolute;left:60px;right:60px;top:1395px;text-align:center;z-index:70;font:400 64px Anton;color:#fff;letter-spacing:1px;
+  -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.6)}
+
+.fb.blurred .fbcover > *,.fb.blurred .fbfront{filter:blur(22px) brightness(.55) saturate(1.25)}
+.brand{display:flex;align-items:center;gap:14px}
+.bfol{background:#FEDE5C;color:#121214;font:900 22px "Inter Display";letter-spacing:1px;padding:7px 12px;border-radius:7px}
+.dflip{position:absolute;left:120px;z-index:32;perspective:800px}
+.dflip .dbar{position:absolute;left:-40px;top:6px;width:14px;height:92%;border-radius:7px;background:#FEDE5C;transform-origin:top}
+.dflip .d1{font:400 120px Anton;color:#fff;line-height:1;transform-origin:50% 100%;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.dflip .d2{font:400 170px Anton;color:#FEDE5C;line-height:1;transform-origin:50% 100%;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.odo{position:absolute;left:0;right:0;text-align:center;line-height:1;z-index:31;text-shadow:0 10px 40px rgba(0,0,0,.65)}
+.odo .digits{display:inline-flex}
+.odo .dcol{display:inline-block;height:1.16em;overflow:hidden}
+.odo .dstrip{display:flex;flex-direction:column}
+.odo .dstrip span{height:1.16em;line-height:1.16em}
+.odo .olab{font:900 46px "Inter Display";letter-spacing:14px;color:#fff;margin-top:14px}
+.stampx{position:absolute;left:50%;margin-left:-420px;width:840px;text-align:center;border:12px solid;border-radius:18px;
+  background:rgba(244,239,227,.94);z-index:40;letter-spacing:4px;line-height:1.15}
+.manual{position:absolute;left:120px;width:840px;background:#F4EFE3;border-radius:16px;padding:46px 50px 40px;box-sizing:border-box;
+  color:#121214;z-index:30;box-shadow:0 40px 90px rgba(0,0,0,.6),inset 18px 0 0 #d9d1bd;transform-origin:left center}
+.mhead{font:400 76px Anton;line-height:1}
+.msub{font:800 24px "Inter Display";letter-spacing:4px;opacity:.55;margin:10px 0 26px}
+.mrow{font:700 40px "Inter Display";padding:14px 0;border-top:2px dashed rgba(0,0,0,.2);display:flex;gap:22px}
+.mrow b{color:#E5484D}
+.split{position:absolute;inset:0;z-index:20}
+.half{position:absolute;left:0;right:0;height:960px;overflow:hidden}
+.half.top{top:0}
+.half.bot{top:960px;border-top:8px solid #FEDE5C}
+.half video,.half img{width:100%;height:100%;object-fit:cover}
+.half.top video{filter:grayscale(1) brightness(.7)}
+.hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.55))}
+.htag{position:absolute;left:70px;bottom:250px;font:900 40px "Inter Display";letter-spacing:6px;color:#fff}
+.half.top .htag{bottom:250px}
+.half.bot .htag{top:90px;bottom:auto}
+.htag.y{color:#FEDE5C}
+.hword{position:absolute;left:62px;font-size:200px;color:#fff;line-height:1;bottom:30px}
+.half.bot .hword{top:150px;bottom:auto}
+.hword.y{color:#FEDE5C}
+.hstrike{position:absolute;left:-10px;right:-10px;top:50%;height:22px;background:#E5484D;border-radius:11px;transform-origin:left;transform:scaleX(0)}
+.tv{position:absolute;left:110px;width:860px;z-index:30}
+.tvbody{background:linear-gradient(180deg,#3b3530,#221e1b);border-radius:46px;padding:40px 40px 110px;box-shadow:0 50px 100px rgba(0,0,0,.7);position:relative}
+.tvscreen{position:relative;height:600px;border-radius:60px/40px;overflow:hidden;background:#000;box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
+.tvscreen video,.tvscreen img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.1) sepia(.15)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 3px,transparent 3px 6px)}
+.glare{position:absolute;inset:0;background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.18),transparent 60%)}
+.tvknobs{position:absolute;right:60px;bottom:30px;display:flex;gap:26px}
+.tvknobs i{width:46px;height:46px;border-radius:50%;background:#111;box-shadow:inset 0 0 0 6px #555}
+.tvant{position:absolute;left:50%;top:-120px;width:240px;height:130px;margin-left:-120px;
+  background:linear-gradient(60deg,transparent 47%,#666 47% 50%,transparent 50%),linear-gradient(-60deg,transparent 47%,#666 47% 50%,transparent 50%)}
+.wcs{position:absolute;left:80px;right:80px;z-index:30;background:rgba(18,18,20,.88);border-radius:28px;padding:34px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.wchead{font:900 34px "Inter Display";letter-spacing:5px;color:#FEDE5C;text-align:center;margin-bottom:24px}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wcell{background:#2a2a2f;border-radius:18px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:8px}
+.wt{font:900 36px "Inter Display";letter-spacing:3px}
+.wball{width:70px;height:70px;border-radius:50%;background:#121214;color:#FEDE5C;font:400 46px Anton;display:flex;align-items:center;justify-content:center;transform:scale(0)}
+.wcount{text-align:center;font-size:120px;color:#fff;margin-top:18px;line-height:1}
+.ftap{position:absolute;left:140px;right:140px;z-index:32;background:rgba(18,18,20,.92);border-radius:36px;padding:60px 40px;
+  display:flex;flex-direction:column;align-items:center;gap:40px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.flogo{width:560px}
+.fbtn{position:relative;background:#FEDE5C;color:#121214;font:900 64px "Inter Display";letter-spacing:2px;padding:26px 70px;border-radius:20px;min-width:440px;text-align:center}
+.fdone{position:absolute;left:0;right:0;top:26px;opacity:0}
+.finger{position:absolute;left:58%;top:300px;font-size:130px}
+.fbell{position:absolute;right:40px;top:30px;font-size:90px;transform:scale(0)}
+.fpop{position:absolute;right:0;top:420px;z-index:65;display:flex;align-items:center;gap:16px;background:rgba(18,18,20,.92);
+  color:#fff;font:700 32px "Inter Display";padding:16px 26px 16px 18px;border-radius:18px 0 0 18px;border-left:8px solid #FEDE5C}
+.fpop b{color:#FEDE5C}
+.fpb{background:#FEDE5C;color:#121214;font:900 26px "Inter Display";padding:8px 12px;border-radius:8px}
+.ntag{position:absolute;left:70px;z-index:32;display:flex;gap:24px;align-items:stretch}
+.nbar{width:14px;border-radius:7px;background:#FEDE5C}
+.nn{font-size:110px;color:#fff;line-height:1}
+.ns{font:800 36px "Inter Display";letter-spacing:4px;color:#FEDE5C;margin-top:8px}
+.subtl{position:absolute;left:60px;right:60px;text-align:center;z-index:60;font:800 62px "Inter Display";color:#fff;line-height:1.2;
+  text-shadow:0 4px 18px rgba(0,0,0,.9),0 0 4px #000}
+.subtl b{color:#FEDE5C}
+.vote{position:absolute;inset:0;z-index:20;background:#0d0d0f;overflow:hidden}
+.vl,.vr{position:absolute;top:0;bottom:0;width:62%}
+.vl{left:0;clip-path:polygon(0 0,100% 0,62% 100%,0 100%)}
+.vr{right:0;clip-path:polygon(38% 0,100% 0,100% 100%,0 100%)}
+.vl img,.vr img{width:100%;height:100%;object-fit:cover}
+.vname{position:absolute;bottom:560px;font-size:120px;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.8)}
+.vl .vname{left:60px}
+.vr .vname{right:60px}
+.vor{position:absolute;left:50%;top:860px;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:#FEDE5C;color:#121214;
+  font-size:110px;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 0 0 14px rgba(254,222,92,.25)}
+.endc{position:absolute;inset:0;z-index:70;background:radial-gradient(90% 60% at 50% 45%,#1d1d21,#08080a);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:40px}
+.elogo{width:800px}
+.efol{background:#FEDE5C;color:#121214;font:900 70px "Inter Display";padding:24px 70px;border-radius:22px}
+.esub{font:700 40px "Inter Display";color:rgba(255,255,255,.7)}
+
+/* clean pass: smaller type, one text band, logo top-left */
+.brand{left:44px;top:196px;transform:none;background:rgba(18,18,20,.55);padding:8px 12px;border-radius:10px;gap:10px;opacity:.92}
+.brand img{width:150px}
+.bfol{font-size:17px;padding:5px 9px;border-radius:6px}
+.fbshade{background:linear-gradient(180deg,rgba(13,13,15,.55) 0%,rgba(13,13,15,0) 16%,rgba(13,13,15,0) 46%,rgba(13,13,15,.78) 60%,rgba(13,13,15,.95) 74%,rgba(13,13,15,.97) 100%)}
+.fbshade.cover{background:linear-gradient(180deg,rgba(13,13,15,.5) 0%,rgba(13,13,15,0) 16%,rgba(13,13,15,0) 46%,rgba(13,13,15,.75) 60%,rgba(13,13,15,.93) 76%,rgba(13,13,15,.96) 100%)}
+.words.tband{left:64px;right:170px}
+.words{text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.odo .olab{font-size:30px;letter-spacing:10px;margin-top:6px}
+.stampx{left:64px;margin-left:0;width:auto;padding:0 28px;border-width:8px;border-radius:12px}
+.fpop{top:1680px;left:44px;right:auto;border-radius:10px;border-left:6px solid #FEDE5C;font-size:24px;padding:10px 16px 10px 10px;gap:10px}
+.fpb{font-size:18px;padding:5px 8px}
+.subtl{left:64px;right:170px;text-align:left;font-size:46px;line-height:1.25}
+.ntag .nn{font-size:84px}
+.ntag .ns{font-size:28px}
+.ntag{left:64px}
+.manual{left:170px;width:740px;padding:36px 40px 30px}
+.mhead{font-size:60px}
+.mrow{font-size:32px;padding:11px 0}
+.wcs{left:64px;right:170px;padding:22px}
+.wchead{font-size:24px;margin-bottom:14px;letter-spacing:4px}
+.wgrid{gap:12px}
+.wcell{height:104px;border-radius:12px;gap:4px}
+.wt{font-size:24px}
+.wball{width:46px;height:46px;font-size:30px}
+.wcount{font-size:70px;margin-top:10px}
+.hword{font-size:150px}
+.htag{font-size:30px}
+.vname{font-size:70px;bottom:auto;top:330px}
+.vor{width:150px;height:150px;margin-left:-75px;top:700px;font-size:80px}
+.ftap{left:200px;right:200px;padding:44px 30px;gap:30px}
+.flogo{width:420px}
+.fbtn{font-size:48px;padding:20px 50px;min-width:340px}
+.fdone{top:20px}
+.finger{font-size:100px;top:230px}
+.tv{left:150px;width:780px}
+.tvscreen{height:520px}
+
+/* full-frame pass */
+.glow{position:absolute;inset:0;z-index:2}
+.player{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+.player img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.giant{position:absolute;left:0;right:0;text-align:center;line-height:.9;letter-spacing:-0.01em}
+.tracker{position:absolute;left:64px;right:64px;top:1770px;z-index:66}
+.tlab{font:900 22px "Inter Display";letter-spacing:6px;color:rgba(255,255,255,.75)}
+.tyrs{position:absolute;right:0;top:-34px;height:64px;width:260px;overflow:hidden;text-align:right}
+.tyr{position:absolute;right:0;top:0;font:400 60px Anton;color:#FEDE5C;line-height:64px;opacity:0}
+.tbar{margin-top:14px;height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}
+.tfill{height:100%;width:100%;background:linear-gradient(90deg,#2f6bff,#FEDE5C);transform-origin:left;transform:scaleX(0)}
+.tends{display:flex;justify-content:space-between;font:800 18px "Inter Display";color:rgba(255,255,255,.45);margin-top:6px;letter-spacing:3px}
+.endc{z-index:75}
+
+/* mixed pass: full photos + stat cards + VS split */
+.fb.mono .fbcover > *,.fb.mono .fbfront{filter:grayscale(1) brightness(.8) contrast(1.1)}
+.scard{position:absolute;left:50%;z-index:46;background:rgba(18,18,22,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);
+  border-radius:24px;padding:26px 30px 22px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.sctag{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:#FEDE5C;color:#121214;font:900 22px "Inter Display";letter-spacing:2px;
+  padding:6px 14px;border-radius:999px;white-space:nowrap}
+.scnum{font-family:"Inter Display";font-weight:900;font-style:italic;color:#FEDE5C;line-height:1;letter-spacing:-0.02em;text-shadow:0 0 40px rgba(254,222,92,.35)}
+.sclab{font:900 24px "Inter Display";letter-spacing:4px;color:rgba(255,255,255,.85);margin-top:10px}
+.bital{position:absolute;left:0;right:0;text-align:center;z-index:45}
+.bitx{font-family:"Inter Display";font-weight:900;font-style:italic;letter-spacing:-0.02em;line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.bisub{font:900 26px "Inter Display";letter-spacing:6px;color:rgba(255,255,255,.8);margin-top:12px}
+.vsplit{position:absolute;inset:0;z-index:20;background:#08080a}
+.vhalf{position:absolute;left:0;right:0;height:958px;overflow:hidden}
+.vhalf.t{top:0}
+.vhalf.b{top:962px}
+.vhalf img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.vshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.85))}
+.vhalf.t .vshade{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 35%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.88))}
+.vpanel{position:absolute;left:64px;right:170px;bottom:40px}
+.vhalf.t .vpanel{bottom:120px}
+.vhalf.b .vpanel{bottom:330px}
+.vnm{display:inline-block;background:#FEDE5C;color:#121214;font:900 24px "Inter Display";letter-spacing:3px;padding:6px 12px;border-radius:6px;margin-bottom:12px}
+.vrow{display:flex;gap:16px;background:rgba(18,18,22,.75);border-radius:16px;padding:14px 18px}
+.vcell{flex:1}
+.vk{font:800 18px "Inter Display";letter-spacing:3px;color:rgba(255,255,255,.6)}
+.vv{font-family:"Inter Display";font-weight:900;font-style:italic;font-size:64px;color:#fff;line-height:1.05}
+.vsb{position:absolute;left:50%;top:900px;width:130px;height:130px;margin-left:-65px;border-radius:50%;background:#FEDE5C;color:#121214;
+  font-size:66px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(254,222,92,.25);z-index:5}
+/* Kirsten reel */
+.award{position:absolute;left:64px;right:64px;z-index:40;background:#F4EFE3;color:#121214;border-radius:28px;padding:40px 40px 46px;
+  text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.ahead{font:400 92px Anton;line-height:1}
+.asub{font:800 22px "Inter Display";letter-spacing:3px;opacity:.55;margin:10px 0 40px}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.aname{flex:1;border:4px solid #121214;border-radius:18px;padding:20px 10px;display:flex;flex-direction:column;gap:6px}
+.aname b{font-size:72px;line-height:1;font-weight:400}
+.aname span{font:900 44px "Inter Display";font-style:italic}
+.aarrow{font:900 80px "Inter Display";transform-origin:left;color:#E5484D}
+.atro{font-size:120px;margin-top:26px;line-height:1}
+.agive{display:inline-block;margin-top:14px;background:#121214;color:#FEDE5C;font:900 28px "Inter Display";letter-spacing:4px;padding:8px 18px;border-radius:8px}
+.tree{position:absolute;left:90px;width:900px;z-index:40}
+.tkids{display:flex;justify-content:space-between}
+.tkid{width:400px;background:rgba(18,18,22,.85);border:2px solid rgba(255,255,255,.15);border-radius:22px;padding:22px 0;text-align:center;color:#fff}
+.tkid b{display:block;font-size:84px;font-weight:400;line-height:1}
+.tkid span{font:900 22px "Inter Display";letter-spacing:5px;color:#FEDE5C}
+.tlines{display:block;width:900px;height:260px}
+.tlines path{fill:none;stroke:#FEDE5C;stroke-width:7;stroke-dasharray:400;stroke-dashoffset:400;stroke-linecap:round}
+.tboss{position:relative;margin:0 auto;width:380px;height:380px;border-radius:50%;background:#1d1d22;overflow:visible;
+  box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.tboss img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;opacity:0}
+.tq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:240px;color:rgba(255,255,255,.4)}
+.tname{position:absolute;left:50%;top:400px;transform:translateX(-50%);white-space:nowrap;font-size:110px;color:#FEDE5C;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.check.small{gap:18px;left:64px;right:360px}
+.check.small .crow{padding:14px 20px;gap:20px;border-radius:16px}
+.check.small .cm{width:64px;height:64px;font-size:40px}
+.check.small .ct{font-size:60px}
+.vnm{font-size:30px}
+</style></head><body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-fps="30" data-duration="98.82">
+<div class="brand"><img src="media/logo.png"><span class="bfol" id="bfol">+ FOLLOW</span></div>
+<div id="fb1" class="fb  clip" data-start="0.0" data-duration="4.159999999999999"><img class="fbback" src="media/sl_laugh.jpg"><div class="fbfront" id="fb1m" style="top:520px;height:740px"><img style="object-position:50% 50%" class="" src="media/sl_laugh.jpg"></div><div class="fbshade"></div></div>
+<div id="w2" class="words anton tband clip" data-start="0.0" data-duration="4.159999999999999" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w2l0" style="color:#fff">Virat's first coach</div></div><div class="mask"><div class="ln" id="w2l1" style="color:#FEDE5C">now coaches SRI LANKA.</div></div></div>
+<div id="lb3" class="label clip" data-start="1.8" data-duration="2.3599999999999994" style="left:64px;transform:none;top:1320px;font-size:26px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">GARY KIRSTEN · INDIA 2008-11 → SRI LANKA</div>
+<div id="fb4" class="fb  clip" data-start="4.16" data-duration="4.12"><img class="fbback" src="media/sl_heads.jpg"><div class="fbfront" id="fb4m" style="top:520px;height:740px"><img style="object-position:50% 50%" class="" src="media/sl_heads.jpg"></div><div class="fbshade"></div></div>
+<div id="w5" class="words anton tband clip" data-start="4.16" data-duration="4.12" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w5l0" style="color:#fff">This story is</div></div><div class="mask"><div class="ln" id="w5l1" style="color:#FEDE5C">too filmy to believe.</div></div></div>
+<div id="gi6" class="giant anton clip" data-start="4.46" data-duration="3.8200000000000003" style="top:1290px;font-size:300px;z-index:20;color:transparent;-webkit-text-stroke:5px #FEDE5C">FILMY</div>
+<div id="gl7" class="glow clip" data-start="8.28" data-duration="2.84" style="background:radial-gradient(70% 45% at 55% 55%,rgba(40,90,255,.55),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="df8" class="dflip clip" data-start="8.28" data-duration="2.84" style="top:470px"><div class="dbar" id="df8b"></div><div class="d1" id="df8a">AUGUST 2008</div><div class="d2" id="df8c">DAMBULLA</div></div>
+<div id="od9" class="odo anton clip" data-start="9.18" data-duration="1.94" style="top:900px;font-size:360px;color:#FEDE5C;left:64px;text-align:left"><div class="digits"><span class="dcol"><span class="dstrip" id="od9d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="dcol"><span class="dstrip" id="od9d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></div><div class="olab">YEARS OLD · ODI DEBUT</div></div>
+<div id="fp10" class="fpop clip" data-start="9.28" data-duration="2.4"><span class="fpb">+ FOLLOW</span><span>True cricket fans follow <b>TheCricketLounge</b></span></div>
+<div id="fb11" class="fb  clip" data-start="11.12" data-duration="3.4800000000000004"><div class="fbcover" id="fb11m"><img class="" src="media/dhoni_kirsten.jpg"></div><div class="fbshade cover"></div></div>
+<div id="w12" class="words anton tband clip" data-start="11.12" data-duration="3.4800000000000004" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w12l0" style="color:#fff">A 19-year-old's</div></div><div class="mask"><div class="ln" id="w12l1" style="color:#FEDE5C">first ODI.</div></div></div>
+<div id="gl13" class="glow clip" data-start="14.6" data-duration="2.08" style="background:radial-gradient(70% 45% at 55% 55%,rgba(230,50,60,.5),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="w14" class="words anton tband clip" data-start="14.6" data-duration="2.08" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w14l0" style="color:#fff">Against whom?</div></div></div>
+<div id="gi15" class="giant anton clip" data-start="15.43" data-duration="1.25" style="top:820px;font-size:230px;z-index:20;color:#FEDE5C">SRI LANKA</div>
+<div id="fb16" class="fb  clip" data-start="16.68" data-duration="3.82"><div class="fbcover" id="fb16m"><img class="" src="media/kirsten_point.jpg"></div><div class="fbshade cover"></div></div>
+<div id="w17" class="words anton tband clip" data-start="16.68" data-duration="3.82" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w17l0" style="color:#fff">India's head coach</div></div><div class="mask"><div class="ln" id="w17l1" style="color:#FEDE5C">in that dressing room?</div></div></div>
+<div id="nt18" class="ntag clip" data-start="18.78" data-duration="1.7199999999999989" style="top:1300px"><div class="nbar"></div><div><div class="nn anton">GARY KIRSTEN</div><div class="ns">INDIA HEAD COACH · 2008-11</div></div></div>
+<div id="gl19" class="glow clip" data-start="20.5" data-duration="5.76" style="background:radial-gradient(70% 45% at 55% 55%,rgba(254,190,40,.45),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="df20" class="dflip clip" data-start="20.5" data-duration="2.6499999999999986" style="top:470px"><div class="dbar" id="df20b"></div><div class="d1" id="df20a">DECEMBER 2009</div><div class="d2" id="df20c">EDEN GARDENS</div></div>
+<div id="w21" class="words anton tband clip" data-start="23.15" data-duration="3.1099999999999994" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w21l0" style="color:#fff">Kohli's first</div></div><div class="mask"><div class="ln" id="w21l1" style="color:#FEDE5C">ODI hundred.</div></div></div>
+<div id="gi22" class="giant anton clip" data-start="23.15" data-duration="3.1099999999999994" style="top:640px;font-size:560px;z-index:20;color:transparent;-webkit-text-stroke:5px #FEDE5C">100</div>
+<div id="gl23" class="glow clip" data-start="26.26" data-duration="2.92" style="background:radial-gradient(70% 45% at 55% 55%,rgba(40,90,255,.55),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="od24" class="odo anton clip" data-start="26.26" data-duration="2.92" style="top:600px;font-size:420px;color:#FEDE5C;left:64px;text-align:left"><div class="digits"><span class="dcol"><span class="dstrip" id="od24d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="dcol"><span class="dstrip" id="od24d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="dcol"><span class="dstrip" id="od24d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></div><div class="olab">RUNS</div></div>
+<div id="lb25" class="label clip" data-start="27.4" data-duration="1.7800000000000011" style="left:64px;transform:none;top:1180px;font-size:26px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">vs SRI LANKA · AGAIN</div>
+<div id="fb26" class="fb  clip" data-start="29.18" data-duration="4.64"><img class="fbback" src="media/kirsten_gambhir_old.jpg"><div class="fbfront" id="fb26m" style="top:520px;height:740px"><img style="object-position:50% 30%" class="" src="media/kirsten_gambhir_old.jpg"></div><div class="fbshade"></div></div>
+<div id="w27" class="words anton tband clip" data-start="29.18" data-duration="4.64" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w27l0" style="color:#fff">Same match:</div></div><div class="mask"><div class="ln" id="w27l1" style="color:#FEDE5C">Gambhir, 150 not out.</div></div></div>
+<div id="sc28" class="scard clip" data-start="31.15" data-duration="2.6700000000000017" style="top:1320px;width:620px;margin-left:-310px"><div class="scnum" id="sc28n" style="font-size:150px">0*</div><div class="sclab">GAUTAM GAMBHIR · NOT OUT</div></div>
+<div id="gl29" class="glow clip" data-start="33.82" data-duration="4.24" style="background:radial-gradient(70% 45% at 55% 55%,rgba(254,190,40,.45),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="w30" class="words anton tband clip" data-start="33.82" data-duration="4.24" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w30l0" style="color:#fff">His Man of the Match?</div></div><div class="mask"><div class="ln" id="w30l1" style="color:#FEDE5C">Handed to young Kohli.</div></div></div>
+<div id="aw31" class="award clip" data-start="33.92" data-duration="4.140000000000001" style="top:700px"><div class="ahead">MAN OF THE MATCH</div><div class="asub">INDIA vs SRI LANKA · EDEN GARDENS · 2009</div><div class="arow"><div class="aname" id="aw31g"><b class="anton">GAMBHIR</b><span>150*</span></div><div class="aarrow" id="aw31a">→</div><div class="aname k" id="aw31k"><b class="anton">KOHLI</b><span>107</span></div></div><div class="atro" id="aw31t">🏆</div><div class="agive" id="aw31v">GIVEN AWAY</div></div>
+<div id="fb32" class="fb  clip" data-start="38.06" data-duration="4.02"><img class="fbback" src="media/kirsten_gambhir_new.jpg"><div class="fbfront" id="fb32m" style="top:520px;height:740px"><img style="object-position:50% 30%" class="" src="media/kirsten_gambhir_new.jpg"></div><div class="fbshade"></div></div>
+<div id="w33" class="words anton tband clip" data-start="38.06" data-duration="4.02" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w33l0" style="color:#fff">The same Gambhir.</div></div><div class="mask"><div class="ln" id="w33l1" style="color:#FEDE5C">India's head coach today.</div></div></div>
+<div id="lb34" class="label clip" data-start="39.53" data-duration="2.549999999999997" style="left:64px;transform:none;top:1320px;font-size:26px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">GAUTAM GAMBHIR · HEAD COACH, INDIA</div>
+<div id="gl35" class="glow clip" data-start="42.08" data-duration="6.12" style="background:radial-gradient(70% 45% at 55% 55%,rgba(140,60,255,.5),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="w36" class="words anton tband clip" data-start="42.08" data-duration="6.12" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w36l0" style="color:#fff">Two boys.</div></div><div class="mask"><div class="ln" id="w36l1" style="color:#FEDE5C">One teacher.</div></div></div>
+<div id="tr37" class="tree clip" data-start="42.18" data-duration="6.0200000000000005" style="top:560px"><div class="tkids"><div class="tkid" id="tr37a"><b class="anton">KOHLI</b><span>THE BATTER</span></div><div class="tkid" id="tr37b"><b class="anton">GAMBHIR</b><span>THE COACH</span></div></div><svg class="tlines" viewBox="0 0 900 260"><path id="tr37l1" d="M215 0 C215 140 450 120 450 260"/><path id="tr37l2" d="M685 0 C685 140 450 120 450 260"/></svg><div class="tboss" id="tr37c"><div class="tq anton" id="tr37q">?</div><img src="media/kirsten_sa.jpg" id="tr37p"><div class="tname anton" id="tr37n">GARY KIRSTEN</div></div></div>
+<div id="fb38" class="fb blurred clip" data-start="48.2" data-duration="2.68"><img class="fbback" src="media/lap_crowd.jpg"><div class="fbfront" id="fb38m" style="top:520px;height:740px"><img style="object-position:50% 50%" class="" src="media/lap_crowd.jpg"></div><div class="fbshade"></div></div>
+<div id="w39" class="words anton tband clip" data-start="48.2" data-duration="2.68" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w39l0" style="color:#fff">But the real story</div></div><div class="mask"><div class="ln" id="w39l1" style="color:#FEDE5C">is still to come...</div></div></div>
+<div id="gi40" class="giant anton clip" data-start="48.6" data-duration="2.2800000000000002" style="top:760px;font-size:420px;z-index:20;color:transparent;-webkit-text-stroke:5px #FEDE5C">2011</div>
+<div id="gl41" class="glow clip" data-start="50.88" data-duration="5.34" style="background:radial-gradient(70% 45% at 55% 55%,rgba(254,190,40,.45),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="w42" class="words anton tband clip" data-start="50.88" data-duration="5.34" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w42l0" style="color:#fff">True cricket fans</div></div><div class="mask"><div class="ln" id="w42l1" style="color:#FEDE5C">follow this page.</div></div></div>
+<div id="ft43" class="ftap clip" data-start="51.080000000000005" data-duration="5.14" style="top:700px"><img src="media/logo.png" class="flogo"><div class="fbtn" id="ft43b"><span id="ft43t1">+ FOLLOW</span><span id="ft43t2" class="fdone">FOLLOWING ✓</span></div><div class="finger" id="ft43f">👆</div><div class="fbell" id="ft43l">🔔</div></div>
+<div id="fb44" class="fb blurred clip" data-start="56.22" data-duration="4.42"><div class="fbcover" id="fb44m"><img class="" src="media/wc_trophy.jpg"></div><div class="fbshade cover"></div></div>
+<div id="df45" class="dflip clip" data-start="56.22" data-duration="4.42" style="top:470px"><div class="dbar" id="df45b"></div><div class="d1" id="df45a">2 APRIL 2011</div><div class="d2" id="df45c">WANKHEDE</div></div>
+<div id="lb46" class="label clip" data-start="58.13" data-duration="2.509999999999998" style="left:64px;transform:none;top:1060px;font-size:26px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">WORLD CUP FINAL · vs SRI LANKA</div>
+<div id="gl47" class="glow clip" data-start="60.64" data-duration="2.02" style="background:radial-gradient(70% 45% at 55% 55%,rgba(230,50,60,.5),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="lb48" class="label clip" data-start="60.64" data-duration="2.02" style="left:64px;transform:none;top:470px;font-size:26px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">INDIA · CHASING 275</div>
+<div id="od49" class="odo anton clip" data-start="60.64" data-duration="2.02" style="top:640px;font-size:380px;color:#fff;left:64px;text-align:left"><div class="digits"><span class="dcol"><span class="dstrip" id="od49d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="dcol"><span class="dstrip" id="od49d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span>/</span><span class="dcol"><span class="dstrip" id="od49d3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></div><div class="olab">TROUBLE</div></div>
+<div id="fb50" class="fb  mono clip" data-start="62.66" data-duration="2.52"><img class="fbback" src="media/sehwag_sachin.jpg"><div class="fbfront" id="fb50m" style="top:520px;height:740px"><img style="object-position:50% 30%" class="" src="media/sehwag_sachin.jpg"></div><div class="fbshade"></div></div>
+<div id="w51" class="words anton tband clip" data-start="62.66" data-duration="2.52" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w51l0" style="color:#fff">Sehwag. Sachin.</div></div><div class="mask"><div class="ln" id="w51l1" style="color:#FEDE5C">Both back in the pavilion.</div></div></div>
+<div id="ck52" class="check small clip" data-start="62.66" data-duration="2.52" style="top:1290px"><div class="crow no" id="ck520"><span class="cm">✕</span><span class="ct">SEHWAG 0</span></div><div class="crow no" id="ck521"><span class="cm">✕</span><span class="ct">SACHIN 18</span></div></div>
+<div id="fb53" class="fb  clip" data-start="65.18" data-duration="3.32"><img class="fbback" src="media/kohli_gambhir.jpg"><div class="fbfront" id="fb53m" style="top:520px;height:740px"><img style="object-position:60% 30%" class="" src="media/kohli_gambhir.jpg"></div><div class="fbshade"></div></div>
+<div id="w54" class="words anton tband clip" data-start="65.18" data-duration="3.32" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w54l0" style="color:#fff">And at the crease?</div></div></div>
+<div id="w55" class="words anton tband clip" data-start="66.58" data-duration="1.9200000000000017" style="top:1300px;font-size:120px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w55l0" style="color:#FEDE5C">GAMBHIR & KOHLI</div></div></div>
+<div id="gl56" class="glow clip" data-start="68.5" data-duration="5.74" style="background:radial-gradient(70% 45% at 55% 55%,rgba(40,90,255,.55),rgba(8,8,10,0) 70%),#08080a"></div>
+<div id="w57" class="words anton tband clip" data-start="68.5" data-duration="2.700000000000003" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w57l0" style="color:#fff">Both Kirsten's</div></div><div class="mask"><div class="ln" id="w57l1" style="color:#FEDE5C">students.</div></div></div>
+<div id="w58" class="words anton tband clip" data-start="71.2" data-duration="3.039999999999992" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w58l0" style="color:#fff">They pulled</div></div><div class="mask"><div class="ln" id="w58l1" style="color:#FEDE5C">the match back.</div></div></div>
+<div id="sc59" class="scard clip" data-start="70.12" data-duration="4.11999999999999" style="top:760px;width:700px;margin-left:-350px"><div class="sctag">THE PARTNERSHIP</div><div class="scnum" id="sc59n" style="font-size:220px">0</div><div class="sclab">RUN STAND · 3RD WICKET</div></div>
+<div id="lb60" class="label clip" data-start="71.4" data-duration="2.84" style="left:64px;transform:none;top:1240px;font-size:26px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">GAMBHIR 97 · KOHLI 35</div>
+<div id="fb61" class="fb  clip" data-start="74.24" data-duration="1.5200000000000102"><img class="fbback" src="media/dhoni_yuvi.jpg"><div class="fbfront" id="fb61m" style="top:520px;height:740px"><img style="object-position:40% 30%" class="" src="media/dhoni_yuvi.jpg"></div><div class="fbshade"></div></div>
+<div id="w62" class="words anton tband clip" data-start="74.24" data-duration="1.5200000000000102" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w62l0" style="color:#fff">Dhoni.</div></div><div class="mask"><div class="ln" id="w62l1" style="color:#FEDE5C">Six.</div></div></div>
+<div id="fb63" class="fb  clip" data-start="75.76" data-duration="2.299999999999983"><div class="fbcover" id="fb63m"><img class="" src="media/wc_trophy.jpg"></div><div class="fbshade cover"></div></div>
+<div id="od64" class="odo anton clip" data-start="75.76" data-duration="2.299999999999983" style="top:1180px;font-size:300px;color:#FEDE5C;left:64px;text-align:left"><div class="digits"><span class="dcol"><span class="dstrip" id="od64d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="dcol"><span class="dstrip" id="od64d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></div><div class="olab">YEARS · WAIT OVER</div></div>
+<div id="fb65" class="fb  clip" data-start="78.06" data-duration="1.8199999999999932"><img class="fbback" src="media/lap_crowd.jpg"><div class="fbfront" id="fb65m" style="top:520px;height:740px"><img style="object-position:55% 40%" class="" src="media/lap_crowd.jpg"></div><div class="fbshade"></div></div>
+<div id="w66" class="words anton tband clip" data-start="78.06" data-duration="1.8199999999999932" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w66l0" style="color:#fff">The lap of honour.</div></div></div>
+<div id="fb67" class="fb  clip" data-start="79.88" data-duration="3.4200000000000017"><div class="fbcover" id="fb67m"><img class="" src="media/lap_kohli.jpg"></div><div class="fbshade cover"></div></div>
+<div id="w68" class="words anton tband clip" data-start="79.88" data-duration="3.4200000000000017" style="top:1240px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w68l0" style="color:#fff">Sachin on their shoulders.</div></div><div class="mask"><div class="ln" id="w68l1" style="color:#FEDE5C">And Kirsten too.</div></div></div>
+<div id="lb69" class="label clip" data-start="80.48" data-duration="2.82" style="left:64px;transform:none;top:1460px;font-size:26px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">KOHLI CARRYING HIS COACH</div>
+<div id="fb70" class="fb  clip" data-start="83.3" data-duration="3.64"><div class="fbcover" id="fb70m"><img class="" src="media/kirsten_sl.jpg"></div><div class="fbshade cover"></div></div>
+<div id="w71" class="words anton tband clip" data-start="83.3" data-duration="3.64" style="top:1240px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w71l0" style="color:#fff">Today, Kirsten</div></div><div class="mask"><div class="ln" id="w71l1" style="color:#FEDE5C">coaches Sri Lanka.</div></div></div>
+<div id="lb72" class="label clip" data-start="84.24" data-duration="2.700000000000003" style="left:64px;transform:none;top:1460px;font-size:26px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">HEAD COACH · SRI LANKA</div>
+<div id="fb73" class="fb  clip" data-start="86.94" data-duration="2.719999999999999"><img class="fbback" src="media/sl_laugh.jpg"><div class="fbfront" id="fb73m" style="top:520px;height:740px"><img style="object-position:50% 50%" class="" src="media/sl_laugh.jpg"></div><div class="fbshade"></div></div>
+<div id="w74" class="words anton tband clip" data-start="86.94" data-duration="2.719999999999999" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w74l0" style="color:#fff">Facing him:</div></div><div class="mask"><div class="ln" id="w74l1" style="color:#FEDE5C">two old students.</div></div></div>
+<div id="fb75" class="fb  clip" data-start="89.66" data-duration="2.719999999999999"><img class="fbback" src="media/kohli_gambhir.jpg"><div class="fbfront" id="fb75m" style="top:520px;height:740px"><img style="object-position:60% 30%" class="" src="media/kohli_gambhir.jpg"></div><div class="fbshade"></div></div>
+<div id="w76" class="words anton tband clip" data-start="89.66" data-duration="2.719999999999999" style="top:300px;font-size:84px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w76l0" style="color:#fff">One batter.</div></div><div class="mask"><div class="ln" id="w76l1" style="color:#FEDE5C">One coach.</div></div></div>
+<div id="lb77" class="label clip" data-start="89.96" data-duration="2.42" style="left:64px;transform:none;top:1290px;font-size:30px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">KOHLI · THE BATTER</div>
+<div id="lb78" class="label clip" data-start="90.56" data-duration="1.82" style="left:64px;transform:none;top:1370px;font-size:30px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:46">GAMBHIR · THE COACH</div>
+<div id="vs79" class="vsplit clip" data-start="92.38" data-duration="4.84"><div class="vhalf t" id="vs79t"><img src="media/kirsten_point.jpg"><div class="vshade"></div><div class="vpanel"><div class="vnm">GARY KIRSTEN</div><div class="vrow"><div class="vcell"><div class="vk">WITH KOHLI</div><div class="vv" id="vs79t0">2008-11</div></div><div class="vcell"><div class="vk">BIG WIN</div><div class="vv" id="vs79t1">WC 2011</div></div></div></div></div><div class="vhalf b" id="vs79b"><img src="media/gambhir_now.jpg"><div class="vshade"></div><div class="vpanel"><div class="vnm">GAUTAM GAMBHIR</div><div class="vrow"><div class="vcell"><div class="vk">WITH KOHLI</div><div class="vv" id="vs79b0">2024-</div></div><div class="vcell"><div class="vk">BIG WIN</div><div class="vv" id="vs79b1">CT 2025</div></div></div></div></div><div class="vsb anton" id="vs79x">VS</div></div>
+<div id="w80" class="words anton tband clip" data-start="93.08" data-duration="4.140000000000001" style="top:290px;font-size:80px;text-align:left;z-index:45"><div class="mask"><div class="ln" id="w80l0" style="color:#fff">Kohli's best</div></div><div class="mask"><div class="ln" id="w80l1" style="color:#FEDE5C">coach?</div></div></div>
+<div id="lb81" class="label clip" data-start="95.16" data-duration="2.0600000000000023" style="top:1650px;font-size:30px;color:#121214;background:#FEDE5C;padding:10px 22px;border-radius:10px;z-index:47">💬  ONE WORD: KIRSTEN OR GAMBHIR?</div>
+<div id="ec82" class="endc clip" data-start="96.92" data-duration="1.9"><img src="media/logo.png" class="elogo" id="ec82l"><div class="efol" id="ec82f">+ FOLLOW</div><div class="esub" id="ec82s">stories like this, every day</div></div>
+<div class="tracker"><div class="tlab">THE KIRSTEN STORY</div><div class="tyrs"><span class="tyr" id="ty0">TODAY</span><span class="tyr" id="ty1">2008</span><span class="tyr" id="ty2">2009</span><span class="tyr" id="ty3">2011</span><span class="tyr" id="ty4">TODAY</span></div><div class="tbar"><div class="tfill" id="tfill"></div></div><div class="tends"><span>2008</span><span>TODAY</span></div></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#fb1m",{scale:1.1},{scale:1,duration:4.159999999999999,ease:"none"},0.0)
+tl.to("#fb1",{opacity:0,duration:0.3},3.86)
+tl.fromTo("#w2l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},0.05)
+tl.fromTo("#w2l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},0.19)
+tl.to("#w2",{opacity:0,duration:0.3},3.86)
+tl.fromTo("#lb3",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},1.8)
+tl.to("#lb3",{opacity:0,duration:0.25},3.91)
+tl.fromTo("#fb4",{opacity:0},{opacity:1,duration:0.35},4.16)
+tl.fromTo("#fb4m",{scale:1.1},{scale:1,duration:4.12,ease:"none"},4.16)
+tl.to("#fb4",{opacity:0,duration:0.3},7.98)
+tl.fromTo("#w5l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},4.21)
+tl.fromTo("#w5l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},4.35)
+tl.to("#w5",{opacity:0,duration:0.3},7.98)
+tl.fromTo("#gi6",{scale:1.35,opacity:0},{scale:1,opacity:1,duration:0.55,ease:"expo.out"},4.46)
+tl.to("#gi6",{color:"#FEDE5C",duration:0.3},6.03)
+tl.to("#gi6",{opacity:0,duration:0.3},7.98)
+tl.fromTo("#gl7",{opacity:0},{opacity:1,duration:0.35},8.28)
+tl.fromTo("#df8b",{scaleY:0},{scaleY:1,duration:0.45,ease:"expo.out"},8.28)
+tl.fromTo("#df8a",{rotationX:-95,opacity:0},{rotationX:0,opacity:1,duration:0.8,ease:"expo.out"},8.38)
+tl.fromTo("#df8c",{rotationX:-95,opacity:0},{rotationX:0,opacity:1,duration:0.8,ease:"expo.out"},8.53)
+tl.to("#df8",{opacity:0,duration:0.3},10.82)
+tl.fromTo("#od9d0",{yPercent:0},{yPercent:-10,duration:1.1,ease:"expo.out"},9.28)
+tl.fromTo("#od9d1",{yPercent:0},{yPercent:-90,duration:1.25,ease:"expo.out"},9.28)
+tl.fromTo("#od9",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.4,ease:"expo.out"},9.18)
+tl.to("#od9",{opacity:0,duration:0.3},10.82)
+tl.fromTo("#fp10",{x:700},{x:0,duration:0.5,ease:"expo.out"},9.28)
+tl.to("#fp10",{x:700,duration:0.4,ease:"power2.in"},11.28)
+tl.fromTo("#fb11",{opacity:0},{opacity:1,duration:0.35},11.12)
+tl.fromTo("#fb11m",{scale:1.1},{scale:1,duration:3.4800000000000004,ease:"none"},11.12)
+tl.to("#fb11",{opacity:0,duration:0.3},14.3)
+tl.fromTo("#w12l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},11.17)
+tl.fromTo("#w12l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},11.31)
+tl.to("#w12",{opacity:0,duration:0.3},14.3)
+tl.fromTo("#gl13",{opacity:0},{opacity:1,duration:0.35},14.6)
+tl.fromTo("#w14l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},14.65)
+tl.to("#w14",{opacity:0,duration:0.3},16.38)
+tl.fromTo("#gi15",{scale:1.35,opacity:0},{scale:1,opacity:1,duration:0.55,ease:"expo.out"},15.43)
+tl.to("#gi15",{opacity:0,duration:0.3},16.38)
+tl.fromTo("#fb16",{opacity:0},{opacity:1,duration:0.35},16.68)
+tl.fromTo("#fb16m",{scale:1.1},{scale:1,duration:3.82,ease:"none"},16.68)
+tl.to("#fb16",{opacity:0,duration:0.3},20.2)
+tl.fromTo("#w17l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},16.73)
+tl.fromTo("#w17l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},16.87)
+tl.to("#w17",{opacity:0,duration:0.3},20.2)
+tl.fromTo("#nt18",{x:-500,opacity:0},{x:0,opacity:1,duration:0.6,ease:"expo.out"},18.78)
+tl.to("#nt18",{opacity:0,duration:0.3},20.2)
+tl.fromTo("#gl19",{opacity:0},{opacity:1,duration:0.35},20.5)
+tl.fromTo("#df20b",{scaleY:0},{scaleY:1,duration:0.45,ease:"expo.out"},20.5)
+tl.fromTo("#df20a",{rotationX:-95,opacity:0},{rotationX:0,opacity:1,duration:0.8,ease:"expo.out"},20.6)
+tl.fromTo("#df20c",{rotationX:-95,opacity:0},{rotationX:0,opacity:1,duration:0.8,ease:"expo.out"},20.75)
+tl.to("#df20",{opacity:0,duration:0.3},22.85)
+tl.fromTo("#w21l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},23.2)
+tl.fromTo("#w21l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},23.34)
+tl.to("#w21",{opacity:0,duration:0.3},25.96)
+tl.fromTo("#gi22",{scale:1.35,opacity:0},{scale:1,opacity:1,duration:0.55,ease:"expo.out"},23.15)
+tl.to("#gi22",{color:"#FEDE5C",duration:0.3},23.95)
+tl.to("#gi22",{opacity:0,duration:0.3},25.96)
+tl.fromTo("#gl23",{opacity:0},{opacity:1,duration:0.35},26.26)
+tl.fromTo("#od24d0",{yPercent:0},{yPercent:-10,duration:1.1,ease:"expo.out"},26.36)
+tl.fromTo("#od24d1",{yPercent:0},{yPercent:0,duration:1.25,ease:"expo.out"},26.36)
+tl.fromTo("#od24d2",{yPercent:0},{yPercent:-70,duration:1.4000000000000001,ease:"expo.out"},26.36)
+tl.fromTo("#od24",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.4,ease:"expo.out"},26.26)
+tl.to("#od24",{opacity:0,duration:0.3},28.88)
+tl.fromTo("#lb25",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},27.4)
+tl.to("#lb25",{opacity:0,duration:0.25},28.93)
+tl.fromTo("#fb26",{opacity:0},{opacity:1,duration:0.35},29.18)
+tl.fromTo("#fb26m",{scale:1.1},{scale:1,duration:4.64,ease:"none"},29.18)
+tl.to("#fb26",{opacity:0,duration:0.3},33.52)
+tl.fromTo("#w27l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},29.23)
+tl.fromTo("#w27l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},29.37)
+tl.to("#w27",{opacity:0,duration:0.3},33.52)
+tl.fromTo("#sc28",{y:120,opacity:0},{y:0,opacity:1,duration:0.6,ease:"expo.out"},31.15)
+;(()=>{const o={v:0};const el=document.getElementById("sc28n");tl.to(o,{v:150,duration:1.3,ease:"expo.out",onUpdate:()=>{el.textContent=""+o.v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0})+"*";}},31.35);})()
+tl.to("#sc28",{opacity:0,duration:0.3},33.52)
+tl.fromTo("#gl29",{opacity:0},{opacity:1,duration:0.35},33.82)
+tl.fromTo("#w30l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},33.87)
+tl.fromTo("#w30l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},34.01)
+tl.to("#w30",{opacity:0,duration:0.3},37.76)
+tl.fromTo("#aw31",{y:220,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},33.92)
+tl.fromTo("#aw31t",{scale:0,x:-200},{scale:1,x:-200,duration:0.5,ease:"back.out(2.5)"},34.42)
+tl.fromTo("#aw31a",{scaleX:0},{scaleX:1,duration:0.4,ease:"expo.out"},35.61)
+tl.to("#aw31t",{x:200,duration:0.8,ease:"power3.inOut"},35.81)
+tl.to("#aw31g",{opacity:0.45,duration:0.4},35.81)
+tl.to("#aw31k",{backgroundColor:"#FEDE5C",color:"#121214",scale:1.08,duration:0.35,ease:"back.out(2)"},36.56)
+tl.fromTo("#aw31v",{opacity:0,y:20},{opacity:1,y:0,duration:0.4},36.71)
+tl.to("#aw31",{opacity:0,duration:0.3},37.76)
+tl.fromTo("#fb32",{opacity:0},{opacity:1,duration:0.35},38.06)
+tl.fromTo("#fb32m",{scale:1.1},{scale:1,duration:4.02,ease:"none"},38.06)
+tl.to("#fb32",{opacity:0,duration:0.3},41.78)
+tl.fromTo("#w33l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},38.11)
+tl.fromTo("#w33l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},38.25)
+tl.to("#w33",{opacity:0,duration:0.3},41.78)
+tl.fromTo("#lb34",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},39.53)
+tl.to("#lb34",{opacity:0,duration:0.25},41.83)
+tl.fromTo("#gl35",{opacity:0},{opacity:1,duration:0.35},42.08)
+tl.fromTo("#w36l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},42.13)
+tl.fromTo("#w36l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},42.27)
+tl.to("#w36",{opacity:0,duration:0.3},47.9)
+tl.fromTo("#tr37a",{x:-300,opacity:0},{x:0,opacity:1,duration:0.6,ease:"expo.out"},42.18)
+tl.fromTo("#tr37b",{x:300,opacity:0},{x:0,opacity:1,duration:0.6,ease:"expo.out"},42.33)
+tl.fromTo("#tr37l1",{strokeDashoffset:400},{strokeDashoffset:0,duration:1.0,ease:"power2.inOut"},42.88)
+tl.fromTo("#tr37l2",{strokeDashoffset:400},{strokeDashoffset:0,duration:1.0,ease:"power2.inOut"},42.88)
+tl.fromTo("#tr37c",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.5,ease:"back.out(2)"},43.68)
+tl.to("#tr37q",{opacity:0,duration:0.2},46.7)
+tl.fromTo("#tr37p",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:0.5,ease:"expo.out"},46.7)
+tl.fromTo("#tr37n",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"expo.out"},46.8)
+tl.to("#tr37c",{boxShadow:"0 0 0 10px #FEDE5C, 0 0 90px rgba(254,222,92,.7)",duration:0.4},46.7)
+tl.to("#tr37",{opacity:0,duration:0.3},47.9)
+tl.fromTo("#fb38",{opacity:0},{opacity:1,duration:0.35},48.2)
+tl.fromTo("#fb38m",{scale:1.1},{scale:1,duration:2.68,ease:"none"},48.2)
+tl.to("#fb38",{opacity:0,duration:0.3},50.58)
+tl.fromTo("#w39l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},48.25)
+tl.fromTo("#w39l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},48.39)
+tl.to("#w39",{opacity:0,duration:0.3},50.58)
+tl.fromTo("#gi40",{scale:1.35,opacity:0},{scale:1,opacity:1,duration:0.55,ease:"expo.out"},48.6)
+tl.to("#gi40",{opacity:0,duration:0.3},50.58)
+tl.fromTo("#gl41",{opacity:0},{opacity:1,duration:0.35},50.88)
+tl.fromTo("#w42l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},50.93)
+tl.fromTo("#w42l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},51.07)
+tl.to("#w42",{opacity:0,duration:0.3},55.92)
+tl.fromTo("#ft43",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.6,ease:"back.out(1.6)"},51.080000000000005)
+tl.fromTo("#ft43f",{x:260,y:260,opacity:0},{x:0,y:0,opacity:1,duration:0.6,ease:"power3.out"},53.31)
+tl.to("#ft43b",{scale:0.9,duration:0.08,yoyo:true,repeat:1},53.91)
+tl.to("#ft43b",{backgroundColor:"#2a2a2f",color:"#fff",duration:0.2},54.01)
+tl.to("#ft43t1",{opacity:0,duration:0.1},54.01)
+tl.fromTo("#ft43t2",{opacity:0},{opacity:1,duration:0.2},54.06)
+tl.to("#ft43f",{opacity:0,duration:0.3},54.31)
+tl.fromTo("#ft43l",{scale:0,rotation:0},{scale:1,rotation:0,duration:0.3,ease:"back.out(3)"},54.21)
+tl.to("#ft43l",{rotation:18,duration:0.08,yoyo:true,repeat:5},54.51)
+tl.to("#ft43",{opacity:0,duration:0.3},55.92)
+tl.fromTo("#fb44",{opacity:0},{opacity:1,duration:0.35},56.22)
+tl.fromTo("#fb44m",{scale:1.1},{scale:1,duration:4.42,ease:"none"},56.22)
+tl.to("#fb44",{opacity:0,duration:0.3},60.34)
+tl.fromTo("#df45b",{scaleY:0},{scaleY:1,duration:0.45,ease:"expo.out"},56.22)
+tl.fromTo("#df45a",{rotationX:-95,opacity:0},{rotationX:0,opacity:1,duration:0.8,ease:"expo.out"},56.32)
+tl.fromTo("#df45c",{rotationX:-95,opacity:0},{rotationX:0,opacity:1,duration:0.8,ease:"expo.out"},56.47)
+tl.to("#df45",{opacity:0,duration:0.3},60.34)
+tl.fromTo("#lb46",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},58.13)
+tl.to("#lb46",{opacity:0,duration:0.25},60.39)
+tl.fromTo("#gl47",{opacity:0},{opacity:1,duration:0.35},60.64)
+tl.fromTo("#lb48",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},60.64)
+tl.to("#lb48",{opacity:0,duration:0.25},62.41)
+tl.fromTo("#od49d0",{yPercent:0},{yPercent:-30,duration:1.1,ease:"expo.out"},60.74)
+tl.fromTo("#od49d1",{yPercent:0},{yPercent:-10,duration:1.25,ease:"expo.out"},60.74)
+tl.fromTo("#od49d3",{yPercent:0},{yPercent:-20,duration:1.55,ease:"expo.out"},60.74)
+tl.fromTo("#od49",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.4,ease:"expo.out"},60.64)
+tl.to("#od49",{opacity:0,duration:0.3},62.36)
+tl.fromTo("#fb50",{opacity:0},{opacity:1,duration:0.35},62.66)
+tl.fromTo("#fb50m",{scale:1.1},{scale:1,duration:2.52,ease:"none"},62.66)
+tl.to("#fb50",{opacity:0,duration:0.3},64.88)
+tl.fromTo("#w51l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},62.71)
+tl.fromTo("#w51l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},62.85)
+tl.to("#w51",{opacity:0,duration:0.3},64.88)
+tl.fromTo("#ck520",{x:-120,opacity:0},{x:0,opacity:1,duration:0.5,ease:"expo.out"},62.86)
+tl.fromTo("#ck521",{x:-120,opacity:0},{x:0,opacity:1,duration:0.5,ease:"expo.out"},63.56)
+tl.to("#ck52",{opacity:0,duration:0.3},64.88)
+tl.fromTo("#fb53",{opacity:0},{opacity:1,duration:0.35},65.18)
+tl.fromTo("#fb53m",{scale:1.1},{scale:1,duration:3.32,ease:"none"},65.18)
+tl.to("#fb53",{opacity:0,duration:0.3},68.2)
+tl.fromTo("#w54l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},65.23)
+tl.to("#w54",{opacity:0,duration:0.3},68.2)
+tl.fromTo("#w55l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},66.63)
+tl.to("#w55",{opacity:0,duration:0.3},68.2)
+tl.fromTo("#gl56",{opacity:0},{opacity:1,duration:0.35},68.5)
+tl.fromTo("#w57l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},68.55)
+tl.fromTo("#w57l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},68.69)
+tl.to("#w57",{opacity:0,duration:0.3},70.9)
+tl.fromTo("#w58l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},71.25)
+tl.fromTo("#w58l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},71.39)
+tl.to("#w58",{opacity:0,duration:0.3},73.94)
+tl.fromTo("#sc59",{y:120,opacity:0},{y:0,opacity:1,duration:0.6,ease:"expo.out"},70.12)
+;(()=>{const o={v:0};const el=document.getElementById("sc59n");tl.to(o,{v:83,duration:1.3,ease:"expo.out",onUpdate:()=>{el.textContent=""+o.v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0})+"";}},70.32);})()
+tl.to("#sc59",{opacity:0,duration:0.3},73.94)
+tl.fromTo("#lb60",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},71.4)
+tl.to("#lb60",{opacity:0,duration:0.25},73.99)
+tl.fromTo("#fb61",{opacity:0},{opacity:1,duration:0.35},74.24)
+tl.fromTo("#fb61m",{scale:1.1},{scale:1,duration:1.5200000000000102,ease:"none"},74.24)
+tl.to("#fb61",{opacity:0,duration:0.3},75.46)
+tl.fromTo("#w62l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},74.29)
+tl.fromTo("#w62l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},74.43)
+tl.to("#w62",{opacity:0,duration:0.3},75.46)
+tl.fromTo("#fb63",{opacity:0},{opacity:1,duration:0.35},75.76)
+tl.fromTo("#fb63m",{scale:1.1},{scale:1,duration:2.299999999999983,ease:"none"},75.76)
+tl.to("#fb63",{opacity:0,duration:0.3},77.76)
+tl.fromTo("#od64d0",{yPercent:0},{yPercent:-20,duration:1.1,ease:"expo.out"},75.86)
+tl.fromTo("#od64d1",{yPercent:0},{yPercent:-80,duration:1.25,ease:"expo.out"},75.86)
+tl.fromTo("#od64",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:0.4,ease:"expo.out"},75.76)
+tl.to("#od64",{opacity:0,duration:0.3},77.76)
+tl.fromTo("#fb65",{opacity:0},{opacity:1,duration:0.35},78.06)
+tl.fromTo("#fb65m",{scale:1.1},{scale:1,duration:1.8199999999999932,ease:"none"},78.06)
+tl.to("#fb65",{opacity:0,duration:0.3},79.58)
+tl.fromTo("#w66l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},78.11)
+tl.to("#w66",{opacity:0,duration:0.3},79.58)
+tl.fromTo("#fb67",{opacity:0},{opacity:1,duration:0.35},79.88)
+tl.fromTo("#fb67m",{scale:1.1},{scale:1,duration:3.4200000000000017,ease:"none"},79.88)
+tl.to("#fb67",{opacity:0,duration:0.3},83.0)
+tl.fromTo("#w68l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},79.93)
+tl.fromTo("#w68l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},80.07)
+tl.to("#w68",{opacity:0,duration:0.3},83.0)
+tl.fromTo("#lb69",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},80.48)
+tl.to("#lb69",{opacity:0,duration:0.25},83.05)
+tl.fromTo("#fb70",{opacity:0},{opacity:1,duration:0.35},83.3)
+tl.fromTo("#fb70m",{scale:1.1},{scale:1,duration:3.64,ease:"none"},83.3)
+tl.to("#fb70",{opacity:0,duration:0.3},86.64)
+tl.fromTo("#w71l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},83.35)
+tl.fromTo("#w71l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},83.49)
+tl.to("#w71",{opacity:0,duration:0.3},86.64)
+tl.fromTo("#lb72",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},84.24)
+tl.to("#lb72",{opacity:0,duration:0.25},86.69)
+tl.fromTo("#fb73",{opacity:0},{opacity:1,duration:0.35},86.94)
+tl.fromTo("#fb73m",{scale:1.1},{scale:1,duration:2.719999999999999,ease:"none"},86.94)
+tl.to("#fb73",{opacity:0,duration:0.3},89.36)
+tl.fromTo("#w74l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},86.99)
+tl.fromTo("#w74l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},87.13)
+tl.to("#w74",{opacity:0,duration:0.3},89.36)
+tl.fromTo("#fb75",{opacity:0},{opacity:1,duration:0.35},89.66)
+tl.fromTo("#fb75m",{scale:1.1},{scale:1,duration:2.719999999999999,ease:"none"},89.66)
+tl.to("#fb75",{opacity:0,duration:0.3},92.08)
+tl.fromTo("#w76l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},89.71)
+tl.fromTo("#w76l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},89.85)
+tl.to("#w76",{opacity:0,duration:0.3},92.08)
+tl.fromTo("#lb77",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},89.96)
+tl.to("#lb77",{opacity:0,duration:0.25},92.13)
+tl.fromTo("#lb78",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},90.56)
+tl.to("#lb78",{opacity:0,duration:0.25},92.13)
+tl.fromTo("#vs79t",{x:-1080},{x:0,duration:0.6,ease:"expo.out"},92.38)
+tl.fromTo("#vs79b",{x:1080},{x:0,duration:0.6,ease:"expo.out"},92.53)
+tl.fromTo("#vs79x",{scale:0,rotation:-30},{scale:1,rotation:0,duration:0.5,ease:"back.out(2.5)"},92.93)
+tl.fromTo("#vs79t0",{opacity:0,y:20},{opacity:1,y:0,duration:0.35},93.28)
+tl.fromTo("#vs79b0",{opacity:0,y:20},{opacity:1,y:0,duration:0.35},93.28)
+tl.fromTo("#vs79t1",{opacity:0,y:20},{opacity:1,y:0,duration:0.35},93.73)
+tl.fromTo("#vs79b1",{opacity:0,y:20},{opacity:1,y:0,duration:0.35},93.73)
+tl.to("#vs79",{opacity:0,duration:0.3},96.92)
+tl.fromTo("#w80l0",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},93.13)
+tl.fromTo("#w80l1",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},93.27)
+tl.to("#w80",{opacity:0,duration:0.3},96.92)
+tl.fromTo("#lb81",{opacity:0,y:16},{opacity:1,y:0,duration:0.5,ease:"expo.out"},95.16)
+tl.to("#lb81",{opacity:0,duration:0.25},96.97)
+tl.fromTo("#ec82",{opacity:0},{opacity:1,duration:0.3},96.92)
+tl.fromTo("#ec82l",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.8,ease:"expo.inOut"},97.02)
+tl.fromTo("#ec82f",{scale:0},{scale:1,duration:0.5,ease:"back.out(2.5)"},97.52)
+tl.fromTo("#ec82s",{opacity:0},{opacity:1,duration:0.5},97.82)
+tl.fromTo(".tracker",{y:120,opacity:0},{y:0,opacity:1,duration:0.6,ease:"expo.out"},0.3)
+tl.fromTo("#ty0",{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:0.4,ease:"expo.out"},0.4)
+tl.to("#tfill",{scaleX:1.0,duration:0.8,ease:"expo.out"},0.4)
+tl.to("#ty0",{yPercent:-100,opacity:0,duration:0.3},8.28)
+tl.fromTo("#ty1",{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:0.4,ease:"expo.out"},8.28)
+tl.to("#tfill",{scaleX:0.05,duration:0.8,ease:"expo.out"},8.28)
+tl.to("#ty1",{yPercent:-100,opacity:0,duration:0.3},20.5)
+tl.fromTo("#ty2",{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:0.4,ease:"expo.out"},20.5)
+tl.to("#tfill",{scaleX:0.15,duration:0.8,ease:"expo.out"},20.5)
+tl.to("#ty2",{yPercent:-100,opacity:0,duration:0.3},56.22)
+tl.fromTo("#ty3",{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:0.4,ease:"expo.out"},56.22)
+tl.to("#tfill",{scaleX:0.35,duration:0.8,ease:"expo.out"},56.22)
+tl.to("#ty3",{yPercent:-100,opacity:0,duration:0.3},83.3)
+tl.fromTo("#ty4",{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:0.4,ease:"expo.out"},83.3)
+tl.to("#tfill",{scaleX:1.0,duration:0.8,ease:"expo.out"},83.3)
+for (let t = 3; t < 98.82 - 3; t += 6) tl.to("#bfol",{scale:1.18,duration:0.25,yoyo:true,repeat:1,ease:"power2.out"},t);
+tl.set({},{},98.82);
+window.__timelines = window.__timelines || {};
+window.__timelines["root"] = tl;
+</script></body></html>

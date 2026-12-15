@@ -39,3 +39,14 @@ today/out/*.log
 today/out/snap*/
 today/out/.*hf-transaction*/
 today/out/work-*/
+kirsten/incoming/
+kirsten/node_modules
+kirsten/reel/media/
+kirsten/reel/.hyperframes/
+kirsten/out/*.wav
+kirsten/out/*.mp4
+kirsten/out/*.log
+kirsten/out/snap*/
+kirsten/out/.*hf-transaction*/
+kirsten/out/work-*/
+kirsten/assets/
