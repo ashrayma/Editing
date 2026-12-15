@@ -39,3 +39,4 @@ today/out/*.log
 today/out/snap*/
 today/out/.*hf-transaction*/
 today/out/work-*/
+dog_supervisor/out/
