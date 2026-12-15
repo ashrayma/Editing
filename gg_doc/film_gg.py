@@ -819,8 +819,8 @@ chap_at(11, "THE OTHER SIDE: GAMBHIR CAN WIN TOO")
 
 # ================================================================= CH 11 · TROPHIES
 seq(1145.71, 1227.38, [V("ct_a"), V("ct_gill"), V("ct_fire"), (V("ct_lift"), {"lb": True}), V("ct_d"), V("t26_team"), (V("t26_lift"), {"lb": True}),
-                       V("t26_photo"), V("t26_fire"), V("t26_hardik"), (V("t26_final"), {"lb": True}), PR(279), V("w07_fifty"), V("w07_75"),
-                       (V("w07_helmet"), {"lb": True}), S("t20_catch"), S("t20_hug"), S("t20_lap"), PR(293), PR(149)])
+                       V("t26_photo"), V("t26_fire"), PR(279), V("w07_fifty"), V("w07_75"),
+                       (V("w07_helmet"), {"lb": True}), S("t20_catch"), S("t20_hug"), S("t20_lap"), V("t26_hardik"), (V("t26_final"), {"lb": True}), PR(293), PR(149)])
 datecard("MARCH 2025", "CHAMPIONS TROPHY", T(1153.2), 5.6, sub="BEAT NEW ZEALAND IN THE FINAL")
 datecard("SEPTEMBER 2025", "ASIA CUP", T(1159.0), round(T(1164.6) - T(1159.0) - 0.1, 2), sub="BEAT PAKISTAN IN THE FINAL")
 num("96", T(1164.6), 8.0, side="right", size=260, label="RUNS · WINNING MARGIN · T20 WORLD CUP 2026 FINAL")
