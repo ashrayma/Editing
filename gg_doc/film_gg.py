@@ -810,7 +810,7 @@ gbite(V("ceat_clip3_goenka"), "c_goenka", "HARSH GOENKA", "INTRODUCING SUNIL GAV
 seq(1095.73, 1101.17, [PR(83), PR(97)])
 gbite(V("ceat_clip4_gavaskar_hd"), "c_gavaskar", "SUNIL GAVASKAR", "CEAT CRICKET RATING AWARDS", [(0.0, 3.4, "\"*Be happy.* Don't be serious.\"")], vertical=True)
 seq(1101.17, 1145.71, [PR(111), PR(125), PR(139), V("w11_msd_in"), PR(153), PR(167), PR(181), PR(195), PR(209), PR(223), PR(237), PR(251), PR(265)])
-L("SANDEEP PATIL", "FORMER INDIA CHIEF SELECTOR", 1099.4, 4.6)
+glass("SANDEEP PATIL · FORMER CHIEF SELECTOR", ["A pointed remark on the drawn series"], T(1099.7), round(T(1104.8) - T(1099.7) - 0.1, 2), side="right", badge="i")
 head(["NOBODY NAMED HIM.", "EVERYBODY KNEW."], T(1104.8), 5.6, side="center", size=120, accent=(1,))
 vs("COACH'S RIGHT", "CRITICS' RIGHT", T(1120.4), 9.6, ltag="TO DEFEND HIS CALLS", rtag="TO ASK QUESTIONS")
 head(["CRITICISM IS NOT ALWAYS AN ATTACK.", "DISAGREEMENT IS NOT DISRESPECT."], T(1131.0), round(T(1139.4) - T(1131.0) - 0.1, 2), side="center", size=84, accent=(1,))
