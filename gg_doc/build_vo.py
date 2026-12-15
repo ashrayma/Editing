@@ -54,7 +54,8 @@ CUTS = [
     (1472.62, 1478.95),  # controversy-centre line twice (v2: cut the whole first take, keep the lead-in)
     (1534.30, 1536.00),  # v2: "har kisi ka apna ro-" false start
     (1556.85, 1558.30),  # v2: "superstar I-" false start
-    (1587.35, 1588.95),  # v2: "unki real test" -> "unka real test" stumble
+    (1585.95, 1589.93, 0.1),  # v2: "aur shayad isi liye unki/unka real test" two broken takes; full retake from 1589.96 kept
+    (1323.55, 1325.27, 0.12),  # v2 p2: "lekin agar Gautam-" false start, retaken
     (1609.30, 1615.15),  # v2: "This is, that is the question..." stumble; clean retake kept
     (1618.60, 1623.75),  # v2: "And perhaps the most important line..." broke off, retaken
     (1636.90, 1638.25, 0.1),  # v2: "and no coach is-" broke off, retaken
