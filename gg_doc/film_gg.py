@@ -709,7 +709,7 @@ board("NEW ZEALAND IN INDIA · 2024", "0-3", [
     ("2ND TEST · PUNE", "series gone inside two Tests", "LOST · 113 RUNS", "red"),
     ("3RD TEST · MUMBAI", "chasing 147, all out for 121", "LOST · 25 RUNS", "red")], T(545.1), round(T(556.2) - T(545.1), 2),
     bg=Pp("nz24_out"), foot="India's <b>first home Test series defeat since 2012</b>")
-seq(556.2, 622.73, [PR(174), (Pp("s_nz2020"), {"dim": 0.3}), (K("nz20_bat"), {"push": BUG}), PR(188),
+seq(556.2, 622.73, [PR(174), (Pp("s_nz2020"), {"dim": 0.45, "bleed": True}), (K("nz20_bat"), {"push": BUG}), PR(188),
                     (Pp("s_rain"), {"dim": 0.4}), (K("nz20_bat2"), {"push": BUG}), PR(202), Pp("s_mcg_point"), (Pp("bgt_trophy"), {"dim": 0.3}), PR(216)])
 chips(["PITCHES?", "TEAM COMBINATION?", "SENIORS' FORM?", ("COACHING APPROACH?", "yellow")], T(556.2), 8.0, side="left", y=780, gap=0.9)
 glass("THE REVIEW MEETING", ["Rohit Sharma · Gautam Gambhir · Ajit Agarkar", "Selection, preparation, performance"], T(565.0), 20.0, side="right", badge="i")
