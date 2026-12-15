@@ -804,7 +804,7 @@ gbite(V("pb_utna"), "g_utna", "GAUTAM GAMBHIR", "PRESS CONFERENCE · DEC 2026 ·
 seq(1062.66, 1088.19, [PR(608), PR(93), PR(622), PR(107), PR(636), PR(121), V("ct_jump")])
 head(["THEN CAME", "THE CEAT AWARDS"], T(1072.4), 5.4, side="left", size=120, accent=(1,))
 glass("NO NAMES TAKEN", ["Widely read as a reply", "to former players and commentators"], T(1063.2), 8.6, side="right", badge="i")
-gbite(V("ceat_clip1_shreyas"), "c_harsha", "HARSHA BHOGLE", "CEAT CRICKET RATING AWARDS", [(0.0, 5.1, "\"Shreyas knows how to hold the bat. *You know how to hold the mic.*\"")], vertical=True)
+gbite(V("ceat_clip1_shreyas"), "c_harsha", "HARSHA BHOGLE", "CEAT CRICKET RATING AWARDS", [(0.0, 5.1, "\"Shreyas knows how to hold the bat. *He knows how to hold the mic.*\"")], vertical=True)
 seq(1088.19, 1095.73, [PR(55), PR(69), PR(135)])
 gbite(V("ceat_clip3_goenka"), "c_goenka", "HARSH GOENKA", "INTRODUCING SUNIL GAVASKAR", [(0.0, 5.4, "\"…he's also known as the *resident Indian*.\"")], vertical=True)
 seq(1095.73, 1101.17, [PR(83), PR(97)])
