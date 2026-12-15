@@ -690,7 +690,7 @@ def build_scenes():
     headline(["The lap of honour."], s, m - s)
     fb("lap_kohli", m, s + d - m, cover=True, pos="50% 30%")
     headline(["Sachin on their shoulders.", "And Kirsten too."], m, s + d - m, y=1240)
-    pill_top("KOHLI CARRYING HIS COACH", round(m + 0.6, 2), round(s + d - m - 0.6, 2), y=1460)
+    pill_top("KOHLI CARRYING HIS COACH", round(m + 0.6, 2), round(s + d - m - 0.6, 2), y=1560)
 
     # today
     s, d = at("now"), nx("now")
