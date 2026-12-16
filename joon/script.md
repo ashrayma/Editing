@@ -10,7 +10,7 @@ Delhi Capitals in June. Six months later they outbid Delhi Capitals for another 
 - Age 20. Delhi wicketkeeper-batter, top order. No senior domestic match for Delhi yet; no IPL match yet.
 - DPL 2026: 34 sixes, most in the tournament. 327 runs in 13 innings, strike rate 204.38 (most outlets;
   Times Now says 304 runs). Best: 83* off 34 vs New Delhi Tigers, 76 off 24 vs North Delhi Strikers.
-- Salary context: Rohit Sharma (MI) about ₹16.30 crore, Virat Kohli (RCB) ₹21 crore (reported retention fees).
+- Salary context: Rohit Sharma (MI) about ₹16.30 crore, Jasprit Bumrah (MI) ₹18 crore, Virat Kohli (RCB) ₹21 crore (reported retention fees).
   So: more than Rohit, about ₹1.25 crore less than Kohli. Do NOT say 'more than Kohli'.
 - ₹19.75 crore is about 40% of LSG's ₹50.85 crore purse.
 - 23 Jun 2026: Pant traded LSG -> DC for Kuldeep Yadav. LSG had paid ₹27 crore for Pant at the 2025 auction
@@ -22,7 +22,7 @@ Left out (no report found, or contradicted):
 
 ## Voiceover (Hinglish)
 
-0. **who** Kaun hai Siddharth Joon? Jise is IPL mein Rohit Sharma se zyada salary milegi, aur Virat Kohli se sirf sava crore kam.
+0. **who** Kaun hai Siddharth Joon? Woh ladka jise is IPL mein Rohit Sharma aur Jasprit Bumrah, dono se zyada salary milegi.
 1. **hook** 20 saal ka ladka. Delhi ke liye ek bhi senior match nahi khela. Aur LSG ne usse khareeda, 19 crore 75 lakh mein.
 2. **base** Base price sirf 30 lakh tha. Yaani apni keemat se 65 guna zyada.
 3. **record** IPL history ka sabse mehenga uncapped player. Pichla record 14 crore 20 lakh ka tha.
@@ -41,7 +41,8 @@ About 150 words = roughly 62-68 s with natural pauses.
 ## Edit plan
 | Line | On screen |
 |---|---|
-| hook (0:00) | Joon hitting a six, full screen, VO starts on frame 1. "20 YRS • 0 SENIOR MATCHES" |
+| who (0:00) | Salary stack: JOON ₹19.75 CR over BUMRAH ₹18 CR and ROHIT ₹16.30 CR, on Joon action footage |
+| hook | Joon hitting a six, full screen, VO starts on frame 1. "20 YRS • 0 SENIOR MATCHES" |
 | base | Rolling counter ₹30 LAKH -> ₹19.75 CR, then "65x" stamp (the shareable number, rule 8) |
 | record | Bar race: Prashant Veer / Kartik Sharma ₹14.20 CR vs JOON ₹19.75 CR, "RECORD" pill |
 | who | Joon with gloves, three pills: LEFT-HANDED / TOP ORDER / KEEPER |
