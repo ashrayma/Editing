@@ -40,3 +40,12 @@ today/out/snap*/
 today/out/.*hf-transaction*/
 today/out/work-*/
 joon/ref/
+joon/incoming/
+joon/assets/
+joon/reel/media/
+joon/reel/.hyperframes/
+joon/out/*.wav
+joon/out/*.mp4
+joon/out/*.log
+joon/out/work-*/
+joon/out/.*hf-transaction*/
