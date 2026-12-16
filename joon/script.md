@@ -10,6 +10,8 @@ Delhi Capitals in June. Six months later they outbid Delhi Capitals for another 
 - Age 20. Delhi wicketkeeper-batter, top order. No senior domestic match for Delhi yet; no IPL match yet.
 - DPL 2026: 34 sixes, most in the tournament. 327 runs in 13 innings, strike rate 204.38 (most outlets;
   Times Now says 304 runs). Best: 83* off 34 vs New Delhi Tigers, 76 off 24 vs North Delhi Strikers.
+- Salary context: Rohit Sharma (MI) about ₹16.30 crore, Virat Kohli (RCB) ₹21 crore (reported retention fees).
+  So: more than Rohit, about ₹1.25 crore less than Kohli. Do NOT say 'more than Kohli'.
 - ₹19.75 crore is about 40% of LSG's ₹50.85 crore purse.
 - 23 Jun 2026: Pant traded LSG -> DC for Kuldeep Yadav. LSG had paid ₹27 crore for Pant at the 2025 auction
   (then the IPL record); his DC fee is ₹15 crore.
@@ -20,10 +22,11 @@ Left out (no report found, or contradicted):
 
 ## Voiceover (Hinglish)
 
-1. **hook** Ek 20 saal ka ladka. Delhi ke liye ek bhi senior match nahi khela. Aur LSG ne usse khareeda, 19 crore 75 lakh mein.
+0. **who** Kaun hai Siddharth Joon? Jise is IPL mein Rohit Sharma se zyada salary milegi, aur Virat Kohli se sirf sava crore kam.
+1. **hook** 20 saal ka ladka. Delhi ke liye ek bhi senior match nahi khela. Aur LSG ne usse khareeda, 19 crore 75 lakh mein.
 2. **base** Base price sirf 30 lakh tha. Yaani apni keemat se 65 guna zyada.
 3. **record** IPL history ka sabse mehenga uncapped player. Pichla record 14 crore 20 lakh ka tha.
-4. **who** Naam: Siddharth Joon. Left-handed, top order, aur gloves bhi khud pehenta hai.
+4. **profile** Left-handed, top order, aur gloves bhi khud pehenta hai.
 5. **sixes** Delhi Premier League 2026 mein 34 chhakke. Poore season mein sabse zyada.
 6. **knocks** 24 gendon pe 76. 34 gendon pe naabad 83. Strike rate 200 se upar.
 7. **follow** Aisi auction stories ke liye page follow kar lo, kyunki asli twist abhi baaki hai.
@@ -31,7 +34,7 @@ Left out (no report found, or contradicted):
 9. **mirror** Delhi ka left-handed keeper gaya, toh LSG ne Delhi ka hi ek aur left-handed keeper dhoondh liya.
 10. **rival** Aur bidding mein saamne kaun tha? Delhi Capitals.
 11. **gap** Ek ne India ko Test match jitaaye hain. Doosre ne abhi tak IPL ki ek gend nahi kheli.
-12. **vote** Steal ya gamble? Ek word mein comment karo. Kal: is auction ke teen sabse bade surprises.
+12. **vote** Steal ya gamble? Ek word mein comment karo.
 
 About 150 words = roughly 62-68 s with natural pauses.
 
