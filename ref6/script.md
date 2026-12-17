@@ -4,9 +4,11 @@ Target length: about 70–75 s including the bites.
 
 ## VO script (Hinglish, one flowing take; [BITE] marks where Rohit speaks)
 
-Jis aadmi se India ki captaincy chheen li gayi, wahi aaj back-to-back centuries maar raha hai… aur match ke baad usne khud bata diya ki sab kab badla. Pehle Vizag mein century, phir Bengaluru mein sirf 72 balls mein century, aur 122 balls pe 179 runs. India 96 runs se jeeti, series 1-1. Aur jab poocha gaya ki kaisa lag raha hai, toh suno Rohit ne kya kaha.
+Rohit Sharma ne abhi abhi BCCI ko expose kar diya! Apne recent post-match presentation mein Rohit ne khud bola…
 
 **[BITE 1 · 0:03.8–0:15.2]** "I'm enjoying my game since last couple of years… since October, when I lost my captaincy when we went to Australia."
+
+"I lost my captaincy." Step down nahi, chhod di nahi… captaincy gayi. Aur yeh baat usne tab boli jab wahi aadmi back-to-back centuries maar raha hai. Pehle Vizag mein century, phir Bengaluru mein sirf 72 balls mein century, aur 122 balls pe 179 runs. India 96 runs se jeeti, series 1-1.
 
 Haan, wahi Rohit jisne 2024 mein T20 World Cup jitaya, 2025 mein Champions Trophy jitayi, aur phir bhi Australia tour se pehle ODI captaincy Shubman Gill ko de di gayi. Na koi drama, na koi press conference, bas bat uthaya aur khelta raha.
 
@@ -25,11 +27,12 @@ Aur socho, series ka decider hai Ahmedabad mein, wahi stadium jahan 2023 ka Worl
 ## On-screen text and beat sheet (separate from the VO)
 | Time | Visual | On-screen text |
 |---|---|---|
-| 0:00 | Rohit 2nd ODI century celebration (bat raised) | REMOVED AS CAPTAIN → BACK-TO-BACK 100s |
-| 0:04 | Vizag century photo, then a Bengaluru six | 1st ODI: 100 · 2nd ODI: 100 |
-| 0:07 | Counter rolls up | **179 off 122** ← shareable number |
-| 0:10 | Scoreboard-style card | 100 in 72 balls · India won by 96 · 1-1 |
-| 0:13 | **BITE 1** (Rohit, cropped and crests blurred) | "SINCE OCTOBER… I LOST MY CAPTAINCY" |
+| 0:00 | Rohit 2nd ODI century celebration (bat raised), hard cut to the interview | ROHIT JUST EXPOSED BCCI? |
+| 0:03 | **BITE 1** (Rohit, cropped and crests blurred) | "SINCE OCTOBER… I LOST MY CAPTAINCY" |
+| 0:14 | Freeze on Rohit; the word LOST gets a red underline | NOT "STEPPED DOWN". **LOST.** |
+| 0:18 | Vizag century photo, then a Bengaluru six | 1st ODI: 100 · 2nd ODI: 100 |
+| 0:21 | Counter rolls up | **179 off 122** ← shareable number |
+| 0:24 | Scoreboard-style card | 100 in 72 balls · India won by 96 · 1-1 |
 | 0:24 | T20 WC 2024 trophy photo → Champions Trophy 2025 photo | 2024 ✓ · 2025 ✓ |
 | 0:28 | Gill toss photo | ODI CAPTAIN: SHUBMAN GILL |
 | 0:31 | **BITE 2** | "ENJOYING WITH MY TEAMMATES" |
@@ -43,8 +46,9 @@ Aur socho, series ka decider hai Ahmedabad mein, wahi stadium jahan 2023 ka Worl
 
 Playbook checks:
 - Rule 1: action in the first frame (century celebration).
-- Rule 2: the star's own words by 0:13.
-- Rule 3: payoff by 0:03 ("back-to-back hundreds").
+- Rule 2: the star's own words by 0:03.
+- Rule 3: payoff by 0:03 (his own "I lost my captaincy" line).
+- Later beats in the table shift about +14 s, because the bite now comes first.
 - Rule 8: one shareable number (179 off 122).
 - Rule 9: one-word question at the end, plus a reason to follow.
 
@@ -62,7 +66,7 @@ Copyright:
 - Background (standard record): T20 WC 2024 and Champions Trophy 2025 won under Rohit. Gill was named ODI captain before the Oct 2025 Australia tour. India lost the 2023 WC final at Ahmedabad.
 
 **Dropped:**
-- The reference reel's line "Rohit exposed the team management". Rohit stated a fact; calling it an exposé is spin.
+- "Rohit exposed BCCI" is kept as the hook, on your call. It's framing, not a reported fact. The proof that follows is his real quote, word for word, so nothing is invented. The on-screen hook ends with "?" to keep it on the safe side.
 - "Forcibly removed because he won't play 2027": that is the reference's opinion, not a reported fact.
 - "Oldest to score an ODI hundred for a Full Member nation": only one source.
 - Rohit's fuller-length / lofted-shot explanation: it isn't in the interview clip you shared.
