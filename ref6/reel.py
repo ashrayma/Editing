@@ -373,7 +373,6 @@ CAPS = [
     ("b", 41.4, "“I know there's a *last hurdle* to cross,"), ("b", 43.3, "but I'm not looking that far ahead."), ("b", 45.3, "I want to focus on *Ahmedabad*…”"),
     (102.4, "The series *decider* is in *Ahmedabad*,"), (104.9, "the stadium where the *2023 World Cup final* was lost."),
     (117.5, "So tell me: at the *2027 World Cup*,"), (119.3, "should Rohit go as just a *batter*…"), (121.2, "or as *captain* again?"),
-    (122.2, "Comment one word: *Batter* or *Captain*?"),
 ]
 
 
@@ -382,7 +381,7 @@ def captions():
     caps.sort(key=lambda c: c[0])
     for k, (t, txt) in enumerate(caps):
         nxt = caps[k + 1][0] if k + 1 < len(caps) else TOTAL - 0.2
-        end = min(nxt, t + 4.0)
+        end = min(nxt, t + 4.0, R(122.3) if t < R(122.3) else TOTAL)
         i = nid("cp")
         ws = []
         for j, w in enumerate(txt.split()):
@@ -558,7 +557,7 @@ def build_scenes():
     bite(1, label=False)
     events.append((B0[1], "impact"))
     shake(B0[1], 10)
-    ring(BT(11.9), BE[1] - BT(11.9), 90, 1310, 900, 130)
+    ring(BT(11.9), BE[1] - BT(11.9), 90, 1405, 900, 115)
 
     # ---------------- "I lost my captaincy" -> not stepped down
     flash(R(12.7), "rgba(229,72,77,.8)")
@@ -628,13 +627,13 @@ def build_scenes():
 
     # ---------------- Ahmedabad
     flash(R(102.4))
-    still("ahmedabad", R(102.4), R(117.5) - R(102.4), dim=0.35, push=(1.35, 1.1), drift=(0, 0), fin=0.05)
-    tag("3rd ODI · AHMEDABAD · 19 DEC", R(102.6), R(117.4) - R(102.6), 70, 330, size=44)
+    still("ahmedabad", R(102.4), R(119.8) - R(102.4), dim=0.35, push=(1.35, 1.1), drift=(0, 0), fin=0.05)
+    tag("3rd ODI · AHMEDABAD · 19 DEC", R(102.6), R(119.5) - R(102.6), 70, 330, size=44)
     big("DECIDER", R(103.6), R(105.0) - R(103.6), 560, size=200, color=Y)
     card("final23_down", R(105.0), R(117.4) - R(105.0), 190, 520, 700, 520, rot=-8, tag="2023 FINAL · LOST HERE", enter="up", pos="55% 30%", filt="grayscale(.6)")
 
     # ---------------- END: vote
-    vote4(R(117.5), TOTAL - R(117.5), R(119.6), R(121.3))
+    vote4(R(119.5), TOTAL - R(119.5), R(119.6), R(121.3))
     ec = nid("ec")
     box(ec, R(122.3), TOTAL - R(122.3), "endq", "", '<div class="eqq">COMMENT ONE WORD</div><div class="eqf">FOLLOW FOR MORE</div>')
     events.append((R(122.3), "ding"))
