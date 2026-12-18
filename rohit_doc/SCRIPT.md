@@ -8,23 +8,31 @@ Recording: one file per chapter (12 files), same room, same distance from the ph
 
 ## CHAPTER 1 — THE RETURN THAT NOBODY EXPECTED
 
-Imagine karo…
+### HOOK
 
-Ek aisa cricketer jisne apni team ko 5 IPL trophies jitayi hon.
+Imagine a captain who has won 5 IPL trophies for his franchise.
 
-Jisne India ko 2 ICC trophies jitayi hon.
+The same captain is removed from leadership. His replacement takes over. The fans are angry. The team struggles.
 
-Aur jiske naam par ODI cricket ka sabse bada individual score ho: 264 runs.
+And then, almost 3 years later, the same franchise calls him back.
 
-Ab sochiye, agar usi aadmi ko uski team ki captaincy se hata diya jaaye… uski jagah kisi aur ko captain bana diya jaaye… aur phir 3 saal baad, jab wahi team mushkil mein ho, toh usse wapas bulaya jaaye.
+But when they offer him the captaincy again, his first response is not excitement.
 
-Lekin is baar ek twist hai.
-
-Jab usse dobara captain banne ka offer milta hai, toh uska pehla jawab hota hai…
+It's:
 
 "I'm not prepared for this right now."
 
-Yeh jawab tha Rohit Sharma ka.
+Why would a man who has already won everything with Mumbai Indians hesitate to become their captain again?
+
+Because this isn't just a story about a comeback.
+
+It's a story about how many times Indian cricket decided Rohit Sharma's time was over.
+
+And how many times Rohit proved otherwise.
+
+Har baar duniya ne kaha, Rohit khatam. Aur har baar woh ek naye roop mein lautkar aaya.
+
+### AFTER THE HOOK
 
 November 2026. Mumbai Indians ne Rohit ko ek baar phir apna captain banane ka faisla kiya.
 
@@ -34,23 +42,11 @@ Yeh us team mein wapsi thi jisne kabhi usse leadership se hata diya tha.
 
 Isi liye usne turant haan nahi kaha.
 
-Usne socha. Family se baat ki. Apne aap se sawaal kiye.
-
-Kya main dobara yeh responsibility le sakta hoon?
-
-Aur phir usne haan keh diya.
-
-Lekin sawaal yeh hai…
-
-Rohit Sharma ko baar-baar apni jagah kyun prove karni padi?
-
 Ek waqt tha jab use India ki 2011 World Cup team mein jagah nahi mili.
 
 Ek waqt aaya jab usne apni aankhon ke saamne World Cup final haara.
 
 Aur jab woh India ko World Cup jitakar laaya, tab bhi uski captaincy chali gayi.
-
-Har baar duniya ne kaha, Rohit khatam. Aur har baar woh ek naye roop mein lautkar aaya.
 
 Toh kya Rohit Sharma waqai India's greatest captain hai?
 
