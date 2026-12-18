@@ -5,7 +5,7 @@ their face-cam and their edit stay out of our reel.
 
 ## VO (Hinglish, one take, ~70–75 s)
 
-Poori duniya mein sirf ek fast bowler hai jisne T20 cricket ko aisa kuch karke dikhaya hai jo aaj tak koi aur pace bowler nahi kar paaya, aur woh hai Hardik Pandya. Two thousand runs aur hundred wickets, men's T20Is ki history mein ye double sirf chaar-paanch logon ke paas hai, aur unme se baaki sab spinners hain. Shakib, Nabi, Sikandar Raza… sab spin daalte hain. Ek akela fast-bowling all-rounder jo is club mein hai, woh hai HP 33.
+What if I tell you ki Hardik Pandya duniya ka akela fast-bowling all-rounder hai jisne T20 internationals mein two thousand runs bhi banaye aur hundred wickets bhi liye? Akela. Men's T20I ki history mein ye double sirf chaar-paanch logon ke paas hai, aur unme se baaki sab spinners hain. Shakib, Nabi, Sikandar Raza… sab spin daalte hain. Ek akela pacer jo is club mein hai, woh hai HP 33.
 
 Aur ye milestone aaya bhi kaise, dekho. Ahmedabad, December 2025, South Africa ke against paanchva T20I. Hardik aate hain aur sixteen balls mein fifty maar dete hain, India ka second-fastest T20I fifty, sirf Yuvraj Singh ke twelve-ball fifty ke peeche. Sixty-three off twenty-five, aur isi innings mein two thousand runs poore, aur wickets pehle se hundred ke upar. Ek hi raat, double complete.
 
@@ -21,7 +21,7 @@ Toh aap batao, Kapil Dev ke baad India ka sabse bada fast-bowling all-rounder…
 
 | Time | Visual | On-screen text |
 |---|---|---|
-| 0:00 | Hardik celebrating a wicket (arms out), push-in | ONLY ONE FAST BOWLER IN HISTORY |
+| 0:00 | Hardik celebrating a wicket (arms out), push-in | WHAT IF I TELL YOU… |
 | 0:03 | Counter roll | **2000+ RUNS · 100+ WICKETS** (the shareable number) |
 | 0:07 | 4-card club: Shakib / Nabi / Raza (grey, "SPIN") + Hardik (yellow, "PACE") | THE ONLY PACER IN THE CLUB |
 | 0:14 | Ahmedabad, Dec 2025, Hardik six | 16-BALL FIFTY · 63 (25) |
@@ -46,6 +46,7 @@ Verified:
 - Kapil Dev is used as the pairing legend; no Kapil numbers are on screen.
 
 Dropped / kept vague:
+- "200 wickets" in the requested hook: Hardik has about 107–114 T20I wickets, not 200, so the hook says 100. (All-format or all-T20 totals near 200 wickets aren't unique: many all-rounders have them.)
 - Exact current career totals. Sources disagree (2,128/107 vs 2,288/114), so the reel says "2000+ / 100+".
 - "Only fast-bowling all-rounder since Kapil Dev" is opinion, so it is asked as a question, not stated as a fact.
 - "Third player in the world" is dropped because sources count the club differently.
