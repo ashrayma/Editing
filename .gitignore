@@ -608,3 +608,13 @@ ref_kt/
 kohlitons_reel/out/*.mp4
 kohlitons_reel/out/*.wav
 kohlitons_reel/make.log
+rohit_doc/out/*.mp4
+rohit_doc/out/*.wav
+rohit_doc/out/*.log
+rohit_doc/out/sheet*.png
+rohit_doc/hf/media/
+rohit_doc/hf/*/.hyperframes/
+rohit_doc/models
+rohit_doc/node_modules
+rohit_doc/clipsn/
+rohit_doc/assets/hi/

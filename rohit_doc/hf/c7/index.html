@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:"IDisp";font-weight:400;font-style:normal;src:url(../media/InterDisplay-Regular.otf)}@font-face{font-family:"IDisp";font-weight:400;font-style:italic;src:url(../media/InterDisplay-RegularItalic.otf)}@font-face{font-family:"IDisp";font-weight:600;font-style:normal;src:url(../media/InterDisplay-SemiBold.otf)}@font-face{font-family:"IDisp";font-weight:600;font-style:italic;src:url(../media/InterDisplay-SemiBoldItalic.otf)}@font-face{font-family:"IDisp";font-weight:700;font-style:normal;src:url(../media/InterDisplay-Bold.otf)}@font-face{font-family:"IDisp";font-weight:700;font-style:italic;src:url(../media/InterDisplay-BoldItalic.otf)}@font-face{font-family:"IDisp";font-weight:800;font-style:normal;src:url(../media/InterDisplay-ExtraBold.otf)}@font-face{font-family:"IDisp";font-weight:800;font-style:italic;src:url(../media/InterDisplay-ExtraBoldItalic.otf)}@font-face{font-family:"IDisp";font-weight:900;font-style:normal;src:url(../media/InterDisplay-Black.otf)}@font-face{font-family:"IDisp";font-weight:900;font-style:italic;src:url(../media/InterDisplay-BlackItalic.otf)}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0d0e10;font-family:"IDisp",system-ui,sans-serif;color:#fff}
+#cam{position:absolute;inset:-20px;transform-origin:50% 50%}
+#world{position:absolute;inset:20px}
+.layer{position:absolute;inset:0}
+.stagebg{position:absolute;inset:0;background:radial-gradient(90% 90% at 50% 40%,#1a1b1f 0%,#0d0e10 70%)}
+.bgpic{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) saturate(.7) brightness(.8)}
+.gridbg{position:absolute;inset:-140px;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:120px 120px}
+.glow{position:absolute;inset:0;background:radial-gradient(40% 50% at 18% 30%,rgba(254,222,92,.07),rgba(0,0,0,0) 70%)}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.55) 100%)}
+.grain{position:absolute;inset:-60px;background:url(../media/grain.png);opacity:.06;mix-blend-mode:overlay;z-index:880;pointer-events:none}
+.card{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 0 2px rgba(255,255,255,.08);background:#111}
+.cin{position:absolute;inset:0}
+.cbar{position:absolute;left:0;top:0;bottom:0;width:8px;background:#FEDE5C}
+.tblock{position:absolute}
+.tag{display:inline-block;padding:9px 18px;border-radius:10px;background:#FEDE5C;color:#111;font-size:24px;font-weight:900;letter-spacing:.12em;margin-bottom:22px;white-space:nowrap}
+.head{font-weight:900;letter-spacing:-0.03em;line-height:1.04;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.sub{margin-top:22px;font-size:32px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.72)}
+.credit{position:absolute;right:44px;top:92px;font-size:15px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.6);text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.ftag{position:absolute;left:44px;top:92px;padding:9px 18px;border-radius:10px;background:#FEDE5C;color:#111;font-size:22px;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+.statbox{position:absolute;top:50%;transform:translateY(-58%)}
+.big{font-weight:900;line-height:.92;letter-spacing:-0.04em;text-shadow:0 16px 60px rgba(0,0,0,.5);white-space:nowrap}
+.blab{margin-top:22px;font-size:44px;font-weight:800;color:#fff;letter-spacing:-0.01em}
+.bsub{margin-top:12px;font-size:30px;font-weight:600;color:rgba(255,255,255,.65)}
+.wbox{position:absolute;left:120px;right:120px;top:50%;transform:translateY(-58%);text-align:center;font-weight:900;letter-spacing:-0.035em;line-height:1.02}
+.wl{overflow:hidden;padding:0 .05em .08em}
+.wl span{display:inline-block;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+.chbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:60px}
+.chyear{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-size:440px;font-weight:900;letter-spacing:-0.05em;color:transparent;-webkit-text-stroke:2px rgba(254,222,92,.22);line-height:1}
+.chnum{position:relative;font-size:28px;font-weight:800;letter-spacing:.32em;color:#FEDE5C}
+.chline{position:relative;width:120px;height:4px;background:#FEDE5C;margin:24px 0 26px;transform-origin:center}
+.chtitle{position:relative;overflow:hidden;font-size:118px;font-weight:900;letter-spacing:-0.035em;line-height:1.05;padding:0 .05em .08em}
+.chtitle span{display:inline-block}
+.qbox{position:absolute;top:50%;transform:translateY(-55%)}
+.qm{font-size:260px;line-height:.6;font-weight:900;color:#FEDE5C;height:120px;transform-origin:left top}
+.qt{font-weight:800;font-style:italic;letter-spacing:-0.02em;line-height:1.12;color:#fff}
+.qw{margin-top:30px;font-size:24px;font-weight:800;letter-spacing:.16em;color:rgba(255,255,255,.6)}
+.lbox{position:absolute;left:240px;right:240px;top:50%;transform:translateY(-56%)}
+.li{position:relative;display:flex;align-items:center;gap:26px;font-size:58px;font-weight:800;letter-spacing:-0.02em;margin-bottom:18px;width:fit-content}
+.lm{color:#FEDE5C;width:60px;text-align:center}
+.lx{position:absolute;left:80px;right:-10px;top:52%;height:6px;background:#e5484d;transform-origin:left}
+.yrow{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:60px}
+.yrw{display:flex;gap:34px}
+.yc{width:250px;height:250px;border-radius:26px;background:rgba(254,222,92,.12);box-shadow:inset 0 0 0 3px #FEDE5C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.yc i{font-style:normal;font-size:80px}
+.yc span{font-size:66px;font-weight:900;color:#FEDE5C;letter-spacing:-0.02em}
+.ylab2{margin-top:44px;font-size:34px;font-weight:800;letter-spacing:.22em;color:#fff}
+.vbox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:90px;padding-bottom:70px}
+.vcol{width:620px;text-align:center}
+.vnum{font-size:200px;font-weight:900;color:#FEDE5C;letter-spacing:-0.04em;line-height:1}
+.vname{margin-top:16px;font-size:54px;font-weight:900}
+.vsub{margin-top:8px;font-size:30px;font-weight:600;color:rgba(255,255,255,.65)}
+.vdiv{width:120px;height:120px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900}
+.sbox2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px}
+.slogo{width:560px;margin-bottom:30px}
+.sline{font-size:62px;font-weight:900;letter-spacing:-0.02em;text-align:center;max-width:1500px}
+.ssub{margin-top:16px;font-size:32px;font-weight:600;color:rgba(255,255,255,.7);text-align:center}
+.sbtn{margin-top:40px;padding:20px 54px;border-radius:14px;background:#e62117;color:#fff;font-size:36px;font-weight:900;letter-spacing:.08em}
+.sbell{position:absolute;left:calc(50% + 230px);bottom:calc(50% - 190px);font-size:56px}
+.subt{position:absolute;left:0;right:0;bottom:44px;text-align:center}
+.subt span{display:inline-block;max-width:1500px;padding:7px 18px;border-radius:8px;background:rgba(10,10,12,.62);color:#fff;font-size:31px;font-weight:600;line-height:1.3}
+.brand{position:absolute;right:40px;top:30px;z-index:950;opacity:.95}
+.brand img{width:210px}
+.follow{position:absolute;left:44px;top:36px;z-index:950;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:rgba(255,255,255,.78);text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.follow i{width:9px;height:9px;border-radius:50%;background:#FEDE5C;box-shadow:0 0 10px #FEDE5C}
+</style></head><body>
+<div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-fps="30" data-duration="69.61">
+<div id="cam"><div id="world">
+<div id="bg391" class="clip layer" data-start="0.0" data-duration="6.24" style="z-index:492"><div class="stagebg"></div><video src="../media/clipsn_barbados_interview.mp4" muted playsinline data-start="0.0" data-duration="6.24" data-media-start="26.0" class="clip bgpic" style="opacity:0.14"></video><div class="gridbg" id="bg391g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="0.0" data-duration="6.24" style="z-index:493"><div id="vc392" class="card" style="left:1278px;top:70px;width:484px;height:860px;transform:rotate(1.0deg)"><div class="cin" id="vc392i"><img src="../media/clipsn_barbados_interview_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_barbados_interview.mp4" muted playsinline class="clip" data-start="0.0" data-duration="6.24" data-media-start="26.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="0.0" data-duration="6.24" style="left:120px;width:1030px;top:50%;transform:translateY(-55%);z-index:494"><div class="head" id="tx393b" style="font-size:74px">Every time they wrote him off</div><div class="sub" id="tx393c">A new chapter.</div></div>
+<div class="clip credit" data-start="0.0" data-duration="6.24" style="z-index:495">VIDEO: JIOHOTSTAR</div>
+<div id="bg394" class="clip layer" data-start="6.24" data-duration="8.26" style="z-index:496"><div class="stagebg"></div><div class="gridbg" id="bg394g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip wbox" data-start="6.24" data-duration="8.26" style="z-index:497;font-size:100px"><div class="wl" id="wd395l0"><span style="color:#fff">Greatness is not never falling.</span></div></div>
+<div id="bg396" class="clip layer" data-start="14.5" data-duration="6.36" style="z-index:498"><div class="stagebg"></div><div class="gridbg" id="bg396g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip wbox" data-start="14.5" data-duration="6.36" style="z-index:499;font-size:120px"><div class="wl" id="wd397l0"><span style="color:#fff">It is how many times</span></div><div class="wl" id="wd397l1"><span style="color:#fff">you <span style="color:#FEDE5C">get back up.</span></span></div></div>
+<div id="bg398" class="clip layer" data-start="20.86" data-duration="4.56" style="z-index:500"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_rohit_asiacup22_trophy.png" style="opacity:0.16"><div class="gridbg" id="bg398g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="20.86" data-duration="4.56" style="z-index:501"><div id="pc399" class="card" style="left:800px;top:238px;width:1000px;height:525px;transform:rotate(1.2deg)"><div class="cin" id="pc399i"><img src="../media/assets_hi_rohit_asiacup22_trophy.png" style="width:100%;height:100%;object-fit:cover"></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="20.86" data-duration="4.56" style="left:120px;width:590px;top:50%;transform:translateY(-55%);z-index:502"><div class="head" id="tx400b" style="font-size:74px">Rohit has shown it, again and again</div></div>
+<div class="clip credit" data-start="20.86" data-duration="4.56" style="z-index:503">PHOTO: BCCI</div>
+<div id="bg401" class="clip layer" data-start="25.42" data-duration="10.82" style="z-index:504"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_rohit_wc19_ton_flags.png" style="opacity:0.25"><div class="gridbg" id="bg401g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip vbox" data-start="25.42" data-duration="10.82" style="z-index:505"><div class="vcol" id="vs402a"><div class="vnum" style="font-size:130px">RECORDS</div><div class="vname">the batter</div><div class="vsub">3 double tons, 264</div></div><div class="vdiv" id="vs402d">VS</div><div class="vcol" id="vs402b"><div class="vnum" style="font-size:130px">TROPHIES</div><div class="vname">the captain</div><div class="vsub">5 IPL, 2 ICC</div></div></div>
+<div id="bg403" class="clip layer" data-start="36.24" data-duration="6.6" style="z-index:506"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_dhoni_rohit_caps.png" style="opacity:0.25"><div class="gridbg" id="bg403g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip vbox" data-start="36.24" data-duration="6.6" style="z-index:507"><div class="vcol" id="vs404a"><div class="vnum" style="font-size:200px">DHONI</div><div class="vname"></div><div class="vsub">?</div></div><div class="vdiv" id="vs404d">VS</div><div class="vcol" id="vs404b"><div class="vnum" style="font-size:200px">ROHIT</div><div class="vname"></div><div class="vsub">?</div></div></div>
+<div id="bg405" class="clip layer" data-start="42.84" data-duration="1.94" style="z-index:508"><div class="stagebg"></div><div class="gridbg" id="bg405g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip wbox" data-start="42.84" data-duration="1.94" style="z-index:509;font-size:120px"><div class="wl" id="wd406l0"><span style="color:#fff">Tell us in the <span style="color:#FEDE5C">comments.</span></span></div></div>
+<div id="bg407" class="clip layer" data-start="44.78" data-duration="12.82" style="z-index:510"><div class="stagebg"></div><div class="gridbg" id="bg407g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip sbox2" data-start="44.78" data-duration="12.82" style="z-index:511"><img class="slogo" id="sb408g" src="../media/logo.png"><div class="sline" id="sb408l">The stories behind the records.</div><div class="ssub" id="sb408s">Subscribe to The Cricket Lounge.</div><div class="sbtn" id="sb408b"><span id="sb408bt">SUBSCRIBE</span></div><div class="sbell" id="sb408e">&#128276;</div></div>
+<div id="bg409" class="clip layer" data-start="57.6" data-duration="8.207" style="z-index:512"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_rohit_wc19_ton_raise.png" style="opacity:0.3"><div class="gridbg" id="bg409g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip wbox" data-start="57.6" data-duration="8.207" style="z-index:513;font-size:110px"><div class="wl" id="wd410l0"><span style="color:#fff">Records are remembered.</span></div><div class="wl" id="wd410l1"><span style="color:#fff">Stories make <span style="color:#FEDE5C">legends.</span></span></div></div>
+<div id="bg411" class="clip layer" data-start="65.807" data-duration="3.803" style="z-index:514"><div class="stagebg"></div><div class="gridbg" id="bg411g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip sbox2" data-start="65.807" data-duration="3.803" style="z-index:515"><img class="slogo" id="sb412g" src="../media/logo.png"><div class="sline" id="sb412l">Thanks for watching.</div><div class="ssub" id="sb412s">Subscribe for more cricket stories.</div><div class="sbtn" id="sb412b"><span id="sb412bt">SUBSCRIBE</span></div><div class="sbell" id="sb412e">&#128276;</div></div>
+<div class="clip subt" data-start="0.12" data-duration="4.091" style="z-index:900"><span>Kyunki har baar jab duniya ne unhe khatam samjha, Rohit ne ek</span></div>
+<div class="clip subt" data-start="4.211" data-duration="1.959" style="z-index:900"><span>naya chapter shuru kiya.</span></div>
+<div class="clip subt" data-start="6.36" data-duration="3.72" style="z-index:900"><span>Aur shayad unki kahaani ka sabse important lesson bhi yahi</span></div>
+<div class="clip subt" data-start="10.08" data-duration="4.39" style="z-index:900"><span>hai: greatness ka matlab yeh nahi hota ki aap kabhi girte nahi.</span></div>
+<div class="clip subt" data-start="14.62" data-duration="4.066" style="z-index:900"><span>Greatness ka matlab hai ki aap kitni baar girne ke baad khud</span></div>
+<div class="clip subt" data-start="18.686" data-duration="2.044" style="z-index:900"><span>ko dobara khada karte ho.</span></div>
+<div class="clip subt" data-start="20.98" data-duration="4.33" style="z-index:900"><span>Rohit Sharma ne apne career mein yeh baar-baar karke dikhaya hai.</span></div>
+<div class="clip subt" data-start="25.54" data-duration="3.941" style="z-index:900"><span>Ab sawaal aapse hai: aapke liye Rohit Sharma ki sabse badi</span></div>
+<div class="clip subt" data-start="29.481" data-duration="1.709" style="z-index:900"><span>achievement kya hai?</span></div>
+<div class="clip subt" data-start="31.36" data-duration="3.405" style="z-index:900"><span>Ek batter ke roop mein unke records, ya ek captain ke roop</span></div>
+<div class="clip subt" data-start="34.765" data-duration="1.465" style="z-index:900"><span>mein unki trophies?</span></div>
+<div class="clip subt" data-start="36.36" data-duration="3.521" style="z-index:900"><span>Aur jab Indian cricket ke greatest captains ki baat hoti hai,</span></div>
+<div class="clip subt" data-start="39.881" data-duration="2.889" style="z-index:900"><span>toh aap Dhoni ko choose karenge ya Rohit ko?</span></div>
+<div class="clip subt" data-start="42.96" data-duration="1.79" style="z-index:900"><span>Comment mein zaroor bataiye.</span></div>
+<div class="clip subt" data-start="44.9" data-duration="3.607" style="z-index:900"><span>Agar aapko cricket ki aisi hi stories pasand hain, jahan sirf</span></div>
+<div class="clip subt" data-start="48.507" data-duration="3.371" style="z-index:900"><span>records nahi, balki unke peeche ki struggle, pressure aur</span></div>
+<div class="clip subt" data-start="51.878" data-duration="3.667" style="z-index:900"><span>untold moments bhi saamne aate hain, toh The Cricket Lounge ko</span></div>
+<div class="clip subt" data-start="55.545" data-duration="2.065" style="z-index:900"><span>subscribe karna mat bhooliye.</span></div>
+<div class="clip subt" data-start="57.72" data-duration="3.614" style="z-index:900"><span>Kyunki cricket mein records sabko yaad rehte hain, lekin un</span></div>
+<div class="clip subt" data-start="61.334" data-duration="4.576" style="z-index:900"><span>records ke peeche ki kahaaniyan hi kisi player ko legend banati hain.</span></div>
+</div></div>
+<div class="grain" id="grainTop"></div>
+<div class="follow"><i></i>True cricket fan? Subscribe to theCricketLounge</div>
+<div class="brand"><img src="../media/logo.png"></div>
+</div>
+<script src="../media/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#bg391g",{x:0,y:0},{x:-80,y:-60,duration:6.24,ease:"none"},0.0);
+tl.fromTo("#vc392",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},0.0);
+tl.fromTo("#vc392i",{scale:1.0},{scale:1.05,duration:6.24,ease:"none"},0.0);
+tl.fromTo("#tx393b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.15);
+tl.fromTo("#tx393c",{opacity:0,y:30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.29);
+tl.fromTo("#bg394g",{x:0,y:0},{x:-80,y:-60,duration:8.26,ease:"none"},6.24);
+tl.fromTo("#wd395l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},6.39);
+tl.fromTo("#bg396g",{x:0,y:0},{x:-80,y:-60,duration:6.36,ease:"none"},14.5);
+tl.fromTo("#wd397l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},14.65);
+tl.fromTo("#wd397l1 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},14.81);
+tl.fromTo("#bg398g",{x:0,y:0},{x:-80,y:-60,duration:4.56,ease:"none"},20.86);
+tl.fromTo("#pc399",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},20.86);
+tl.fromTo("#pc399i",{scale:1.0},{scale:1.07,duration:4.56,ease:"none"},20.86);
+tl.fromTo("#tx400b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},21.01);
+tl.fromTo("#bg401g",{x:0,y:0},{x:-80,y:-60,duration:10.82,ease:"none"},25.42);
+tl.fromTo("#vs402a",{opacity:0,x:-80},{opacity:1,x:0,duration:0.7,ease:"expo.out"},25.52);
+tl.fromTo("#vs402b",{opacity:0,x:80},{opacity:1,x:0,duration:0.7,ease:"expo.out"},25.92);
+tl.fromTo("#vs402d",{opacity:0,scale:2},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},25.72);
+tl.fromTo("#bg403g",{x:0,y:0},{x:-80,y:-60,duration:6.60,ease:"none"},36.24);
+tl.fromTo("#vs404a",{opacity:0,x:-80},{opacity:1,x:0,duration:0.7,ease:"expo.out"},36.34);
+tl.fromTo("#vs404b",{opacity:0,x:80},{opacity:1,x:0,duration:0.7,ease:"expo.out"},36.74);
+tl.fromTo("#vs404d",{opacity:0,scale:2},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},36.54);
+tl.fromTo("#bg405g",{x:0,y:0},{x:-80,y:-60,duration:1.94,ease:"none"},42.84);
+tl.fromTo("#wd406l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},42.99);
+tl.fromTo("#bg407g",{x:0,y:0},{x:-80,y:-60,duration:12.82,ease:"none"},44.78);
+tl.fromTo("#sb408g",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.6,ease:"back.out(1.6)"},44.83);
+tl.fromTo("#sb408l",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"power3.out"},45.08);
+tl.fromTo("#sb408s",{opacity:0},{opacity:1,duration:0.6},45.38);
+tl.fromTo("#sb408b",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},45.58);
+tl.to("#sb408b",{scale:0.92,duration:0.12,yoyo:true,repeat:1},47.38);
+tl.to("#sb408b",{backgroundColor:"#2b2c30",duration:0.1},47.5);
+tl.to("#sb408bt",{color:"#bbb",duration:0.1},47.5);
+tl.call(()=>{document.getElementById("sb408bt").textContent="SUBSCRIBED"},null,47.5);
+tl.fromTo("#sb408e",{opacity:0,rotation:0},{opacity:1,rotation:18,duration:0.15,yoyo:true,repeat:5},47.88);
+tl.fromTo("#bg409g",{x:0,y:0},{x:-80,y:-60,duration:8.21,ease:"none"},57.6);
+tl.fromTo("#wd410l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},57.75);
+tl.fromTo("#wd410l1 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},57.91);
+tl.fromTo("#bg411g",{x:0,y:0},{x:-80,y:-60,duration:3.80,ease:"none"},65.807);
+tl.fromTo("#sb412g",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.6,ease:"back.out(1.6)"},65.857);
+tl.fromTo("#sb412l",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"power3.out"},66.107);
+tl.fromTo("#sb412s",{opacity:0},{opacity:1,duration:0.6},66.407);
+tl.fromTo("#sb412b",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},66.607);
+tl.to("#sb412b",{scale:0.92,duration:0.12,yoyo:true,repeat:1},67.518);
+tl.to("#sb412b",{backgroundColor:"#2b2c30",duration:0.1},67.638);
+tl.to("#sb412bt",{color:"#bbb",duration:0.1},67.638);
+tl.call(()=>{document.getElementById("sb412bt").textContent="SUBSCRIBED"},null,67.638);
+tl.fromTo("#sb412e",{opacity:0,rotation:0},{opacity:1,rotation:18,duration:0.15,yoyo:true,repeat:5},68.018);
+tl.fromTo("#cam",{scale:1.0,x:-4},{scale:1.012,x:4,duration:4.0,ease:"sine.inOut",repeat:18,yoyo:true},0);
+tl.fromTo("#grainTop",{x:0,y:0},{x:-48,y:-36,duration:69.61,ease:"steps(835)"},0);
+tl.set({},{},69.61);
+window.__timelines = window.__timelines || {};
+window.__timelines["root"] = tl;
+</script></body></html>

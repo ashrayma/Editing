@@ -1,0 +1,291 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:"IDisp";font-weight:400;font-style:normal;src:url(../media/InterDisplay-Regular.otf)}@font-face{font-family:"IDisp";font-weight:400;font-style:italic;src:url(../media/InterDisplay-RegularItalic.otf)}@font-face{font-family:"IDisp";font-weight:600;font-style:normal;src:url(../media/InterDisplay-SemiBold.otf)}@font-face{font-family:"IDisp";font-weight:600;font-style:italic;src:url(../media/InterDisplay-SemiBoldItalic.otf)}@font-face{font-family:"IDisp";font-weight:700;font-style:normal;src:url(../media/InterDisplay-Bold.otf)}@font-face{font-family:"IDisp";font-weight:700;font-style:italic;src:url(../media/InterDisplay-BoldItalic.otf)}@font-face{font-family:"IDisp";font-weight:800;font-style:normal;src:url(../media/InterDisplay-ExtraBold.otf)}@font-face{font-family:"IDisp";font-weight:800;font-style:italic;src:url(../media/InterDisplay-ExtraBoldItalic.otf)}@font-face{font-family:"IDisp";font-weight:900;font-style:normal;src:url(../media/InterDisplay-Black.otf)}@font-face{font-family:"IDisp";font-weight:900;font-style:italic;src:url(../media/InterDisplay-BlackItalic.otf)}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0d0e10;font-family:"IDisp",system-ui,sans-serif;color:#fff}
+#cam{position:absolute;inset:-20px;transform-origin:50% 50%}
+#world{position:absolute;inset:20px}
+.layer{position:absolute;inset:0}
+.stagebg{position:absolute;inset:0;background:radial-gradient(90% 90% at 50% 40%,#1a1b1f 0%,#0d0e10 70%)}
+.bgpic{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) saturate(.7) brightness(.8)}
+.gridbg{position:absolute;inset:-140px;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:120px 120px}
+.glow{position:absolute;inset:0;background:radial-gradient(40% 50% at 18% 30%,rgba(254,222,92,.07),rgba(0,0,0,0) 70%)}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.55) 100%)}
+.grain{position:absolute;inset:-60px;background:url(../media/grain.png);opacity:.06;mix-blend-mode:overlay;z-index:880;pointer-events:none}
+.card{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.75),0 0 0 2px rgba(255,255,255,.08);background:#111}
+.cin{position:absolute;inset:0}
+.cbar{position:absolute;left:0;top:0;bottom:0;width:8px;background:#FEDE5C}
+.tblock{position:absolute}
+.tag{display:inline-block;padding:9px 18px;border-radius:10px;background:#FEDE5C;color:#111;font-size:24px;font-weight:900;letter-spacing:.12em;margin-bottom:22px;white-space:nowrap}
+.head{font-weight:900;letter-spacing:-0.03em;line-height:1.04;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.sub{margin-top:22px;font-size:32px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.72)}
+.credit{position:absolute;right:44px;top:92px;font-size:15px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.6);text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.ftag{position:absolute;left:44px;top:92px;padding:9px 18px;border-radius:10px;background:#FEDE5C;color:#111;font-size:22px;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+.statbox{position:absolute;top:50%;transform:translateY(-58%)}
+.big{font-weight:900;line-height:.92;letter-spacing:-0.04em;text-shadow:0 16px 60px rgba(0,0,0,.5);white-space:nowrap}
+.blab{margin-top:22px;font-size:44px;font-weight:800;color:#fff;letter-spacing:-0.01em}
+.bsub{margin-top:12px;font-size:30px;font-weight:600;color:rgba(255,255,255,.65)}
+.wbox{position:absolute;left:120px;right:120px;top:50%;transform:translateY(-58%);text-align:center;font-weight:900;letter-spacing:-0.035em;line-height:1.02}
+.wl{overflow:hidden;padding:0 .05em .08em}
+.wl span{display:inline-block;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+.chbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:60px}
+.chyear{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-size:440px;font-weight:900;letter-spacing:-0.05em;color:transparent;-webkit-text-stroke:2px rgba(254,222,92,.22);line-height:1}
+.chnum{position:relative;font-size:28px;font-weight:800;letter-spacing:.32em;color:#FEDE5C}
+.chline{position:relative;width:120px;height:4px;background:#FEDE5C;margin:24px 0 26px;transform-origin:center}
+.chtitle{position:relative;overflow:hidden;font-size:118px;font-weight:900;letter-spacing:-0.035em;line-height:1.05;padding:0 .05em .08em}
+.chtitle span{display:inline-block}
+.qbox{position:absolute;top:50%;transform:translateY(-55%)}
+.qm{font-size:260px;line-height:.6;font-weight:900;color:#FEDE5C;height:120px;transform-origin:left top}
+.qt{font-weight:800;font-style:italic;letter-spacing:-0.02em;line-height:1.12;color:#fff}
+.qw{margin-top:30px;font-size:24px;font-weight:800;letter-spacing:.16em;color:rgba(255,255,255,.6)}
+.lbox{position:absolute;left:240px;right:240px;top:50%;transform:translateY(-56%)}
+.li{position:relative;display:flex;align-items:center;gap:26px;font-size:58px;font-weight:800;letter-spacing:-0.02em;margin-bottom:18px;width:fit-content}
+.lm{color:#FEDE5C;width:60px;text-align:center}
+.lx{position:absolute;left:80px;right:-10px;top:52%;height:6px;background:#e5484d;transform-origin:left}
+.yrow{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:60px}
+.yrw{display:flex;gap:34px}
+.yc{width:250px;height:250px;border-radius:26px;background:rgba(254,222,92,.12);box-shadow:inset 0 0 0 3px #FEDE5C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.yc i{font-style:normal;font-size:80px}
+.yc span{font-size:66px;font-weight:900;color:#FEDE5C;letter-spacing:-0.02em}
+.ylab2{margin-top:44px;font-size:34px;font-weight:800;letter-spacing:.22em;color:#fff}
+.vbox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:90px;padding-bottom:70px}
+.vcol{width:620px;text-align:center}
+.vnum{font-size:200px;font-weight:900;color:#FEDE5C;letter-spacing:-0.04em;line-height:1}
+.vname{margin-top:16px;font-size:54px;font-weight:900}
+.vsub{margin-top:8px;font-size:30px;font-weight:600;color:rgba(255,255,255,.65)}
+.vdiv{width:120px;height:120px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900}
+.sbox2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:70px}
+.slogo{width:560px;margin-bottom:30px}
+.sline{font-size:62px;font-weight:900;letter-spacing:-0.02em;text-align:center;max-width:1500px}
+.ssub{margin-top:16px;font-size:32px;font-weight:600;color:rgba(255,255,255,.7);text-align:center}
+.sbtn{margin-top:40px;padding:20px 54px;border-radius:14px;background:#e62117;color:#fff;font-size:36px;font-weight:900;letter-spacing:.08em}
+.sbell{position:absolute;left:calc(50% + 230px);bottom:calc(50% - 190px);font-size:56px}
+.subt{position:absolute;left:0;right:0;bottom:44px;text-align:center}
+.subt span{display:inline-block;max-width:1500px;padding:7px 18px;border-radius:8px;background:rgba(10,10,12,.62);color:#fff;font-size:31px;font-weight:600;line-height:1.3}
+.brand{position:absolute;right:40px;top:30px;z-index:950;opacity:.95}
+.brand img{width:210px}
+.follow{position:absolute;left:44px;top:36px;z-index:950;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:rgba(255,255,255,.78);text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.follow i{width:9px;height:9px;border-radius:50%;background:#FEDE5C;box-shadow:0 0 10px #FEDE5C}
+</style></head><body>
+<div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-fps="30" data-duration="155.68">
+<div id="cam"><div id="world">
+<div id="bg184" class="clip layer" data-start="0.0" data-duration="4.4" style="z-index:238"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_rohit_asiacup22_trophy.png" style="opacity:0.16"><div class="gridbg" id="bg184g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="0.0" data-duration="4.4" style="z-index:239"><div id="pc185" class="card" style="left:800px;top:238px;width:1000px;height:525px;transform:rotate(1.2deg)"><div class="cin" id="pc185i"><img src="../media/assets_hi_rohit_asiacup22_trophy.png" style="width:100%;height:100%;object-fit:cover"></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="0.0" data-duration="4.4" style="left:120px;width:590px;top:50%;transform:translateY(-55%);z-index:240"><div class="tag" id="tx186a">2022</div><div class="head" id="tx186b" style="font-size:74px">Full-time India captain</div></div>
+<div class="clip credit" data-start="0.0" data-duration="4.4" style="z-index:241">PHOTO: BCCI</div>
+<div id="bg187" class="clip layer" data-start="4.4" data-duration="2.92" style="z-index:242"><div class="stagebg"></div><div class="gridbg" id="bg187g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip wbox" data-start="4.4" data-duration="2.92" style="z-index:243;font-size:120px"><div class="wl" id="wd188l0"><span style="color:#fff">A different vision.</span></div></div>
+<div id="bg189" class="clip layer" data-start="7.32" data-duration="5.36" style="z-index:244"><div class="stagebg"></div><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline data-start="7.32" data-duration="5.36" data-media-start="10" class="clip bgpic" style="opacity:0.3"></video><div class="gridbg" id="bg189g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip wbox" data-start="7.32" data-duration="5.36" style="z-index:245;font-size:200px"><div class="wl" id="wd190l0"><span style="color:#fff"><span style="color:#FEDE5C">FEARLESS.</span></span></div></div>
+<div id="bg191" class="clip layer" data-start="12.68" data-duration="9.62" style="z-index:246"><div class="stagebg"></div><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline data-start="12.68" data-duration="9.62" data-media-start="8.0" class="clip bgpic" style="opacity:0.14"></video><div class="gridbg" id="bg191g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="12.68" data-duration="9.62" style="z-index:247"><div id="vc192" class="card" style="left:1040px;top:120px;width:760px;height:760px;transform:rotate(1.0deg)"><div class="cin" id="vc192i"><img src="../media/clipsn_wc23_final_out_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline class="clip" data-start="12.68" data-duration="9.62" data-media-start="8.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="12.68" data-duration="9.62" style="left:120px;width:830px;top:50%;transform:translateY(-55%);z-index:248"><div class="head" id="tx193b" style="font-size:74px">Pressure from ball 1</div><div class="sub" id="tx193c">Not saving wickets for the end.</div></div>
+<div class="clip credit" data-start="12.68" data-duration="9.62" style="z-index:249">VIDEO: ICC</div>
+<div id="bg194" class="clip layer" data-start="22.3" data-duration="3.8" style="z-index:250"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_rohit_captain_point.png" style="opacity:0.16"><div class="gridbg" id="bg194g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="22.3" data-duration="3.8" style="z-index:251"><div id="pc195" class="card" style="left:940px;top:274px;width:860px;height:452px;transform:rotate(1.2deg)"><div class="cin" id="pc195i"><img src="../media/assets_hi_rohit_captain_point.png" style="width:100%;height:100%;object-fit:cover"></div><div class="cbar"></div></div></div>
+<div class="clip credit" data-start="22.3" data-duration="3.8" style="z-index:252">PHOTO: BCCI</div>
+<div class="clip statbox" data-start="22.3" data-duration="3.8" style="left:120px;width:760px;text-align:left;z-index:253"><div class="big" id="st196a" style="color:#FEDE5C;font-size:300px">2023</div><div class="blab" id="st196b">World Cup at home</div></div>
+<div id="bg197" class="clip layer" data-start="26.1" data-duration="6.14" style="z-index:254"><div class="stagebg"></div><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline data-start="26.1" data-duration="6.14" data-media-start="12.0" class="clip bgpic" style="opacity:0.14"></video><div class="gridbg" id="bg197g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="26.1" data-duration="6.14" style="z-index:255"><div id="vc198" class="card" style="left:120px;top:120px;width:760px;height:760px;transform:rotate(-1.0deg)"><div class="cin" id="vc198i"><img src="../media/clipsn_wc23_final_out_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline class="clip" data-start="26.1" data-duration="6.14" data-media-start="12.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="26.1" data-duration="6.14" style="left:970px;width:830px;top:50%;transform:translateY(-55%);z-index:256"><div class="head" id="tx199b" style="font-size:74px">Fast starts</div><div class="sub" id="tx199c">The captain leading from the front.</div></div>
+<div class="clip credit" data-start="26.1" data-duration="6.14" style="z-index:257">VIDEO: ICC</div>
+<div id="bg200" class="clip layer" data-start="32.24" data-duration="3.64" style="z-index:258"><div class="stagebg"></div><div class="gridbg" id="bg200g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip statbox" data-start="32.24" data-duration="3.64" style="left:0px;width:1920px;text-align:center;z-index:259"><div class="big" id="st201a" style="color:#FEDE5C;font-size:360px">10</div><div class="blab" id="st201b">wins in a row</div><div class="bsub" id="st201c">2023 World Cup</div></div>
+<div id="bg202" class="clip layer" data-start="35.88" data-duration="6.92" style="z-index:260"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_asiacup23_trophy.png" style="opacity:0.16"><div class="gridbg" id="bg202g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="35.88" data-duration="6.92" style="z-index:261"><div id="pc203" class="card" style="left:800px;top:219px;width:1000px;height:562px;transform:rotate(1.2deg)"><div class="cin" id="pc203i"><img src="../media/assets_hi_asiacup23_trophy.png" style="width:100%;height:100%;object-fit:cover"></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="35.88" data-duration="6.92" style="left:120px;width:590px;top:50%;transform:translateY(-55%);z-index:262"><div class="head" id="tx204b" style="font-size:74px">Dominant everywhere</div><div class="sub" id="tx204c">Batting. Bowling. Fielding.</div></div>
+<div class="clip credit" data-start="35.88" data-duration="6.92" style="z-index:263">PHOTO: BCCI</div>
+<div id="bg205" class="clip layer" data-start="42.8" data-duration="3.86" style="z-index:264"><div class="stagebg"></div><video src="../media/clipsn_ahmedabad_dejected.mp4" muted playsinline data-start="42.8" data-duration="3.86" data-media-start="0" class="clip bgpic" style="opacity:0.25"></video><div class="gridbg" id="bg205g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip chbox" data-start="42.8" data-duration="3.86" style="z-index:265"><div class="chyear" id="ch206y">AHD</div><div class="chnum" id="ch206n">CHAPTER 05</div><div class="chline" id="ch206r"></div><div class="chtitle" id="ch206t"><span>19 November 2023</span></div></div>
+<div id="bg207" class="clip layer" data-start="46.66" data-duration="1.24" style="z-index:266"><div class="stagebg"></div><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline data-start="46.66" data-duration="1.24" data-media-start="0" class="clip bgpic" style="opacity:0.3"></video><div class="gridbg" id="bg207g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip wbox" data-start="46.66" data-duration="1.24" style="z-index:267;font-size:190px"><div class="wl" id="wd208l0"><span style="color:#fff">AHMEDABAD.</span></div></div>
+<div id="bg209" class="clip layer" data-start="47.9" data-duration="6.46" style="z-index:268"><div class="stagebg"></div><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline data-start="47.9" data-duration="6.46" data-media-start="0.0" class="clip bgpic" style="opacity:0.14"></video><div class="gridbg" id="bg209g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="47.9" data-duration="6.46" style="z-index:269"><div id="vc210" class="card" style="left:520px;top:60px;width:880px;height:880px;transform:rotate(0deg)"><div class="cin" id="vc210i"><img src="../media/clipsn_wc23_final_out_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline class="clip" data-start="47.9" data-duration="6.46" data-media-start="0.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="cbar"></div></div></div>
+<div class="clip credit" data-start="47.9" data-duration="6.46" style="z-index:270">VIDEO: ICC</div>
+<div id="bg211" class="clip layer" data-start="54.36" data-duration="7.1" style="z-index:271"><div class="stagebg"></div><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline data-start="54.36" data-duration="7.1" data-media-start="26.0" class="clip bgpic" style="opacity:0.14"></video><div class="gridbg" id="bg211g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="54.36" data-duration="7.1" style="z-index:272"><div id="vc212" class="card" style="left:1040px;top:120px;width:760px;height:760px;transform:rotate(1.0deg)"><div class="cin" id="vc212i"><img src="../media/clipsn_wc23_final_out_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline class="clip" data-start="54.36" data-duration="7.1" data-media-start="26.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="54.36" data-duration="7.1" style="left:120px;width:830px;top:50%;transform:translateY(-55%);z-index:273"><div class="head" id="tx213b" style="font-size:74px">Australia win the final</div></div>
+<div class="clip credit" data-start="54.36" data-duration="7.1" style="z-index:274">VIDEO: ICC</div>
+<div id="bg214" class="clip layer" data-start="61.46" data-duration="5.38" style="z-index:275"><div class="stagebg"></div><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline data-start="61.46" data-duration="5.38" data-media-start="14" class="clip bgpic" style="opacity:0.14"></video><div class="gridbg" id="bg214g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="61.46" data-duration="5.38" style="z-index:276"><div id="vc215" class="card" style="left:1020px;top:150px;width:700px;height:700px;transform:rotate(1.0deg)"><div class="cin" id="vc215i"><img src="../media/clipsn_wc23_final_out_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_wc23_final_out.mp4" muted playsinline class="clip" data-start="61.46" data-duration="5.38" data-media-start="14" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="cbar"></div></div></div>
+<div class="clip credit" data-start="61.46" data-duration="5.38" style="z-index:277">VIDEO: ICC</div>
+<div class="clip statbox" data-start="61.46" data-duration="5.38" style="left:120px;width:760px;text-align:left;z-index:278"><div class="big" id="st216a" style="color:#FEDE5C;font-size:300px">47</div><div class="blab" id="st216b">off 31 balls in the final</div></div>
+<div class="clip layer" data-start="66.84" data-duration="9.9" style="z-index:279;background:#000;overflow:hidden"><div id="vf217" style="position:absolute;inset:0"><img src="../media/clipsn_ahmedabad_dejected_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_ahmedabad_dejected.mp4" muted playsinline class="clip" data-start="66.84" data-duration="9.9" data-media-start="0.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="shade"></div></div>
+<div class="clip credit" data-start="66.84" data-duration="9.9" style="z-index:280">VIDEO: ICC</div>
+<div class="clip layer" data-start="76.74" data-duration="7.7" style="z-index:281;background:#000;overflow:hidden"><div id="vf218" style="position:absolute;inset:0"><img src="../media/clipsn_ahmedabad_dejected_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_ahmedabad_dejected.mp4" muted playsinline class="clip" data-start="76.74" data-duration="7.7" data-media-start="12.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="shade"></div></div>
+<div class="clip credit" data-start="76.74" data-duration="7.7" style="z-index:282">VIDEO: ICC</div>
+<div class="clip layer" data-start="84.44" data-duration="6.46" style="z-index:283;background:#000;overflow:hidden"><div id="vf219" style="position:absolute;inset:0"><img src="../media/clipsn_ahmedabad_dejected_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><video src="../media/clipsn_ahmedabad_dejected.mp4" muted playsinline class="clip" data-start="84.44" data-duration="6.46" data-media-start="24.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="shade"></div></div>
+<div class="clip ftag" id="ft220" data-start="84.44" data-duration="6.46" style="z-index:284">SO CLOSE</div>
+<div class="clip credit" data-start="84.44" data-duration="6.46" style="z-index:285">VIDEO: ICC</div>
+<div id="bg221" class="clip layer" data-start="90.9" data-duration="18.48" style="z-index:286"><div class="stagebg"></div><div class="gridbg" id="bg221g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip sbox2" data-start="90.9" data-duration="18.48" style="z-index:287"><img class="slogo" id="sb222g" src="../media/logo.png"><div class="sline" id="sb222l">Records are only half the story.</div><div class="ssub" id="sb222s">Subscribe. The most unexpected chapter is still to come.</div><div class="sbtn" id="sb222b"><span id="sb222bt">SUBSCRIBE</span></div><div class="sbell" id="sb222e">&#128276;</div></div>
+<div id="bg223" class="clip layer" data-start="109.38" data-duration="6.12" style="z-index:288"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_hardik_mi_unveil.png" style="opacity:0.25"><div class="gridbg" id="bg223g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip chbox" data-start="109.38" data-duration="6.12" style="z-index:289"><div class="chyear" id="ch224y">2024</div><div class="chnum" id="ch224n">CHAPTER 06</div><div class="chline" id="ch224r"></div><div class="chtitle" id="ch224t"><span>The Snub</span></div></div>
+<div id="bg225" class="clip layer" data-start="115.5" data-duration="6.8" style="z-index:290"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_hardik_mi_unveil.png" style="opacity:0.16"><div class="gridbg" id="bg225g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="115.5" data-duration="6.8" style="z-index:291"><div id="pc226" class="card" style="left:800px;top:219px;width:1000px;height:562px;transform:rotate(1.2deg)"><div class="cin" id="pc226i"><img src="../media/assets_hi_hardik_mi_unveil.png" style="width:100%;height:100%;object-fit:cover"></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="115.5" data-duration="6.8" style="left:120px;width:590px;top:50%;transform:translateY(-55%);z-index:292"><div class="tag" id="tx227a">DECEMBER 2023</div><div class="head" id="tx227b" style="font-size:66px">Hardik Pandya named MI captain</div></div>
+<div class="clip credit" data-start="115.5" data-duration="6.8" style="z-index:293">PHOTO: MUMBAI INDIANS</div>
+<div id="bg228" class="clip layer" data-start="122.3" data-duration="6.3" style="z-index:294"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_rohit_mi_45_back.png" style="opacity:0.16"><div class="gridbg" id="bg228g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="122.3" data-duration="6.3" style="z-index:295"><div id="pc229" class="card" style="left:316px;top:120px;width:608px;height:760px;transform:rotate(-1.2deg)"><div class="cin" id="pc229i"><img src="../media/assets_hi_rohit_mi_45_back.png" style="width:100%;height:100%;object-fit:cover"></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="122.3" data-duration="6.3" style="left:1210px;width:590px;top:50%;transform:translateY(-55%);z-index:296"><div class="head" id="tx230b" style="font-size:74px">5 titles. No longer captain.</div></div>
+<div class="clip credit" data-start="122.3" data-duration="6.3" style="z-index:297">PHOTO: BCCI / IPL</div>
+<div id="bg231" class="clip layer" data-start="128.6" data-duration="10.0" style="z-index:298"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_hardik_mi_fist.png" style="opacity:0.3"><div class="gridbg" id="bg231g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip wbox" data-start="128.6" data-duration="10.0" style="z-index:299;font-size:150px"><div class="wl" id="wd232l0"><span style="color:#fff">Fans <span style="color:#FEDE5C">divided.</span></span></div></div>
+<div id="bg233" class="clip layer" data-start="138.6" data-duration="17.08" style="z-index:300"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_rohit_mi_bat_raise.png" style="opacity:0.16"><div class="gridbg" id="bg233g"></div><div class="glow"></div><div class="vig"></div></div>
+<div class="clip layer" data-start="138.6" data-duration="17.08" style="z-index:301"><div id="pc234" class="card" style="left:800px;top:220px;width:1000px;height:561px;transform:rotate(1.2deg)"><div class="cin" id="pc234i"><img src="../media/assets_hi_rohit_mi_bat_raise.png" style="width:100%;height:100%;object-fit:cover"></div><div class="cbar"></div></div></div>
+<div class="clip tblock" data-start="138.6" data-duration="17.08" style="left:120px;width:590px;top:50%;transform:translateY(-55%);z-index:302"><div class="tag" id="tx235a">IPL 2024</div><div class="head" id="tx235b" style="font-size:74px">Wankhede</div><div class="sub" id="tx235c">The home crowd turned uncomfortable.</div></div>
+<div class="clip credit" data-start="138.6" data-duration="17.08" style="z-index:303">PHOTO: BCCI / IPL</div>
+<div class="clip subt" data-start="0.12" data-duration="4.23" style="z-index:900"><span>Phir 2022 mein woh Indian team ke full-time captain bane.</span></div>
+<div class="clip subt" data-start="4.52" data-duration="2.71" style="z-index:900"><span>Lekin Rohit ke paas ek alag vision tha.</span></div>
+<div class="clip subt" data-start="7.44" data-duration="3.455" style="z-index:900"><span>Woh chahte the ki India limited-overs cricket mein fearless</span></div>
+<div class="clip subt" data-start="10.895" data-duration="1.755" style="z-index:900"><span>approach ke saath khele.</span></div>
+<div class="clip subt" data-start="12.8" data-duration="3.759" style="z-index:900"><span>Opposition chahe koi bhi ho, India ka focus sirf match ke end</span></div>
+<div class="clip subt" data-start="16.559" data-duration="3.512" style="z-index:900"><span>mein wickets bachane par nahi, balki shuru se hi pressure</span></div>
+<div class="clip subt" data-start="20.071" data-duration="2.199" style="z-index:900"><span>create karne par hona chahiye.</span></div>
+<div class="clip subt" data-start="22.42" data-duration="3.69" style="z-index:900"><span>2023 World Cup mein yeh approach clearly dikhi.</span></div>
+<div class="clip subt" data-start="26.22" data-duration="3.581" style="z-index:900"><span>Rohit khud opening karte hue aggressive cricket khel rahe the,</span></div>
+<div class="clip subt" data-start="29.801" data-duration="2.429" style="z-index:900"><span>aur team ko fast starts de rahe the.</span></div>
+<div class="clip subt" data-start="32.36" data-duration="3.51" style="z-index:900"><span>India ne tournament mein lagataar 10 matches jeete.</span></div>
+<div class="clip subt" data-start="36.0" data-duration="2.43" style="z-index:900"><span>Har department mein team dominant thi.</span></div>
+<div class="clip subt" data-start="38.5" data-duration="4.23" style="z-index:900"><span>Batting, bowling, fielding, sab kuch perfect lag raha tha.</span></div>
+<div class="clip subt" data-start="42.92" data-duration="3.77" style="z-index:900"><span>Aur phir aaya 19 November 2023.</span></div>
+<div class="clip subt" data-start="46.78" data-duration="1.09" style="z-index:900"><span>Ahmedabad.</span></div>
+<div class="clip subt" data-start="48.02" data-duration="1.41" style="z-index:900"><span>World Cup final.</span></div>
+<div class="clip subt" data-start="49.62" data-duration="4.71" style="z-index:900"><span>Ek aisa din jise Indian cricket fans shayad kabhi nahi bhool payenge.</span></div>
+<div class="clip subt" data-start="54.48" data-duration="3.779" style="z-index:900"><span>India poore tournament mein unbeatable lag rahi thi, lekin</span></div>
+<div class="clip subt" data-start="58.259" data-duration="3.151" style="z-index:900"><span>final mein Australia ne India ko hara diya.</span></div>
+<div class="clip subt" data-start="61.58" data-duration="3.599" style="z-index:900"><span>Rohit ne ek aggressive start diya, lekin unki innings zyada</span></div>
+<div class="clip subt" data-start="65.179" data-duration="1.631" style="z-index:900"><span>lambi nahi chal payi.</span></div>
+<div class="clip subt" data-start="66.96" data-duration="3.548" style="z-index:900"><span>India ka middle order pressure mein aa gaya, aur Australia ne</span></div>
+<div class="clip subt" data-start="70.508" data-duration="1.222" style="z-index:900"><span>trophy jeet li.</span></div>
+<div class="clip subt" data-start="71.86" data-duration="3.628" style="z-index:900"><span>Match ke baad Rohit ka dressing room se bahar aana, unka</span></div>
+<div class="clip subt" data-start="75.488" data-duration="3.822" style="z-index:900"><span>emotional hona, aur unke chehre par disappointment, yeh sab</span></div>
+<div class="clip subt" data-start="79.311" data-duration="5.079" style="z-index:900"><span>dekhkar fans ko samajh aa gaya ki yeh defeat unke liye kitni painful thi.</span></div>
+<div class="clip subt" data-start="84.56" data-duration="3.877" style="z-index:900"><span>Rohit ne apni captaincy mein team ko final tak pahunchaya tha,</span></div>
+<div class="clip subt" data-start="88.437" data-duration="2.413" style="z-index:900"><span>lekin trophy haath se nikal gayi.</span></div>
+<div class="clip subt" data-start="91.02" data-duration="3.19" style="z-index:900"><span>Agar aapko lagta hai ki cricket ki sabse interesting</span></div>
+<div class="clip subt" data-start="94.21" data-duration="3.681" style="z-index:900"><span>kahaaniyan sirf trophies aur records ki hoti hain, toh Rohit</span></div>
+<div class="clip subt" data-start="97.891" data-duration="4.399" style="z-index:900"><span>Sharma ki journey aapko apni opinion badalne par majboor kar degi.</span></div>
+<div class="clip subt" data-start="102.48" data-duration="3.603" style="z-index:900"><span>The Cricket Lounge ko subscribe kar lijiye, kyunki abhi is</span></div>
+<div class="clip subt" data-start="106.083" data-duration="3.207" style="z-index:900"><span>kahaani ka sabse unexpected chapter baaki hai.</span></div>
+<div class="clip subt" data-start="109.5" data-duration="3.915" style="z-index:900"><span>Ahmedabad ki haar ke kuch hi hafton baad Rohit ki life mein ek</span></div>
+<div class="clip subt" data-start="113.415" data-duration="2.055" style="z-index:900"><span>aur unexpected moment aaya.</span></div>
+<div class="clip subt" data-start="115.62" data-duration="4.021" style="z-index:900"><span>December 2023 mein Mumbai Indians ne announce kiya ki Hardik</span></div>
+<div class="clip subt" data-start="119.641" data-duration="2.629" style="z-index:900"><span>Pandya team ke naye captain honge.</span></div>
+<div class="clip subt" data-start="122.42" data-duration="4.207" style="z-index:900"><span>Rohit, jisne Mumbai Indians ko paanch IPL titles jitayi thi,</span></div>
+<div class="clip subt" data-start="126.627" data-duration="1.823" style="z-index:900"><span>ab captain nahi rahe.</span></div>
+<div class="clip subt" data-start="128.72" data-duration="2.93" style="z-index:900"><span>Is decision ne cricket fans ko divide kar diya.</span></div>
+<div class="clip subt" data-start="131.84" data-duration="3.411" style="z-index:900"><span>Kuch logon ne management ke decision ko support kiya, lekin</span></div>
+<div class="clip subt" data-start="135.251" data-duration="3.299" style="z-index:900"><span>bahut se fans ke liye yeh accept karna mushkil tha.</span></div>
+<div class="clip subt" data-start="138.72" data-duration="4.182" style="z-index:900"><span>2024 IPL mein jab Rohit Wankhede Stadium mein khelne aaye, toh</span></div>
+<div class="clip subt" data-start="142.902" data-duration="2.508" style="z-index:900"><span>unhe booing bhi face karni padi.</span></div>
+<div class="clip subt" data-start="145.6" data-duration="3.764" style="z-index:900"><span>Ek aisa stadium jahan unhone saalon tak fans ko celebrate</span></div>
+<div class="clip subt" data-start="149.364" data-duration="4.094" style="z-index:900"><span>karne ke countless moments diye the, wahi stadium ab unke liye</span></div>
+<div class="clip subt" data-start="153.457" data-duration="2.133" style="z-index:900"><span>uncomfortable ban gaya tha.</span></div>
+</div></div>
+<div class="grain" id="grainTop"></div>
+<div class="follow"><i></i>True cricket fan? Subscribe to theCricketLounge</div>
+<div class="brand"><img src="../media/logo.png"></div>
+</div>
+<script src="../media/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#bg184g",{x:0,y:0},{x:-80,y:-60,duration:4.40,ease:"none"},0.0);
+tl.fromTo("#pc185",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},0.0);
+tl.fromTo("#pc185i",{scale:1.0},{scale:1.07,duration:4.40,ease:"none"},0.0);
+tl.fromTo("#tx186a",{opacity:0,y:-30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.15);
+tl.fromTo("#tx186b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.29);
+tl.fromTo("#bg187g",{x:0,y:0},{x:-80,y:-60,duration:2.92,ease:"none"},4.4);
+tl.fromTo("#wd188l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},4.55);
+tl.fromTo("#bg189g",{x:0,y:0},{x:-80,y:-60,duration:5.36,ease:"none"},7.32);
+tl.fromTo("#wd190l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},7.47);
+tl.fromTo("#bg191g",{x:0,y:0},{x:-80,y:-60,duration:9.62,ease:"none"},12.68);
+tl.fromTo("#vc192",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},12.68);
+tl.fromTo("#vc192i",{scale:1.0},{scale:1.05,duration:9.62,ease:"none"},12.68);
+tl.fromTo("#tx193b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},12.83);
+tl.fromTo("#tx193c",{opacity:0,y:30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},12.97);
+tl.fromTo("#bg194g",{x:0,y:0},{x:-80,y:-60,duration:3.80,ease:"none"},22.3);
+tl.fromTo("#pc195",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},22.3);
+tl.fromTo("#pc195i",{scale:1.0},{scale:1.07,duration:3.80,ease:"none"},22.3);
+tl.fromTo("#st196a",{opacity:0,scale:1.25,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.6,ease:"expo.out"},22.4);
+tl.fromTo("#st196a",{letterSpacing:"-0.04em"},{letterSpacing:"0.0em",duration:3.80,ease:"none"},22.4);
+tl.fromTo("#st196b",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},22.65);
+tl.fromTo("#bg197g",{x:0,y:0},{x:-80,y:-60,duration:6.14,ease:"none"},26.1);
+tl.fromTo("#vc198",{opacity:0,x:-140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},26.1);
+tl.fromTo("#vc198i",{scale:1.0},{scale:1.05,duration:6.14,ease:"none"},26.1);
+tl.fromTo("#tx199b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},26.25);
+tl.fromTo("#tx199c",{opacity:0,y:30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},26.39);
+tl.fromTo("#bg200g",{x:0,y:0},{x:-80,y:-60,duration:3.64,ease:"none"},32.24);
+tl.fromTo("#st201a",{opacity:0,scale:1.25,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.6,ease:"expo.out"},32.34);
+tl.fromTo("#st201a",{letterSpacing:"-0.04em"},{letterSpacing:"0.0em",duration:3.64,ease:"none"},32.34);
+tl.fromTo("#st201b",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},32.59);
+tl.fromTo("#st201c",{opacity:0,y:20},{opacity:1,y:0,duration:0.5,ease:"power3.out"},32.79);
+tl.fromTo("#bg202g",{x:0,y:0},{x:-80,y:-60,duration:6.92,ease:"none"},35.88);
+tl.fromTo("#pc203",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},35.88);
+tl.fromTo("#pc203i",{scale:1.0},{scale:1.07,duration:6.92,ease:"none"},35.88);
+tl.fromTo("#tx204b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},36.03);
+tl.fromTo("#tx204c",{opacity:0,y:30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},36.17);
+tl.fromTo("#bg205g",{x:0,y:0},{x:-80,y:-60,duration:3.86,ease:"none"},42.8);
+tl.fromTo("#ch206y",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:3.86,ease:"power2.out"},42.8);
+tl.fromTo("#ch206n",{opacity:0,letterSpacing:"0.6em"},{opacity:1,letterSpacing:"0.32em",duration:0.8,ease:"power3.out"},42.9);
+tl.fromTo("#ch206r",{scaleX:0},{scaleX:1,duration:0.7,ease:"expo.out"},43.05);
+tl.fromTo("#ch206t span",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},43.15);
+tl.fromTo("#bg207g",{x:0,y:0},{x:-80,y:-60,duration:1.24,ease:"none"},46.66);
+tl.fromTo("#wd208l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},46.81);
+tl.fromTo("#bg209g",{x:0,y:0},{x:-80,y:-60,duration:6.46,ease:"none"},47.9);
+tl.fromTo("#vc210",{opacity:0,x:0,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},47.9);
+tl.fromTo("#vc210i",{scale:1.0},{scale:1.05,duration:6.46,ease:"none"},47.9);
+tl.fromTo("#bg211g",{x:0,y:0},{x:-80,y:-60,duration:7.10,ease:"none"},54.36);
+tl.fromTo("#vc212",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},54.36);
+tl.fromTo("#vc212i",{scale:1.0},{scale:1.05,duration:7.10,ease:"none"},54.36);
+tl.fromTo("#tx213b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},54.51);
+tl.fromTo("#bg214g",{x:0,y:0},{x:-80,y:-60,duration:5.38,ease:"none"},61.46);
+tl.fromTo("#vc215",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},61.46);
+tl.fromTo("#vc215i",{scale:1.0},{scale:1.05,duration:5.38,ease:"none"},61.46);
+tl.fromTo("#st216a",{opacity:0,scale:1.25,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.6,ease:"expo.out"},61.56);
+tl.fromTo("#st216a",{letterSpacing:"-0.04em"},{letterSpacing:"0.0em",duration:5.38,ease:"none"},61.56);
+tl.fromTo("#st216b",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power3.out"},61.81);
+tl.fromTo("#vf217",{scale:1.0},{scale:1.06,duration:9.90,ease:"none"},66.84);
+tl.fromTo("#vf217",{opacity:0},{opacity:1,duration:0.35,ease:"power1.out"},66.84);
+tl.fromTo("#vf218",{scale:1.0},{scale:1.06,duration:7.70,ease:"none"},76.74);
+tl.fromTo("#vf218",{opacity:0},{opacity:1,duration:0.35,ease:"power1.out"},76.74);
+tl.fromTo("#vf219",{scale:1.0},{scale:1.06,duration:6.46,ease:"none"},84.44);
+tl.fromTo("#vf219",{opacity:0},{opacity:1,duration:0.35,ease:"power1.out"},84.44);
+tl.fromTo("#ft220",{opacity:0,x:-30},{opacity:1,x:0,duration:0.5,ease:"power3.out"},84.64);
+tl.fromTo("#bg221g",{x:0,y:0},{x:-80,y:-60,duration:18.48,ease:"none"},90.9);
+tl.fromTo("#sb222g",{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.6,ease:"back.out(1.6)"},90.95);
+tl.fromTo("#sb222l",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"power3.out"},91.2);
+tl.fromTo("#sb222s",{opacity:0},{opacity:1,duration:0.6},91.5);
+tl.fromTo("#sb222b",{opacity:0,scale:0.7},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},91.7);
+tl.to("#sb222b",{scale:0.92,duration:0.12,yoyo:true,repeat:1},93.5);
+tl.to("#sb222b",{backgroundColor:"#2b2c30",duration:0.1},93.62);
+tl.to("#sb222bt",{color:"#bbb",duration:0.1},93.62);
+tl.call(()=>{document.getElementById("sb222bt").textContent="SUBSCRIBED"},null,93.62);
+tl.fromTo("#sb222e",{opacity:0,rotation:0},{opacity:1,rotation:18,duration:0.15,yoyo:true,repeat:5},94.0);
+tl.fromTo("#bg223g",{x:0,y:0},{x:-80,y:-60,duration:6.12,ease:"none"},109.38);
+tl.fromTo("#ch224y",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:6.12,ease:"power2.out"},109.38);
+tl.fromTo("#ch224n",{opacity:0,letterSpacing:"0.6em"},{opacity:1,letterSpacing:"0.32em",duration:0.8,ease:"power3.out"},109.48);
+tl.fromTo("#ch224r",{scaleX:0},{scaleX:1,duration:0.7,ease:"expo.out"},109.63);
+tl.fromTo("#ch224t span",{yPercent:110},{yPercent:0,duration:0.8,ease:"expo.out"},109.73);
+tl.fromTo("#bg225g",{x:0,y:0},{x:-80,y:-60,duration:6.80,ease:"none"},115.5);
+tl.fromTo("#pc226",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},115.5);
+tl.fromTo("#pc226i",{scale:1.0},{scale:1.07,duration:6.80,ease:"none"},115.5);
+tl.fromTo("#tx227a",{opacity:0,y:-30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},115.65);
+tl.fromTo("#tx227b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},115.79);
+tl.fromTo("#bg228g",{x:0,y:0},{x:-80,y:-60,duration:6.30,ease:"none"},122.3);
+tl.fromTo("#pc229",{opacity:0,x:-140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},122.3);
+tl.fromTo("#pc229i",{scale:1.0},{scale:1.07,duration:6.30,ease:"none"},122.3);
+tl.fromTo("#tx230b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},122.45);
+tl.fromTo("#bg231g",{x:0,y:0},{x:-80,y:-60,duration:10.00,ease:"none"},128.6);
+tl.fromTo("#wd232l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},128.75);
+tl.fromTo("#bg233g",{x:0,y:0},{x:-80,y:-60,duration:17.08,ease:"none"},138.6);
+tl.fromTo("#pc234",{opacity:0,x:140,scale:0.94},{opacity:1,x:0,scale:1,duration:0.7,ease:"expo.out"},138.6);
+tl.fromTo("#pc234i",{scale:1.0},{scale:1.07,duration:17.08,ease:"none"},138.6);
+tl.fromTo("#tx235a",{opacity:0,y:-30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},138.75);
+tl.fromTo("#tx235b",{opacity:0,y:40},{opacity:1,y:0,duration:0.55,ease:"power3.out"},138.89);
+tl.fromTo("#tx235c",{opacity:0,y:30},{opacity:1,y:0,duration:0.55,ease:"power3.out"},139.03);
+tl.fromTo("#cam",{scale:1.0,x:-4},{scale:1.012,x:4,duration:4.0,ease:"sine.inOut",repeat:39,yoyo:true},0);
+tl.fromTo("#grainTop",{x:0,y:0},{x:-48,y:-36,duration:155.68,ease:"steps(1868)"},0);
+tl.set({},{},155.68);
+window.__timelines = window.__timelines || {};
+window.__timelines["root"] = tl;
+</script></body></html>

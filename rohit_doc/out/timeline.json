@@ -1,0 +1,1349 @@
+{
+"duration": 1142.267,
+"sents": [
+{
+"text": "Imagine a captain who has won five IPL trophies for his franchise.",
+"start": 0.04,
+"end": 4.14,
+"part": 1,
+"i": 0
+},
+{
+"text": "The same captain is removed from leadership.",
+"start": 4.62,
+"end": 7.18,
+"part": 1,
+"i": 1
+},
+{
+"text": "His replacement takes over.",
+"start": 7.6,
+"end": 9.6,
+"part": 1,
+"i": 2
+},
+{
+"text": "The fans are angry.",
+"start": 9.98,
+"end": 11.3,
+"part": 1,
+"i": 3
+},
+{
+"text": "And the team struggles.",
+"start": 11.6,
+"end": 12.96,
+"part": 1,
+"i": 4
+},
+{
+"text": "And then, almost three years later, the same franchise calls him back.",
+"start": 13.48,
+"end": 17.18,
+"part": 1,
+"i": 5
+},
+{
+"text": "But when they offer him the captaincy again, his first response isn't excitement.",
+"start": 17.6,
+"end": 22.0,
+"part": 1,
+"i": 6
+},
+{
+"text": "It's...",
+"start": 22.34,
+"end": 22.72,
+"part": 1,
+"i": 7
+},
+{
+"text": "\"I'm not prepared for this right now.\"",
+"start": 23.14,
+"end": 24.7,
+"part": 1,
+"i": 8
+},
+{
+"text": "Why would a man who has already won everything with Mumbai Indians hesitate to become their captain again?",
+"start": 25.16,
+"end": 30.72,
+"part": 1,
+"i": 9
+},
+{
+"text": "Because this isn't just a story about a comeback.",
+"start": 31.24,
+"end": 33.74,
+"part": 1,
+"i": 10
+},
+{
+"text": "It's a story about how many times Indian cricket decided that Rohit Sharma's time was over.",
+"start": 34.16,
+"end": 39.78,
+"part": 1,
+"i": 11
+},
+{
+"text": "And how many times Rohit proved everyone wrong.",
+"start": 40.16,
+"end": 44.98,
+"part": 1,
+"i": 12
+},
+{
+"text": "Har baar duniya ne kaha, \"Rohit khatam.\"",
+"start": 45.22,
+"end": 46.42,
+"part": 1,
+"i": 13
+},
+{
+"text": "Aur har baar, woh ek naye roop mein lautkar aaya.",
+"start": 46.84,
+"end": 49.9,
+"part": 1,
+"i": 14
+},
+{
+"text": "Is kahaani mein jaane se pehle, agar aap ek true cricket fan hain, toh The Cricket Lounge ko subscribe zaroor kar lijiye.",
+"start": 50.48,
+"end": 56.84,
+"part": 1,
+"i": 15
+},
+{
+"text": "Kyunki aage jo aap dekhne wale hain, woh sirf ek career nahi, ek comeback ki kahaani hai.",
+"start": 57.24,
+"end": 62.6,
+"part": 1,
+"i": 16
+},
+{
+"text": "Lekin is kahaani ko samajhne ke liye humein Mumbai Indians ke dressing room se bahut peeche jaana hoga.",
+"start": 63.22,
+"end": 68.78,
+"part": 1,
+"i": 17
+},
+{
+"text": "Us waqt, jab Rohit Sharma ke paas na IPL trophies thi, na captaincy, aur na hi koi guarantee ki woh kabhi India ke liye khel payega.",
+"start": 69.3,
+"end": 78.06,
+"part": 1,
+"i": 18
+},
+{
+"text": "Rohit Sharma ka janm 30 April 1987 ko Nagpur mein hua, lekin unki parvarish Mumbai ke Borivali mein hui.",
+"start": 78.74,
+"end": 86.3,
+"part": 1,
+"i": 19
+},
+{
+"text": "Family ki financial condition strong nahi thi, isliye Rohit apne grandparents aur uncle ke saath rehte the, jabki unke parents doosri jagah rehte the.",
+"start": 86.86,
+"end": 95.8,
+"part": 1,
+"i": 20
+},
+{
+"text": "Cricket ka shauk bachpan se tha, lekin shuruaat mein Rohit ek batsman nahi, balki off-spinner banna chahte the.",
+"start": 96.44,
+"end": 103.3,
+"part": 1,
+"i": 21
+},
+{
+"text": "Unke talent ko pehchana coach Dinesh Lad ne.",
+"start": 103.88,
+"end": 106.84,
+"part": 1,
+"i": 22
+},
+{
+"text": "Rohit ke paas academy ki fees dene ke paise nahi the, lekin Lad sir ne unhe scholarship dilwayi.",
+"start": 107.44,
+"end": 113.26,
+"part": 1,
+"i": 23
+},
+{
+"text": "Aur yahin se Rohit ki cricket journey ne ek naya mod liya.",
+"start": 113.78,
+"end": 117.58,
+"part": 1,
+"i": 24
+},
+{
+"text": "Coach ne unki bowling se zyada unki batting mein potential dekha, aur dheere-dheere Rohit ek specialist batter banne lage.",
+"start": 118.22,
+"end": 126.0,
+"part": 1,
+"i": 25
+},
+{
+"text": "School cricket mein unhone apni batting se sabko impress kiya, aur phir domestic cricket mein Mumbai ke liye khelte hue apni jagah banayi.",
+"start": 126.58,
+"end": 134.42,
+"part": 1,
+"i": 26
+},
+{
+"text": "2007 mein Rohit ko India ke liye debut karne ka mauka mila.",
+"start": 135.06,
+"end": 139.12,
+"part": 1,
+"i": 27
+},
+{
+"text": "Usi saal unhone inaugural T20 World Cup mein bhi apni pehchaan banayi.",
+"start": 139.68,
+"end": 144.12,
+"part": 1,
+"i": 28
+},
+{
+"text": "Pakistan ke against final mein unki 30 not out ki important innings ne India ko ek competitive total tak pahunchane mein madad ki.",
+"start": 144.66,
+"end": 152.82,
+"part": 1,
+"i": 29
+},
+{
+"text": "India World Cup jeet gaya, aur Rohit ke career ki shuruaat ek World Cup winner ke roop mein hui.",
+"start": 153.36,
+"end": 159.22,
+"part": 1,
+"i": 30
+},
+{
+"text": "Lekin yahan se unka career seedha upar nahi gaya.",
+"start": 159.86,
+"end": 162.82,
+"part": 1,
+"i": 31
+},
+{
+"text": "Rohit ke paas talent tha, timing thi, aur shots ki ek unbelievable range thi, lekin consistency ki kami thi.",
+"start": 163.38,
+"end": 171.16,
+"part": 1,
+"i": 32
+},
+{
+"text": "Kabhi woh ek brilliant innings khelte, aur phir agle kuch matches mein struggle karte.",
+"start": 171.78,
+"end": 176.34,
+"part": 1,
+"i": 33
+},
+{
+"text": "Team management unhe kabhi middle order mein bhejta, kabhi opening ka experiment karta, aur kabhi unhe playing eleven se bahar bhi kar deta.",
+"start": 176.92,
+"end": 184.9,
+"part": 1,
+"i": 34
+},
+{
+"text": "2011 World Cup aaya, aur Rohit ko laga hoga ki jis tournament mein India apni home conditions mein khel raha hai, usmein unhe bhi mauka milega.",
+"start": 185.52,
+"end": 194.8,
+"part": 1,
+"i": 35
+},
+{
+"text": "Lekin jab final squad announce hui, Rohit ka naam usmein nahi tha.",
+"start": 195.36,
+"end": 199.42,
+"part": 1,
+"i": 36
+},
+{
+"text": "Sochiye, ek aisa player jo kuch saal pehle hi India ke liye World Cup jeet chuka tha, woh apne hi desh mein hone wale World Cup squad ka hissa nahi ban paya.",
+"start": 199.98,
+"end": 210.02,
+"part": 1,
+"i": 37
+},
+{
+"text": "India ne World Cup jeet liya, poora desh celebrate kar raha tha, lekin Rohit ke liye yeh moment ek painful reminder tha ki international cricket mein talent hona hi kaafi nahi hota.",
+"start": 210.56,
+"end": 221.82,
+"part": 1,
+"i": 38
+},
+{
+"text": "Aapko apni jagah baar-baar prove karni padti hai.",
+"start": 222.36,
+"end": 225.56,
+"part": 1,
+"i": 39
+},
+{
+"text": "Aur shayad Rohit ke career ka sabse important turning point isi disappointment ke baad aaya.",
+"start": 226.14,
+"end": 231.8,
+"part": 1,
+"i": 40
+},
+{
+"text": "2013 Champions Trophy se pehle MS Dhoni ne ek aisa decision liya jisne Indian cricket ka future badal diya.",
+"start": 232.32,
+"end": 240.06,
+"part": 1,
+"i": 41
+},
+{
+"text": "Dhoni ne Rohit ko middle order se utha kar opening position de di.",
+"start": 240.64,
+"end": 244.66,
+"part": 1,
+"i": 42
+},
+{
+"text": "Yeh decision us waqt bahut bada gamble tha, kyunki Rohit apni inconsistency ke liye jaane jaate the.",
+"start": 245.2,
+"end": 251.72,
+"part": 1,
+"i": 43
+},
+{
+"text": "Lekin opening par aate hi Rohit ka game badalne laga.",
+"start": 252.3,
+"end": 255.86,
+"part": 1,
+"i": 44
+},
+{
+"text": "Unhe powerplay mein field restrictions ka fayda mila, unhe apni innings build karne ka time mila, aur sabse important, unhe apna natural game khelne ki freedom mili.",
+"start": 256.44,
+"end": 267.08,
+"part": 1,
+"i": 45
+},
+{
+"text": "2013 Champions Trophy mein Shikhar Dhawan ke saath Rohit ne ek successful opening partnership banayi, aur India tournament jeet gaya.",
+"start": 267.6,
+"end": 276.4,
+"part": 1,
+"i": 46
+},
+{
+"text": "Lekin asli transformation abhi baaki tha.",
+"start": 276.96,
+"end": 279.54,
+"part": 1,
+"i": 47
+},
+{
+"text": "2013 mein Australia ke against Rohit ne apna pehla ODI double century banaya.",
+"start": 280.08,
+"end": 286.52,
+"part": 1,
+"i": 48
+},
+{
+"text": "2014 mein Sri Lanka ke against 264 runs bana diye, jo aaj bhi ODI cricket ka highest individual score hai.",
+"start": 287.02,
+"end": 295.54,
+"part": 1,
+"i": 49
+},
+{
+"text": "Aur 2017 mein ek baar phir Sri Lanka ke against 208 not out.",
+"start": 296.06,
+"end": 301.42,
+"part": 1,
+"i": 50
+},
+{
+"text": "Teen ODI double centuries.",
+"start": 301.94,
+"end": 303.94,
+"part": 1,
+"i": 51
+},
+{
+"text": "Ek aisa record jise todna kisi bhi batter ke liye incredibly difficult hai.",
+"start": 304.42,
+"end": 309.36,
+"part": 1,
+"i": 52
+},
+{
+"text": "Lekin Rohit ki greatness sirf bade scores tak limited nahi thi.",
+"start": 309.82,
+"end": 313.42,
+"part": 1,
+"i": 53
+},
+{
+"text": "2019 World Cup mein unhone ek aisa performance diya jo cricket history mein hamesha yaad rakha jayega.",
+"start": 314.0,
+"end": 320.98,
+"part": 1,
+"i": 54
+},
+{
+"text": "Ek hi World Cup mein paanch centuries.",
+"start": 321.56,
+"end": 324.02,
+"part": 1,
+"i": 55
+},
+{
+"text": "Kisi bhi batter ne ek single edition mein itni centuries nahi banayi thi.",
+"start": 324.54,
+"end": 328.8,
+"part": 1,
+"i": 56
+},
+{
+"text": "Rohit ne tournament mein 648 runs banaye aur India ke liye sabse important batters mein se ek rahe.",
+"start": 329.36,
+"end": 336.26,
+"part": 1,
+"i": 57
+},
+{
+"text": "Lekin Rohit ke career mein ek aur bada challenge tha.",
+"start": 336.8,
+"end": 339.98,
+"part": 1,
+"i": 58
+},
+{
+"text": "Test cricket.",
+"start": 340.48,
+"end": 341.2,
+"part": 1,
+"i": 59
+},
+{
+"text": "White-ball cricket mein unki success ke bawajood, Test team mein unki jagah secure nahi thi.",
+"start": 341.72,
+"end": 347.0,
+"part": 1,
+"i": 60
+},
+{
+"text": "Kabhi unhe middle order mein chance milta, kabhi injury ki wajah se woh bahar ho jaate, aur kabhi unke performances par sawaal uthte.",
+"start": 347.56,
+"end": 355.58,
+"part": 1,
+"i": 61
+},
+{
+"text": "Lekin 2019 mein South Africa ke against Rohit ko Test cricket mein opening karne ka mauka mila.",
+"start": 356.1,
+"end": 362.56,
+"part": 1,
+"i": 62
+},
+{
+"text": "Aur jis player ko kuch saal pehle Test team mein apni jagah banane ke liye struggle karna pad raha tha, usne apne pehle hi Test as an opener mein dono innings mein century bana di.",
+"start": 363.06,
+"end": 374.1,
+"part": 1,
+"i": 63
+},
+{
+"text": "Yeh ek message tha ki Rohit sirf white-ball specialist nahi hain.",
+"start": 374.62,
+"end": 378.9,
+"part": 1,
+"i": 64
+},
+{
+"text": "Woh Test cricket mein bhi apni jagah bana sakte hain.",
+"start": 379.36,
+"end": 382.26,
+"part": 1,
+"i": 65
+},
+{
+"text": "Dheere-dheere Rohit Indian cricket ke sabse important players mein se ek ban gaye.",
+"start": 382.76,
+"end": 387.52,
+"part": 2,
+"i": 66
+},
+{
+"text": "Aur isi dauraan unki life ka ek aur chapter shuru hua: captaincy.",
+"start": 388.02,
+"end": 391.56,
+"part": 2,
+"i": 67
+},
+{
+"text": "Mumbai Indians ne 2013 mein Rohit ko captain banaya.",
+"start": 392.12,
+"end": 396.98,
+"part": 2,
+"i": 68
+},
+{
+"text": "Aur usi saal Rohit ne team ko pehli IPL trophy jitayi.",
+"start": 397.46,
+"end": 401.3,
+"part": 2,
+"i": 69
+},
+{
+"text": "Uske baad 2015, 2017, 2019 aur 2020.",
+"start": 401.86,
+"end": 407.58,
+"part": 2,
+"i": 70
+},
+{
+"text": "Sirf kuch saalon ke andar Rohit ne Mumbai Indians ko IPL ki sabse successful teams mein se ek bana diya.",
+"start": 408.02,
+"end": 414.86,
+"part": 2,
+"i": 71
+},
+{
+"text": "Paanch IPL titles.",
+"start": 415.36,
+"end": 416.86,
+"part": 2,
+"i": 72
+},
+{
+"text": "Aur yeh achievement sirf star players ki wajah se nahi aayi.",
+"start": 417.32,
+"end": 420.34,
+"part": 2,
+"i": 73
+},
+{
+"text": "Rohit ki captaincy ka ek alag style tha.",
+"start": 420.86,
+"end": 423.46,
+"part": 2,
+"i": 74
+},
+{
+"text": "Woh pressure situations mein calm rehte the, players ko back karte the, aur kai baar aise players par trust karte the jinhe doosri teams shayad itne chances nahi deti.",
+"start": 423.94,
+"end": 434.44,
+"part": 2,
+"i": 75
+},
+{
+"text": "Jasprit Bumrah, Hardik Pandya aur Suryakumar Yadav jaise players Mumbai Indians ke setup mein grow hue aur team ke important performers bane.",
+"start": 434.92,
+"end": 444.1,
+"part": 2,
+"i": 76
+},
+{
+"text": "Rohit ki captaincy mein ek cheez clearly dikhti thi: woh sirf apne performance ke baare mein nahi sochte the, woh team ke liye decisions lete the.",
+"start": 444.64,
+"end": 453.36,
+"part": 2,
+"i": 77
+},
+{
+"text": "Aur isi success ke baad unhe India ki captaincy bhi mili.",
+"start": 453.88,
+"end": 457.5,
+"part": 2,
+"i": 78
+},
+{
+"text": "2018 Asia Cup mein India ne Rohit ki captaincy mein trophy jeeti.",
+"start": 458.02,
+"end": 462.68,
+"part": 2,
+"i": 79
+},
+{
+"text": "Phir 2022 mein woh Indian team ke full-time captain bane.",
+"start": 463.18,
+"end": 467.06,
+"part": 2,
+"i": 80
+},
+{
+"text": "Lekin Rohit ke paas ek alag vision tha.",
+"start": 467.58,
+"end": 469.94,
+"part": 2,
+"i": 81
+},
+{
+"text": "Woh chahte the ki India limited-overs cricket mein fearless approach ke saath khele.",
+"start": 470.5,
+"end": 475.36,
+"part": 2,
+"i": 82
+},
+{
+"text": "Opposition chahe koi bhi ho, India ka focus sirf match ke end mein wickets bachane par nahi, balki shuru se hi pressure create karne par hona chahiye.",
+"start": 475.86,
+"end": 484.98,
+"part": 2,
+"i": 83
+},
+{
+"text": "2023 World Cup mein yeh approach clearly dikhi.",
+"start": 485.48,
+"end": 488.82,
+"part": 2,
+"i": 84
+},
+{
+"text": "Rohit khud opening karte hue aggressive cricket khel rahe the, aur team ko fast starts de rahe the.",
+"start": 489.28,
+"end": 494.94,
+"part": 2,
+"i": 85
+},
+{
+"text": "India ne tournament mein lagataar 10 matches jeete.",
+"start": 495.42,
+"end": 498.58,
+"part": 2,
+"i": 86
+},
+{
+"text": "Har department mein team dominant thi.",
+"start": 499.06,
+"end": 501.14,
+"part": 2,
+"i": 87
+},
+{
+"text": "Batting, bowling, fielding, sab kuch perfect lag raha tha.",
+"start": 501.56,
+"end": 505.44,
+"part": 2,
+"i": 88
+},
+{
+"text": "Aur phir aaya 19 November 2023.",
+"start": 505.98,
+"end": 509.4,
+"part": 2,
+"i": 89
+},
+{
+"text": "Ahmedabad.",
+"start": 509.84,
+"end": 510.58,
+"part": 2,
+"i": 90
+},
+{
+"text": "World Cup final.",
+"start": 511.08,
+"end": 512.14,
+"part": 2,
+"i": 91
+},
+{
+"text": "Ek aisa din jise Indian cricket fans shayad kabhi nahi bhool payenge.",
+"start": 512.68,
+"end": 517.04,
+"part": 2,
+"i": 92
+},
+{
+"text": "India poore tournament mein unbeatable lag rahi thi, lekin final mein Australia ne India ko hara diya.",
+"start": 517.54,
+"end": 524.12,
+"part": 2,
+"i": 93
+},
+{
+"text": "Rohit ne ek aggressive start diya, lekin unki innings zyada lambi nahi chal payi.",
+"start": 524.64,
+"end": 529.52,
+"part": 2,
+"i": 94
+},
+{
+"text": "India ka middle order pressure mein aa gaya, aur Australia ne trophy jeet li.",
+"start": 530.02,
+"end": 534.44,
+"part": 2,
+"i": 95
+},
+{
+"text": "Match ke baad Rohit ka dressing room se bahar aana, unka emotional hona, aur unke chehre par disappointment, yeh sab dekhkar fans ko samajh aa gaya ki yeh defeat unke liye kitni painful thi.",
+"start": 534.92,
+"end": 547.1,
+"part": 2,
+"i": 96
+},
+{
+"text": "Rohit ne apni captaincy mein team ko final tak pahunchaya tha, lekin trophy haath se nikal gayi.",
+"start": 547.62,
+"end": 553.56,
+"part": 2,
+"i": 97
+},
+{
+"text": "Agar aapko lagta hai ki cricket ki sabse interesting kahaaniyan sirf trophies aur records ki hoti hain, toh Rohit Sharma ki journey aapko apni opinion badalne par majboor kar degi.",
+"start": 554.08,
+"end": 565.0,
+"part": 2,
+"i": 98
+},
+{
+"text": "The Cricket Lounge ko subscribe kar lijiye, kyunki abhi is kahaani ka sabse unexpected chapter baaki hai.",
+"start": 565.54,
+"end": 572.0,
+"part": 2,
+"i": 99
+},
+{
+"text": "Ahmedabad ki haar ke kuch hi hafton baad Rohit ki life mein ek aur unexpected moment aaya.",
+"start": 572.56,
+"end": 578.18,
+"part": 2,
+"i": 100
+},
+{
+"text": "December 2023 mein Mumbai Indians ne announce kiya ki Hardik Pandya team ke naye captain honge.",
+"start": 578.68,
+"end": 584.98,
+"part": 2,
+"i": 101
+},
+{
+"text": "Rohit, jisne Mumbai Indians ko paanch IPL titles jitayi thi, ab captain nahi rahe.",
+"start": 585.48,
+"end": 591.16,
+"part": 2,
+"i": 102
+},
+{
+"text": "Is decision ne cricket fans ko divide kar diya.",
+"start": 591.78,
+"end": 594.36,
+"part": 2,
+"i": 103
+},
+{
+"text": "Kuch logon ne management ke decision ko support kiya, lekin bahut se fans ke liye yeh accept karna mushkil tha.",
+"start": 594.9,
+"end": 601.26,
+"part": 2,
+"i": 104
+},
+{
+"text": "2024 IPL mein jab Rohit Wankhede Stadium mein khelne aaye, toh unhe booing bhi face karni padi.",
+"start": 601.78,
+"end": 608.12,
+"part": 2,
+"i": 105
+},
+{
+"text": "Ek aisa stadium jahan unhone saalon tak fans ko celebrate karne ke countless moments diye the, wahi stadium ab unke liye uncomfortable ban gaya tha.",
+"start": 608.66,
+"end": 618.3,
+"part": 2,
+"i": 106
+},
+{
+"text": "Lekin Rohit ne public controversy mein ulajhne ke bajaye cricket par focus karna choose kiya.",
+"start": 618.86,
+"end": 623.96,
+"part": 2,
+"i": 107
+},
+{
+"text": "Aur phir 2024 T20 World Cup aaya.",
+"start": 624.52,
+"end": 627.94,
+"part": 2,
+"i": 108
+},
+{
+"text": "India ke paas ek baar phir World Cup jeetne ka mauka tha.",
+"start": 628.42,
+"end": 631.78,
+"part": 2,
+"i": 109
+},
+{
+"text": "Rohit ne poore tournament mein team ko aggressive approach ke saath lead kiya.",
+"start": 632.32,
+"end": 636.7,
+"part": 2,
+"i": 110
+},
+{
+"text": "Australia ke against unki 92 runs ki innings ne India ko ek memorable victory dilayi.",
+"start": 637.2,
+"end": 642.64,
+"part": 2,
+"i": 111
+},
+{
+"text": "England ke against semi-final mein bhi unhone important contribution diya.",
+"start": 643.18,
+"end": 647.3,
+"part": 2,
+"i": 112
+},
+{
+"text": "Aur phir Barbados mein South Africa ke against final.",
+"start": 647.74,
+"end": 651.28,
+"part": 2,
+"i": 113
+},
+{
+"text": "India ek baar phir World Cup ke final mein thi.",
+"start": 651.8,
+"end": 654.8,
+"part": 2,
+"i": 114
+},
+{
+"text": "Is baar Rohit ke paas woh chance tha jo 2023 mein Ahmedabad mein chhoot gaya tha.",
+"start": 655.36,
+"end": 660.98,
+"part": 2,
+"i": 115
+},
+{
+"text": "India ne final jeeta, aur Rohit Sharma ne T20 World Cup trophy uthayi.",
+"start": 661.52,
+"end": 666.44,
+"part": 2,
+"i": 116
+},
+{
+"text": "Match ke baad unhone T20 international cricket se retirement announce kar di.",
+"start": 667.0,
+"end": 671.36,
+"part": 2,
+"i": 117
+},
+{
+"text": "Ek aisa format jahan se unka international career shuru hua tha, usi format ko World Cup trophy ke saath goodbye kehna apne aap mein ek beautiful ending thi.",
+"start": 671.9,
+"end": 682.12,
+"part": 2,
+"i": 118
+},
+{
+"text": "Lekin Rohit ki story mein abhi bhi setbacks khatam nahi hue the.",
+"start": 682.78,
+"end": 686.46,
+"part": 2,
+"i": 119
+},
+{
+"text": "2024–25 mein New Zealand ne India ko apne ghar par Test series mein 3–0 se hara diya.",
+"start": 686.98,
+"end": 694.12,
+"part": 2,
+"i": 120
+},
+{
+"text": "Indian cricket ke liye yeh ek historic low point tha.",
+"start": 694.64,
+"end": 697.74,
+"part": 2,
+"i": 121
+},
+{
+"text": "Rohit ki batting bhi struggle kar rahi thi, aur unki captaincy par bhi sawaal uthne lage.",
+"start": 698.26,
+"end": 702.96,
+"part": 2,
+"i": 122
+},
+{
+"text": "Australia tour par bhi unka form expected level par nahi tha.",
+"start": 703.52,
+"end": 707.1,
+"part": 2,
+"i": 123
+},
+{
+"text": "Sydney Test se pehle Rohit ne khud ko playing eleven se alag rakha.",
+"start": 707.66,
+"end": 711.76,
+"part": 2,
+"i": 124
+},
+{
+"text": "Unhone kaha, \"I have stood down from this Test, but I am not going anywhere.\"",
+"start": 712.22,
+"end": 716.62,
+"part": 2,
+"i": 125
+},
+{
+"text": "Lekin iske baad unke future ko lekar speculation aur badh gayi.",
+"start": 716.96,
+"end": 720.88,
+"part": 2,
+"i": 126
+},
+{
+"text": "Rohit ne May 2025 mein Test cricket se retirement announce kar di.",
+"start": 721.46,
+"end": 725.8,
+"part": 2,
+"i": 127
+},
+{
+"text": "Ek aisa format jahan unhone opening batter ke roop mein apni second innings shuru ki thi, usse unhe ab goodbye kehna pada.",
+"start": 726.34,
+"end": 733.88,
+"part": 2,
+"i": 128
+},
+{
+"text": "Phir October 2025 mein Shubman Gill ko India ka naya ODI captain banaya gaya.",
+"start": 734.52,
+"end": 740.1,
+"part": 2,
+"i": 129
+},
+{
+"text": "Rohit ab ODI team mein ek senior player ke role mein the.",
+"start": 740.64,
+"end": 744.16,
+"part": 2,
+"i": 130
+},
+{
+"text": "Bahut se logon ko laga ki shayad unka international career ab dheere-dheere khatam hone ki taraf badh raha hai.",
+"start": 744.74,
+"end": 750.9,
+"part": 2,
+"i": 131
+},
+{
+"text": "Lekin Rohit ne ek baar phir bat se jawab diya.",
+"start": 751.46,
+"end": 754.92,
+"part": 2,
+"i": 132
+},
+{
+"text": "Aur apni captaincy jaane ke baare mein unhone recently ek interview mein jo kaha, woh bhi kaafi kuch batata hai.",
+"start": 755.46,
+"end": 761.88,
+"part": 2,
+"i": 133
+},
+{
+"text": "Rohit ne kaha, \"I'm enjoying my game since the last couple of years… since October, when I lost my captaincy when we went to Australia.\"",
+"start": 762.44,
+"end": 770.6,
+"part": 2,
+"i": 134
+},
+{
+"text": "Notice the words: \"I lost my captaincy.\"",
+"start": 771.16,
+"end": 774.1,
+"part": 2,
+"i": 135
+},
+{
+"text": "Unhone yeh nahi kaha ki maine captaincy chhod di.",
+"start": 774.62,
+"end": 777.62,
+"part": 2,
+"i": 136
+},
+{
+"text": "Unhone kaha, \"I lost my captaincy.\"",
+"start": 778.06,
+"end": 780.72,
+"part": 2,
+"i": 137
+},
+{
+"text": "Yeh ek simple statement lag sakta hai, lekin jab aap us player ki journey dekhte hain jisne India ko ICC trophies jitayi thi, toh is line ka weight samajh aata hai.",
+"start": 780.94,
+"end": 790.98,
+"part": 2,
+"i": 138
+},
+{
+"text": "Indian cricket mein unka role badal raha tha, lekin Rohit ke liye abhi bhi ek cheez sabse important thi: cricket khelna.",
+"start": 791.72,
+"end": 799.76,
+"part": 2,
+"i": 139
+},
+{
+"text": "Aur phir unhone apne performances se jawab dena shuru kiya.",
+"start": 800.32,
+"end": 804.04,
+"part": 2,
+"i": 140
+},
+{
+"text": "Australia ke against Sydney mein unki 121 not out ki innings ne sabko yaad dilaya ki Rohit Sharma ko kabhi bhi lightly nahi lena chahiye.",
+"start": 804.74,
+"end": 814.02,
+"part": 2,
+"i": 141
+},
+{
+"text": "Iske baad 2025 Champions Trophy mein Rohit ne ek baar phir India ko lead kiya.",
+"start": 814.64,
+"end": 820.32,
+"part": 2,
+"i": 142
+},
+{
+"text": "Final mein New Zealand ke against unki 76 runs ki innings India ke title-winning campaign ka sabse important contribution bani, aur Rohit ko Player of the Match award mila.",
+"start": 820.94,
+"end": 832.04,
+"part": 2,
+"i": 143
+},
+{
+"text": "India ne Champions Trophy jeeti, aur Rohit ne apni captaincy mein ek aur ICC trophy add kar di.",
+"start": 832.7,
+"end": 839.32,
+"part": 2,
+"i": 144
+},
+{
+"text": "Lekin kahaani abhi khatam nahi hui thi.",
+"start": 839.94,
+"end": 842.2,
+"part": 2,
+"i": 145
+},
+{
+"text": "2026 mein bhi Rohit ka naam Indian cricket ki discussions mein tha.",
+"start": 842.84,
+"end": 847.12,
+"part": 2,
+"i": 146
+},
+{
+"text": "Kabhi unke future ko lekar sawaal uthte, kabhi unki form ko lekar, aur kabhi yeh debate hoti ki kya woh 2027 World Cup tak khel payenge.",
+"start": 847.68,
+"end": 856.88,
+"part": 2,
+"i": 147
+},
+{
+"text": "Lekin Rohit ke career ka pattern ab tak sabko samajh aa chuka tha.",
+"start": 857.5,
+"end": 861.18,
+"part": 2,
+"i": 148
+},
+{
+"text": "Jab bhi log unhe count out karte hain, woh apne tareeke se wapas aane ka raasta dhoond lete hain.",
+"start": 861.78,
+"end": 867.62,
+"part": 2,
+"i": 149
+},
+{
+"text": "Aur ab kahaani phir Mumbai Indians tak pahunchti hai.",
+"start": 868.24,
+"end": 871.66,
+"part": 2,
+"i": 150
+},
+{
+"text": "Mumbai Indians ka 2026 season disappointing raha, aur team ek baar phir apne leadership structure ko lekar decisions le rahi thi.",
+"start": 872.3,
+"end": 880.76,
+"part": 2,
+"i": 151
+},
+{
+"text": "Rohit ke saamne ek unexpected situation thi.",
+"start": 881.4,
+"end": 884.18,
+"part": 2,
+"i": 152
+},
+{
+"text": "Wahi franchise jahan unhone apni captaincy se ek dynasty banayi thi, wahi franchise jahan se unhe captaincy se hata diya gaya tha, ab ek baar phir unhe leadership role mein dekhna chahti thi.",
+"start": 884.76,
+"end": 897.32,
+"part": 2,
+"i": 153
+},
+{
+"text": "Reports ke mutabik, Akash Ambani ne Rohit se baat ki aur unhe IPL 2027 ke liye captaincy wapas lene ke liye approach kiya.",
+"start": 897.96,
+"end": 906.7,
+"part": 2,
+"i": 154
+},
+{
+"text": "Rohit ka initial response tha, \"I'm not prepared for this right now.\"",
+"start": 907.32,
+"end": 911.94,
+"part": 2,
+"i": 155
+},
+{
+"text": "Sochiye, jis player ne Mumbai Indians ko paanch trophies jitayi thi, jisne saalon tak team ko lead kiya tha, woh ab captaincy wapas lene ke liye immediately ready nahi tha.",
+"start": 912.38,
+"end": 922.46,
+"part": 2,
+"i": 156
+},
+{
+"text": "Lekin eventually Rohit ne captaincy accept kar li.",
+"start": 923.04,
+"end": 926.22,
+"part": 2,
+"i": 157
+},
+{
+"text": "Aur is decision ke saath ek interesting chapter phir se shuru ho gaya.",
+"start": 926.74,
+"end": 930.66,
+"part": 2,
+"i": 158
+},
+{
+"text": "Ek taraf Rohit apne international future aur 2027 World Cup ki race mein hain, aur doosri taraf woh Mumbai Indians ko ek baar phir lead karne ke liye taiyaar hain.",
+"start": 931.3,
+"end": 942.08,
+"part": 2,
+"i": 159
+},
+{
+"text": "April 2027 mein Rohit 40 saal ke ho jayenge.",
+"start": 942.8,
+"end": 946.52,
+"part": 2,
+"i": 160
+},
+{
+"text": "Cricket mein 40 ki age ke kareeb pahunchna kisi bhi player ke liye easy nahi hota, especially jab aap international cricket aur IPL jaise demanding tournaments khel rahe ho.",
+"start": 947.12,
+"end": 957.84,
+"part": 2,
+"i": 161
+},
+{
+"text": "Lekin Rohit Sharma ki kahaani mein age se zyada important hamesha unka comeback raha hai.",
+"start": 958.48,
+"end": 964.0,
+"part": 2,
+"i": 162
+},
+{
+"text": "Aur agar aap Rohit ki journey yahan tak dekh chuke hain, toh ek baat yaad rakhiye: abhi unka sabse bada challenge baaki hai.",
+"start": 964.58,
+"end": 972.42,
+"part": 2,
+"i": 163
+},
+{
+"text": "2027 ODI World Cup.",
+"start": 972.98,
+"end": 975.5,
+"part": 2,
+"i": 164
+},
+{
+"text": "Ek aisa tournament jo unke career ka final chapter bhi ban sakta hai, aur ek aur unforgettable comeback story bhi.",
+"start": 976.08,
+"end": 983.7,
+"part": 2,
+"i": 165
+},
+{
+"text": "Agar aapko lagta hai ki Rohit Sharma ko unke career ke is stage par bhi underestimate nahi karna chahiye, toh The Cricket Lounge ko follow zaroor karein, kyunki hum is journey ke har important moment ko cover karenge.",
+"start": 984.36,
+"end": 997.46,
+"part": 2,
+"i": 166
+},
+{
+"text": "Rohit ne apne career mein bahut kuch achieve kiya.",
+"start": 998.1,
+"end": 1001.0,
+"part": 2,
+"i": 167
+},
+{
+"text": "ODI double centuries, World Cup records, IPL trophies, Asia Cup, T20 World Cup,",
+"start": 1001.54,
+"end": 1008.2,
+"part": 2,
+"i": 168
+},
+{
+"text": "Champions Trophy.",
+"start": 1008.74,
+"end": 1009.72,
+"part": 3,
+"i": 169
+},
+{
+"text": "Lekin unke career mein failures bhi rahe.",
+"start": 1010.24,
+"end": 1012.46,
+"part": 3,
+"i": 170
+},
+{
+"text": "2011 World Cup squad se bahar hona, Test cricket mein struggle karna, 2023 World Cup final haarna, Mumbai Indians ki captaincy jaana, New Zealand ke against home whitewash, aur phir Test retirement.",
+"start": 1013.0,
+"end": 1027.24,
+"part": 3,
+"i": 171
+},
+{
+"text": "Agar hum sirf trophies count karein, toh MS Dhoni ke paas teen major ICC trophies hain, aur Rohit Sharma ke paas do.",
+"start": 1027.86,
+"end": 1034.92,
+"part": 3,
+"i": 172
+},
+{
+"text": "Dhoni ki captaincy ka impact bhi Indian cricket par extraordinary raha hai.",
+"start": 1035.5,
+"end": 1039.96,
+"part": 3,
+"i": 173
+},
+{
+"text": "Lekin Rohit ki journey ko ek alag lens se dekhna hoga.",
+"start": 1040.46,
+"end": 1043.7,
+"part": 3,
+"i": 174
+},
+{
+"text": "Rohit ne sirf trophies nahi jeeti.",
+"start": 1044.18,
+"end": 1046.12,
+"part": 3,
+"i": 175
+},
+{
+"text": "Unhone apne career mein baar-baar apni identity rebuild ki.",
+"start": 1046.62,
+"end": 1050.66,
+"part": 3,
+"i": 176
+},
+{
+"text": "Ek middle-order batter se world-class opener banna.",
+"start": 1051.18,
+"end": 1054.26,
+"part": 3,
+"i": 177
+},
+{
+"text": "Ek inconsistent player se one of the greatest ODI batters banna.",
+"start": 1054.72,
+"end": 1058.9,
+"part": 3,
+"i": 178
+},
+{
+"text": "Ek franchise captain se India ka ICC trophy-winning captain banna.",
+"start": 1059.4,
+"end": 1063.78,
+"part": 3,
+"i": 179
+},
+{
+"text": "Aur phir captaincy jaane ke baad bhi apne game ko continue rakhna.",
+"start": 1064.2,
+"end": 1068.48,
+"part": 3,
+"i": 180
+},
+{
+"text": "Isliye Rohit Sharma ko greatest captain kehna ek debate ho sakti hai, lekin unki resilience par debate karna mushkil hai.",
+"start": 1069.08,
+"end": 1076.28,
+"part": 3,
+"i": 181
+},
+{
+"text": "Kyunki har baar jab duniya ne unhe khatam samjha, Rohit ne ek naya chapter shuru kiya.",
+"start": 1076.78,
+"end": 1082.48,
+"part": 3,
+"i": 182
+},
+{
+"text": "Aur shayad unki kahaani ka sabse important lesson bhi yahi hai: greatness ka matlab yeh nahi hota ki aap kabhi girte nahi.",
+"start": 1083.02,
+"end": 1090.78,
+"part": 3,
+"i": 183
+},
+{
+"text": "Greatness ka matlab hai ki aap kitni baar girne ke baad khud ko dobara khada karte ho.",
+"start": 1091.28,
+"end": 1097.04,
+"part": 3,
+"i": 184
+},
+{
+"text": "Rohit Sharma ne apne career mein yeh baar-baar karke dikhaya hai.",
+"start": 1097.64,
+"end": 1101.62,
+"part": 3,
+"i": 185
+},
+{
+"text": "Ab sawaal aapse hai: aapke liye Rohit Sharma ki sabse badi achievement kya hai?",
+"start": 1102.2,
+"end": 1107.5,
+"part": 3,
+"i": 186
+},
+{
+"text": "Ek batter ke roop mein unke records, ya ek captain ke roop mein unki trophies?",
+"start": 1108.02,
+"end": 1112.54,
+"part": 3,
+"i": 187
+},
+{
+"text": "Aur jab Indian cricket ke greatest captains ki baat hoti hai, toh aap Dhoni ko choose karenge ya Rohit ko?",
+"start": 1113.02,
+"end": 1119.08,
+"part": 3,
+"i": 188
+},
+{
+"text": "Comment mein zaroor bataiye.",
+"start": 1119.62,
+"end": 1121.06,
+"part": 3,
+"i": 189
+},
+{
+"text": "Agar aapko cricket ki aisi hi stories pasand hain, jahan sirf records nahi, balki unke peeche ki struggle, pressure aur untold moments bhi saamne aate hain, toh The Cricket Lounge ko subscribe karna mat bhooliye.",
+"start": 1121.56,
+"end": 1133.92,
+"part": 3,
+"i": 190
+},
+{
+"text": "Kyunki cricket mein records sabko yaad rehte hain, lekin un records ke peeche ki kahaaniyan hi kisi player ko legend banati hain.",
+"start": 1134.38,
+"end": 1142.22,
+"part": 3,
+"i": 191
+}
+]
+}
