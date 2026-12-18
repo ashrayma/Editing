@@ -1,0 +1,8 @@
+/* ---- gag-order reel additions ---- */
+.vq{{position:absolute;left:40px;right:40px;bottom:430px;text-align:center;font:900 50px "Inter Display";color:#fff;z-index:5;text-shadow:0 6px 24px #000}}
+.vote .vname{{text-shadow:0 8px 30px rgba(0,0,0,.9)}}
+.trio{{position:absolute;left:{BAND_X}px;right:{BAND_X}px;z-index:46;display:flex;gap:22px;justify-content:center}}
+.tcell{{width:300px;height:520px;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);border:4px solid rgba(254,222,92,.8)}}
+.tcell img{{width:100%;height:100%;object-fit:cover}}
+.tname{{position:absolute;left:0;right:0;bottom:0;padding:18px 0 14px;text-align:center;font-size:58px;color:{INK};background:{Y}}}
+.typer{{position:absolute;left:0;right:0;text-align:center;z-index:46;text-shadow:0 8px 30px rgba(0,0,0,.8)}}

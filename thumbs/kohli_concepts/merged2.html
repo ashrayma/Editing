@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* "#269 signing off" x "What happened?": face centre with #269 behind the head, green rise (27 Test 100s, 2011-19)
+   on the left, red fall (3, 2020-25) on the right, two short tags. Numbers fact-checked (see concepts.html). */
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(assets/inter900.woff2)}
+html,body{margin:0}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(70% 90% at 50% 45%,#1d2433 0%,#0d121b 60%,#06080c 100%)}
+.num{position:absolute;left:0;right:0;top:-30px;text-align:center;font:400 380px/1 Anton;color:#FEDE5C;letter-spacing:-3px;text-shadow:0 18px 60px rgba(0,0,0,.6)}
+.num span{font-size:240px;vertical-align:104px;opacity:.55;margin-right:6px}
+svg.g{position:absolute;inset:0}
+.glow{position:absolute;left:290px;top:120px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.28) 0,rgba(255,190,120,.1) 38%,rgba(0,0,0,0) 68%)}
+.face{position:absolute;left:50%;transform:translateX(-50%);bottom:-300px;height:880px;filter:contrast(1.08) drop-shadow(0 0 40px rgba(0,0,0,.7))}
+.card{position:absolute;top:250px;width:250px;background:#fff;border-radius:16px;padding:14px 20px 12px;box-shadow:0 18px 40px rgba(0,0,0,.6);color:#111}
+.card .l{font:900 17px Inter;color:#666;letter-spacing:.4px}
+.card .n{font:400 86px/1 Anton;display:flex;align-items:center;gap:12px;margin:4px 0 2px}
+.card .s{font:900 15px Inter;color:#777}
+.dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 26px Inter}
+.tag{position:absolute;bottom:86px;font:400 56px/1.02 Anton;color:#fff;padding:8px 22px 12px;letter-spacing:1.5px;box-shadow:0 14px 34px rgba(0,0,0,.7);white-space:nowrap}
+</style></head><body><div id="t">
+<div class="num"><span>#</span>269</div>
+<svg class="g" viewBox="0 0 1280 720">
+  <polyline points="-10,700 70,640 130,600 190,520 250,470 300,400" fill="none" stroke="#2fd36b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  <polyline points="980,400 1030,470 1090,520 1150,600 1210,640 1290,700" fill="none" stroke="#ff3b3b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+</svg>
+<div class="glow"></div>
+<img class="face" src="assets/portrait.png">
+<div class="card" style="left:28px;transform:rotate(-3deg)"><div class="l">TEST 100s · 2011–2019</div>
+  <div class="n">27<span class="dot" style="background:#22b35c">▲</span></div><div class="s">his first 8 years</div></div>
+<div class="card" style="right:28px;transform:rotate(3deg)"><div class="l">TEST 100s · 2020–2025</div>
+  <div class="n">3<span class="dot" style="background:#e23">▼</span></div><div class="s">41 innings without one</div></div>
+<div class="tag" style="left:34px;background:#D7141A;transform:rotate(-2deg)">SIGNING OFF.</div>
+<div class="tag" style="right:34px;background:#111;color:#FEDE5C;transform:rotate(2deg);text-align:right">WHAT<br>HAPPENED?</div>
+</div></body></html>
