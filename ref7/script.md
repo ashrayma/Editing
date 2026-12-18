@@ -56,3 +56,11 @@ Dropped / kept vague:
 - "Only fast-bowling all-rounder since Kapil Dev" is opinion, so it is asked as a question, not stated as a fact.
 - "Third player in the world" is dropped because sources count the club differently.
 - No 2026 T20 WC final claims: the reports found don't mention Hardik's part in it.
+
+## Recorded VO (src/vo_raw.m4a, 141.6 s): edit notes
+
+- CTA recorded as "And if you like the cricket story and if you're a true cricket fan, you must follow this page" (best take 108.8–113.0; false starts 103–108 dropped).
+- CTA moved in the edit: after "…Kapil Dev ke baad… mila hi nahi" (ends 47.3) and right before "Aur iski keemat humne chukaayi hai… 2023 World Cup" (47.9), so it sits mid-reel, before the biggest reveal (CLAUDE.md rule).
+- "3 match-winners" section: take from ~121 s onward (earlier attempt 115–118 dropped).
+- Travis Head line fumbled; using the retake "India 240 pe all out ho gaya aur World Cup haath se gaya". HEAD 137 goes on screen only.
+- Nabi not said in VO; the club cards show Shakib, Sikandar Raza (+ Nabi on screen only).
