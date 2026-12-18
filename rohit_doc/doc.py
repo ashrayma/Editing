@@ -244,7 +244,7 @@ def vfull(name, t0, t1, vin=0.0, tag=None):
     credit(t0, dur, "VIDEO: " + VCREDIT.get(name, "BROADCAST"))
 
 
-def stat(t0, t1, big, label, sub=None, img=None, vid=None, vin=0.0, side="right", color=Y, size=300):
+def stat(t0, t1, big, label, sub=None, img=None, vid=None, vin=0.0, side="right", color=Y, size=300, quick=False):
     """A big number on the left; optional picture card (photo or clip) on the right."""
     dur = round(t1 - t0, 3)
     if img or vid:
@@ -263,7 +263,7 @@ def stat(t0, t1, big, label, sub=None, img=None, vid=None, vin=0.0, side="right"
         f'<div class="blab" id="{i}b">{esc(label)}</div>' + (f'<div class="bsub" id="{i}c">{esc(sub)}</div>' if sub else "") + '</div>')
     anim(f'tl.fromTo("#{i}a",{{opacity:0,scale:1.25,filter:"blur(12px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.6,ease:"expo.out"}},{L(t0 + 0.1)})')
     anim(f'tl.fromTo("#{i}a",{{letterSpacing:"-0.04em"}},{{letterSpacing:"0.0em",duration:{max(0.5, dur):.2f},ease:"none"}},{L(t0 + 0.1)})')
-    anim(f'tl.fromTo("#{i}b",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.5,ease:"power3.out"}},{L(t0 + 0.35)})')
+    anim(f'tl.fromTo("#{i}b",{{opacity:0,y:30}},{{opacity:1,y:0,duration:{0.25 if quick else 0.5},ease:"power3.out"}},{L(t0 + (0.12 if quick else 0.35))})')
     if sub:
         anim(f'tl.fromTo("#{i}c",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.5,ease:"power3.out"}},{L(t0 + 0.55)})')
     cue(t0 + 0.08, "impact", 0.4)
