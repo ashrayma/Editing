@@ -284,6 +284,14 @@ October 2025. Sydney. Australia ke against 121 not out. India jeet gaya.
 
 Hitman abhi khatam nahi hua tha.
 
+Aur sabse interesting baat? Rohit ne kabhi is baat ko chhupaya nahi.
+
+Haal hi mein, Sri Lanka ke against 179 banane ke baad, unhone khud kaha:
+
+"Since October, when I lost my captaincy… since then, I've been having a good time on the field."
+
+Jis captaincy ko unhone sab kuch diya, usse khone ke baad bhi, Rohit ne apna game enjoy karna seekh liya.
+
 Lekin sawaal tha: kya uske andar ab bhi woh captain zinda hai?
 
 Iska jawab Mumbai Indians dene wali thi.
