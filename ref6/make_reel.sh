@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 python3 prep_photos.py > /dev/null
 python3 build_vo.py
 rm -rf reel && mkdir -p reel/media && python3 reel.py
-HF=../anderson/node_modules/.bin/hyperframes
+HF=../../anderson/node_modules/.bin/hyperframes
 ( cd reel && $HF render -o ../out/reel_silent.mp4 -q delivery -w 4 --frames-cache-dir off --video-frame-format jpg --quiet ) || \
 ( cd reel && $HF render -o ../out/reel_silent.mp4 -q delivery -w 1 --frames-cache-dir off --video-frame-format jpg --quiet )
 ffmpeg -nostdin -v error -y -i out/reel_soundtrack.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k out/audio.m4a
