@@ -67,7 +67,7 @@ def avatar(size=44):
 
 
 def build():
-    r = Reel(TOK, HERE, bpm=128, beats=32, fps=60, name="THE CRICKET LOUNGE", tag="CHANNEL INTRO")
+    r = Reel(TOK, HERE, bpm=128, beats=32, fps=int(os.environ.get("FPS", 60)), name="THE CRICKET LOUNGE", tag="CHANNEL INTRO")
     logo = r.media(os.path.join(HERE, "assets", "logo_user.png"), "logo_user.png")
     th = {v: r.media(os.path.join(HERE, "assets", "thumbs", v + ".jpg")) for v, _ in VIDEOS}
     r.style(f"""
@@ -226,6 +226,9 @@ if __name__ == "__main__":
     if cmd == "preview":
         r.preview([0.6, 2.2, 3.5, 4.5, 5.6, 6.9, 7.8, 8.6, 9.6, 11.5, 12.6, 13.5, 14.8, 15.6, 16.8, 18.0, 19.2, 20.5, 22.5, 23.6,
                    24.2, 24.9, 26.0, 26.9, 27.7, 28.6, 29.8, 31.2], os.path.join(HERE, "out", "preview.png"))
+    if cmd == "silent":  # video only, to a given path (the documentary uses a 30 fps copy)
+        r.render(sys.argv[2])
+        r.audio(sys.argv[2].replace(".mp4", ".wav"), CHORDS, intro_beats=4, drop_beat=28)
     if cmd == "render":
         os.makedirs(os.path.join(HERE, "final"), exist_ok=True)
         v = r.render(os.path.join(HERE, "out", "intro_silent.mp4"))

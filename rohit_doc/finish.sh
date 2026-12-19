@@ -7,9 +7,12 @@ cd "$(dirname "$0")"
 n=$(python3 -c "import json;print(len(json.load(open('out/chunks.json'))))")
 : > out/concat.txt
 [ -f out/intro.mp4 ] && echo "file 'intro.mp4'" >> out/concat.txt
+[ -f out/chan.mp4 ] && echo "file 'chan.mp4'" >> out/concat.txt   # 15 s channel intro (channel_intro/, FPS=30 ... silent)
 for k in $(seq 0 $((n-1))); do echo "file 'c$k.mp4'" >> out/concat.txt; done
 ffmpeg -v error -y -f concat -safe 0 -i out/concat.txt -c copy out/video_silent.mp4
-if [ -f out/intro.mp4 ]; then
+if [ -f out/intro.mp4 ] && [ -f out/chan.mp4 ]; then
+  ffmpeg -v error -y -i out/intro_audio.wav -i out/chan.wav -i out/soundtrack.wav -filter_complex "[0:a]aresample=44100,aformat=channel_layouts=stereo[a];[1:a]aresample=44100,aformat=channel_layouts=stereo[b];[2:a]aresample=44100,aformat=channel_layouts=stereo[c];[a][b][c]concat=n=3:v=0:a=1" out/audio_full.wav
+elif [ -f out/intro.mp4 ]; then
   ffmpeg -v error -y -i out/intro_audio.wav -i out/soundtrack.wav -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1" out/audio_full.wav
 else
   cp out/soundtrack.wav out/audio_full.wav

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Cold-open trailer + channel sting that runs before the documentary's hook.
+"""Cold-open trailer that runs before the documentary's hook (the 15 s channel intro from channel_intro/ follows it).
 
     python3 trailer.py  ->  hf/intro/index.html, out/intro_audio.wav
 
-0 - 20 s   letterboxed trailer: fast cuts, white flashes, lines lifted from the VO itself, a silence drop
-           before "Rohit khatam", then the title slam (ROHIT SHARMA / The Most Talented Man).
-20 - 25 s  theCricketLounge sting: yellow wipe, logo, the letterbox bars open up, cut to the hook.
+0 - 17 s   letterboxed trailer: fast cuts, white flashes, lines lifted from the VO itself, a silence drop
+           before "Rohit khatam".
+17 - 20 s  title slam (ROHIT SHARMA / The Most Talented Man); the letterbox bars open, cut to the channel intro.
 """
 import json
 import os
@@ -26,9 +26,9 @@ from sfx import SR  # noqa: E402
 
 W, H, Y = D.W, D.H, D.Y
 BAR = 138          # 2.39:1 letterbox inside 1920x1080
-TITLE = 20.0       # title slam
-STING = 22.8       # channel sting starts
-TOTAL = 25.8
+TITLE = 17.1       # title slam
+TOTAL = 19.9       # then the 15 s channel intro (channel_intro/) follows, then the hook
+STING = TOTAL      # the old 3 s logo sting is replaced by the channel intro
 
 # VO lines, cut out of out/vo.wav at the pauses (checked against the whisper transcript)
 LINES = [  # (place at, src start, src end, subtitle)
@@ -36,15 +36,13 @@ LINES = [  # (place at, src start, src end, subtitle)
     (4.70, 585.43, 586.05, "Rohit..."),
     (5.55, 589.97, 591.21, "...ab captain nahi rahe."),
     (7.20, 712.17, 716.67, "\"I have stood down from this Test, but I am not going anywhere.\""),
-    (15.00, 778.01, 780.77, "Unhone kaha, \"I lost my captaincy.\""),
-    (18.50, 45.17, 46.47, "Har baar duniya ne kaha, \"Rohit khatam.\""),
+    (12.10, 778.01, 780.77, "Unhone kaha, \"I lost my captaincy.\""),
+    (15.60, 45.17, 46.47, "Har baar duniya ne kaha, \"Rohit khatam.\""),
 ]
-FLASHES = [0.5, 4.5, 7.0, 11.9, 12.6, 13.3, 14.0, 14.8, 18.4, TITLE]
-SILENCE = (17.75, 18.4)
+FLASHES = [0.5, 4.5, 7.0, 11.9, 15.5, TITLE]
+SILENCE = (14.85, 15.5)
 CLIP_AUDIO = [  # (place at, clip, src start, dur, gain): real stadium sound under the cuts
     (0.5, "ahmedabad_dejected", 0.0, 4.0, 0.35),
-    (11.9, "knock_264", 25.0, 0.7, 0.6),
-    (13.3, "mi_5_trophies", 0.0, 0.7, 0.5),
 ]
 
 EXTRA_CSS = f"""
@@ -77,11 +75,7 @@ def build_html():
     D.vfull("ahmedabad_dejected", 0.5, 4.5, 0.0)
     D.photo("hardik_mi_unveil", 4.5, 7.0, side="center", box=(1300, 690))
     D.photo("rohit_sydney_bench", 7.0, 11.9, side="center", box=(1300, 690))
-    D.stat(11.9, 12.6, "264", "in one ODI innings", vid="knock_264", vin=25, size=260, quick=True)
-    D.stat(12.6, 13.3, "5", "tons in one World Cup", img="rohit_wc19_ton_raise", size=300, quick=True)
-    D.stat(13.3, 14.0, "5", "IPL titles as captain", vid="mi_5_trophies", vin=0, size=300, quick=True)
-    D.stat(14.0, 14.8, "2", "ICC trophies as captain", img="rohit_trophy_2025", size=300, quick=True)
-    D.vcard("barbados_interview", 14.8, SILENCE[0], 4.0, "center", box=(480, 700))
+    D.vcard("barbados_interview", 11.9, SILENCE[0], 4.0, "center", box=(480, 700))
     # silence drop: pure black (nothing drawn between SILENCE[0] and SILENCE[1])
     D.words(SILENCE[1], TITLE, ["Har baar duniya ne kaha:", "ROHIT KHATAM."], hi=("ROHIT KHATAM.",), img="rohit_sydney_balcony", size=118)
 
@@ -97,22 +91,13 @@ def build_html():
     A(f'tl.fromTo("#ts",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.6,ease:"power3.out"}},{TITLE + 0.7})')
     A(f'tl.fromTo("#tn",{{scale:1.0}},{{scale:1.04,duration:{STING - TITLE},ease:"none"}},{TITLE})')
 
-    # channel sting
-    sd = TOTAL - STING
-    E(f'<div class="clip sting" {D.clip_attrs(STING, sd)}><div class="swy" id="sy"></div><div class="swd" id="sd">'
-      f'<img id="sl" src="../media/logo.png"><div class="swl" id="sw"></div></div></div>')
-    A(f'tl.fromTo("#sy",{{xPercent:-100}},{{xPercent:0,duration:0.38,ease:"power3.in"}},{STING})')
-    A(f'tl.fromTo("#sd",{{xPercent:-100}},{{xPercent:0,duration:0.42,ease:"expo.out"}},{STING + 0.38})')
-    A(f'tl.fromTo("#sl",{{opacity:0,scale:0.82,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.7,ease:"expo.out"}},{STING + 0.6})')
-    A(f'tl.fromTo("#sl",{{scale:1}},{{scale:1.05,duration:{sd - 1.3:.2f},ease:"none"}},{STING + 1.3})')
-    A(f'tl.fromTo("#sw",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"expo.out"}},{STING + 0.9})')
     E('<div class="blk" id="blk"></div>')
     A(f'tl.to("#blk",{{opacity:1,duration:0.35,ease:"power1.in"}},{TOTAL - 0.35})')
 
     # letterbox bars: on for the trailer, open up under the sting
     E('<div class="lbx" id="lbt" style="top:0"></div><div class="lbx" id="lbb" style="bottom:0"></div>')
-    A(f'tl.to("#lbt",{{yPercent:-100,duration:0.4,ease:"power2.in"}},{STING})')
-    A(f'tl.to("#lbb",{{yPercent:100,duration:0.4,ease:"power2.in"}},{STING})')
+    A(f'tl.to("#lbt",{{yPercent:-100,duration:0.4,ease:"power2.in"}},{TOTAL - 0.4})')
+    A(f'tl.to("#lbb",{{yPercent:100,duration:0.4,ease:"power2.in"}},{TOTAL - 0.4})')
 
     # white flash on every cut
     E('<div class="flash" id="fl"></div>')
@@ -185,9 +170,9 @@ def build_audio():
         madd(mus, hb, t, 0.55 + 0.35 * t / SILENCE[0])
         t += gap
         gap = max(0.42, gap * 0.93)
-    for k, t in enumerate(np.arange(11.9, 14.8, 0.35)):  # ticking hats over the stat flashes
+    for k, t in enumerate([]):  # (stat flashes removed)
         madd(mus, pluck(81 if k % 2 else 74, 0.25), t, 0.07)
-    madd(mus, sfx.riser(SILENCE[0] - 14.8), 14.8, 0.5)
+    madd(mus, sfx.riser(SILENCE[0] - 11.9), 11.9, 0.5)
     madd(mus, lp(pad_chord([45, 52, 57], TITLE - SILENCE[1] + 0.3), 900), SILENCE[1], 0.3)
     madd(mus, lp(pad_chord([50, 57, 62, 65], STING - TITLE + 0.6), 1800), TITLE, 0.45)
     for k, m in enumerate([62, 65, 69, 74]):
@@ -200,11 +185,7 @@ def build_audio():
             madd(fx, lp(sfx.whoosh(0.35), 5000), max(0, t - 0.25), 0.35)
     madd(fx, lp(sfx.impact(2.2), 900), TITLE, 1.0)
     madd(fx, sfx.impact(1.0), TITLE, 0.4)
-    madd(fx, lp(sfx.whoosh(0.5), 6000), STING - 0.1, 0.6)
-    madd(fx, lp(sfx.whoosh(0.5), 4000), STING + 0.3, 0.5)
-    madd(fx, lp(sfx.impact(0.9), 2500), STING + 0.62, 0.6)
-    madd(fx, sfx.ding(1.2, 1568), STING + 0.66, 0.18)
-    madd(fx, sfx.ding(1.2, 2093), STING + 0.78, 0.12)
+    madd(fx, lp(sfx.whoosh(0.5), 5000), TOTAL - 0.45, 0.5)
 
     for at, clip, s0, dur, g in CLIP_AUDIO:
         a = read(os.path.join(HERE, "clips", clip + ".mp4"), s0, dur)
