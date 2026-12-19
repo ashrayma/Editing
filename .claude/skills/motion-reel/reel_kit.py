@@ -260,7 +260,7 @@ class Reel:
         T = self.t
         i = self.nid("op")
         st = f"repeating-linear-gradient(45deg,{T['accent']} 0 38px,{T['bg']} 38px 76px)"
-        tg = f"repeating-linear-gradient(-45deg,#fff 0 20px,transparent 20px 40px)"
+        tg = f"repeating-linear-gradient(-45deg,{T.get('target_stripe', '#fff')} 0 20px,transparent 20px 40px)"
         inner = (f'<div class="opbg" id="{i}b" style="background:{st}"></div>'
                  f'<div class="opt" id="{i}t"><div class="opr" style="background:{tg};background-color:{T["accent2"]}"></div>'
                  f'<div class="opr" style="inset:22%;background:{st}"></div><div class="opr" style="inset:36%;background:{tg};background-color:{T["accent2"]}"></div>'
@@ -314,12 +314,12 @@ class Reel:
           for(let y=0;y<135;y++)for(let k=0;k<240;k++){{x.fillStyle=cl[Math.floor(R()*cl.length)];x.fillRect(k,y,1,1);}}}}''')
         self.cue(b0, "static", 1.0)
 
-    def lockup(self, b0, b1, word, left, right, tagline="", extra="", dot_html=None):
+    def lockup(self, b0, b1, word, left, right, tagline="", extra="", dot_html=None, mark=None):
         """Calm ending: wordmark + accent dot, hairline rule, mono metadata, tagline, optional extra (button, row)."""
         T = self.t
         i = self.nid("lk")
         dot = dot_html or f'<span class="lkdot" id="{i}d"></span>'
-        inner = (f'<div class="lk" id="{i}"><div class="lkword" id="{i}w"><span class="lkw">{self.letters(word, "lc")}</span>{dot}</div>'
+        inner = (f'<div class="lk" id="{i}"><div class="lkword" id="{i}w">' + (mark if mark else f'<span class="lkw">{self.letters(word, "lc")}</span>{dot}') + '</div>'
                  f'<div class="lkrule" id="{i}r"></div><div class="lkmeta mono"><span id="{i}l">{esc(left)}</span><span id="{i}rt">{esc(right)}</span></div>'
                  f'{extra}<div class="lktag mono" id="{i}t">{esc(tagline)}</div></div>')
         self.layer(b0, b1, inner, cls="dotgrid", style=f"background:{T['bg']}")
@@ -328,7 +328,7 @@ class Reel:
         self.js(f'tl.fromTo("#{i}r",{{scaleX:0}},{{scaleX:1,duration:{self.s(1)},ease:"expo.inOut"}},{self.s(b0 + 0.6)})')
         self.js(f'tl.fromTo("#{i} .lkmeta span",{{opacity:0,y:12}},{{opacity:1,y:0,duration:{self.s(0.8)},ease:"power3.out",stagger:{self.s(0.25)}}},{self.s(b0 + 1)})')
         self.js(f'tl.fromTo("#{i}t",{{opacity:0}},{{opacity:1,duration:{self.s(1)}}},{self.s(b0 + 2)})')
-        if dot_html is None:
+        if dot_html is None and not mark:
             self.js(f'tl.fromTo("#{i}d",{{scale:0}},{{scale:1,duration:{self.s(0.6)},ease:"back.out(3)"}},{self.s(b0 + 0.8)})')
         self.cue(b0, "impact", 1.0)
         return i
@@ -379,6 +379,7 @@ body{{background:#000;overflow:hidden}}
 .hfill{{position:absolute;inset:0;background:linear-gradient(90deg,{T['accent']},{T['accent2']});transform-origin:left;transform:scaleX(0)}}
 .hseg{{position:absolute;top:-1px;width:4px;height:6px;margin-left:-2px;background:{T['bg']}}}
 .hud.light .hseg{{background:{T['paper']}}}
+.hud.light .hfill,.hud.light .hknob,.hud.light .rec{{background:{T.get('light_accent', T['accent'])}}}
 .hknob{{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:{T['accent']}}}
 .bdline{{position:absolute;left:410px;right:410px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,transparent 2px 22px),rgba(255,255,255,.12);transform-origin:center}}
 .bdbar{{position:absolute;left:0;right:0;height:8px;background:linear-gradient(90deg,{T['accent']},{T['accent2']});box-shadow:0 0 30px {T['accent']},0 0 80px {T['accent']};transform-origin:center;transform:scaleX(0)}}
@@ -389,9 +390,9 @@ body{{background:#000;overflow:hidden}}
 .kw{{position:relative;display:inline-block;font-weight:700;letter-spacing:-0.03em;line-height:1;overflow:hidden;padding:0 .06em .2em;text-transform:none}}
 .kw .ch{{display:inline-block}}
 .kwb{{position:relative;display:inline-block}}
-.selbox{{position:absolute;inset:-6px -18px 2px;border:2px solid {T['accent']}}}
-.selbox .hd{{position:absolute;width:12px;height:12px;background:#fff;border:2px solid {T['accent']}}}
-.sellab{{position:absolute;left:-2px;top:-34px;font-size:14px;color:{T['accent']};letter-spacing:.12em;white-space:nowrap}}
+.selbox{{position:absolute;inset:-6px -18px 2px;border:2px solid {T.get('select', T['accent'])}}}
+.selbox .hd{{position:absolute;width:12px;height:12px;background:#fff;border:2px solid {T.get('select', T['accent'])}}}
+.sellab{{position:absolute;left:-2px;top:-34px;font-size:14px;color:{T.get('select', T['accent'])};letter-spacing:.12em;white-space:nowrap}}
 .wwall{{position:absolute;left:-400px;right:-400px;top:-260px;bottom:-260px;display:flex;flex-direction:column;justify-content:center;font-weight:700;line-height:1.02;letter-spacing:-0.02em}}
 .wrow{{white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(15,15,15,.3)}}
 .adot{{position:absolute;top:calc(50% - 14px);width:28px;height:28px;border-radius:50%;background:{T['accent']};box-shadow:0 0 20px {T['accent']}}}
@@ -409,7 +410,7 @@ body{{background:#000;overflow:hidden}}
 .kd{{position:absolute;left:0;top:0}}
 .lk{{position:absolute;left:0;right:0;top:50%;transform:translateY(-56%);display:flex;flex-direction:column;align-items:center}}
 .lkword{{position:relative;display:flex;align-items:flex-end;font-family:{T['display']};font-weight:700;font-size:200px;letter-spacing:-0.03em;line-height:.9;color:#fff;
-  text-shadow:-2px 0 rgba(255,0,60,.45),2px 0 rgba(0,170,255,.3),0 0 50px rgba(255,255,255,.35)}}
+  text-shadow:{T.get('lock_shadow', '-2px 0 rgba(255,0,60,.45),2px 0 rgba(0,170,255,.3),0 0 50px rgba(255,255,255,.35)')}}}
 .lkw .lc{{display:inline-block}}
 .lkdot{{display:inline-block;width:54px;height:54px;border-radius:50%;background:{T['accent']};margin:0 0 14px 18px;box-shadow:0 0 30px {T['accent']}}}
 .lkrule{{width:1180px;height:2px;background:rgba(255,255,255,.35);margin-top:46px;transform-origin:left}}
