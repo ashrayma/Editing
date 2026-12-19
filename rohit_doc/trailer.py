@@ -28,8 +28,8 @@ from sfx import SR  # noqa: E402
 W, H, Y = D.W, D.H, D.Y
 BAR = 138          # 2.39:1 letterbox inside 1920x1080
 HOOK = 2.0         # Rohit's own words open the video; everything after shifts by this
-HOOK_SRC = (12.62, 14.02)   # "I lost my captaincy" in clips/lost_captaincy.mp4
-HOOK_AT = 0.32              # where those words land (video starts at 12.30, so lips stay in sync)
+HOOK_SRC = (12.70, 14.00)   # "I lost my captaincy" in clips/lost_captaincy.mp4
+HOOK_AT = 0.04              # his words start on the first frame (video starts at 12.66, so lips stay in sync)
 TITLE = 17.1 + HOOK  # title slam
 TOTAL = 19.9 + HOOK  # then the 15 s channel intro (channel_intro/) follows, then the hook
 STING = TOTAL      # the old 3 s logo sting is replaced by the channel intro
@@ -66,7 +66,7 @@ EXTRA_CSS = f"""
 .swd img{{width:720px}}
 .swl{{width:260px;height:5px;background:{Y};margin-top:34px;transform-origin:center}}
 .blk{{position:absolute;inset:0;background:#000;opacity:0;z-index:999}}
-#world{{filter:grayscale(1) contrast(1.08)}}
+#world{{filter:none}}
 .cun{{position:absolute;left:0;right:0;justify-content:center;top:{(BAR - 44) // 2}px;height:44px;display:flex;align-items:center;gap:14px;z-index:965;color:#fff;font-size:26px;font-weight:800;letter-spacing:.16em}}
 .cun svg{{height:30px;width:auto}}
 .cun i{{width:10px;height:10px;border-radius:50%;background:#E5303B;margin-left:6px}}
@@ -79,7 +79,7 @@ def build_html():
     E = D.add; A = D.anim
 
     # the hook: Rohit himself, then the black-and-white "coming up next" cuts
-    D.vcard("lost_captaincy", 0.0, HOOK, HOOK_SRC[0] - HOOK_AT, "center", box=(760, 760), cap=1.1)
+    D.vcard("lost_captaincy", 0.0, HOOK, HOOK_SRC[0] - HOOK_AT, "center", box=(800, 800), cap=1.12)
     D.vfull("ahmedabad_dejected", HOOK + 0.5, HOOK + 4.5, 0.0)
     D.photo("hardik_mi_unveil", HOOK + 4.5, HOOK + 7.0, side="center", box=(1300, 690))
     D.photo("rohit_sydney_bench", HOOK + 7.0, HOOK + 11.9, side="center", box=(1300, 690))
@@ -100,13 +100,14 @@ def build_html():
     A(f'tl.fromTo("#tn",{{scale:1.0}},{{scale:1.04,duration:{STING - TITLE},ease:"none"}},{TITLE})')
 
     # colour comes back for the title
+    A(f'tl.set("#world",{{filter:"grayscale(1) contrast(1.08)"}},{HOOK})')  # the recap goes black and white
     A(f'tl.set("#world",{{filter:"grayscale(0) contrast(1)"}},{TITLE})')
     # "coming up next" label in the top bar, over the trailer cuts
     E('<div class="cun" id="cun"><svg viewBox="0 0 40 24"><path d="M0 0 L18 12 L0 24Z M20 0 L38 12 L20 24Z" fill="#FEDE5C"/></svg>COMING UP NEXT<i id="cund"></i></div>')
     A(f'tl.fromTo("#cun",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.4,ease:"power3.out"}},{HOOK + 0.1})')
     A(f'tl.to("#cund",{{opacity:0.15,duration:0.5,ease:"none",repeat:{int((TITLE - HOOK) / 0.5)},yoyo:true}},{HOOK + 0.2})')
     A(f'tl.to("#cun",{{opacity:0,duration:0.25}},{TITLE - 0.25})')
-    E(f'<div class="clip tsub" {D.clip_attrs(HOOK_AT, HOOK_SRC[1] - HOOK_SRC[0] + 0.25)}><span>"I lost my captaincy."</span></div>')
+    E(f'<div class="clip tsub" {D.clip_attrs(0, HOOK)}><span style="font-size:44px;font-weight:800;color:#FEDE5C">"I lost my captaincy."</span></div>')
 
     E('<div class="blk" id="blk"></div>')
     A(f'tl.to("#blk",{{opacity:1,duration:0.35,ease:"power1.in"}},{TOTAL - 0.35})')
@@ -147,6 +148,9 @@ tl.set({{}},{{}},{TOTAL});
 window.__timelines = window.__timelines || {{}};
 window.__timelines["root"] = tl;
 </script></body></html>"""
+    # the hook card is on screen from the very first frame (no fade-in)
+    html = re.sub(r'(tl\.fromTo\("#vc\d+",)\{opacity:0,x:0,scale:0\.94\}(,\{opacity:1,x:0,scale:1,duration:0\.7,ease:"expo\.out"\},0\.0\))',
+                  r'\1{opacity:1,x:0,scale:0.97}\2', html)
     d = os.path.join(D.HF, "intro")
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(html)
