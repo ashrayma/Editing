@@ -5,17 +5,17 @@ Pairing legends (playbook): Pathirana × Malinga, "Baby Malinga" goes to Malinga
 
 ## VO (Hinglish, one take, ~70 s)
 
-Mumbai Indians ne twenty-eight crore kyun lagaye Matheesha Pathirana pe? Ye unke purse ka almost ninety-three percent hai. Mumbai ke paas thirty point two five crore the, aur usme se twenty-eight ek hi bowler pe, IPL history ka sabse mehenga player. Aur ye wahi bowler hai jisne pichle season sirf aath balls daali thi. Mere saath end tak raho, main poora samjhata hoon.
+Mumbai Indians ne 28 crore kyun lagaye Matheesha Pathirana pe? Ye unke purse ka almost 93% hai. Mumbai ke paas 30.25 crore the, aur usme se 28 ek hi bowler pe, IPL history ka sabse mehenga player. Aur ye wahi bowler hai jisne pichle season sirf 8 balls daali thi. Mere saath end tak raho, main poora samjhata hoon.
 
-Pehle dekho pichla season kaisa gaya tha. KKR ne usse eighteen crore mein khareeda tha. Pehle hi match mein aath balls daali, hamstring gaya, aur poora season khatam. Matlab KKR ne har ball ke liye lagbhag do crore pachees lakh diye. Aur phir KKR ne usse release kar diya.
+Pehle dekho pichla season kaisa gaya tha. KKR ne usse 18 crore mein khareeda tha. Pehle hi match mein 8 balls daali, hamstring gaya, aur poora season khatam. Matlab KKR ne har ball ke liye lagbhag 2.25 crore diye. Aur phir KKR ne usse release kar diya.
 
-Toh sawaal ye hai, jo bowler fit hi nahi reh paata, uspe Mumbai ne Rishabh Pant ka twenty-seven crore wala record bhi tod diya? Commentators bhi bol rahe hain ki ye pagalpan hai, injury history dekho uski. Par Mumbai ne ye pagalpan kyun kiya, uska jawab chhupa hai uske action mein.
+Toh sawaal ye hai, jo bowler fit hi nahi reh paata, uspe Mumbai ne Rishabh Pant ka 27 crore wala record bhi tod diya? Commentators bhi bol rahe hain ki ye pagalpan hai, injury history dekho uski. Par Mumbai ne ye pagalpan kyun kiya, uska jawab chhupa hai uske action mein.
 
-Sachche cricket fan ho toh follow karo, kyunki ab aata hai asli twist. Pathirana ko duniya bolti hai Baby Malinga. Wahi slingy action, wahi yorkers. Aur Malinga kis team ka legend hai? Mumbai Indians ka. 2019 ka final yaad hai? Aakhri ball, do run chahiye, Malinga ki yorker, Shardul LBW, aur Mumbai ek run se champion. Mumbai ko hamesha se slingy action waala match-winner pasand hai, aur ab unke paas Malinga ka hi naya version hai.
+Sachche cricket fan ho toh follow karo, kyunki ab aata hai asli twist. Pathirana ko duniya bolti hai Baby Malinga. Wahi slingy action, wahi yorkers. Aur Malinga kis team ka legend hai? Mumbai Indians ka. 2019 ka final yaad hai? Aakhri ball, 2 run chahiye, Malinga ki yorker, Shardul LBW, aur Mumbai 1 run se champion. Mumbai ko hamesha se slingy action waala match-winner pasand hai, aur ab unke paas Malinga ka hi naya version hai.
 
 Aur ye akela nahi hai. Arshdeep Singh trade hoke Mumbai aa chuke hain, aur saath mein Jasprit Bumrah. Bumrah, Arshdeep aur Pathirana, ye trio IPL 2027 mein batters ki neend uda sakta hai… agar Pathirana fit raha toh.
 
-Toh aap batao, twenty-eight crore ka Pathirana, Mumbai ka masterstroke hai ya sabse mehenga gamble? Ek word mein comment karo, masterstroke ya gamble?
+Toh aap batao, 28 crore ka Pathirana, Mumbai ka masterstroke hai ya sabse mehenga gamble? Ek word mein comment karo, masterstroke ya gamble?
 
 ## On-screen text / beat sheet (separate from the script)
 
