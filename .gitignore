@@ -622,3 +622,6 @@ rohit_doc/final/*.mp4
 rohit_doc/out/chk/
 rohit_doc/out/p2-*
 rohit_doc/out/audio_full.*
+channel_intro/out/
+channel_intro/hf/
+channel_intro/_preview.js
