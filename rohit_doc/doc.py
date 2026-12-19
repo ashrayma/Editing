@@ -117,6 +117,7 @@ VCREDIT = {
     "nz_pune_2024": "BCCI", "asiacup18_final": "ACC / BCCI", "young_rohit_edit": "CRICKET AUSTRALIA", "mi_throne_king": "MUMBAI INDIANS",
     "mi_5_trophies": "MUMBAI INDIANS", "ahmedabad_dejected": "ICC", "wc23_final_out": "ICC", "knock_264": "BCCI", "rohit_ritika": "BCCI",
     "young_20yo": "ICC", "dinesh_lad": "PODCAST / SPORTS TAK", "barbados_interview": "JIOHOTSTAR",
+    "lost_captaincy": "JIOHOTSTAR / STAR SPORTS",
 }
 
 
