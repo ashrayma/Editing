@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(poppins-latin-900-italic.woff2);font-weight:900;font-style:italic}
+@font-face{font-family:P;src:url(poppins-latin-800-italic.woff2);font-weight:800;font-style:italic}
+@font-face{font-family:P;src:url(poppins-latin-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#07102a;position:relative;font-family:P}
+.bg{position:absolute;inset:0;background:url(bg.png) center/cover}
+.light{position:absolute;inset:0;background:
+ radial-gradient(circle at 640px 120px,rgba(120,170,255,.35),transparent 420px),
+ radial-gradient(circle at 80px 40px,rgba(255,255,255,.25),transparent 180px),
+ radial-gradient(circle at 1220px 60px,rgba(255,255,255,.22),transparent 200px)}
+.ph{position:absolute;background-size:cover;background-position:center}
+.hero{left:370px;top:0;width:540px;height:514px;background-image:url(p_roar.png);
+ -webkit-mask-image:radial-gradient(ellipse 50% 72% at 52% 42%,#000 70%,transparent 100%)}
+.bench{left:-6px;top:112px;width:330px;height:352px;background-image:url(p_bench.png);
+ -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 92%)}
+.roar{left:880px;top:0;width:400px;height:341px;background-image:url(p_sad.png);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 130px),linear-gradient(180deg,#000 72%,transparent 100%);-webkit-mask-composite:source-in}
+.ipl{left:-10px;top:418px;width:372px;height:338px;background-image:url(p_ipl.png);
+ -webkit-mask-image:linear-gradient(90deg,#000 75%,transparent 100%),linear-gradient(180deg,transparent 0,#000 40px);-webkit-mask-composite:source-in}
+.top{position:absolute;left:26px;top:18px;font:900 italic 33px/1.06 P;color:#fff;text-shadow:0 3px 0 #000,0 0 14px rgba(0,0,0,.8);transform:rotate(-3deg)}
+.top .y{color:#FEDE5C}
+.top i{display:block;width:230px;height:6px;background:#E5303B;margin-top:4px;border-radius:4px;transform:skewX(-20deg)}
+.title{position:absolute;left:356px;right:14px;top:440px;text-align:center}
+.brush{display:inline-block;background:#0b1636;padding:0 22px;transform:skewX(-6deg);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.how{font:900 italic 36px/1 P;color:#fff;text-shadow:0 3px 0 #000}
+.rs{font:900 italic 84px/.98 P;color:#FEDE5C;text-shadow:0 5px 0 #6b4d00,0 8px 22px rgba(0,0,0,.7);letter-spacing:-.01em}
+.l2{font:900 italic 37px/1.15 P;color:#fff;margin-top:2px;text-shadow:0 3px 0 #000}
+.l2 b{color:#FEDE5C}
+.l3{display:inline-block;margin-top:6px;background:#E5303B;padding:2px 34px 4px;transform:skewX(-10deg) rotate(-1deg);font:900 italic 40px/1.1 P;color:#fff;text-shadow:0 3px 0 #7a0d14}
+.chips{position:absolute;left:372px;right:20px;bottom:12px;display:flex;gap:10px;justify-content:center}
+.chip{background:rgba(5,10,28,.88);border:2px solid rgba(254,222,92,.75);padding:5px 14px 4px;font:700 19px/1.1 P;color:#fff;white-space:nowrap}
+.chip b{color:#FEDE5C;font-weight:700}
+.logo{position:absolute;left:22px;bottom:16px;width:150px;filter:drop-shadow(0 2px 4px #000)}
+.cr{position:absolute;right:10px;top:8px;font:700 10px P;letter-spacing:.08em;color:rgba(255,255,255,.75);text-shadow:0 1px 3px #000}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.6)}
+</style></head><body>
+<div class="bg"></div><div class="light"></div>
+<div class="ph ipl"></div><div class="ph bench"></div><div class="ph roar"></div><div class="ph hero"></div>
+<div class="vig"></div>
+<div class="top">Rejected...<br>Ignored...<br><span class="y">Written Off...</span><i></i></div>
+<div class="title">
+ <div class="how">How</div>
+ <div class="brush"><div class="rs">Rohit Sharma</div></div>
+ <div class="l2">Became India's <b>Greatest Captain...</b></div>
+ <div class="l3">Against All Odds</div>
+</div>
+<div class="chips"><div class="chip"><b>3</b> ODI Double Tons</div><div class="chip"><b>5</b> IPL Titles</div><div class="chip"><b>T20</b> World Cup 2024</div><div class="chip"><b>Champions</b> Trophy 2025</div></div>
+<img class="logo" src="logo.png">
+<div class="cr">PHOTOS: BCCI · ICC · IPL · JIOHOTSTAR</div>
+</body></html>
