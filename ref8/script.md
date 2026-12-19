@@ -5,9 +5,9 @@ Pairing legends (playbook): Pathirana × Malinga, "Baby Malinga" goes to Malinga
 
 ## VO (Hinglish, one take, ~70 s)
 
-Mumbai Indians ne apna poora purse lagbhag ek hi bowler pe uda diya, aur woh bhi aise bowler pe jisne pichle season sirf aath balls daali thi. Twenty-eight crore, Matheesha Pathirana, IPL history ka sabse mehenga player. Mumbai ke paas thirty point two five crore the, aur usme se twenty-eight ek aadmi pe. Ninety-three percent purse, ek bowler.
+Mumbai Indians ne twenty-eight crore kyun lagaye Matheesha Pathirana pe? Ye unke purse ka almost ninety-three percent hai. Mumbai ke paas thirty point two five crore the, aur usme se twenty-eight ek hi bowler pe, IPL history ka sabse mehenga player. Aur ye wahi bowler hai jisne pichle season sirf aath balls daali thi. Mere saath end tak raho, main poora samjhata hoon.
 
-Aur ab socho pichla season kaisa gaya tha. KKR ne usse eighteen crore mein khareeda tha. Pehle hi match mein aath balls daali, hamstring gaya, aur poora season khatam. Matlab KKR ne har ball ke liye lagbhag do crore pachees lakh diye. Aur phir KKR ne usse release kar diya.
+Pehle dekho pichla season kaisa gaya tha. KKR ne usse eighteen crore mein khareeda tha. Pehle hi match mein aath balls daali, hamstring gaya, aur poora season khatam. Matlab KKR ne har ball ke liye lagbhag do crore pachees lakh diye. Aur phir KKR ne usse release kar diya.
 
 Toh sawaal ye hai, jo bowler fit hi nahi reh paata, uspe Mumbai ne Rishabh Pant ka twenty-seven crore wala record bhi tod diya? Commentators bhi bol rahe hain ki ye pagalpan hai, injury history dekho uski. Par Mumbai ne ye pagalpan kyun kiya, uska jawab chhupa hai uske action mein.
 
@@ -21,7 +21,7 @@ Toh aap batao, twenty-eight crore ka Pathirana, Mumbai ka masterstroke hai ya sa
 
 | Time | Visual | On-screen text |
 |---|---|---|
-| 0:00 | Pathirana mid-sling (bowling action), push-in | ₹28 CRORE |
+| 0:00 | Pathirana mid-sling (bowling action), push-in | WHY ₹28 CRORE? |
 | 0:03 | Purse bar: ₹30.25 Cr, ₹28 Cr fills 93% | 93% OF THE PURSE · 1 BOWLER |
 | 0:08 | "Most expensive IPL buy ever", Pant ₹27 Cr crossed out | RECORD |
 | 0:12 | KKR card ₹18 Cr, 8 ball dots | ₹18 CR · 8 BALLS |
