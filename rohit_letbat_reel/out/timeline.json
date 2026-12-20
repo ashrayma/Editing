@@ -1,147 +1,157 @@
 {
- "duration": 90.224,
- "source": "--tts",
+ "duration": 84.722,
+ "source": "takes",
  "lines": [
   {
    "id": "h1",
-   "text": "You know what's strange about being a Rohit Sharma fan?",
-   "caption": "You know what's strange about being a Rohit Sharma fan?",
+   "text": "You know what is strange about being a Rohit Sharma fan?",
+   "caption": "You know what is strange about being a Rohit Sharma fan?",
    "start": 0.239,
-   "end": 2.891,
+   "end": 2.746,
    "words": [
     [
      "You",
-     0.239,
-     0.425
+     0.373,
+     0.528
     ],
     [
      "know",
-     0.425,
-     0.61
+     0.528,
+     0.683
     ],
     [
-     "what's",
-     0.61,
-     0.795
+     "what",
+     0.683,
+     0.838
+    ],
+    [
+     "is",
+     0.838,
+     0.993
     ],
     [
      "strange",
-     0.795,
-     1.166
+     0.993,
+     1.303
     ],
     [
      "about",
-     1.166,
-     1.536
+     1.303,
+     1.613
     ],
     [
      "being",
-     1.536,
-     1.722
+     1.613,
+     1.768
     ],
     [
      "a",
-     1.722,
-     1.906
+     1.768,
+     1.923
     ],
     [
      "Rohit",
-     1.906,
-     2.277
+     1.923,
+     2.233
     ],
     [
      "Sharma",
-     2.277,
-     2.647
+     2.233,
+     2.544
     ],
     [
      "fan?",
-     2.647,
-     2.833
+     2.544,
+     2.699
     ]
    ]
   },
   {
    "id": "h2",
-   "text": "For the longest time, we weren't even asking him to break records or score hundreds.",
-   "caption": "For the longest time, we weren't even asking him to break records or score hundreds.",
-   "start": 3.042,
-   "end": 7.425,
+   "text": "For the longest time, we were not even asking him to break records or score centuries.",
+   "caption": "For the longest time, we were not even asking him to break records or score centuries.",
+   "start": 2.898,
+   "end": 7.386,
    "words": [
     [
      "For",
-     3.042,
-     3.233
+     2.936,
+     3.112
     ],
     [
      "the",
-     3.233,
-     3.423
+     3.112,
+     3.288
     ],
     [
      "longest",
-     3.423,
-     3.804
+     3.288,
+     3.64
     ],
     [
      "time,",
-     3.804,
-     4.185
+     3.64,
+     3.992
     ],
     [
      "we",
-     4.185,
-     4.376
+     3.992,
+     4.168
     ],
     [
-     "weren't",
-     4.376,
-     4.757
+     "were",
+     4.168,
+     4.521
+    ],
+    [
+     "not",
+     4.521,
+     4.697
     ],
     [
      "even",
-     4.757,
-     5.138
+     4.697,
+     5.049
     ],
     [
      "asking",
-     5.138,
-     5.519
+     5.049,
+     5.401
     ],
     [
      "him",
-     5.519,
-     5.709
+     5.401,
+     5.577
     ],
     [
      "to",
-     5.709,
-     5.9
+     5.577,
+     5.753
     ],
     [
      "break",
-     5.9,
-     6.091
+     5.753,
+     5.929
     ],
     [
      "records",
-     6.091,
-     6.472
+     5.929,
+     6.28
     ],
     [
      "or",
-     6.472,
-     6.662
+     6.28,
+     6.457
     ],
     [
      "score",
-     6.662,
-     7.043
+     6.457,
+     6.81
     ],
     [
-     "hundreds.",
-     7.043,
-     7.425
+     "centuries.",
+     6.81,
+     7.338
     ]
    ]
   },
@@ -149,92 +159,97 @@
    "id": "h3",
    "text": "We just wanted to see him bat freely again.",
    "caption": "We just wanted to see him bat freely again.",
-   "start": 7.511,
-   "end": 9.47,
+   "start": 7.472,
+   "end": 9.74,
    "words": [
     [
      "We",
-     7.511,
-     7.671
+     7.51,
+     7.691
     ],
     [
      "just",
-     7.671,
-     7.83
+     7.691,
+     7.872
     ],
     [
      "wanted",
-     7.83,
-     8.149
+     7.872,
+     8.233
     ],
     [
      "to",
-     8.149,
-     8.308
+     8.233,
+     8.414
     ],
     [
      "see",
-     8.308,
-     8.468
+     8.414,
+     8.596
     ],
     [
      "him",
-     8.468,
-     8.628
+     8.596,
+     8.777
     ],
     [
      "bat",
-     8.628,
-     8.787
+     8.777,
+     8.958
     ],
     [
      "freely",
-     8.787,
-     9.106
+     8.958,
+     9.32
     ],
     [
      "again.",
-     9.106,
-     9.425
+     9.32,
+     9.682
     ]
    ]
   },
   {
    "id": "p1",
-   "text": "Because things weren't always this easy.",
-   "caption": "Because things weren't always this easy.",
-   "start": 9.642,
-   "end": 11.542,
+   "text": "Because things were not always this easy.",
+   "caption": "Because things were not always this easy.",
+   "start": 9.912,
+   "end": 12.017,
    "words": [
     [
      "Because",
-     9.642,
-     10.156
+     9.95,
+     10.467
     ],
     [
      "things",
-     10.156,
-     10.327
+     10.467,
+     10.639
     ],
     [
-     "weren't",
-     10.327,
-     10.67
+     "were",
+     10.639,
+     10.984
+    ],
+    [
+     "not",
+     10.984,
+     11.156
     ],
     [
      "always",
-     10.67,
-     11.012
+     11.156,
+     11.5
     ],
     [
      "this",
-     11.012,
-     11.185
+     11.5,
+     11.673
     ],
     [
      "easy.",
-     11.185,
-     11.527
+     11.673,
+     12.017
     ]
    ]
   },
@@ -242,62 +257,67 @@
    "id": "p2",
    "text": "The captaincy was gone.",
    "caption": "The captaincy was gone.",
-   "start": 11.671,
-   "end": 12.967,
+   "start": 12.146,
+   "end": 13.218,
    "words": [
     [
      "The",
-     11.671,
-     11.839
+     12.156,
+     12.307
     ],
     [
      "captaincy",
-     11.839,
-     12.344
+     12.307,
+     12.763
     ],
     [
      "was",
-     12.344,
-     12.512
+     12.763,
+     12.914
     ],
     [
      "gone.",
-     12.512,
-     12.848
+     12.914,
+     13.218
     ]
    ]
   },
   {
    "id": "p3",
-   "text": "The runs weren't coming consistently.",
-   "caption": "The runs weren't coming consistently.",
-   "start": 13.032,
-   "end": 14.901,
+   "text": "The runs were not coming consistently.",
+   "caption": "The runs were not coming consistently.",
+   "start": 13.218,
+   "end": 15.065,
    "words": [
     [
      "The",
-     13.051,
-     13.228
+     13.218,
+     13.386
     ],
     [
      "runs",
-     13.228,
-     13.405
+     13.386,
+     13.553
     ],
     [
-     "weren't",
-     13.405,
-     13.759
+     "were",
+     13.553,
+     13.889
+    ],
+    [
+     "not",
+     13.889,
+     14.057
     ],
     [
      "coming",
-     13.759,
-     14.113
+     14.057,
+     14.393
     ],
     [
      "consistently.",
-     14.113,
-     14.821
+     14.393,
+     15.065
     ]
    ]
   },
@@ -305,117 +325,117 @@
    "id": "p4",
    "text": "Every failure brought another question.",
    "caption": "Every failure brought another question.",
-   "start": 14.967,
-   "end": 16.848,
+   "start": 15.129,
+   "end": 17.273,
    "words": [
     [
      "Every",
-     14.967,
-     15.416
+     15.177,
+     15.687
     ],
     [
      "failure",
-     15.416,
-     15.866
+     15.687,
+     16.196
     ],
     [
      "brought",
-     15.866,
-     16.016
+     16.196,
+     16.367
     ],
     [
      "another",
-     16.016,
-     16.466
+     16.367,
+     16.876
     ],
     [
      "question.",
-     16.466,
-     16.766
+     16.876,
+     17.215
     ]
    ]
   },
   {
    "id": "p5",
-   "text": "Every innings became a discussion about whether Rohit Sharma still belonged in the Indian team.",
-   "caption": "Every innings became a discussion about whether Rohit Sharma still belonged in the Indian team.",
-   "start": 16.912,
-   "end": 22.49,
+   "text": "Every inning became a discussion about whether Rohit Sharma still belonged in the Indian team.",
+   "caption": "Every inning became a discussion about whether Rohit Sharma still belonged in the Indian team.",
+   "start": 17.338,
+   "end": 21.386,
    "words": [
     [
      "Every",
-     16.912,
-     17.487
+     17.376,
+     17.78
     ],
     [
-     "innings",
-     17.487,
-     17.871
+     "inning",
+     17.78,
+     18.049
     ],
     [
      "became",
-     17.871,
-     18.446
+     18.049,
+     18.453
     ],
     [
      "a",
-     18.446,
-     18.637
+     18.453,
+     18.588
     ],
     [
      "discussion",
-     18.637,
-     19.212
+     18.588,
+     18.991
     ],
     [
      "about",
-     19.212,
-     19.596
+     18.991,
+     19.26
     ],
     [
      "whether",
-     19.596,
-     19.98
+     19.26,
+     19.53
     ],
     [
      "Rohit",
-     19.98,
-     20.364
+     19.53,
+     19.799
     ],
     [
      "Sharma",
-     20.364,
-     20.746
+     19.799,
+     20.068
     ],
     [
      "still",
-     20.746,
-     20.939
+     20.068,
+     20.203
     ],
     [
      "belonged",
-     20.939,
-     21.514
+     20.203,
+     20.607
     ],
     [
      "in",
-     21.514,
-     21.705
+     20.607,
+     20.742
     ],
     [
      "the",
-     21.705,
-     21.897
+     20.742,
+     20.876
     ],
     [
      "Indian",
-     21.897,
-     22.28
+     20.876,
+     21.145
     ],
     [
      "team.",
-     22.28,
-     22.472
+     21.145,
+     21.28
     ]
    ]
   },
@@ -423,127 +443,132 @@
    "id": "p6",
    "text": "And somewhere along the way, people almost forgot what this man was capable of.",
    "caption": "And somewhere along the way, people almost forgot what this man was capable of.",
-   "start": 22.641,
-   "end": 26.851,
+   "start": 21.536,
+   "end": 25.593,
    "words": [
     [
      "And",
-     22.641,
-     22.823
+     21.574,
+     21.746
     ],
     [
      "somewhere",
-     22.823,
-     23.552
+     21.746,
+     22.437
     ],
     [
      "along",
-     23.552,
-     23.917
+     22.437,
+     22.783
     ],
     [
      "the",
-     23.917,
-     24.099
+     22.783,
+     22.955
     ],
     [
      "way,",
-     24.099,
-     24.281
+     22.955,
+     23.128
     ],
     [
      "people",
-     24.281,
-     24.646
+     23.128,
+     23.474
     ],
     [
      "almost",
-     24.646,
-     25.011
+     23.474,
+     23.819
     ],
     [
      "forgot",
-     25.011,
-     25.374
+     23.819,
+     24.165
     ],
     [
      "what",
-     25.374,
-     25.557
+     24.165,
+     24.337
     ],
     [
      "this",
-     25.557,
-     25.739
+     24.337,
+     24.509
     ],
     [
      "man",
-     25.739,
-     25.922
+     24.509,
+     24.682
     ],
     [
      "was",
-     25.922,
-     26.103
+     24.682,
+     24.855
     ],
     [
      "capable",
-     26.103,
-     26.651
+     24.855,
+     25.373
     ],
     [
      "of.",
-     26.651,
-     26.833
+     25.373,
+     25.545
     ]
    ]
   },
   {
    "id": "r1",
-   "text": "But Rohit didn't need to remind his fans.",
-   "caption": "But Rohit didn't need to remind his fans.",
-   "start": 27.023,
-   "end": 29.365,
+   "text": "But Rohit did not need to remind his fans.",
+   "caption": "But Rohit did not need to remind his fans.",
+   "start": 25.766,
+   "end": 28.244,
    "words": [
     [
      "But",
-     27.023,
-     27.256
+     25.804,
+     26.02
     ],
     [
      "Rohit",
-     27.256,
-     27.723
+     26.02,
+     26.454
     ],
     [
-     "didn't",
-     27.723,
-     27.957
+     "did",
+     26.454,
+     26.67
+    ],
+    [
+     "not",
+     26.67,
+     26.887
     ],
     [
      "need",
-     27.957,
-     28.19
+     26.887,
+     27.103
     ],
     [
      "to",
-     28.19,
-     28.424
+     27.103,
+     27.321
     ],
     [
      "remind",
-     28.424,
-     28.891
+     27.321,
+     27.753
     ],
     [
      "his",
-     28.891,
-     29.124
+     27.753,
+     27.97
     ],
     [
      "fans.",
-     29.124,
-     29.358
+     27.97,
+     28.187
     ]
    ]
   },
@@ -551,38 +576,38 @@
    "id": "r2",
    "text": "He just needed a few innings.",
    "caption": "He just needed a few innings.",
-   "start": 29.451,
-   "end": 30.985,
+   "start": 28.33,
+   "end": 29.507,
    "words": [
     [
      "He",
-     29.451,
-     29.64
+     28.378,
+     28.519
     ],
     [
      "just",
-     29.64,
-     29.831
+     28.519,
+     28.66
     ],
     [
      "needed",
-     29.831,
-     30.211
+     28.66,
+     28.943
     ],
     [
      "a",
-     30.211,
-     30.401
+     28.943,
+     29.083
     ],
     [
      "few",
-     30.401,
-     30.591
+     29.083,
+     29.225
     ],
     [
      "innings.",
-     30.591,
-     30.972
+     29.225,
+     29.507
     ]
    ]
   },
@@ -590,48 +615,48 @@
    "id": "r3",
    "text": "And suddenly, we're watching that familiar Hitman again.",
    "caption": "And suddenly, we're watching that familiar Hitman again.",
-   "start": 31.135,
-   "end": 33.961,
+   "start": 29.657,
+   "end": 32.576,
    "words": [
     [
      "And",
-     31.135,
-     31.31
+     29.734,
+     29.908
     ],
     [
      "suddenly,",
-     31.31,
-     31.833
+     29.908,
+     30.428
     ],
     [
      "we're",
-     31.833,
-     32.183
+     30.428,
+     30.775
     ],
     [
      "watching",
-     32.183,
-     32.532
+     30.775,
+     31.122
     ],
     [
      "that",
-     32.532,
-     32.707
+     31.122,
+     31.296
     ],
     [
      "familiar",
-     32.707,
-     33.231
+     31.296,
+     31.815
     ],
     [
      "Hitman",
-     33.231,
-     33.58
+     31.815,
+     32.163
     ],
     [
      "again.",
-     33.58,
-     33.929
+     32.163,
+     32.509
     ]
    ]
   },
@@ -639,58 +664,58 @@
    "id": "r4",
    "text": "The timing, the pull shots, the massive sixes, the centuries...",
    "caption": "The timing, the pull shots, the massive sixes, the centuries...",
-   "start": 34.047,
-   "end": 37.317,
+   "start": 32.662,
+   "end": 35.734,
    "words": [
     [
      "The",
-     34.047,
-     34.241
+     32.71,
+     32.9
     ],
     [
      "timing,",
-     34.241,
-     34.631
+     32.9,
+     33.278
     ],
     [
      "the",
-     34.631,
-     34.825
+     33.278,
+     33.466
     ],
     [
      "pull",
-     34.825,
-     35.019
+     33.466,
+     33.656
     ],
     [
      "shots,",
-     35.019,
-     35.213
+     33.656,
+     33.844
     ],
     [
      "the",
-     35.213,
-     35.408
+     33.844,
+     34.033
     ],
     [
      "massive",
-     35.408,
-     35.99
+     34.033,
+     34.6
     ],
     [
      "sixes,",
-     35.99,
-     36.38
+     34.6,
+     34.978
     ],
     [
      "the",
-     36.38,
-     36.574
+     34.978,
+     35.167
     ],
     [
      "centuries...",
-     36.574,
-     37.157
+     35.167,
+     35.734
     ]
    ]
   },
@@ -698,216 +723,226 @@
    "id": "r5",
    "text": "and now a breathtaking one seventy nine!",
    "caption": "and now a breathtaking 179!",
-   "start": 37.403,
-   "end": 39.442,
+   "start": 35.734,
+   "end": 37.973,
    "words": [
     [
      "and",
-     37.403,
-     37.591
+     35.734,
+     35.941
     ],
     [
      "now",
-     37.591,
-     37.781
+     35.941,
+     36.146
     ],
     [
      "a",
-     37.781,
-     37.969
+     36.146,
+     36.352
     ],
     [
      "breathtaking",
-     37.969,
-     38.535
+     36.352,
+     36.97
     ],
     [
      "179!",
-     38.535,
-     39.384
+     36.97,
+     37.897
     ]
    ]
   },
   {
    "id": "r6",
-   "text": "It's a reminder that class doesn't simply disappear.",
-   "caption": "It's a reminder that class doesn't simply disappear.",
-   "start": 39.593,
-   "end": 42.307,
+   "text": "It's a reminder that class does not simply disappear.",
+   "caption": "It's a reminder that class does not simply disappear.",
+   "start": 38.124,
+   "end": 40.823,
    "words": [
     [
      "It's",
-     39.593,
-     39.8
+     38.163,
+     38.353
     ],
     [
      "a",
-     39.8,
-     40.007
+     38.353,
+     38.543
     ],
     [
      "reminder",
-     40.007,
-     40.627
+     38.543,
+     39.113
     ],
     [
      "that",
-     40.627,
-     40.834
+     39.113,
+     39.302
     ],
     [
      "class",
-     40.834,
-     41.041
+     39.302,
+     39.493
     ],
     [
-     "doesn't",
-     41.041,
-     41.248
+     "does",
+     39.493,
+     39.683
+    ],
+    [
+     "not",
+     39.683,
+     39.873
     ],
     [
      "simply",
-     41.248,
-     41.661
+     39.873,
+     40.253
     ],
     [
      "disappear.",
-     41.661,
-     42.282
+     40.253,
+     40.823
     ]
    ]
   },
   {
    "id": "c1",
-   "text": "And if you're a true cricket fan, make sure you follow this page, because we're here to celebrate the stories that make this game special.",
-   "caption": "And if you're a true cricket fan, make sure you follow this page, because we're here to celebrate the stories that make this game special.",
-   "start": 42.479,
-   "end": 49.567,
+   "text": "And if you're a true cricket fan, make sure you follow this page, because we are here to celebrate the stories that make this game special.",
+   "caption": "And if you're a true cricket fan, make sure you follow this page, because we are here to celebrate the stories that make this game special.",
+   "start": 40.995,
+   "end": 47.598,
    "words": [
     [
      "And",
-     42.479,
-     42.648
+     40.995,
+     41.147
     ],
     [
      "if",
-     42.648,
-     42.816
+     41.147,
+     41.3
     ],
     [
      "you're",
-     42.816,
-     43.152
+     41.3,
+     41.604
     ],
     [
      "a",
-     43.152,
-     43.321
+     41.604,
+     41.756
     ],
     [
      "true",
-     43.321,
-     43.488
+     41.756,
+     41.908
     ],
     [
      "cricket",
-     43.488,
-     43.825
+     41.908,
+     42.213
     ],
     [
      "fan,",
-     43.825,
-     43.993
+     42.213,
+     42.366
     ],
     [
      "make",
-     43.993,
-     44.329
+     42.366,
+     42.67
     ],
     [
      "sure",
-     44.329,
-     44.665
+     42.67,
+     42.974
     ],
     [
      "you",
-     44.665,
-     44.833
+     42.974,
+     43.126
     ],
     [
      "follow",
-     44.833,
-     45.17
+     43.126,
+     43.431
     ],
     [
      "this",
-     45.17,
-     45.338
+     43.431,
+     43.583
     ],
     [
      "page,",
-     45.338,
-     45.675
+     43.583,
+     43.887
     ],
     [
      "because",
-     45.675,
-     46.179
+     43.887,
+     44.344
     ],
     [
-     "we're",
-     46.179,
-     46.515
+     "we",
+     44.344,
+     44.497
+    ],
+    [
+     "are",
+     44.497,
+     44.801
     ],
     [
      "here",
-     46.515,
-     46.852
+     44.801,
+     45.105
     ],
     [
      "to",
-     46.852,
-     47.019
+     45.105,
+     45.257
     ],
     [
      "celebrate",
-     47.019,
-     47.692
+     45.257,
+     45.866
     ],
     [
      "the",
-     47.692,
-     47.86
+     45.866,
+     46.018
     ],
     [
      "stories",
-     47.86,
-     48.196
+     46.018,
+     46.322
     ],
     [
      "that",
-     48.196,
-     48.365
+     46.322,
+     46.475
     ],
     [
      "make",
-     48.365,
-     48.701
+     46.475,
+     46.78
     ],
     [
      "this",
-     48.701,
-     48.869
+     46.78,
+     46.932
     ],
     [
      "game",
-     48.869,
-     49.206
+     46.932,
+     47.236
     ],
     [
      "special.",
-     49.206,
-     49.542
+     47.236,
+     47.541
     ]
    ]
   },
@@ -915,137 +950,142 @@
    "id": "m1",
    "text": "But here's what I really want to say.",
    "caption": "But here's what I really want to say.",
-   "start": 49.74,
-   "end": 51.411,
+   "start": 47.77,
+   "end": 49.407,
    "words": [
     [
      "But",
-     49.749,
-     49.908
+     47.818,
+     47.977
     ],
     [
      "here's",
-     49.908,
-     50.226
+     47.977,
+     48.295
     ],
     [
      "what",
-     50.226,
-     50.385
+     48.295,
+     48.454
     ],
     [
      "I",
-     50.385,
-     50.544
+     48.454,
+     48.612
     ],
     [
      "really",
-     50.544,
-     50.861
+     48.612,
+     48.93
     ],
     [
      "want",
-     50.861,
-     51.02
+     48.93,
+     49.089
     ],
     [
      "to",
-     51.02,
-     51.179
+     49.089,
+     49.248
     ],
     [
      "say.",
-     51.179,
-     51.338
+     49.248,
+     49.407
     ]
    ]
   },
   {
    "id": "m2",
-   "text": "We don't know how many more years we'll get to watch Rohit Sharma in Indian colours.",
-   "caption": "We don't know how many more years we'll get to watch Rohit Sharma in Indian colours.",
-   "start": 51.563,
-   "end": 56.288,
+   "text": "We don't know how many more years we will get to watch Rohit Sharma in Indian colours.",
+   "caption": "We don't know how many more years we will get to watch Rohit Sharma in Indian colours.",
+   "start": 49.557,
+   "end": 53.519,
    "words": [
     [
      "We",
-     51.563,
-     51.777
+     49.739,
+     49.899
     ],
     [
      "don't",
-     51.777,
-     51.991
+     49.899,
+     50.057
     ],
     [
      "know",
-     51.991,
-     52.206
+     50.057,
+     50.216
     ],
     [
      "how",
-     52.206,
-     52.42
+     50.216,
+     50.375
     ],
     [
      "many",
-     52.42,
-     52.849
+     50.375,
+     50.693
     ],
     [
      "more",
-     52.849,
-     53.278
+     50.693,
+     51.011
     ],
     [
      "years",
-     53.278,
-     53.493
+     51.011,
+     51.169
     ],
     [
-     "we'll",
-     53.493,
-     53.707
+     "we",
+     51.169,
+     51.328
+    ],
+    [
+     "will",
+     51.328,
+     51.487
     ],
     [
      "get",
-     53.707,
-     53.922
+     51.487,
+     51.646
     ],
     [
      "to",
-     53.922,
-     54.136
+     51.646,
+     51.806
     ],
     [
      "watch",
-     54.136,
-     54.35
+     51.806,
+     51.965
     ],
     [
      "Rohit",
-     54.35,
-     54.779
+     51.965,
+     52.282
     ],
     [
      "Sharma",
-     54.779,
-     55.208
+     52.282,
+     52.6
     ],
     [
      "in",
-     55.208,
-     55.422
+     52.6,
+     52.759
     ],
     [
      "Indian",
-     55.422,
-     55.852
+     52.759,
+     53.077
     ],
     [
      "colours.",
-     55.852,
-     56.28
+     53.077,
+     53.394
     ]
    ]
   },
@@ -1053,68 +1093,68 @@
    "id": "m3",
    "text": "The twenty twenty seven World Cup could be his final appearance on that stage.",
    "caption": "The 2027 World Cup could be his final appearance on that stage.",
-   "start": 56.374,
-   "end": 60.568,
+   "start": 53.605,
+   "end": 57.212,
    "words": [
     [
      "The",
-     56.374,
-     56.565
+     53.643,
+     53.803
     ],
     [
      "2027",
-     56.565,
-     57.708
+     53.803,
+     54.761
     ],
     [
      "World",
-     57.708,
-     57.899
+     54.761,
+     54.921
     ],
     [
      "Cup",
-     57.899,
-     58.089
+     54.921,
+     55.08
     ],
     [
      "could",
-     58.089,
-     58.279
+     55.08,
+     55.24
     ],
     [
      "be",
-     58.279,
-     58.47
+     55.24,
+     55.399
     ],
     [
      "his",
-     58.47,
-     58.66
+     55.399,
+     55.559
     ],
     [
      "final",
-     58.66,
-     59.042
+     55.559,
+     55.878
     ],
     [
      "appearance",
-     59.042,
-     59.804
+     55.878,
+     56.517
     ],
     [
      "on",
-     59.804,
-     59.994
+     56.517,
+     56.677
     ],
     [
      "that",
-     59.994,
-     60.185
+     56.677,
+     56.836
     ],
     [
      "stage.",
-     60.185,
-     60.566
+     56.836,
+     57.155
     ]
    ]
   },
@@ -1122,58 +1162,58 @@
    "id": "m4",
    "text": "And honestly, that thought makes these moments even more special.",
    "caption": "And honestly, that thought makes these moments even more special.",
-   "start": 60.72,
-   "end": 63.925,
+   "start": 57.364,
+   "end": 60.531,
    "words": [
     [
      "And",
-     60.72,
-     60.897
+     57.402,
+     57.571
     ],
     [
      "honestly,",
-     60.897,
-     61.428
+     57.571,
+     58.078
     ],
     [
      "that",
-     61.428,
-     61.605
+     58.078,
+     58.247
     ],
     [
      "thought",
-     61.605,
-     61.782
+     58.247,
+     58.416
     ],
     [
      "makes",
-     61.782,
-     62.136
+     58.416,
+     58.754
     ],
     [
      "these",
-     62.136,
-     62.49
+     58.754,
+     59.093
     ],
     [
      "moments",
-     62.49,
-     62.844
+     59.093,
+     59.431
     ],
     [
      "even",
-     62.844,
-     63.198
+     59.431,
+     59.768
     ],
     [
      "more",
-     63.198,
-     63.552
+     59.768,
+     60.107
     ],
     [
      "special.",
-     63.552,
-     63.906
+     60.107,
+     60.445
     ]
    ]
   },
@@ -1181,68 +1221,68 @@
    "id": "d1",
    "text": "So let's not turn every innings into a debate about his future.",
    "caption": "So let's not turn every innings into a debate about his future.",
-   "start": 64.098,
-   "end": 67.837,
+   "start": 60.703,
+   "end": 63.411,
    "words": [
     [
      "So",
-     64.107,
-     64.284
+     60.742,
+     60.869
     ],
     [
      "let's",
-     64.284,
-     64.461
+     60.869,
+     60.996
     ],
     [
      "not",
-     64.461,
-     64.638
+     60.996,
+     61.123
     ],
     [
      "turn",
-     64.638,
-     64.814
+     61.123,
+     61.25
     ],
     [
      "every",
-     64.814,
-     65.345
+     61.25,
+     61.632
     ],
     [
      "innings",
-     65.345,
-     65.699
+     61.632,
+     61.886
     ],
     [
      "into",
-     65.699,
-     66.053
+     61.886,
+     62.14
     ],
     [
      "a",
-     66.053,
-     66.23
+     62.14,
+     62.267
     ],
     [
      "debate",
-     66.23,
-     66.76
+     62.267,
+     62.649
     ],
     [
      "about",
-     66.76,
-     67.113
+     62.649,
+     62.903
     ],
     [
      "his",
-     67.113,
-     67.29
+     62.903,
+     63.03
     ],
     [
      "future.",
-     67.29,
-     67.82
+     63.03,
+     63.411
     ]
    ]
   },
@@ -1250,58 +1290,58 @@
    "id": "d2",
    "text": "Let's not make every dismissal a discussion about his retirement.",
    "caption": "Let's not make every dismissal a discussion about his retirement.",
-   "start": 67.923,
-   "end": 71.545,
+   "start": 63.411,
+   "end": 66.541,
    "words": [
     [
      "Let's",
-     67.923,
-     68.096
+     63.411,
+     63.552
     ],
     [
      "not",
-     68.096,
-     68.268
+     63.552,
+     63.693
     ],
     [
      "make",
-     68.268,
-     68.612
+     63.693,
+     63.975
     ],
     [
      "every",
-     68.612,
-     69.129
+     63.975,
+     64.397
     ],
     [
      "dismissal",
-     69.129,
-     69.646
+     64.397,
+     64.819
     ],
     [
      "a",
-     69.646,
-     69.818
+     64.819,
+     64.961
     ],
     [
      "discussion",
-     69.818,
-     70.335
+     64.961,
+     65.383
     ],
     [
      "about",
-     70.335,
-     70.679
+     65.383,
+     65.664
     ],
     [
      "his",
-     70.679,
-     70.852
+     65.664,
+     65.805
     ],
     [
      "retirement.",
-     70.852,
-     71.541
+     65.805,
+     66.368
     ]
    ]
   },
@@ -1309,33 +1349,33 @@
    "id": "d3",
    "text": "Let's just watch him play.",
    "caption": "Let's just watch him play.",
-   "start": 71.675,
-   "end": 73.072,
+   "start": 66.67,
+   "end": 68.316,
    "words": [
     [
      "Let's",
-     71.675,
-     71.937
+     66.708,
+     67.02
     ],
     [
      "just",
-     71.937,
-     72.199
+     67.02,
+     67.332
     ],
     [
      "watch",
-     72.199,
-     72.461
+     67.332,
+     67.644
     ],
     [
      "him",
-     72.461,
-     72.723
+     67.644,
+     67.956
     ],
     [
      "play.",
-     72.723,
-     72.986
+     67.956,
+     68.268
     ]
    ]
   },
@@ -1343,182 +1383,182 @@
    "id": "e1",
    "text": "Because there was a time when we were desperately waiting for this version of Rohit Sharma.",
    "caption": "Because there was a time when we were desperately waiting for this version of Rohit Sharma.",
-   "start": 73.265,
-   "end": 77.984,
+   "start": 68.509,
+   "end": 72.5,
    "words": [
     [
      "Because",
-     73.265,
-     73.753
+     68.653,
+     69.051
     ],
     [
      "there",
-     73.753,
-     74.078
+     69.051,
+     69.317
     ],
     [
      "was",
-     74.078,
-     74.241
+     69.317,
+     69.449
     ],
     [
      "a",
-     74.241,
-     74.404
+     69.449,
+     69.582
     ],
     [
      "time",
-     74.404,
-     74.729
+     69.582,
+     69.847
     ],
     [
      "when",
-     74.729,
-     74.892
+     69.847,
+     69.98
     ],
     [
      "we",
-     74.892,
-     75.055
+     69.98,
+     70.112
     ],
     [
      "were",
-     75.055,
-     75.38
+     70.112,
+     70.378
     ],
     [
      "desperately",
-     75.38,
-     76.193
+     70.378,
+     71.041
     ],
     [
      "waiting",
-     76.193,
-     76.519
+     71.041,
+     71.306
     ],
     [
      "for",
-     76.519,
-     76.681
+     71.306,
+     71.438
     ],
     [
      "this",
-     76.681,
-     76.844
+     71.438,
+     71.571
     ],
     [
      "version",
-     76.844,
-     77.169
+     71.571,
+     71.836
     ],
     [
      "of",
-     77.169,
-     77.332
+     71.836,
+     71.969
     ],
     [
      "Rohit",
-     77.332,
-     77.657
+     71.969,
+     72.234
     ],
     [
      "Sharma.",
-     77.657,
-     77.983
+     72.234,
+     72.5
     ]
    ]
   },
   {
    "id": "e2",
-   "text": "And now that we're getting to see him again, the least we can do is appreciate it.",
-   "caption": "And now that we're getting to see him again, the least we can do is appreciate it.",
-   "start": 78.07,
-   "end": 82.028,
+   "text": "Now that we are getting to see him again, the least we can do is appreciate it.",
+   "caption": "Now that we are getting to see him again, the least we can do is appreciate it.",
+   "start": 72.5,
+   "end": 76.538,
    "words": [
     [
-     "And",
-     78.07,
-     78.24
-    ],
-    [
-     "now",
-     78.24,
-     78.411
+     "Now",
+     72.5,
+     72.676
     ],
     [
      "that",
-     78.411,
-     78.582
-    ],
-    [
-     "we're",
-     78.582,
-     78.922
-    ],
-    [
-     "getting",
-     78.922,
-     79.264
-    ],
-    [
-     "to",
-     79.264,
-     79.434
-    ],
-    [
-     "see",
-     79.434,
-     79.605
-    ],
-    [
-     "him",
-     79.605,
-     79.776
-    ],
-    [
-     "again,",
-     79.776,
-     80.117
-    ],
-    [
-     "the",
-     80.117,
-     80.287
-    ],
-    [
-     "least",
-     80.287,
-     80.458
+     72.676,
+     72.851
     ],
     [
      "we",
-     80.458,
-     80.629
+     72.851,
+     73.027
+    ],
+    [
+     "are",
+     73.027,
+     73.378
+    ],
+    [
+     "getting",
+     73.378,
+     73.729
+    ],
+    [
+     "to",
+     73.729,
+     73.904
+    ],
+    [
+     "see",
+     73.904,
+     74.08
+    ],
+    [
+     "him",
+     74.08,
+     74.256
+    ],
+    [
+     "again,",
+     74.256,
+     74.607
+    ],
+    [
+     "the",
+     74.607,
+     74.783
+    ],
+    [
+     "least",
+     74.783,
+     74.958
+    ],
+    [
+     "we",
+     74.958,
+     75.134
     ],
     [
      "can",
-     80.629,
-     80.799
+     75.134,
+     75.309
     ],
     [
      "do",
-     80.799,
-     80.969
+     75.309,
+     75.485
     ],
     [
      "is",
-     80.969,
-     81.141
+     75.485,
+     75.66
     ],
     [
      "appreciate",
-     81.141,
-     81.823
+     75.66,
+     76.363
     ],
     [
      "it.",
-     81.823,
-     81.993
+     76.363,
+     76.538
     ]
    ]
   },
@@ -1526,83 +1566,83 @@
    "id": "e3",
    "text": "One day, the Hitman will walk out to bat for India for the last time.",
    "caption": "One day, the Hitman will walk out to bat for India for the last time.",
-   "start": 82.221,
-   "end": 85.788,
+   "start": 76.732,
+   "end": 79.88,
    "words": [
     [
      "One",
-     82.221,
-     82.594
+     76.77,
+     77.098
     ],
     [
      "day,",
-     82.594,
-     82.78
+     77.098,
+     77.261
     ],
     [
      "the",
-     82.78,
-     82.967
+     77.261,
+     77.425
     ],
     [
      "Hitman",
-     82.967,
-     83.34
+     77.425,
+     77.752
     ],
     [
      "will",
-     83.34,
-     83.525
+     77.752,
+     77.916
     ],
     [
      "walk",
-     83.525,
-     83.712
+     77.916,
+     78.079
     ],
     [
      "out",
-     83.712,
-     83.899
+     78.079,
+     78.243
     ],
     [
      "to",
-     83.899,
-     84.085
+     78.243,
+     78.407
     ],
     [
      "bat",
-     84.085,
-     84.271
+     78.407,
+     78.571
     ],
     [
      "for",
-     84.271,
-     84.457
+     78.571,
+     78.735
     ],
     [
      "India",
-     84.457,
-     84.83
+     78.735,
+     79.062
     ],
     [
      "for",
-     84.83,
-     85.016
+     79.062,
+     79.226
     ],
     [
      "the",
-     85.016,
-     85.203
+     79.226,
+     79.389
     ],
     [
      "last",
-     85.203,
-     85.389
+     79.389,
+     79.553
     ],
     [
      "time.",
-     85.389,
-     85.762
+     79.553,
+     79.88
     ]
    ]
   },
@@ -1610,92 +1650,97 @@
    "id": "e4",
    "text": "Until then, let the man bat.",
    "caption": "Until then, let the man bat.",
-   "start": 85.96,
-   "end": 87.436,
+   "start": 79.88,
+   "end": 81.632,
    "words": [
     [
      "Until",
-     85.96,
-     86.375
+     80.148,
+     80.561
     ],
     [
      "then,",
-     86.375,
-     86.583
+     80.561,
+     80.767
     ],
     [
      "let",
-     86.583,
-     86.79
+     80.767,
+     80.974
     ],
     [
      "the",
-     86.79,
-     86.998
+     80.974,
+     81.181
     ],
     [
      "man",
-     86.998,
-     87.207
+     81.181,
+     81.387
     ],
     [
      "bat.",
-     87.207,
-     87.414
+     81.387,
+     81.593
     ]
    ]
   },
   {
    "id": "e5",
-   "text": "We've waited long enough to see him smile again.",
-   "caption": "We've waited long enough to see him smile again.",
-   "start": 87.652,
-   "end": 89.966,
+   "text": "We have waited long enough to see him smile again.",
+   "caption": "We have waited long enough to see him smile again.",
+   "start": 81.632,
+   "end": 84.464,
    "words": [
     [
-     "We've",
-     87.652,
-     87.974
+     "We",
+     81.632,
+     81.811
+    ],
+    [
+     "have",
+     81.811,
+     82.171
     ],
     [
      "waited",
-     87.974,
-     88.297
+     82.171,
+     82.531
     ],
     [
      "long",
-     88.297,
-     88.457
+     82.531,
+     82.711
     ],
     [
      "enough",
-     88.457,
-     88.781
+     82.711,
+     83.071
     ],
     [
      "to",
-     88.781,
-     88.942
+     83.071,
+     83.251
     ],
     [
      "see",
-     88.942,
-     89.103
+     83.251,
+     83.431
     ],
     [
      "him",
-     89.103,
-     89.264
+     83.431,
+     83.611
     ],
     [
      "smile",
-     89.264,
-     89.587
+     83.611,
+     83.97
     ],
     [
      "again.",
-     89.587,
-     89.91
+     83.97,
+     84.33
     ]
    ]
   }
