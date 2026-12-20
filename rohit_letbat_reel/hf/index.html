@@ -1,0 +1,1136 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:"IDisp";font-weight:600;src:url(media/InterDisplay-SemiBold.otf)}@font-face{font-family:"IDisp";font-weight:700;src:url(media/InterDisplay-Bold.otf)}@font-face{font-family:"IDisp";font-weight:800;src:url(media/InterDisplay-ExtraBold.otf)}@font-face{font-family:"IDisp";font-weight:900;src:url(media/InterDisplay-Black.otf)}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0b0c;font-family:"IDisp",system-ui,sans-serif}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+.card{position:absolute;border-radius:30px;overflow:hidden;background:#111;box-shadow:0 40px 90px rgba(0,0,0,.65),0 8px 24px rgba(0,0,0,.4)}
+.cm{position:absolute;inset:0}
+.edge{position:absolute;inset:0;border-radius:30px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);pointer-events:none}
+.credit{position:absolute;text-align:right;font:600 17px "IDisp";letter-spacing:.16em;color:rgba(255,255,255,.62);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.cap{position:absolute;left:70px;right:70px;top:1408px;text-align:center;font:800 50px/1.22 "IDisp";color:#fff;letter-spacing:-0.01em;
+  text-shadow:0 3px 14px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9);z-index:900}
+.ctl{position:absolute;left:0;right:0;top:1594px;text-align:center;font:600 27px "IDisp";color:rgba(255,255,255,.92);letter-spacing:.01em;
+  text-shadow:0 2px 10px rgba(0,0,0,.85);z-index:950}
+.ctl i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FEDE5C;margin-right:12px;vertical-align:middle;position:relative;top:-3px}
+.big{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-weight:900;color:#FEDE5C;letter-spacing:-0.04em;line-height:.95;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.bsub{font:800 40px "IDisp";color:#fff;letter-spacing:.32em;margin-top:18px;padding-left:.32em}
+.leak{position:absolute;inset:-300px;background:radial-gradient(38% 50% at 40% 45%,rgba(255,180,60,.8),rgba(254,222,92,.35) 45%,rgba(0,0,0,0) 72%);mix-blend-mode:screen;pointer-events:none}
+.endc{position:absolute;inset:0;background:rgba(8,8,10,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.endc .e2{font:700 40px "IDisp";color:rgba(255,255,255,.85)}
+.brand{position:absolute;right:52px;top:185px;z-index:950;opacity:.95}
+.brand img{width:230px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+#grain{position:absolute;inset:-60px;background:url(media/grain.png);opacity:.06;z-index:880;pointer-events:none;mix-blend-mode:overlay}
+.vig{position:absolute;inset:0;background:radial-gradient(130% 85% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%);z-index:870;pointer-events:none}
+</style></head><body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-fps="30" data-duration="92.82">
+<div id="cam">
+<div id="bg1" class="clip" data-start="0.0" data-duration="3.462" style="position:absolute;inset:0;z-index:11;overflow:hidden"><img id="bg1i" src="media/assets_fill_k264_fifty.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd2" class="clip card" data-start="0.0" data-duration="3.462" style="left:40px;top:505px;width:1000px;height:630px;z-index:12"><div id="cd2m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_k264_fifty.mp4" muted playsinline data-start="0.0" data-duration="3.462" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr3" class="clip credit" data-start="0.0" data-duration="3.462" style="left:40px;width:1000px;top:1147px;z-index:13">VIDEO: STAR SPORTS</div>
+<div id="bg4" class="clip" data-start="3.042" data-duration="2.611" style="position:absolute;inset:0;z-index:14;overflow:hidden"><img id="bg4i" src="media/assets_fill_rohit_wc19_ton_flags.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd5" class="clip card" data-start="3.042" data-duration="2.611" style="left:40px;top:383px;width:1000px;height:873px;z-index:15"><div id="cd5m" class="cm" style="transform-origin:57% 36%;filter:none"><img src="media/assets_hi_rohit_wc19_ton_flags.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr6" class="clip credit" data-start="3.042" data-duration="2.611" style="left:40px;width:1000px;top:1269px;z-index:16">PHOTO: BCCI</div>
+<div id="bg7" class="clip" data-start="5.233" data-duration="2.698" style="position:absolute;inset:0;z-index:17;overflow:hidden"><img id="bg7i" src="media/assets_fill_rohit_mi_bat_raise.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd8" class="clip card" data-start="5.233" data-duration="2.698" style="left:40px;top:531px;width:1000px;height:578px;z-index:18"><div id="cd8m" class="cm" style="transform-origin:41% 22%;filter:none"><img src="media/assets_hi_rohit_mi_bat_raise.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr9" class="clip credit" data-start="5.233" data-duration="2.698" style="left:40px;width:1000px;top:1121px;z-index:19">PHOTO: BCCI / IPL</div>
+<div id="bg10" class="clip" data-start="7.511" data-duration="2.551" style="position:absolute;inset:0;z-index:20;overflow:hidden"><img id="bg10i" src="media/assets_fill_young_drive.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd11" class="clip card" data-start="7.511" data-duration="2.551" style="left:40px;top:330px;width:1000px;height:1020px;z-index:21"><div id="cd11m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_young_drive.mp4" muted playsinline data-start="7.511" data-duration="2.551" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr12" class="clip credit" data-start="7.511" data-duration="2.551" style="left:40px;width:1000px;top:1362px;z-index:22">VIDEO: FOX SPORTS</div>
+<div id="bg13" class="clip" data-start="9.642" data-duration="2.449" style="position:absolute;inset:0;z-index:23;overflow:hidden"><img id="bg13i" src="media/assets_fill_rohit_sydney_bench.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92)"></div>
+<div id="cd14" class="clip card" data-start="9.642" data-duration="2.449" style="left:40px;top:480px;width:1000px;height:679px;z-index:24"><div id="cd14m" class="cm" style="transform-origin:46% 27%;filter:grayscale(1) contrast(1.12) brightness(.92)"><img src="media/assets_hi_rohit_sydney_bench.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:26.2% 50.0%"></div><div class="edge"></div></div>
+<div id="cr15" class="clip credit" data-start="9.642" data-duration="2.449" style="left:40px;width:1000px;top:1172px;z-index:25">PHOTO: BCCI</div>
+<div id="bg16" class="clip" data-start="11.671" data-duration="1.781" style="position:absolute;inset:0;z-index:26;overflow:hidden"><img id="bg16i" src="media/assets_fill_gill_odi_captain_rohit_inset.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92)"></div>
+<div id="cd17" class="clip card" data-start="11.671" data-duration="1.781" style="left:83px;top:330px;width:914px;height:1020px;z-index:27"><div id="cd17m" class="cm" style="transform-origin:47% 26%;filter:grayscale(1) contrast(1.12) brightness(.92)"><img src="media/assets_hi_gill_odi_captain_rohit_inset.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 0.0%"></div><div class="edge"></div></div>
+<div id="cr18" class="clip credit" data-start="11.671" data-duration="1.781" style="left:83px;width:914px;top:1362px;z-index:28">PHOTO: BCCI</div>
+<div id="bg19" class="clip" data-start="13.032" data-duration="2.355" style="position:absolute;inset:0;z-index:29;overflow:hidden"><img id="bg19i" src="media/assets_fill_ahm_close.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92)"></div>
+<div id="cd20" class="clip card" data-start="13.032" data-duration="2.355" style="left:40px;top:330px;width:1000px;height:1020px;z-index:30"><div id="cd20m" class="cm" style="transform-origin:50% 40%;filter:grayscale(1) contrast(1.12) brightness(.92)"><video class="clip" src="media/clips_ahm_close.mp4" muted playsinline data-start="13.032" data-duration="2.355" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr21" class="clip credit" data-start="13.032" data-duration="2.355" style="left:40px;width:1000px;top:1362px;z-index:31">VIDEO: ICC</div>
+<div id="bg22" class="clip" data-start="14.967" data-duration="2.365" style="position:absolute;inset:0;z-index:32;overflow:hidden"><img id="bg22i" src="media/assets_fill_wc23_out.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92)"></div>
+<div id="cd23" class="clip card" data-start="14.967" data-duration="2.365" style="left:40px;top:330px;width:1000px;height:1020px;z-index:33"><div id="cd23m" class="cm" style="transform-origin:50% 40%;filter:grayscale(1) contrast(1.12) brightness(.92)"><video class="clip" src="media/clips_wc23_out.mp4" muted playsinline data-start="14.967" data-duration="2.365" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr24" class="clip credit" data-start="14.967" data-duration="2.365" style="left:40px;width:1000px;top:1362px;z-index:34">VIDEO: ICC</div>
+<div id="bg25" class="clip" data-start="16.912" data-duration="3.209" style="position:absolute;inset:0;z-index:35;overflow:hidden"><img id="bg25i" src="media/assets_fill_ahmedabad.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92)"></div>
+<div id="cd26" class="clip card" data-start="16.912" data-duration="3.209" style="left:40px;top:330px;width:1000px;height:1020px;z-index:36"><div id="cd26m" class="cm" style="transform-origin:50% 40%;filter:grayscale(1) contrast(1.12) brightness(.92)"><video class="clip" src="media/clips_ahmedabad.mp4" muted playsinline data-start="16.912" data-duration="3.209" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr27" class="clip credit" data-start="16.912" data-duration="3.209" style="left:40px;width:1000px;top:1362px;z-index:37">VIDEO: ICC</div>
+<div id="bg28" class="clip" data-start="19.701" data-duration="3.36" style="position:absolute;inset:0;z-index:38;overflow:hidden"><img id="bg28i" src="media/assets_fill_rohit_sydney_balcony.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92)"></div>
+<div id="cd29" class="clip card" data-start="19.701" data-duration="3.36" style="left:133px;top:576px;width:814px;height:488px;z-index:39"><div id="cd29m" class="cm" style="transform-origin:49% 39%;filter:grayscale(1) contrast(1.12) brightness(.92)"><img src="media/assets_hi_rohit_sydney_balcony.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr30" class="clip credit" data-start="19.701" data-duration="3.36" style="left:133px;width:814px;top:1076px;z-index:40">PHOTO: BCCI</div>
+<div id="bg31" class="clip" data-start="22.641" data-duration="2.525" style="position:absolute;inset:0;z-index:41;overflow:hidden"><img id="bg31i" src="media/assets_fill_rohit_mi_45_back.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92)"></div>
+<div id="cd32" class="clip card" data-start="22.641" data-duration="2.525" style="left:107px;top:330px;width:866px;height:1020px;z-index:42"><div id="cd32m" class="cm" style="transform-origin:69% 40%;filter:grayscale(1) contrast(1.12) brightness(.92)"><img src="media/assets_hi_rohit_mi_45_back.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 0.0%"></div><div class="edge"></div></div>
+<div id="cr33" class="clip credit" data-start="22.641" data-duration="2.525" style="left:107px;width:866px;top:1362px;z-index:43">PHOTO: BCCI / IPL</div>
+<div id="bg34" class="clip" data-start="24.746" data-duration="2.697" style="position:absolute;inset:0;z-index:44;overflow:hidden"><img id="bg34i" src="media/assets_fill_rohit_92_grid.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.92)"></div>
+<div id="cd35" class="clip card" data-start="24.746" data-duration="2.697" style="left:107px;top:330px;width:866px;height:1020px;z-index:45"><div id="cd35m" class="cm" style="transform-origin:33% 61%;filter:grayscale(1) contrast(1.12) brightness(.92)"><img src="media/assets_hi_rohit_92_grid.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 100.0%"></div><div class="edge"></div></div>
+<div id="cr36" class="clip credit" data-start="24.746" data-duration="2.697" style="left:107px;width:866px;top:1362px;z-index:46">PHOTO: BCCI</div>
+<div id="bg37" class="clip" data-start="27.023" data-duration="2.848" style="position:absolute;inset:0;z-index:47;overflow:hidden"><img id="bg37i" src="media/assets_fill_rohit_captain_point.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd38" class="clip card" data-start="27.023" data-duration="2.848" style="left:40px;top:330px;width:1000px;height:1020px;z-index:48"><div id="cd38m" class="cm" style="transform-origin:52% 26%;filter:none"><img src="media/assets_hi_rohit_captain_point.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55.1% 50.0%"></div><div class="edge"></div></div>
+<div id="cr39" class="clip credit" data-start="27.023" data-duration="2.848" style="left:40px;width:1000px;top:1362px;z-index:49">PHOTO: BCCI</div>
+<div id="lk40" class="clip leak" data-start="26.923" data-duration="1.2" style="z-index:350"></div>
+<div id="bg41" class="clip" data-start="29.451" data-duration="2.104" style="position:absolute;inset:0;z-index:51;overflow:hidden"><img id="bg41i" src="media/assets_fill_k264_ton.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd42" class="clip card" data-start="29.451" data-duration="2.104" style="left:40px;top:505px;width:1000px;height:630px;z-index:52"><div id="cd42m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_k264_ton.mp4" muted playsinline data-start="29.451" data-duration="2.104" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr43" class="clip credit" data-start="29.451" data-duration="2.104" style="left:40px;width:1000px;top:1147px;z-index:53">VIDEO: STAR SPORTS</div>
+<div id="bg44" class="clip" data-start="31.135" data-duration="3.332" style="position:absolute;inset:0;z-index:54;overflow:hidden"><img id="bg44i" src="media/assets_fill_k264_pull.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd45" class="clip card" data-start="31.135" data-duration="3.332" style="left:40px;top:505px;width:1000px;height:630px;z-index:55"><div id="cd45m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_k264_pull.mp4" muted playsinline data-start="31.135" data-duration="3.332" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr46" class="clip credit" data-start="31.135" data-duration="3.332" style="left:40px;width:1000px;top:1147px;z-index:56">VIDEO: STAR SPORTS</div>
+<div id="bg47" class="clip" data-start="34.047" data-duration="2.055" style="position:absolute;inset:0;z-index:57;overflow:hidden"><img id="bg47i" src="media/assets_fill_rohit_wc19_six_pak.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd48" class="clip card" data-start="34.047" data-duration="2.055" style="left:40px;top:355px;width:1000px;height:929px;z-index:58"><div id="cd48m" class="cm" style="transform-origin:30% 12%;filter:none"><img src="media/assets_hi_rohit_wc19_six_pak.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr49" class="clip credit" data-start="34.047" data-duration="2.055" style="left:40px;width:1000px;top:1297px;z-index:59">PHOTO: BCCI</div>
+<div id="bg50" class="clip" data-start="35.682" data-duration="2.141" style="position:absolute;inset:0;z-index:60;overflow:hidden"><img id="bg50i" src="media/assets_fill_rohit_wc19_ton_raise.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd51" class="clip card" data-start="35.682" data-duration="2.141" style="left:75px;top:330px;width:929px;height:1010px;z-index:61"><div id="cd51m" class="cm" style="transform-origin:47% 26%;filter:none"><img src="media/assets_hi_rohit_wc19_ton_raise.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr52" class="clip credit" data-start="35.682" data-duration="2.141" style="left:75px;width:929px;top:1352px;z-index:62">PHOTO: BCCI</div>
+<div id="bg53" class="clip" data-start="37.403" data-duration="2.61" style="position:absolute;inset:0;z-index:63;overflow:hidden"><img id="bg53i" src="media/assets_fill_rohit_wc19_shot.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd54" class="clip card" data-start="37.403" data-duration="2.61" style="left:40px;top:720px;width:1000px;height:630px;z-index:64"><div id="cd54m" class="cm" style="transform-origin:48% 41%;filter:none"><img src="media/assets_hi_rohit_wc19_shot.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 0.0%"></div><div class="edge"></div></div>
+<div id="cr55" class="clip credit" data-start="37.403" data-duration="2.61" style="left:40px;width:1000px;top:1362px;z-index:65">PHOTO: BCCI</div>
+<div id="bt56" class="clip big" data-start="37.403" data-duration="2.61" style="z-index:266;top:340px;height:370px"><div id="bt56t" style="font-size:300px">179</div><div class="bsub" id="bt56s">BREATHTAKING</div></div>
+<div id="bg57" class="clip" data-start="39.593" data-duration="3.306" style="position:absolute;inset:0;z-index:67;overflow:hidden"><img id="bg57i" src="media/assets_fill_rohit_trophy_2025.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd58" class="clip card" data-start="39.593" data-duration="3.306" style="left:190px;top:522px;width:700px;height:597px;z-index:68"><div id="cd58m" class="cm" style="transform-origin:46% 28%;filter:none"><img src="media/assets_hi_rohit_trophy_2025.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr59" class="clip credit" data-start="39.593" data-duration="3.306" style="left:190px;width:700px;top:1130px;z-index:69">PHOTO: BCCI</div>
+<div id="bg60" class="clip" data-start="42.479" data-duration="3.964" style="position:absolute;inset:0;z-index:70;overflow:hidden"><img id="bg60i" src="media/assets_fill_rohit_asiacup22_trophy.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd61" class="clip card" data-start="42.479" data-duration="3.964" style="left:40px;top:330px;width:1000px;height:1020px;z-index:71"><div id="cd61m" class="cm" style="transform-origin:19% 17%;filter:none"><img src="media/assets_hi_rohit_asiacup22_trophy.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr62" class="clip credit" data-start="42.479" data-duration="3.964" style="left:40px;width:1000px;top:1362px;z-index:72">PHOTO: BCCI</div>
+<div id="bg63" class="clip" data-start="46.023" data-duration="4.137" style="position:absolute;inset:0;z-index:73;overflow:hidden"><img id="bg63i" src="media/assets_fill_asiacup18_trophy_b.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd64" class="clip card" data-start="46.023" data-duration="4.137" style="left:40px;top:330px;width:1000px;height:1020px;z-index:74"><div id="cd64m" class="cm" style="transform-origin:60% 50%;filter:none"><img src="media/assets_hi_asiacup18_trophy_b.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:87.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr65" class="clip credit" data-start="46.023" data-duration="4.137" style="left:40px;width:1000px;top:1362px;z-index:75">PHOTO: BCCI</div>
+<div id="bg66" class="clip" data-start="49.74" data-duration="2.243" style="position:absolute;inset:0;z-index:76;overflow:hidden"><img id="bg66i" src="media/assets_fill_lost_capt.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd67" class="clip card" data-start="49.74" data-duration="2.243" style="left:40px;top:330px;width:1000px;height:1020px;z-index:77"><div id="cd67m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_lost_capt.mp4" muted playsinline data-start="49.74" data-duration="2.243" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr68" class="clip credit" data-start="49.74" data-duration="2.243" style="left:40px;width:1000px;top:1362px;z-index:78">VIDEO: JIOHOTSTAR / STAR SPORTS</div>
+<div id="bg69" class="clip" data-start="51.563" data-duration="2.782" style="position:absolute;inset:0;z-index:79;overflow:hidden"><img id="bg69i" src="media/assets_fill_kohli_rohit_asiacup22.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd70" class="clip card" data-start="51.563" data-duration="2.782" style="left:40px;top:424px;width:1000px;height:791px;z-index:80"><div id="cd70m" class="cm" style="transform-origin:55% 22%;filter:none"><img src="media/assets_hi_kohli_rohit_asiacup22.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80.9% 50.0%"></div><div class="edge"></div></div>
+<div id="cr71" class="clip credit" data-start="51.563" data-duration="2.782" style="left:40px;width:1000px;top:1228px;z-index:81">PHOTO: BCCI</div>
+<div id="bg72" class="clip" data-start="53.925" data-duration="2.869" style="position:absolute;inset:0;z-index:82;overflow:hidden"><img id="bg72i" src="media/assets_fill_asiacup23_trophy.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd73" class="clip card" data-start="53.925" data-duration="2.869" style="left:40px;top:457px;width:1000px;height:726px;z-index:83"><div id="cd73m" class="cm" style="transform-origin:87% 23%;filter:none"><img src="media/assets_hi_asiacup23_trophy.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr74" class="clip credit" data-start="53.925" data-duration="2.869" style="left:40px;width:1000px;top:1195px;z-index:84">PHOTO: BCCI</div>
+<div id="bg75" class="clip" data-start="56.374" data-duration="4.766" style="position:absolute;inset:0;z-index:85;overflow:hidden"><img id="bg75i" src="media/assets_fill_rohit_wc19_ton_sa.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd76" class="clip card" data-start="56.374" data-duration="4.766" style="left:190px;top:825px;width:700px;height:525px;z-index:86"><div id="cd76m" class="cm" style="transform-origin:49% 32%;filter:none"><img src="media/assets_hi_rohit_wc19_ton_sa.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr77" class="clip credit" data-start="56.374" data-duration="4.766" style="left:190px;width:700px;top:1362px;z-index:87">PHOTO: BCCI</div>
+<div id="bt78" class="clip big" data-start="56.374" data-duration="4.766" style="z-index:288;top:340px;height:370px"><div id="bt78t" style="font-size:300px">2027</div><div class="bsub" id="bt78s">WORLD CUP</div></div>
+<div id="bg79" class="clip" data-start="60.72" data-duration="3.798" style="position:absolute;inset:0;z-index:89;overflow:hidden"><img id="bg79i" src="media/assets_fill_dhoni_rohit_hug.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd80" class="clip card" data-start="60.72" data-duration="3.798" style="left:40px;top:457px;width:1000px;height:726px;z-index:90"><div id="cd80m" class="cm" style="transform-origin:44% 25%;filter:none"><img src="media/assets_hi_dhoni_rohit_hug.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25.1% 50.0%"></div><div class="edge"></div></div>
+<div id="cr81" class="clip credit" data-start="60.72" data-duration="3.798" style="left:40px;width:1000px;top:1195px;z-index:91">PHOTO: BCCI</div>
+<div id="bg82" class="clip" data-start="64.098" data-duration="4.245" style="position:absolute;inset:0;z-index:92;overflow:hidden"><img id="bg82i" src="media/assets_fill_mi_trophy.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd83" class="clip card" data-start="64.098" data-duration="4.245" style="left:40px;top:330px;width:1000px;height:1020px;z-index:93"><div id="cd83m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_mi_trophy.mp4" muted playsinline data-start="64.098" data-duration="4.245" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr84" class="clip credit" data-start="64.098" data-duration="4.245" style="left:40px;width:1000px;top:1362px;z-index:94">VIDEO: IPL</div>
+<div id="bg85" class="clip" data-start="67.923" data-duration="4.172" style="position:absolute;inset:0;z-index:95;overflow:hidden"><img id="bg85i" src="media/assets_fill_mi_team.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd86" class="clip card" data-start="67.923" data-duration="4.172" style="left:40px;top:330px;width:1000px;height:1020px;z-index:96"><div id="cd86m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_mi_team.mp4" muted playsinline data-start="67.923" data-duration="4.172" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr87" class="clip credit" data-start="67.923" data-duration="4.172" style="left:40px;width:1000px;top:1362px;z-index:97">VIDEO: IPL</div>
+<div id="bg88" class="clip" data-start="71.675" data-duration="2.01" style="position:absolute;inset:0;z-index:98;overflow:hidden"><img id="bg88i" src="media/assets_fill_young_ton.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd89" class="clip card" data-start="71.675" data-duration="2.01" style="left:40px;top:330px;width:1000px;height:1020px;z-index:99"><div id="cd89m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_young_ton.mp4" muted playsinline data-start="71.675" data-duration="2.01" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr90" class="clip credit" data-start="71.675" data-duration="2.01" style="left:40px;width:1000px;top:1362px;z-index:100">VIDEO: FOX SPORTS</div>
+<div id="bg91" class="clip" data-start="73.265" data-duration="2.779" style="position:absolute;inset:0;z-index:101;overflow:hidden"><img id="bg91i" src="media/assets_fill_dhoni_rohit_caps.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd92" class="clip card" data-start="73.265" data-duration="2.779" style="left:40px;top:400px;width:1000px;height:840px;z-index:102"><div id="cd92m" class="cm" style="transform-origin:70% 64%;filter:none"><img src="media/assets_hi_dhoni_rohit_caps.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr93" class="clip credit" data-start="73.265" data-duration="2.779" style="left:40px;width:1000px;top:1252px;z-index:103">PHOTO: BCCI</div>
+<div id="bg94" class="clip" data-start="75.624" data-duration="2.866" style="position:absolute;inset:0;z-index:104;overflow:hidden"><img id="bg94i" src="media/assets_fill_rohit_crown.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd95" class="clip card" data-start="75.624" data-duration="2.866" style="left:106px;top:334px;width:868px;height:971px;z-index:105"><div id="cd95m" class="cm" style="transform-origin:52% 46%;filter:none"><img src="media/assets_hi_rohit_crown.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr96" class="clip credit" data-start="75.624" data-duration="2.866" style="left:106px;width:868px;top:1318px;z-index:106">PHOTO: MUMBAI INDIANS</div>
+<div id="lk97" class="clip leak" data-start="75.524" data-duration="1.2" style="z-index:407"></div>
+<div id="bg98" class="clip" data-start="78.07" data-duration="2.399" style="position:absolute;inset:0;z-index:108;overflow:hidden"><img id="bg98i" src="media/assets_fill_asiacup18_trophy.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd99" class="clip card" data-start="78.07" data-duration="2.399" style="left:40px;top:414px;width:1000px;height:812px;z-index:109"><div id="cd99m" class="cm" style="transform-origin:85% 39%;filter:none"><img src="media/assets_hi_asiacup18_trophy.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100.0% 50.0%"></div><div class="edge"></div></div>
+<div id="cr100" class="clip credit" data-start="78.07" data-duration="2.399" style="left:40px;width:1000px;top:1238px;z-index:110">PHOTO: BCCI</div>
+<div id="bg101" class="clip" data-start="80.049" data-duration="2.592" style="position:absolute;inset:0;z-index:111;overflow:hidden"><img id="bg101i" src="media/assets_fill_rohit_ct25_potm.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd102" class="clip card" data-start="80.049" data-duration="2.592" style="left:82px;top:330px;width:917px;height:1020px;z-index:112"><div id="cd102m" class="cm" style="transform-origin:53% 25%;filter:none"><img src="media/assets_hi_rohit_ct25_potm.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 0.0%"></div><div class="edge"></div></div>
+<div id="cr103" class="clip credit" data-start="80.049" data-duration="2.592" style="left:82px;width:917px;top:1362px;z-index:113">PHOTO: BCCI</div>
+<div id="bg104" class="clip" data-start="82.221" data-duration="4.159" style="position:absolute;inset:0;z-index:114;overflow:hidden"><img id="bg104i" src="media/assets_fill_barb_walk.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd105" class="clip card" data-start="82.221" data-duration="4.159" style="left:40px;top:330px;width:1000px;height:1020px;z-index:115"><div id="cd105m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_barb_walk.mp4" muted playsinline data-start="82.221" data-duration="4.159" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr106" class="clip credit" data-start="82.221" data-duration="4.159" style="left:40px;width:1000px;top:1362px;z-index:116">VIDEO: JIOHOTSTAR</div>
+<div id="bg107" class="clip" data-start="85.96" data-duration="2.112" style="position:absolute;inset:0;z-index:117;overflow:hidden"><img id="bg107i" src="media/assets_fill_wc23_fast.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd108" class="clip card" data-start="85.96" data-duration="2.112" style="left:40px;top:720px;width:1000px;height:630px;z-index:118"><div id="cd108m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_wc23_fast.mp4" muted playsinline data-start="85.96" data-duration="2.112" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 12.7%"></video></div><div class="edge"></div></div>
+<div id="cr109" class="clip credit" data-start="85.96" data-duration="2.112" style="left:40px;width:1000px;top:1362px;z-index:119">VIDEO: ICC</div>
+<div id="bt110" class="clip big" data-start="85.96" data-duration="2.112" style="z-index:320;top:340px;height:370px"><div id="bt110t" style="font-size:104px">LET THE MAN BAT.</div></div>
+<div id="bg111" class="clip" data-start="87.652" data-duration="5.588" style="position:absolute;inset:0;z-index:121;overflow:hidden"><img id="bg111i" src="media/assets_fill_barb_smile.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none"></div>
+<div id="cd112" class="clip card" data-start="87.652" data-duration="5.588" style="left:40px;top:330px;width:1000px;height:1020px;z-index:122"><div id="cd112m" class="cm" style="transform-origin:50% 40%;filter:none"><video class="clip" src="media/clips_barb_smile.mp4" muted playsinline data-start="87.652" data-duration="5.588" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.0% 50.0%"></video></div><div class="edge"></div></div>
+<div id="cr113" class="clip credit" data-start="87.652" data-duration="5.588" style="left:40px;width:1000px;top:1362px;z-index:123">VIDEO: JIOHOTSTAR</div>
+<div id="end114" class="clip endc" data-start="90.274" data-duration="2.546" style="z-index:724"><img src="media/logo.png" style="width:520px"><div class="e2">Follow for more cricket stories</div></div>
+<div id="fl115" class="clip ctl" data-start="0" data-duration="92.82"><i></i>If you're a true cricket fan, you must follow this page</div>
+<div id="cp116" class="clip cap" data-start="0.239" data-duration="1.297"><span id="cp116w0">You</span> <span id="cp116w1">know</span> <span id="cp116w2">what&#x27;s</span> <span id="cp116w3">strange</span> <span id="cp116w4">about</span></div>
+<div id="cp117" class="clip cap" data-start="1.536" data-duration="1.475"><span id="cp117w0">being</span> <span id="cp117w1">a</span> <span id="cp117w2">Rohit</span> <span id="cp117w3">Sharma</span> <span id="cp117w4">fan?</span></div>
+<div id="cp118" class="clip cap" data-start="3.042" data-duration="1.143"><span id="cp118w0">For</span> <span id="cp118w1">the</span> <span id="cp118w2">longest</span> <span id="cp118w3">time,</span></div>
+<div id="cp119" class="clip cap" data-start="4.185" data-duration="1.524"><span id="cp119w0">we</span> <span id="cp119w1">weren&#x27;t</span> <span id="cp119w2">even</span> <span id="cp119w3">asking</span> <span id="cp119w4">him</span></div>
+<div id="cp120" class="clip cap" data-start="5.709" data-duration="1.836"><span id="cp120w0">to</span> <span id="cp120w1">break</span> <span id="cp120w2">records</span> <span id="cp120w3">or</span> <span id="cp120w4">score</span> <span id="cp120w5">hundreds.</span></div>
+<div id="cp121" class="clip cap" data-start="7.511" data-duration="0.957"><span id="cp121w0">We</span> <span id="cp121w1">just</span> <span id="cp121w2">wanted</span> <span id="cp121w3">to</span> <span id="cp121w4">see</span></div>
+<div id="cp122" class="clip cap" data-start="8.468" data-duration="1.122"><span id="cp122w0">him</span> <span id="cp122w1">bat</span> <span id="cp122w2">freely</span> <span id="cp122w3">again.</span></div>
+<div id="cp123" class="clip cap" data-start="9.642" data-duration="2.02"><span id="cp123w0">Because</span> <span id="cp123w1">things</span> <span id="cp123w2">weren&#x27;t</span> <span id="cp123w3">always</span> <span id="cp123w4">this</span> <span id="cp123w5">easy.</span></div>
+<div id="cp124" class="clip cap" data-start="11.671" data-duration="1.416"><span id="cp124w0">The</span> <span id="cp124w1">captaincy</span> <span id="cp124w2">was</span> <span id="cp124w3">gone.</span></div>
+<div id="cp125" class="clip cap" data-start="13.051" data-duration="1.97"><span id="cp125w0">The</span> <span id="cp125w1">runs</span> <span id="cp125w2">weren&#x27;t</span> <span id="cp125w3">coming</span> <span id="cp125w4">consistently.</span></div>
+<div id="cp126" class="clip cap" data-start="14.967" data-duration="2.001"><span id="cp126w0">Every</span> <span id="cp126w1">failure</span> <span id="cp126w2">brought</span> <span id="cp126w3">another</span> <span id="cp126w4">question.</span></div>
+<div id="cp127" class="clip cap" data-start="16.912" data-duration="2.3"><span id="cp127w0">Every</span> <span id="cp127w1">innings</span> <span id="cp127w2">became</span> <span id="cp127w3">a</span> <span id="cp127w4">discussion</span></div>
+<div id="cp128" class="clip cap" data-start="19.212" data-duration="1.727"><span id="cp128w0">about</span> <span id="cp128w1">whether</span> <span id="cp128w2">Rohit</span> <span id="cp128w3">Sharma</span> <span id="cp128w4">still</span></div>
+<div id="cp129" class="clip cap" data-start="20.939" data-duration="1.671"><span id="cp129w0">belonged</span> <span id="cp129w1">in</span> <span id="cp129w2">the</span> <span id="cp129w3">Indian</span> <span id="cp129w4">team.</span></div>
+<div id="cp130" class="clip cap" data-start="22.641" data-duration="1.64"><span id="cp130w0">And</span> <span id="cp130w1">somewhere</span> <span id="cp130w2">along</span> <span id="cp130w3">the</span> <span id="cp130w4">way,</span></div>
+<div id="cp131" class="clip cap" data-start="24.281" data-duration="1.458"><span id="cp131w0">people</span> <span id="cp131w1">almost</span> <span id="cp131w2">forgot</span> <span id="cp131w3">what</span> <span id="cp131w4">this</span></div>
+<div id="cp132" class="clip cap" data-start="25.739" data-duration="1.232"><span id="cp132w0">man</span> <span id="cp132w1">was</span> <span id="cp132w2">capable</span> <span id="cp132w3">of.</span></div>
+<div id="cp133" class="clip cap" data-start="27.023" data-duration="1.401"><span id="cp133w0">But</span> <span id="cp133w1">Rohit</span> <span id="cp133w2">didn&#x27;t</span> <span id="cp133w3">need</span> <span id="cp133w4">to</span></div>
+<div id="cp134" class="clip cap" data-start="28.424" data-duration="1.061"><span id="cp134w0">remind</span> <span id="cp134w1">his</span> <span id="cp134w2">fans.</span></div>
+<div id="cp135" class="clip cap" data-start="29.451" data-duration="1.654"><span id="cp135w0">He</span> <span id="cp135w1">just</span> <span id="cp135w2">needed</span> <span id="cp135w3">a</span> <span id="cp135w4">few</span> <span id="cp135w5">innings.</span></div>
+<div id="cp136" class="clip cap" data-start="31.135" data-duration="0.698"><span id="cp136w0">And</span> <span id="cp136w1">suddenly,</span></div>
+<div id="cp137" class="clip cap" data-start="31.833" data-duration="2.248"><span id="cp137w0">we&#x27;re</span> <span id="cp137w1">watching</span> <span id="cp137w2">that</span> <span id="cp137w3">familiar</span> <span id="cp137w4">Hitman</span> <span id="cp137w5">again.</span></div>
+<div id="cp138" class="clip cap" data-start="34.047" data-duration="0.584"><span id="cp138w0">The</span> <span id="cp138w1">timing,</span></div>
+<div id="cp139" class="clip cap" data-start="34.631" data-duration="0.582"><span id="cp139w0">the</span> <span id="cp139w1">pull</span> <span id="cp139w2">shots,</span></div>
+<div id="cp140" class="clip cap" data-start="35.213" data-duration="1.167"><span id="cp140w0">the</span> <span id="cp140w1">massive</span> <span id="cp140w2">sixes,</span></div>
+<div id="cp141" class="clip cap" data-start="36.38" data-duration="1.057"><span id="cp141w0">the</span> <span id="cp141w1">centuries...</span></div>
+<div id="cp142" class="clip cap" data-start="37.403" data-duration="2.159"><span id="cp142w0">and</span> <span id="cp142w1">now</span> <span id="cp142w2">a</span> <span id="cp142w3">breathtaking</span> <span id="cp142w4">179!</span></div>
+<div id="cp143" class="clip cap" data-start="39.593" data-duration="1.448"><span id="cp143w0">It&#x27;s</span> <span id="cp143w1">a</span> <span id="cp143w2">reminder</span> <span id="cp143w3">that</span> <span id="cp143w4">class</span></div>
+<div id="cp144" class="clip cap" data-start="41.041" data-duration="1.386"><span id="cp144w0">doesn&#x27;t</span> <span id="cp144w1">simply</span> <span id="cp144w2">disappear.</span></div>
+<div id="cp145" class="clip cap" data-start="42.479" data-duration="1.009"><span id="cp145w0">And</span> <span id="cp145w1">if</span> <span id="cp145w2">you&#x27;re</span> <span id="cp145w3">a</span> <span id="cp145w4">true</span></div>
+<div id="cp146" class="clip cap" data-start="43.488" data-duration="0.505"><span id="cp146w0">cricket</span> <span id="cp146w1">fan,</span></div>
+<div id="cp147" class="clip cap" data-start="43.993" data-duration="1.345"><span id="cp147w0">make</span> <span id="cp147w1">sure</span> <span id="cp147w2">you</span> <span id="cp147w3">follow</span> <span id="cp147w4">this</span></div>
+<div id="cp148" class="clip cap" data-start="45.338" data-duration="0.337"><span id="cp148w0">page,</span></div>
+<div id="cp149" class="clip cap" data-start="45.675" data-duration="2.017"><span id="cp149w0">because</span> <span id="cp149w1">we&#x27;re</span> <span id="cp149w2">here</span> <span id="cp149w3">to</span> <span id="cp149w4">celebrate</span></div>
+<div id="cp150" class="clip cap" data-start="47.692" data-duration="1.177"><span id="cp150w0">the</span> <span id="cp150w1">stories</span> <span id="cp150w2">that</span> <span id="cp150w3">make</span> <span id="cp150w4">this</span></div>
+<div id="cp151" class="clip cap" data-start="48.869" data-duration="0.818"><span id="cp151w0">game</span> <span id="cp151w1">special.</span></div>
+<div id="cp152" class="clip cap" data-start="49.749" data-duration="1.112"><span id="cp152w0">But</span> <span id="cp152w1">here&#x27;s</span> <span id="cp152w2">what</span> <span id="cp152w3">I</span> <span id="cp152w4">really</span></div>
+<div id="cp153" class="clip cap" data-start="50.861" data-duration="0.67"><span id="cp153w0">want</span> <span id="cp153w1">to</span> <span id="cp153w2">say.</span></div>
+<div id="cp154" class="clip cap" data-start="51.563" data-duration="1.286"><span id="cp154w0">We</span> <span id="cp154w1">don&#x27;t</span> <span id="cp154w2">know</span> <span id="cp154w3">how</span> <span id="cp154w4">many</span></div>
+<div id="cp155" class="clip cap" data-start="52.849" data-duration="1.287"><span id="cp155w0">more</span> <span id="cp155w1">years</span> <span id="cp155w2">we&#x27;ll</span> <span id="cp155w3">get</span> <span id="cp155w4">to</span></div>
+<div id="cp156" class="clip cap" data-start="54.136" data-duration="2.272"><span id="cp156w0">watch</span> <span id="cp156w1">Rohit</span> <span id="cp156w2">Sharma</span> <span id="cp156w3">in</span> <span id="cp156w4">Indian</span> <span id="cp156w5">colours.</span></div>
+<div id="cp157" class="clip cap" data-start="56.374" data-duration="1.905"><span id="cp157w0">The</span> <span id="cp157w1">2027</span> <span id="cp157w2">World</span> <span id="cp157w3">Cup</span> <span id="cp157w4">could</span></div>
+<div id="cp158" class="clip cap" data-start="58.279" data-duration="1.715"><span id="cp158w0">be</span> <span id="cp158w1">his</span> <span id="cp158w2">final</span> <span id="cp158w3">appearance</span> <span id="cp158w4">on</span></div>
+<div id="cp159" class="clip cap" data-start="59.994" data-duration="0.694"><span id="cp159w0">that</span> <span id="cp159w1">stage.</span></div>
+<div id="cp160" class="clip cap" data-start="60.72" data-duration="0.708"><span id="cp160w0">And</span> <span id="cp160w1">honestly,</span></div>
+<div id="cp161" class="clip cap" data-start="61.428" data-duration="1.416"><span id="cp161w0">that</span> <span id="cp161w1">thought</span> <span id="cp161w2">makes</span> <span id="cp161w3">these</span> <span id="cp161w4">moments</span></div>
+<div id="cp162" class="clip cap" data-start="62.844" data-duration="1.201"><span id="cp162w0">even</span> <span id="cp162w1">more</span> <span id="cp162w2">special.</span></div>
+<div id="cp163" class="clip cap" data-start="64.107" data-duration="1.238"><span id="cp163w0">So</span> <span id="cp163w1">let&#x27;s</span> <span id="cp163w2">not</span> <span id="cp163w3">turn</span> <span id="cp163w4">every</span></div>
+<div id="cp164" class="clip cap" data-start="65.345" data-duration="1.768"><span id="cp164w0">innings</span> <span id="cp164w1">into</span> <span id="cp164w2">a</span> <span id="cp164w3">debate</span> <span id="cp164w4">about</span></div>
+<div id="cp165" class="clip cap" data-start="67.113" data-duration="0.844"><span id="cp165w0">his</span> <span id="cp165w1">future.</span></div>
+<div id="cp166" class="clip cap" data-start="67.923" data-duration="1.723"><span id="cp166w0">Let&#x27;s</span> <span id="cp166w1">not</span> <span id="cp166w2">make</span> <span id="cp166w3">every</span> <span id="cp166w4">dismissal</span></div>
+<div id="cp167" class="clip cap" data-start="69.646" data-duration="2.019"><span id="cp167w0">a</span> <span id="cp167w1">discussion</span> <span id="cp167w2">about</span> <span id="cp167w3">his</span> <span id="cp167w4">retirement.</span></div>
+<div id="cp168" class="clip cap" data-start="71.675" data-duration="1.517"><span id="cp168w0">Let&#x27;s</span> <span id="cp168w1">just</span> <span id="cp168w2">watch</span> <span id="cp168w3">him</span> <span id="cp168w4">play.</span></div>
+<div id="cp169" class="clip cap" data-start="73.265" data-duration="1.464"><span id="cp169w0">Because</span> <span id="cp169w1">there</span> <span id="cp169w2">was</span> <span id="cp169w3">a</span> <span id="cp169w4">time</span></div>
+<div id="cp170" class="clip cap" data-start="74.729" data-duration="1.79"><span id="cp170w0">when</span> <span id="cp170w1">we</span> <span id="cp170w2">were</span> <span id="cp170w3">desperately</span> <span id="cp170w4">waiting</span></div>
+<div id="cp171" class="clip cap" data-start="76.519" data-duration="1.585"><span id="cp171w0">for</span> <span id="cp171w1">this</span> <span id="cp171w2">version</span> <span id="cp171w3">of</span> <span id="cp171w4">Rohit</span> <span id="cp171w5">Sharma.</span></div>
+<div id="cp172" class="clip cap" data-start="78.07" data-duration="1.194"><span id="cp172w0">And</span> <span id="cp172w1">now</span> <span id="cp172w2">that</span> <span id="cp172w3">we&#x27;re</span> <span id="cp172w4">getting</span></div>
+<div id="cp173" class="clip cap" data-start="79.264" data-duration="0.853"><span id="cp173w0">to</span> <span id="cp173w1">see</span> <span id="cp173w2">him</span> <span id="cp173w3">again,</span></div>
+<div id="cp174" class="clip cap" data-start="80.117" data-duration="0.852"><span id="cp174w0">the</span> <span id="cp174w1">least</span> <span id="cp174w2">we</span> <span id="cp174w3">can</span> <span id="cp174w4">do</span></div>
+<div id="cp175" class="clip cap" data-start="80.969" data-duration="1.179"><span id="cp175w0">is</span> <span id="cp175w1">appreciate</span> <span id="cp175w2">it.</span></div>
+<div id="cp176" class="clip cap" data-start="82.221" data-duration="0.559"><span id="cp176w0">One</span> <span id="cp176w1">day,</span></div>
+<div id="cp177" class="clip cap" data-start="82.78" data-duration="1.119"><span id="cp177w0">the</span> <span id="cp177w1">Hitman</span> <span id="cp177w2">will</span> <span id="cp177w3">walk</span> <span id="cp177w4">out</span></div>
+<div id="cp178" class="clip cap" data-start="83.899" data-duration="1.117"><span id="cp178w0">to</span> <span id="cp178w1">bat</span> <span id="cp178w2">for</span> <span id="cp178w3">India</span> <span id="cp178w4">for</span></div>
+<div id="cp179" class="clip cap" data-start="85.016" data-duration="0.892"><span id="cp179w0">the</span> <span id="cp179w1">last</span> <span id="cp179w2">time.</span></div>
+<div id="cp180" class="clip cap" data-start="85.96" data-duration="0.623"><span id="cp180w0">Until</span> <span id="cp180w1">then,</span></div>
+<div id="cp181" class="clip cap" data-start="86.583" data-duration="0.973"><span id="cp181w0">let</span> <span id="cp181w1">the</span> <span id="cp181w2">man</span> <span id="cp181w3">bat.</span></div>
+<div id="cp182" class="clip cap" data-start="87.652" data-duration="1.29"><span id="cp182w0">We&#x27;ve</span> <span id="cp182w1">waited</span> <span id="cp182w2">long</span> <span id="cp182w3">enough</span> <span id="cp182w4">to</span></div>
+<div id="cp183" class="clip cap" data-start="88.942" data-duration="1.144"><span id="cp183w0">see</span> <span id="cp183w1">him</span> <span id="cp183w2">smile</span> <span id="cp183w3">again.</span></div>
+</div>
+<div class="vig"></div><div id="grain"></div>
+<div class="brand"><img src="media/logo.png"></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#bg1",{opacity:0},{opacity:1,duration:0.42,ease:"none"},0.0);
+tl.fromTo("#bg1i",{scale:1.18,x:30},{scale:1.05,x:0,duration:3.4619999999999997,ease:"none"},0.0);
+tl.fromTo("#cd2",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},0.0);
+tl.to("#cd2",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},3.042);
+tl.fromTo("#cr3",{opacity:0},{opacity:1,duration:0.4},0.3);
+tl.to("#cr3",{opacity:0,duration:0.25},3.042);
+tl.fromTo("#cd2m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:3.4619999999999997,ease:"sine.inOut"},0.0);
+tl.fromTo("#bg4",{opacity:0},{opacity:1,duration:0.42,ease:"none"},3.042);
+tl.fromTo("#bg4i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.6109999999999998,ease:"none"},3.042);
+tl.fromTo("#cd5",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},3.042);
+tl.to("#cd5",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},5.233);
+tl.fromTo("#cr6",{opacity:0},{opacity:1,duration:0.4},3.3419999999999996);
+tl.to("#cr6",{opacity:0,duration:0.25},5.233);
+tl.fromTo("#cd5m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.6109999999999998,ease:"sine.inOut"},3.042);
+tl.fromTo("#bg7",{opacity:0},{opacity:1,duration:0.42,ease:"none"},5.233);
+tl.fromTo("#bg7i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.6980000000000004,ease:"none"},5.233);
+tl.fromTo("#cd8",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},5.233);
+tl.to("#cd8",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},7.511);
+tl.fromTo("#cr9",{opacity:0},{opacity:1,duration:0.4},5.5329999999999995);
+tl.to("#cr9",{opacity:0,duration:0.25},7.511);
+tl.fromTo("#cd8m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.6980000000000004,ease:"sine.inOut"},5.233);
+tl.fromTo("#bg10",{opacity:0},{opacity:1,duration:0.42,ease:"none"},7.511);
+tl.fromTo("#bg10i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.5509999999999993,ease:"none"},7.511);
+tl.fromTo("#cd11",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},7.511);
+tl.to("#cd11",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},9.642);
+tl.fromTo("#cr12",{opacity:0},{opacity:1,duration:0.4},7.811);
+tl.to("#cr12",{opacity:0,duration:0.25},9.642);
+tl.fromTo("#cd11m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.5509999999999993,ease:"sine.inOut"},7.511);
+tl.fromTo("#bg13",{opacity:0},{opacity:1,duration:0.42,ease:"none"},9.642);
+tl.fromTo("#bg13i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.449,ease:"none"},9.642);
+tl.fromTo("#cd14",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},9.642);
+tl.to("#cd14",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},11.671);
+tl.fromTo("#cr15",{opacity:0},{opacity:1,duration:0.4},9.942);
+tl.to("#cr15",{opacity:0,duration:0.25},11.671);
+tl.fromTo("#cd14m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.449,ease:"sine.inOut"},9.642);
+tl.fromTo("#bg16",{opacity:0},{opacity:1,duration:0.42,ease:"none"},11.671);
+tl.fromTo("#bg16i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:1.7810000000000006,ease:"none"},11.671);
+tl.fromTo("#cd17",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},11.671);
+tl.to("#cd17",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},13.032);
+tl.fromTo("#cr18",{opacity:0},{opacity:1,duration:0.4},11.971);
+tl.to("#cr18",{opacity:0,duration:0.25},13.032);
+tl.fromTo("#cd17m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:1.7810000000000006,ease:"sine.inOut"},11.671);
+tl.fromTo("#bg19",{opacity:0},{opacity:1,duration:0.42,ease:"none"},13.032);
+tl.fromTo("#bg19i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.3550000000000004,ease:"none"},13.032);
+tl.fromTo("#cd20",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},13.032);
+tl.to("#cd20",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},14.967);
+tl.fromTo("#cr21",{opacity:0},{opacity:1,duration:0.4},13.332);
+tl.to("#cr21",{opacity:0,duration:0.25},14.967);
+tl.fromTo("#cd20m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.3550000000000004,ease:"sine.inOut"},13.032);
+tl.fromTo("#bg22",{opacity:0},{opacity:1,duration:0.42,ease:"none"},14.967);
+tl.fromTo("#bg22i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.3649999999999984,ease:"none"},14.967);
+tl.fromTo("#cd23",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},14.967);
+tl.to("#cd23",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},16.912);
+tl.fromTo("#cr24",{opacity:0},{opacity:1,duration:0.4},15.267000000000001);
+tl.to("#cr24",{opacity:0,duration:0.25},16.912);
+tl.fromTo("#cd23m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.3649999999999984,ease:"sine.inOut"},14.967);
+tl.fromTo("#bg25",{opacity:0},{opacity:1,duration:0.42,ease:"none"},16.912);
+tl.fromTo("#bg25i",{scale:1.18,x:30},{scale:1.05,x:0,duration:3.2090000000000014,ease:"none"},16.912);
+tl.fromTo("#cd26",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},16.912);
+tl.to("#cd26",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},19.701);
+tl.fromTo("#cr27",{opacity:0},{opacity:1,duration:0.4},17.212);
+tl.to("#cr27",{opacity:0,duration:0.25},19.701);
+tl.fromTo("#cd26m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:3.2090000000000014,ease:"sine.inOut"},16.912);
+tl.fromTo("#bg28",{opacity:0},{opacity:1,duration:0.42,ease:"none"},19.701);
+tl.fromTo("#bg28i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:3.3599999999999977,ease:"none"},19.701);
+tl.fromTo("#cd29",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},19.701);
+tl.to("#cd29",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},22.641);
+tl.fromTo("#cr30",{opacity:0},{opacity:1,duration:0.4},20.001);
+tl.to("#cr30",{opacity:0,duration:0.25},22.641);
+tl.fromTo("#cd29m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:3.3599999999999977,ease:"sine.inOut"},19.701);
+tl.fromTo("#bg31",{opacity:0},{opacity:1,duration:0.42,ease:"none"},22.641);
+tl.fromTo("#bg31i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.5250000000000004,ease:"none"},22.641);
+tl.fromTo("#cd32",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},22.641);
+tl.to("#cd32",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},24.746);
+tl.fromTo("#cr33",{opacity:0},{opacity:1,duration:0.4},22.941);
+tl.to("#cr33",{opacity:0,duration:0.25},24.746);
+tl.fromTo("#cd32m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.5250000000000004,ease:"sine.inOut"},22.641);
+tl.fromTo("#bg34",{opacity:0},{opacity:1,duration:0.42,ease:"none"},24.746);
+tl.fromTo("#bg34i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.697000000000001,ease:"none"},24.746);
+tl.fromTo("#cd35",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},24.746);
+tl.to("#cd35",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},27.023);
+tl.fromTo("#cr36",{opacity:0},{opacity:1,duration:0.4},25.046);
+tl.to("#cr36",{opacity:0,duration:0.25},27.023);
+tl.fromTo("#cd35m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.697000000000001,ease:"sine.inOut"},24.746);
+tl.to(["#cd35m","#bg34i"],{filter:"grayscale(0) contrast(1) brightness(1)",duration:1.821600000000001,ease:"power1.inOut"},25.046);
+tl.fromTo("#bg37",{opacity:0},{opacity:1,duration:0.42,ease:"none"},27.023);
+tl.fromTo("#bg37i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.8480000000000008,ease:"none"},27.023);
+tl.fromTo("#cd38",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},27.023);
+tl.to("#cd38",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},29.451);
+tl.fromTo("#cr39",{opacity:0},{opacity:1,duration:0.4},27.323);
+tl.to("#cr39",{opacity:0,duration:0.25},29.451);
+tl.fromTo("#cd38m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.8480000000000008,ease:"sine.inOut"},27.023);
+tl.fromTo("#lk40",{opacity:0,x:-260},{opacity:.9,x:0,duration:0.35,ease:"power2.out"},26.923);
+tl.to("#lk40",{opacity:0,x:260,duration:0.75,ease:"power2.in"},27.273);
+tl.fromTo("#bg41",{opacity:0},{opacity:1,duration:0.42,ease:"none"},29.451);
+tl.fromTo("#bg41i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.104000000000001,ease:"none"},29.451);
+tl.fromTo("#cd42",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},29.451);
+tl.to("#cd42",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},31.135);
+tl.fromTo("#cr43",{opacity:0},{opacity:1,duration:0.4},29.751);
+tl.to("#cr43",{opacity:0,duration:0.25},31.135);
+tl.fromTo("#cd42m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.104000000000001,ease:"sine.inOut"},29.451);
+tl.fromTo("#bg44",{opacity:0},{opacity:1,duration:0.42,ease:"none"},31.135);
+tl.fromTo("#bg44i",{scale:1.18,x:30},{scale:1.05,x:0,duration:3.3319999999999954,ease:"none"},31.135);
+tl.fromTo("#cd45",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},31.135);
+tl.to("#cd45",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},34.047);
+tl.fromTo("#cr46",{opacity:0},{opacity:1,duration:0.4},31.435000000000002);
+tl.to("#cr46",{opacity:0,duration:0.25},34.047);
+tl.fromTo("#cd45m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:3.3319999999999954,ease:"sine.inOut"},31.135);
+tl.fromTo("#bg47",{opacity:0},{opacity:1,duration:0.42,ease:"none"},34.047);
+tl.fromTo("#bg47i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.055000000000005,ease:"none"},34.047);
+tl.fromTo("#cd48",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},34.047);
+tl.to("#cd48",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},35.682);
+tl.fromTo("#cr49",{opacity:0},{opacity:1,duration:0.4},34.346999999999994);
+tl.to("#cr49",{opacity:0,duration:0.25},35.682);
+tl.fromTo("#cd48m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.055000000000005,ease:"sine.inOut"},34.047);
+tl.fromTo("#bg50",{opacity:0},{opacity:1,duration:0.42,ease:"none"},35.682);
+tl.fromTo("#bg50i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.1409999999999965,ease:"none"},35.682);
+tl.fromTo("#cd51",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},35.682);
+tl.to("#cd51",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},37.403);
+tl.fromTo("#cr52",{opacity:0},{opacity:1,duration:0.4},35.982);
+tl.to("#cr52",{opacity:0,duration:0.25},37.403);
+tl.fromTo("#cd51m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.1409999999999965,ease:"sine.inOut"},35.682);
+tl.fromTo("#bg53",{opacity:0},{opacity:1,duration:0.42,ease:"none"},37.403);
+tl.fromTo("#bg53i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.6100000000000048,ease:"none"},37.403);
+tl.fromTo("#cd54",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},37.403);
+tl.to("#cd54",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},39.593);
+tl.fromTo("#cr55",{opacity:0},{opacity:1,duration:0.4},37.702999999999996);
+tl.to("#cr55",{opacity:0,duration:0.25},39.593);
+tl.fromTo("#cd54m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.6100000000000048,ease:"sine.inOut"},37.403);
+tl.fromTo("#bt56t",{scale:1.3,opacity:0,filter:"blur(16px)"},{scale:1,opacity:1,filter:"blur(0px)",duration:0.5,ease:"expo.out"},37.452999999999996);
+tl.fromTo("#bt56t",{y:0},{y:-14,duration:2.190000000000005,ease:"none"},37.403);
+tl.fromTo("#bt56s",{opacity:0,letterSpacing:"0.6em"},{opacity:1,letterSpacing:"0.32em",duration:0.7,ease:"power2.out"},37.753);
+tl.to("#bt56",{opacity:0,duration:0.42},39.593);
+tl.fromTo("#bg57",{opacity:0},{opacity:1,duration:0.42,ease:"none"},39.593);
+tl.fromTo("#bg57i",{scale:1.18,x:30},{scale:1.05,x:0,duration:3.3059999999999956,ease:"none"},39.593);
+tl.fromTo("#cd58",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},39.593);
+tl.to("#cd58",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},42.479);
+tl.fromTo("#cr59",{opacity:0},{opacity:1,duration:0.4},39.893);
+tl.to("#cr59",{opacity:0,duration:0.25},42.479);
+tl.fromTo("#cd58m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:3.3059999999999956,ease:"sine.inOut"},39.593);
+tl.fromTo("#bg60",{opacity:0},{opacity:1,duration:0.42,ease:"none"},42.479);
+tl.fromTo("#bg60i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:3.964000000000004,ease:"none"},42.479);
+tl.fromTo("#cd61",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},42.479);
+tl.to("#cd61",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},46.023);
+tl.fromTo("#cr62",{opacity:0},{opacity:1,duration:0.4},42.778999999999996);
+tl.to("#cr62",{opacity:0,duration:0.25},46.023);
+tl.fromTo("#cd61m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:3.964000000000004,ease:"sine.inOut"},42.479);
+tl.fromTo("#bg63",{opacity:0},{opacity:1,duration:0.42,ease:"none"},46.023);
+tl.fromTo("#bg63i",{scale:1.18,x:30},{scale:1.05,x:0,duration:4.136999999999999,ease:"none"},46.023);
+tl.fromTo("#cd64",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},46.023);
+tl.to("#cd64",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},49.74);
+tl.fromTo("#cr65",{opacity:0},{opacity:1,duration:0.4},46.323);
+tl.to("#cr65",{opacity:0,duration:0.25},49.74);
+tl.fromTo("#cd64m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:4.136999999999999,ease:"sine.inOut"},46.023);
+tl.fromTo("#bg66",{opacity:0},{opacity:1,duration:0.42,ease:"none"},49.74);
+tl.fromTo("#bg66i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.2430000000000003,ease:"none"},49.74);
+tl.fromTo("#cd67",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},49.74);
+tl.to("#cd67",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},51.563);
+tl.fromTo("#cr68",{opacity:0},{opacity:1,duration:0.4},50.04);
+tl.to("#cr68",{opacity:0,duration:0.25},51.563);
+tl.fromTo("#cd67m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.2430000000000003,ease:"sine.inOut"},49.74);
+tl.fromTo("#bg69",{opacity:0},{opacity:1,duration:0.42,ease:"none"},51.563);
+tl.fromTo("#bg69i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.7819999999999947,ease:"none"},51.563);
+tl.fromTo("#cd70",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},51.563);
+tl.to("#cd70",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},53.925);
+tl.fromTo("#cr71",{opacity:0},{opacity:1,duration:0.4},51.863);
+tl.to("#cr71",{opacity:0,duration:0.25},53.925);
+tl.fromTo("#cd70m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.7819999999999947,ease:"sine.inOut"},51.563);
+tl.fromTo("#bg72",{opacity:0},{opacity:1,duration:0.42,ease:"none"},53.925);
+tl.fromTo("#bg72i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.869000000000005,ease:"none"},53.925);
+tl.fromTo("#cd73",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},53.925);
+tl.to("#cd73",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},56.374);
+tl.fromTo("#cr74",{opacity:0},{opacity:1,duration:0.4},54.224999999999994);
+tl.to("#cr74",{opacity:0,duration:0.25},56.374);
+tl.fromTo("#cd73m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.869000000000005,ease:"sine.inOut"},53.925);
+tl.fromTo("#bg75",{opacity:0},{opacity:1,duration:0.42,ease:"none"},56.374);
+tl.fromTo("#bg75i",{scale:1.18,x:30},{scale:1.05,x:0,duration:4.7659999999999965,ease:"none"},56.374);
+tl.fromTo("#cd76",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},56.374);
+tl.to("#cd76",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},60.72);
+tl.fromTo("#cr77",{opacity:0},{opacity:1,duration:0.4},56.674);
+tl.to("#cr77",{opacity:0,duration:0.25},60.72);
+tl.fromTo("#cd76m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:4.7659999999999965,ease:"sine.inOut"},56.374);
+tl.fromTo("#bt78t",{scale:1.3,opacity:0,filter:"blur(16px)"},{scale:1,opacity:1,filter:"blur(0px)",duration:0.5,ease:"expo.out"},56.424);
+tl.fromTo("#bt78t",{y:0},{y:-14,duration:4.3459999999999965,ease:"none"},56.374);
+tl.fromTo("#bt78s",{opacity:0,letterSpacing:"0.6em"},{opacity:1,letterSpacing:"0.32em",duration:0.7,ease:"power2.out"},56.724000000000004);
+tl.to("#bt78",{opacity:0,duration:0.42},60.72);
+tl.fromTo("#bg79",{opacity:0},{opacity:1,duration:0.42,ease:"none"},60.72);
+tl.fromTo("#bg79i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:3.798,ease:"none"},60.72);
+tl.fromTo("#cd80",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},60.72);
+tl.to("#cd80",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},64.098);
+tl.fromTo("#cr81",{opacity:0},{opacity:1,duration:0.4},61.019999999999996);
+tl.to("#cr81",{opacity:0,duration:0.25},64.098);
+tl.fromTo("#cd80m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:3.798,ease:"sine.inOut"},60.72);
+tl.fromTo("#bg82",{opacity:0},{opacity:1,duration:0.42,ease:"none"},64.098);
+tl.fromTo("#bg82i",{scale:1.18,x:30},{scale:1.05,x:0,duration:4.245000000000003,ease:"none"},64.098);
+tl.fromTo("#cd83",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},64.098);
+tl.to("#cd83",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},67.923);
+tl.fromTo("#cr84",{opacity:0},{opacity:1,duration:0.4},64.398);
+tl.to("#cr84",{opacity:0,duration:0.25},67.923);
+tl.fromTo("#cd83m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:4.245000000000003,ease:"sine.inOut"},64.098);
+tl.fromTo("#bg85",{opacity:0},{opacity:1,duration:0.42,ease:"none"},67.923);
+tl.fromTo("#bg85i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:4.171999999999995,ease:"none"},67.923);
+tl.fromTo("#cd86",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},67.923);
+tl.to("#cd86",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},71.675);
+tl.fromTo("#cr87",{opacity:0},{opacity:1,duration:0.4},68.223);
+tl.to("#cr87",{opacity:0,duration:0.25},71.675);
+tl.fromTo("#cd86m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:4.171999999999995,ease:"sine.inOut"},67.923);
+tl.fromTo("#bg88",{opacity:0},{opacity:1,duration:0.42,ease:"none"},71.675);
+tl.fromTo("#bg88i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.0100000000000033,ease:"none"},71.675);
+tl.fromTo("#cd89",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},71.675);
+tl.to("#cd89",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},73.265);
+tl.fromTo("#cr90",{opacity:0},{opacity:1,duration:0.4},71.975);
+tl.to("#cr90",{opacity:0,duration:0.25},73.265);
+tl.fromTo("#cd89m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.0100000000000033,ease:"sine.inOut"},71.675);
+tl.fromTo("#bg91",{opacity:0},{opacity:1,duration:0.42,ease:"none"},73.265);
+tl.fromTo("#bg91i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.7789999999999946,ease:"none"},73.265);
+tl.fromTo("#cd92",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},73.265);
+tl.to("#cd92",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},75.624);
+tl.fromTo("#cr93",{opacity:0},{opacity:1,duration:0.4},73.565);
+tl.to("#cr93",{opacity:0,duration:0.25},75.624);
+tl.fromTo("#cd92m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.7789999999999946,ease:"sine.inOut"},73.265);
+tl.fromTo("#bg94",{opacity:0},{opacity:1,duration:0.42,ease:"none"},75.624);
+tl.fromTo("#bg94i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.865999999999998,ease:"none"},75.624);
+tl.fromTo("#cd95",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},75.624);
+tl.to("#cd95",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},78.07);
+tl.fromTo("#cr96",{opacity:0},{opacity:1,duration:0.4},75.92399999999999);
+tl.to("#cr96",{opacity:0,duration:0.25},78.07);
+tl.fromTo("#cd95m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.865999999999998,ease:"sine.inOut"},75.624);
+tl.fromTo("#lk97",{opacity:0,x:-260},{opacity:.9,x:0,duration:0.35,ease:"power2.out"},75.524);
+tl.to("#lk97",{opacity:0,x:260,duration:0.75,ease:"power2.in"},75.874);
+tl.fromTo("#bg98",{opacity:0},{opacity:1,duration:0.42,ease:"none"},78.07);
+tl.fromTo("#bg98i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:2.3990000000000133,ease:"none"},78.07);
+tl.fromTo("#cd99",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},78.07);
+tl.to("#cd99",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},80.049);
+tl.fromTo("#cr100",{opacity:0},{opacity:1,duration:0.4},78.36999999999999);
+tl.to("#cr100",{opacity:0,duration:0.25},80.049);
+tl.fromTo("#cd99m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:2.3990000000000133,ease:"sine.inOut"},78.07);
+tl.fromTo("#bg101",{opacity:0},{opacity:1,duration:0.42,ease:"none"},80.049);
+tl.fromTo("#bg101i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.591999999999997,ease:"none"},80.049);
+tl.fromTo("#cd102",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},80.049);
+tl.to("#cd102",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},82.221);
+tl.fromTo("#cr103",{opacity:0},{opacity:1,duration:0.4},80.349);
+tl.to("#cr103",{opacity:0,duration:0.25},82.221);
+tl.fromTo("#cd102m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.591999999999997,ease:"sine.inOut"},80.049);
+tl.fromTo("#bg104",{opacity:0},{opacity:1,duration:0.42,ease:"none"},82.221);
+tl.fromTo("#bg104i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:4.15899999999999,ease:"none"},82.221);
+tl.fromTo("#cd105",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},82.221);
+tl.to("#cd105",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},85.96);
+tl.fromTo("#cr106",{opacity:0},{opacity:1,duration:0.4},82.521);
+tl.to("#cr106",{opacity:0,duration:0.25},85.96);
+tl.fromTo("#cd105m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:4.15899999999999,ease:"sine.inOut"},82.221);
+tl.fromTo("#bg107",{opacity:0},{opacity:1,duration:0.42,ease:"none"},85.96);
+tl.fromTo("#bg107i",{scale:1.18,x:30},{scale:1.05,x:0,duration:2.112000000000007,ease:"none"},85.96);
+tl.fromTo("#cd108",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},85.96);
+tl.to("#cd108",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},87.652);
+tl.fromTo("#cr109",{opacity:0},{opacity:1,duration:0.4},86.25999999999999);
+tl.to("#cr109",{opacity:0,duration:0.25},87.652);
+tl.fromTo("#cd108m",{scale:1.0,x:-18},{scale:1.14,x:18,duration:2.112000000000007,ease:"sine.inOut"},85.96);
+tl.fromTo("#bt110t",{scale:1.3,opacity:0,filter:"blur(16px)"},{scale:1,opacity:1,filter:"blur(0px)",duration:0.5,ease:"expo.out"},86.00999999999999);
+tl.fromTo("#bt110t",{y:0},{y:-14,duration:1.6920000000000073,ease:"none"},85.96);
+tl.to("#bt110",{opacity:0,duration:0.42},87.652);
+tl.fromTo("#bg111",{opacity:0},{opacity:1,duration:0.42,ease:"none"},87.652);
+tl.fromTo("#bg111i",{scale:1.18,x:-30},{scale:1.05,x:0,duration:5.587999999999992,ease:"none"},87.652);
+tl.fromTo("#cd112",{y:80,scale:.93,opacity:0,filter:"blur(14px)"},{y:0,scale:1,opacity:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"},87.652);
+tl.to("#cd112",{y:-50,scale:1.03,opacity:0,duration:0.42,ease:"power1.in"},92.82);
+tl.fromTo("#cr113",{opacity:0},{opacity:1,duration:0.4},87.952);
+tl.to("#cr113",{opacity:0,duration:0.25},92.82);
+tl.fromTo("#cd112m",{scale:1.14,x:18},{scale:1.0,x:-18,duration:5.587999999999992,ease:"sine.inOut"},87.652);
+tl.fromTo("#end114",{opacity:0},{opacity:1,duration:0.5},90.274);
+tl.fromTo("#end114 img",{scale:.9},{scale:1,duration:2.5459999999999923,ease:"power2.out"},90.274);
+tl.fromTo("#cp116",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},0.239);
+tl.set("#cp116w0",{color:"#FEDE5C"},0.239);
+tl.set("#cp116w0",{color:"#fff"},0.475);
+tl.set("#cp116w1",{color:"#FEDE5C"},0.425);
+tl.set("#cp116w1",{color:"#fff"},0.66);
+tl.set("#cp116w2",{color:"#FEDE5C"},0.61);
+tl.set("#cp116w2",{color:"#fff"},0.8450000000000001);
+tl.set("#cp116w3",{color:"#FEDE5C"},0.795);
+tl.set("#cp116w3",{color:"#fff"},1.216);
+tl.set("#cp116w4",{color:"#FEDE5C"},1.166);
+tl.set("#cp116w4",{color:"#fff"},1.536);
+tl.fromTo("#cp117",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},1.536);
+tl.set("#cp117w0",{color:"#FEDE5C"},1.536);
+tl.set("#cp117w0",{color:"#fff"},1.772);
+tl.set("#cp117w1",{color:"#FEDE5C"},1.722);
+tl.set("#cp117w1",{color:"#fff"},1.956);
+tl.set("#cp117w2",{color:"#FEDE5C"},1.906);
+tl.set("#cp117w2",{color:"#fff"},2.327);
+tl.set("#cp117w3",{color:"#FEDE5C"},2.277);
+tl.set("#cp117w3",{color:"#fff"},2.6969999999999996);
+tl.set("#cp117w4",{color:"#FEDE5C"},2.647);
+tl.set("#cp117w4",{color:"#fff"},2.883);
+tl.fromTo("#cp118",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},3.042);
+tl.set("#cp118w0",{color:"#FEDE5C"},3.042);
+tl.set("#cp118w0",{color:"#fff"},3.283);
+tl.set("#cp118w1",{color:"#FEDE5C"},3.233);
+tl.set("#cp118w1",{color:"#fff"},3.473);
+tl.set("#cp118w2",{color:"#FEDE5C"},3.423);
+tl.set("#cp118w2",{color:"#fff"},3.8539999999999996);
+tl.set("#cp118w3",{color:"#FEDE5C"},3.804);
+tl.set("#cp118w3",{color:"#fff"},4.185);
+tl.fromTo("#cp119",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},4.185);
+tl.set("#cp119w0",{color:"#FEDE5C"},4.185);
+tl.set("#cp119w0",{color:"#fff"},4.426);
+tl.set("#cp119w1",{color:"#FEDE5C"},4.376);
+tl.set("#cp119w1",{color:"#fff"},4.8069999999999995);
+tl.set("#cp119w2",{color:"#FEDE5C"},4.757);
+tl.set("#cp119w2",{color:"#fff"},5.188);
+tl.set("#cp119w3",{color:"#FEDE5C"},5.138);
+tl.set("#cp119w3",{color:"#fff"},5.569);
+tl.set("#cp119w4",{color:"#FEDE5C"},5.519);
+tl.set("#cp119w4",{color:"#fff"},5.709);
+tl.fromTo("#cp120",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},5.709);
+tl.set("#cp120w0",{color:"#FEDE5C"},5.709);
+tl.set("#cp120w0",{color:"#fff"},5.95);
+tl.set("#cp120w1",{color:"#FEDE5C"},5.9);
+tl.set("#cp120w1",{color:"#fff"},6.141);
+tl.set("#cp120w2",{color:"#FEDE5C"},6.091);
+tl.set("#cp120w2",{color:"#fff"},6.522);
+tl.set("#cp120w3",{color:"#FEDE5C"},6.472);
+tl.set("#cp120w3",{color:"#fff"},6.712);
+tl.set("#cp120w4",{color:"#FEDE5C"},6.662);
+tl.set("#cp120w4",{color:"#fff"},7.093);
+tl.set("#cp120w5",{color:"#FEDE5C"},7.043);
+tl.set("#cp120w5",{color:"#fff"},7.475);
+tl.fromTo("#cp121",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},7.511);
+tl.set("#cp121w0",{color:"#FEDE5C"},7.511);
+tl.set("#cp121w0",{color:"#fff"},7.721);
+tl.set("#cp121w1",{color:"#FEDE5C"},7.671);
+tl.set("#cp121w1",{color:"#fff"},7.88);
+tl.set("#cp121w2",{color:"#FEDE5C"},7.83);
+tl.set("#cp121w2",{color:"#fff"},8.199);
+tl.set("#cp121w3",{color:"#FEDE5C"},8.149);
+tl.set("#cp121w3",{color:"#fff"},8.358);
+tl.set("#cp121w4",{color:"#FEDE5C"},8.308);
+tl.set("#cp121w4",{color:"#fff"},8.468);
+tl.fromTo("#cp122",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},8.468);
+tl.set("#cp122w0",{color:"#FEDE5C"},8.468);
+tl.set("#cp122w0",{color:"#fff"},8.678);
+tl.set("#cp122w1",{color:"#FEDE5C"},8.628);
+tl.set("#cp122w1",{color:"#fff"},8.837000000000002);
+tl.set("#cp122w2",{color:"#FEDE5C"},8.787);
+tl.set("#cp122w2",{color:"#fff"},9.156);
+tl.set("#cp122w3",{color:"#FEDE5C"},9.106);
+tl.set("#cp122w3",{color:"#fff"},9.475000000000001);
+tl.fromTo("#cp123",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},9.642);
+tl.set("#cp123w0",{color:"#FEDE5C"},9.642);
+tl.set("#cp123w0",{color:"#fff"},10.206000000000001);
+tl.set("#cp123w1",{color:"#FEDE5C"},10.156);
+tl.set("#cp123w1",{color:"#fff"},10.377);
+tl.set("#cp123w2",{color:"#FEDE5C"},10.327);
+tl.set("#cp123w2",{color:"#fff"},10.72);
+tl.set("#cp123w3",{color:"#FEDE5C"},10.67);
+tl.set("#cp123w3",{color:"#fff"},11.062000000000001);
+tl.set("#cp123w4",{color:"#FEDE5C"},11.012);
+tl.set("#cp123w4",{color:"#fff"},11.235000000000001);
+tl.set("#cp123w5",{color:"#FEDE5C"},11.185);
+tl.set("#cp123w5",{color:"#fff"},11.577);
+tl.fromTo("#cp124",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},11.671);
+tl.set("#cp124w0",{color:"#FEDE5C"},11.671);
+tl.set("#cp124w0",{color:"#fff"},11.889000000000001);
+tl.set("#cp124w1",{color:"#FEDE5C"},11.839);
+tl.set("#cp124w1",{color:"#fff"},12.394);
+tl.set("#cp124w2",{color:"#FEDE5C"},12.344);
+tl.set("#cp124w2",{color:"#fff"},12.562000000000001);
+tl.set("#cp124w3",{color:"#FEDE5C"},12.512);
+tl.set("#cp124w3",{color:"#fff"},12.898000000000001);
+tl.fromTo("#cp125",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},13.051);
+tl.set("#cp125w0",{color:"#FEDE5C"},13.051);
+tl.set("#cp125w0",{color:"#fff"},13.278);
+tl.set("#cp125w1",{color:"#FEDE5C"},13.228);
+tl.set("#cp125w1",{color:"#fff"},13.455);
+tl.set("#cp125w2",{color:"#FEDE5C"},13.405);
+tl.set("#cp125w2",{color:"#fff"},13.809000000000001);
+tl.set("#cp125w3",{color:"#FEDE5C"},13.759);
+tl.set("#cp125w3",{color:"#fff"},14.163);
+tl.set("#cp125w4",{color:"#FEDE5C"},14.113);
+tl.set("#cp125w4",{color:"#fff"},14.871);
+tl.fromTo("#cp126",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},14.967);
+tl.set("#cp126w0",{color:"#FEDE5C"},14.967);
+tl.set("#cp126w0",{color:"#fff"},15.466000000000001);
+tl.set("#cp126w1",{color:"#FEDE5C"},15.416);
+tl.set("#cp126w1",{color:"#fff"},15.916);
+tl.set("#cp126w2",{color:"#FEDE5C"},15.866);
+tl.set("#cp126w2",{color:"#fff"},16.066);
+tl.set("#cp126w3",{color:"#FEDE5C"},16.016);
+tl.set("#cp126w3",{color:"#fff"},16.516000000000002);
+tl.set("#cp126w4",{color:"#FEDE5C"},16.466);
+tl.set("#cp126w4",{color:"#fff"},16.816);
+tl.fromTo("#cp127",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},16.912);
+tl.set("#cp127w0",{color:"#FEDE5C"},16.912);
+tl.set("#cp127w0",{color:"#fff"},17.537);
+tl.set("#cp127w1",{color:"#FEDE5C"},17.487);
+tl.set("#cp127w1",{color:"#fff"},17.921);
+tl.set("#cp127w2",{color:"#FEDE5C"},17.871);
+tl.set("#cp127w2",{color:"#fff"},18.496000000000002);
+tl.set("#cp127w3",{color:"#FEDE5C"},18.446);
+tl.set("#cp127w3",{color:"#fff"},18.687);
+tl.set("#cp127w4",{color:"#FEDE5C"},18.637);
+tl.set("#cp127w4",{color:"#fff"},19.212);
+tl.fromTo("#cp128",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},19.212);
+tl.set("#cp128w0",{color:"#FEDE5C"},19.212);
+tl.set("#cp128w0",{color:"#fff"},19.646);
+tl.set("#cp128w1",{color:"#FEDE5C"},19.596);
+tl.set("#cp128w1",{color:"#fff"},20.03);
+tl.set("#cp128w2",{color:"#FEDE5C"},19.98);
+tl.set("#cp128w2",{color:"#fff"},20.414);
+tl.set("#cp128w3",{color:"#FEDE5C"},20.364);
+tl.set("#cp128w3",{color:"#fff"},20.796);
+tl.set("#cp128w4",{color:"#FEDE5C"},20.746);
+tl.set("#cp128w4",{color:"#fff"},20.939);
+tl.fromTo("#cp129",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},20.939);
+tl.set("#cp129w0",{color:"#FEDE5C"},20.939);
+tl.set("#cp129w0",{color:"#fff"},21.564);
+tl.set("#cp129w1",{color:"#FEDE5C"},21.514);
+tl.set("#cp129w1",{color:"#fff"},21.755);
+tl.set("#cp129w2",{color:"#FEDE5C"},21.705);
+tl.set("#cp129w2",{color:"#fff"},21.947);
+tl.set("#cp129w3",{color:"#FEDE5C"},21.897);
+tl.set("#cp129w3",{color:"#fff"},22.330000000000002);
+tl.set("#cp129w4",{color:"#FEDE5C"},22.28);
+tl.set("#cp129w4",{color:"#fff"},22.522000000000002);
+tl.fromTo("#cp130",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},22.641);
+tl.set("#cp130w0",{color:"#FEDE5C"},22.641);
+tl.set("#cp130w0",{color:"#fff"},22.873);
+tl.set("#cp130w1",{color:"#FEDE5C"},22.823);
+tl.set("#cp130w1",{color:"#fff"},23.602);
+tl.set("#cp130w2",{color:"#FEDE5C"},23.552);
+tl.set("#cp130w2",{color:"#fff"},23.967000000000002);
+tl.set("#cp130w3",{color:"#FEDE5C"},23.917);
+tl.set("#cp130w3",{color:"#fff"},24.149);
+tl.set("#cp130w4",{color:"#FEDE5C"},24.099);
+tl.set("#cp130w4",{color:"#fff"},24.281);
+tl.fromTo("#cp131",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},24.281);
+tl.set("#cp131w0",{color:"#FEDE5C"},24.281);
+tl.set("#cp131w0",{color:"#fff"},24.696);
+tl.set("#cp131w1",{color:"#FEDE5C"},24.646);
+tl.set("#cp131w1",{color:"#fff"},25.061);
+tl.set("#cp131w2",{color:"#FEDE5C"},25.011);
+tl.set("#cp131w2",{color:"#fff"},25.424);
+tl.set("#cp131w3",{color:"#FEDE5C"},25.374);
+tl.set("#cp131w3",{color:"#fff"},25.607);
+tl.set("#cp131w4",{color:"#FEDE5C"},25.557);
+tl.set("#cp131w4",{color:"#fff"},25.739);
+tl.fromTo("#cp132",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},25.739);
+tl.set("#cp132w0",{color:"#FEDE5C"},25.739);
+tl.set("#cp132w0",{color:"#fff"},25.972);
+tl.set("#cp132w1",{color:"#FEDE5C"},25.922);
+tl.set("#cp132w1",{color:"#fff"},26.153000000000002);
+tl.set("#cp132w2",{color:"#FEDE5C"},26.103);
+tl.set("#cp132w2",{color:"#fff"},26.701);
+tl.set("#cp132w3",{color:"#FEDE5C"},26.651);
+tl.set("#cp132w3",{color:"#fff"},26.883);
+tl.fromTo("#cp133",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},27.023);
+tl.set("#cp133w0",{color:"#FEDE5C"},27.023);
+tl.set("#cp133w0",{color:"#fff"},27.306);
+tl.set("#cp133w1",{color:"#FEDE5C"},27.256);
+tl.set("#cp133w1",{color:"#fff"},27.773);
+tl.set("#cp133w2",{color:"#FEDE5C"},27.723);
+tl.set("#cp133w2",{color:"#fff"},28.007);
+tl.set("#cp133w3",{color:"#FEDE5C"},27.957);
+tl.set("#cp133w3",{color:"#fff"},28.240000000000002);
+tl.set("#cp133w4",{color:"#FEDE5C"},28.19);
+tl.set("#cp133w4",{color:"#fff"},28.424);
+tl.fromTo("#cp134",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},28.424);
+tl.set("#cp134w0",{color:"#FEDE5C"},28.424);
+tl.set("#cp134w0",{color:"#fff"},28.941);
+tl.set("#cp134w1",{color:"#FEDE5C"},28.891);
+tl.set("#cp134w1",{color:"#fff"},29.174);
+tl.set("#cp134w2",{color:"#FEDE5C"},29.124);
+tl.set("#cp134w2",{color:"#fff"},29.408);
+tl.fromTo("#cp135",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},29.451);
+tl.set("#cp135w0",{color:"#FEDE5C"},29.451);
+tl.set("#cp135w0",{color:"#fff"},29.69);
+tl.set("#cp135w1",{color:"#FEDE5C"},29.64);
+tl.set("#cp135w1",{color:"#fff"},29.881);
+tl.set("#cp135w2",{color:"#FEDE5C"},29.831);
+tl.set("#cp135w2",{color:"#fff"},30.261);
+tl.set("#cp135w3",{color:"#FEDE5C"},30.211);
+tl.set("#cp135w3",{color:"#fff"},30.451);
+tl.set("#cp135w4",{color:"#FEDE5C"},30.401);
+tl.set("#cp135w4",{color:"#fff"},30.641000000000002);
+tl.set("#cp135w5",{color:"#FEDE5C"},30.591);
+tl.set("#cp135w5",{color:"#fff"},31.022000000000002);
+tl.fromTo("#cp136",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},31.135);
+tl.set("#cp136w0",{color:"#FEDE5C"},31.135);
+tl.set("#cp136w0",{color:"#fff"},31.36);
+tl.set("#cp136w1",{color:"#FEDE5C"},31.31);
+tl.set("#cp136w1",{color:"#fff"},31.833);
+tl.fromTo("#cp137",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},31.833);
+tl.set("#cp137w0",{color:"#FEDE5C"},31.833);
+tl.set("#cp137w0",{color:"#fff"},32.233);
+tl.set("#cp137w1",{color:"#FEDE5C"},32.183);
+tl.set("#cp137w1",{color:"#fff"},32.581999999999994);
+tl.set("#cp137w2",{color:"#FEDE5C"},32.532);
+tl.set("#cp137w2",{color:"#fff"},32.757);
+tl.set("#cp137w3",{color:"#FEDE5C"},32.707);
+tl.set("#cp137w3",{color:"#fff"},33.281);
+tl.set("#cp137w4",{color:"#FEDE5C"},33.231);
+tl.set("#cp137w4",{color:"#fff"},33.629999999999995);
+tl.set("#cp137w5",{color:"#FEDE5C"},33.58);
+tl.set("#cp137w5",{color:"#fff"},33.979);
+tl.fromTo("#cp138",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},34.047);
+tl.set("#cp138w0",{color:"#FEDE5C"},34.047);
+tl.set("#cp138w0",{color:"#fff"},34.291);
+tl.set("#cp138w1",{color:"#FEDE5C"},34.241);
+tl.set("#cp138w1",{color:"#fff"},34.631);
+tl.fromTo("#cp139",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},34.631);
+tl.set("#cp139w0",{color:"#FEDE5C"},34.631);
+tl.set("#cp139w0",{color:"#fff"},34.875);
+tl.set("#cp139w1",{color:"#FEDE5C"},34.825);
+tl.set("#cp139w1",{color:"#fff"},35.068999999999996);
+tl.set("#cp139w2",{color:"#FEDE5C"},35.019);
+tl.set("#cp139w2",{color:"#fff"},35.213);
+tl.fromTo("#cp140",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},35.213);
+tl.set("#cp140w0",{color:"#FEDE5C"},35.213);
+tl.set("#cp140w0",{color:"#fff"},35.458);
+tl.set("#cp140w1",{color:"#FEDE5C"},35.408);
+tl.set("#cp140w1",{color:"#fff"},36.04);
+tl.set("#cp140w2",{color:"#FEDE5C"},35.99);
+tl.set("#cp140w2",{color:"#fff"},36.38);
+tl.fromTo("#cp141",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},36.38);
+tl.set("#cp141w0",{color:"#FEDE5C"},36.38);
+tl.set("#cp141w0",{color:"#fff"},36.623999999999995);
+tl.set("#cp141w1",{color:"#FEDE5C"},36.574);
+tl.set("#cp141w1",{color:"#fff"},37.206999999999994);
+tl.fromTo("#cp142",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},37.403);
+tl.set("#cp142w0",{color:"#FEDE5C"},37.403);
+tl.set("#cp142w0",{color:"#fff"},37.641);
+tl.set("#cp142w1",{color:"#FEDE5C"},37.591);
+tl.set("#cp142w1",{color:"#fff"},37.830999999999996);
+tl.set("#cp142w2",{color:"#FEDE5C"},37.781);
+tl.set("#cp142w2",{color:"#fff"},38.019);
+tl.set("#cp142w3",{color:"#FEDE5C"},37.969);
+tl.set("#cp142w3",{color:"#fff"},38.584999999999994);
+tl.set("#cp142w4",{color:"#FEDE5C"},38.535);
+tl.fromTo("#cp143",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},39.593);
+tl.set("#cp143w0",{color:"#FEDE5C"},39.593);
+tl.set("#cp143w0",{color:"#fff"},39.849999999999994);
+tl.set("#cp143w1",{color:"#FEDE5C"},39.8);
+tl.set("#cp143w1",{color:"#fff"},40.056999999999995);
+tl.set("#cp143w2",{color:"#FEDE5C"},40.007);
+tl.set("#cp143w2",{color:"#fff"},40.677);
+tl.set("#cp143w3",{color:"#FEDE5C"},40.627);
+tl.set("#cp143w3",{color:"#fff"},40.884);
+tl.set("#cp143w4",{color:"#FEDE5C"},40.834);
+tl.set("#cp143w4",{color:"#fff"},41.041);
+tl.fromTo("#cp144",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},41.041);
+tl.set("#cp144w0",{color:"#FEDE5C"},41.041);
+tl.set("#cp144w0",{color:"#fff"},41.297999999999995);
+tl.set("#cp144w1",{color:"#FEDE5C"},41.248);
+tl.set("#cp144w1",{color:"#fff"},41.711);
+tl.set("#cp144w2",{color:"#FEDE5C"},41.661);
+tl.set("#cp144w2",{color:"#fff"},42.331999999999994);
+tl.fromTo("#cp145",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},42.479);
+tl.set("#cp145w0",{color:"#FEDE5C"},42.479);
+tl.set("#cp145w0",{color:"#fff"},42.698);
+tl.set("#cp145w1",{color:"#FEDE5C"},42.648);
+tl.set("#cp145w1",{color:"#fff"},42.866);
+tl.set("#cp145w2",{color:"#FEDE5C"},42.816);
+tl.set("#cp145w2",{color:"#fff"},43.202);
+tl.set("#cp145w3",{color:"#FEDE5C"},43.152);
+tl.set("#cp145w3",{color:"#fff"},43.370999999999995);
+tl.set("#cp145w4",{color:"#FEDE5C"},43.321);
+tl.set("#cp145w4",{color:"#fff"},43.488);
+tl.fromTo("#cp146",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},43.488);
+tl.set("#cp146w0",{color:"#FEDE5C"},43.488);
+tl.set("#cp146w0",{color:"#fff"},43.875);
+tl.set("#cp146w1",{color:"#FEDE5C"},43.825);
+tl.set("#cp146w1",{color:"#fff"},43.993);
+tl.fromTo("#cp147",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},43.993);
+tl.set("#cp147w0",{color:"#FEDE5C"},43.993);
+tl.set("#cp147w0",{color:"#fff"},44.379);
+tl.set("#cp147w1",{color:"#FEDE5C"},44.329);
+tl.set("#cp147w1",{color:"#fff"},44.714999999999996);
+tl.set("#cp147w2",{color:"#FEDE5C"},44.665);
+tl.set("#cp147w2",{color:"#fff"},44.882999999999996);
+tl.set("#cp147w3",{color:"#FEDE5C"},44.833);
+tl.set("#cp147w3",{color:"#fff"},45.22);
+tl.set("#cp147w4",{color:"#FEDE5C"},45.17);
+tl.set("#cp147w4",{color:"#fff"},45.338);
+tl.fromTo("#cp148",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},45.338);
+tl.set("#cp148w0",{color:"#FEDE5C"},45.338);
+tl.set("#cp148w0",{color:"#fff"},45.675);
+tl.fromTo("#cp149",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},45.675);
+tl.set("#cp149w0",{color:"#FEDE5C"},45.675);
+tl.set("#cp149w0",{color:"#fff"},46.229);
+tl.set("#cp149w1",{color:"#FEDE5C"},46.179);
+tl.set("#cp149w1",{color:"#fff"},46.565);
+tl.set("#cp149w2",{color:"#FEDE5C"},46.515);
+tl.set("#cp149w2",{color:"#fff"},46.901999999999994);
+tl.set("#cp149w3",{color:"#FEDE5C"},46.852);
+tl.set("#cp149w3",{color:"#fff"},47.068999999999996);
+tl.set("#cp149w4",{color:"#FEDE5C"},47.019);
+tl.set("#cp149w4",{color:"#fff"},47.692);
+tl.fromTo("#cp150",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},47.692);
+tl.set("#cp150w0",{color:"#FEDE5C"},47.692);
+tl.set("#cp150w0",{color:"#fff"},47.91);
+tl.set("#cp150w1",{color:"#FEDE5C"},47.86);
+tl.set("#cp150w1",{color:"#fff"},48.245999999999995);
+tl.set("#cp150w2",{color:"#FEDE5C"},48.196);
+tl.set("#cp150w2",{color:"#fff"},48.415);
+tl.set("#cp150w3",{color:"#FEDE5C"},48.365);
+tl.set("#cp150w3",{color:"#fff"},48.751);
+tl.set("#cp150w4",{color:"#FEDE5C"},48.701);
+tl.set("#cp150w4",{color:"#fff"},48.869);
+tl.fromTo("#cp151",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},48.869);
+tl.set("#cp151w0",{color:"#FEDE5C"},48.869);
+tl.set("#cp151w0",{color:"#fff"},49.256);
+tl.set("#cp151w1",{color:"#FEDE5C"},49.206);
+tl.set("#cp151w1",{color:"#fff"},49.592);
+tl.fromTo("#cp152",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},49.749);
+tl.set("#cp152w0",{color:"#FEDE5C"},49.749);
+tl.set("#cp152w0",{color:"#fff"},49.958);
+tl.set("#cp152w1",{color:"#FEDE5C"},49.908);
+tl.set("#cp152w1",{color:"#fff"},50.275999999999996);
+tl.set("#cp152w2",{color:"#FEDE5C"},50.226);
+tl.set("#cp152w2",{color:"#fff"},50.434999999999995);
+tl.set("#cp152w3",{color:"#FEDE5C"},50.385);
+tl.set("#cp152w3",{color:"#fff"},50.593999999999994);
+tl.set("#cp152w4",{color:"#FEDE5C"},50.544);
+tl.set("#cp152w4",{color:"#fff"},50.861);
+tl.fromTo("#cp153",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},50.861);
+tl.set("#cp153w0",{color:"#FEDE5C"},50.861);
+tl.set("#cp153w0",{color:"#fff"},51.07);
+tl.set("#cp153w1",{color:"#FEDE5C"},51.02);
+tl.set("#cp153w1",{color:"#fff"},51.229);
+tl.set("#cp153w2",{color:"#FEDE5C"},51.179);
+tl.set("#cp153w2",{color:"#fff"},51.388);
+tl.fromTo("#cp154",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},51.563);
+tl.set("#cp154w0",{color:"#FEDE5C"},51.563);
+tl.set("#cp154w0",{color:"#fff"},51.827);
+tl.set("#cp154w1",{color:"#FEDE5C"},51.777);
+tl.set("#cp154w1",{color:"#fff"},52.041);
+tl.set("#cp154w2",{color:"#FEDE5C"},51.991);
+tl.set("#cp154w2",{color:"#fff"},52.256);
+tl.set("#cp154w3",{color:"#FEDE5C"},52.206);
+tl.set("#cp154w3",{color:"#fff"},52.47);
+tl.set("#cp154w4",{color:"#FEDE5C"},52.42);
+tl.set("#cp154w4",{color:"#fff"},52.849);
+tl.fromTo("#cp155",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},52.849);
+tl.set("#cp155w0",{color:"#FEDE5C"},52.849);
+tl.set("#cp155w0",{color:"#fff"},53.327999999999996);
+tl.set("#cp155w1",{color:"#FEDE5C"},53.278);
+tl.set("#cp155w1",{color:"#fff"},53.543);
+tl.set("#cp155w2",{color:"#FEDE5C"},53.493);
+tl.set("#cp155w2",{color:"#fff"},53.757);
+tl.set("#cp155w3",{color:"#FEDE5C"},53.707);
+tl.set("#cp155w3",{color:"#fff"},53.971999999999994);
+tl.set("#cp155w4",{color:"#FEDE5C"},53.922);
+tl.set("#cp155w4",{color:"#fff"},54.136);
+tl.fromTo("#cp156",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},54.136);
+tl.set("#cp156w0",{color:"#FEDE5C"},54.136);
+tl.set("#cp156w0",{color:"#fff"},54.4);
+tl.set("#cp156w1",{color:"#FEDE5C"},54.35);
+tl.set("#cp156w1",{color:"#fff"},54.829);
+tl.set("#cp156w2",{color:"#FEDE5C"},54.779);
+tl.set("#cp156w2",{color:"#fff"},55.257999999999996);
+tl.set("#cp156w3",{color:"#FEDE5C"},55.208);
+tl.set("#cp156w3",{color:"#fff"},55.471999999999994);
+tl.set("#cp156w4",{color:"#FEDE5C"},55.422);
+tl.set("#cp156w4",{color:"#fff"},55.901999999999994);
+tl.set("#cp156w5",{color:"#FEDE5C"},55.852);
+tl.set("#cp156w5",{color:"#fff"},56.33);
+tl.fromTo("#cp157",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},56.374);
+tl.set("#cp157w0",{color:"#FEDE5C"},56.374);
+tl.set("#cp157w0",{color:"#fff"},56.614999999999995);
+tl.set("#cp157w1",{color:"#FEDE5C"},56.565);
+tl.set("#cp157w2",{color:"#FEDE5C"},57.708);
+tl.set("#cp157w2",{color:"#fff"},57.949);
+tl.set("#cp157w3",{color:"#FEDE5C"},57.899);
+tl.set("#cp157w3",{color:"#fff"},58.138999999999996);
+tl.set("#cp157w4",{color:"#FEDE5C"},58.089);
+tl.set("#cp157w4",{color:"#fff"},58.279);
+tl.fromTo("#cp158",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},58.279);
+tl.set("#cp158w0",{color:"#FEDE5C"},58.279);
+tl.set("#cp158w0",{color:"#fff"},58.519999999999996);
+tl.set("#cp158w1",{color:"#FEDE5C"},58.47);
+tl.set("#cp158w1",{color:"#fff"},58.709999999999994);
+tl.set("#cp158w2",{color:"#FEDE5C"},58.66);
+tl.set("#cp158w2",{color:"#fff"},59.092);
+tl.set("#cp158w3",{color:"#FEDE5C"},59.042);
+tl.set("#cp158w3",{color:"#fff"},59.854);
+tl.set("#cp158w4",{color:"#FEDE5C"},59.804);
+tl.set("#cp158w4",{color:"#fff"},59.994);
+tl.fromTo("#cp159",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},59.994);
+tl.set("#cp159w0",{color:"#FEDE5C"},59.994);
+tl.set("#cp159w0",{color:"#fff"},60.235);
+tl.set("#cp159w1",{color:"#FEDE5C"},60.185);
+tl.set("#cp159w1",{color:"#fff"},60.616);
+tl.fromTo("#cp160",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},60.72);
+tl.set("#cp160w0",{color:"#FEDE5C"},60.72);
+tl.set("#cp160w0",{color:"#fff"},60.946999999999996);
+tl.set("#cp160w1",{color:"#FEDE5C"},60.897);
+tl.set("#cp160w1",{color:"#fff"},61.428);
+tl.fromTo("#cp161",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},61.428);
+tl.set("#cp161w0",{color:"#FEDE5C"},61.428);
+tl.set("#cp161w0",{color:"#fff"},61.654999999999994);
+tl.set("#cp161w1",{color:"#FEDE5C"},61.605);
+tl.set("#cp161w1",{color:"#fff"},61.831999999999994);
+tl.set("#cp161w2",{color:"#FEDE5C"},61.782);
+tl.set("#cp161w2",{color:"#fff"},62.186);
+tl.set("#cp161w3",{color:"#FEDE5C"},62.136);
+tl.set("#cp161w3",{color:"#fff"},62.54);
+tl.set("#cp161w4",{color:"#FEDE5C"},62.49);
+tl.set("#cp161w4",{color:"#fff"},62.844);
+tl.fromTo("#cp162",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},62.844);
+tl.set("#cp162w0",{color:"#FEDE5C"},62.844);
+tl.set("#cp162w0",{color:"#fff"},63.248);
+tl.set("#cp162w1",{color:"#FEDE5C"},63.198);
+tl.set("#cp162w1",{color:"#fff"},63.602);
+tl.set("#cp162w2",{color:"#FEDE5C"},63.552);
+tl.set("#cp162w2",{color:"#fff"},63.955999999999996);
+tl.fromTo("#cp163",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},64.107);
+tl.set("#cp163w0",{color:"#FEDE5C"},64.107);
+tl.set("#cp163w0",{color:"#fff"},64.334);
+tl.set("#cp163w1",{color:"#FEDE5C"},64.284);
+tl.set("#cp163w1",{color:"#fff"},64.511);
+tl.set("#cp163w2",{color:"#FEDE5C"},64.461);
+tl.set("#cp163w2",{color:"#fff"},64.688);
+tl.set("#cp163w3",{color:"#FEDE5C"},64.638);
+tl.set("#cp163w3",{color:"#fff"},64.86399999999999);
+tl.set("#cp163w4",{color:"#FEDE5C"},64.814);
+tl.set("#cp163w4",{color:"#fff"},65.345);
+tl.fromTo("#cp164",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},65.345);
+tl.set("#cp164w0",{color:"#FEDE5C"},65.345);
+tl.set("#cp164w0",{color:"#fff"},65.749);
+tl.set("#cp164w1",{color:"#FEDE5C"},65.699);
+tl.set("#cp164w1",{color:"#fff"},66.103);
+tl.set("#cp164w2",{color:"#FEDE5C"},66.053);
+tl.set("#cp164w2",{color:"#fff"},66.28);
+tl.set("#cp164w3",{color:"#FEDE5C"},66.23);
+tl.set("#cp164w3",{color:"#fff"},66.81);
+tl.set("#cp164w4",{color:"#FEDE5C"},66.76);
+tl.set("#cp164w4",{color:"#fff"},67.113);
+tl.fromTo("#cp165",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},67.113);
+tl.set("#cp165w0",{color:"#FEDE5C"},67.113);
+tl.set("#cp165w0",{color:"#fff"},67.34);
+tl.set("#cp165w1",{color:"#FEDE5C"},67.29);
+tl.set("#cp165w1",{color:"#fff"},67.86999999999999);
+tl.fromTo("#cp166",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},67.923);
+tl.set("#cp166w0",{color:"#FEDE5C"},67.923);
+tl.set("#cp166w0",{color:"#fff"},68.146);
+tl.set("#cp166w1",{color:"#FEDE5C"},68.096);
+tl.set("#cp166w1",{color:"#fff"},68.318);
+tl.set("#cp166w2",{color:"#FEDE5C"},68.268);
+tl.set("#cp166w2",{color:"#fff"},68.66199999999999);
+tl.set("#cp166w3",{color:"#FEDE5C"},68.612);
+tl.set("#cp166w3",{color:"#fff"},69.179);
+tl.set("#cp166w4",{color:"#FEDE5C"},69.129);
+tl.set("#cp166w4",{color:"#fff"},69.646);
+tl.fromTo("#cp167",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},69.646);
+tl.set("#cp167w0",{color:"#FEDE5C"},69.646);
+tl.set("#cp167w0",{color:"#fff"},69.868);
+tl.set("#cp167w1",{color:"#FEDE5C"},69.818);
+tl.set("#cp167w1",{color:"#fff"},70.38499999999999);
+tl.set("#cp167w2",{color:"#FEDE5C"},70.335);
+tl.set("#cp167w2",{color:"#fff"},70.729);
+tl.set("#cp167w3",{color:"#FEDE5C"},70.679);
+tl.set("#cp167w3",{color:"#fff"},70.902);
+tl.set("#cp167w4",{color:"#FEDE5C"},70.852);
+tl.set("#cp167w4",{color:"#fff"},71.591);
+tl.fromTo("#cp168",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},71.675);
+tl.set("#cp168w0",{color:"#FEDE5C"},71.675);
+tl.set("#cp168w0",{color:"#fff"},71.987);
+tl.set("#cp168w1",{color:"#FEDE5C"},71.937);
+tl.set("#cp168w1",{color:"#fff"},72.249);
+tl.set("#cp168w2",{color:"#FEDE5C"},72.199);
+tl.set("#cp168w2",{color:"#fff"},72.511);
+tl.set("#cp168w3",{color:"#FEDE5C"},72.461);
+tl.set("#cp168w3",{color:"#fff"},72.773);
+tl.set("#cp168w4",{color:"#FEDE5C"},72.723);
+tl.set("#cp168w4",{color:"#fff"},73.036);
+tl.fromTo("#cp169",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},73.265);
+tl.set("#cp169w0",{color:"#FEDE5C"},73.265);
+tl.set("#cp169w0",{color:"#fff"},73.803);
+tl.set("#cp169w1",{color:"#FEDE5C"},73.753);
+tl.set("#cp169w1",{color:"#fff"},74.128);
+tl.set("#cp169w2",{color:"#FEDE5C"},74.078);
+tl.set("#cp169w2",{color:"#fff"},74.291);
+tl.set("#cp169w3",{color:"#FEDE5C"},74.241);
+tl.set("#cp169w3",{color:"#fff"},74.454);
+tl.set("#cp169w4",{color:"#FEDE5C"},74.404);
+tl.set("#cp169w4",{color:"#fff"},74.729);
+tl.fromTo("#cp170",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},74.729);
+tl.set("#cp170w0",{color:"#FEDE5C"},74.729);
+tl.set("#cp170w0",{color:"#fff"},74.942);
+tl.set("#cp170w1",{color:"#FEDE5C"},74.892);
+tl.set("#cp170w1",{color:"#fff"},75.105);
+tl.set("#cp170w2",{color:"#FEDE5C"},75.055);
+tl.set("#cp170w2",{color:"#fff"},75.42999999999999);
+tl.set("#cp170w3",{color:"#FEDE5C"},75.38);
+tl.set("#cp170w3",{color:"#fff"},76.243);
+tl.set("#cp170w4",{color:"#FEDE5C"},76.193);
+tl.set("#cp170w4",{color:"#fff"},76.519);
+tl.fromTo("#cp171",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},76.519);
+tl.set("#cp171w0",{color:"#FEDE5C"},76.519);
+tl.set("#cp171w0",{color:"#fff"},76.731);
+tl.set("#cp171w1",{color:"#FEDE5C"},76.681);
+tl.set("#cp171w1",{color:"#fff"},76.89399999999999);
+tl.set("#cp171w2",{color:"#FEDE5C"},76.844);
+tl.set("#cp171w2",{color:"#fff"},77.219);
+tl.set("#cp171w3",{color:"#FEDE5C"},77.169);
+tl.set("#cp171w3",{color:"#fff"},77.38199999999999);
+tl.set("#cp171w4",{color:"#FEDE5C"},77.332);
+tl.set("#cp171w4",{color:"#fff"},77.707);
+tl.set("#cp171w5",{color:"#FEDE5C"},77.657);
+tl.set("#cp171w5",{color:"#fff"},78.033);
+tl.fromTo("#cp172",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},78.07);
+tl.set("#cp172w0",{color:"#FEDE5C"},78.07);
+tl.set("#cp172w0",{color:"#fff"},78.28999999999999);
+tl.set("#cp172w1",{color:"#FEDE5C"},78.24);
+tl.set("#cp172w1",{color:"#fff"},78.461);
+tl.set("#cp172w2",{color:"#FEDE5C"},78.411);
+tl.set("#cp172w2",{color:"#fff"},78.63199999999999);
+tl.set("#cp172w3",{color:"#FEDE5C"},78.582);
+tl.set("#cp172w3",{color:"#fff"},78.972);
+tl.set("#cp172w4",{color:"#FEDE5C"},78.922);
+tl.set("#cp172w4",{color:"#fff"},79.264);
+tl.fromTo("#cp173",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},79.264);
+tl.set("#cp173w0",{color:"#FEDE5C"},79.264);
+tl.set("#cp173w0",{color:"#fff"},79.484);
+tl.set("#cp173w1",{color:"#FEDE5C"},79.434);
+tl.set("#cp173w1",{color:"#fff"},79.655);
+tl.set("#cp173w2",{color:"#FEDE5C"},79.605);
+tl.set("#cp173w2",{color:"#fff"},79.826);
+tl.set("#cp173w3",{color:"#FEDE5C"},79.776);
+tl.set("#cp173w3",{color:"#fff"},80.117);
+tl.fromTo("#cp174",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},80.117);
+tl.set("#cp174w0",{color:"#FEDE5C"},80.117);
+tl.set("#cp174w0",{color:"#fff"},80.337);
+tl.set("#cp174w1",{color:"#FEDE5C"},80.287);
+tl.set("#cp174w1",{color:"#fff"},80.508);
+tl.set("#cp174w2",{color:"#FEDE5C"},80.458);
+tl.set("#cp174w2",{color:"#fff"},80.679);
+tl.set("#cp174w3",{color:"#FEDE5C"},80.629);
+tl.set("#cp174w3",{color:"#fff"},80.849);
+tl.set("#cp174w4",{color:"#FEDE5C"},80.799);
+tl.set("#cp174w4",{color:"#fff"},80.969);
+tl.fromTo("#cp175",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},80.969);
+tl.set("#cp175w0",{color:"#FEDE5C"},80.969);
+tl.set("#cp175w0",{color:"#fff"},81.191);
+tl.set("#cp175w1",{color:"#FEDE5C"},81.141);
+tl.set("#cp175w1",{color:"#fff"},81.87299999999999);
+tl.set("#cp175w2",{color:"#FEDE5C"},81.823);
+tl.set("#cp175w2",{color:"#fff"},82.04299999999999);
+tl.fromTo("#cp176",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},82.221);
+tl.set("#cp176w0",{color:"#FEDE5C"},82.221);
+tl.set("#cp176w0",{color:"#fff"},82.64399999999999);
+tl.set("#cp176w1",{color:"#FEDE5C"},82.594);
+tl.set("#cp176w1",{color:"#fff"},82.78);
+tl.fromTo("#cp177",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},82.78);
+tl.set("#cp177w0",{color:"#FEDE5C"},82.78);
+tl.set("#cp177w0",{color:"#fff"},83.017);
+tl.set("#cp177w1",{color:"#FEDE5C"},82.967);
+tl.set("#cp177w1",{color:"#fff"},83.39);
+tl.set("#cp177w2",{color:"#FEDE5C"},83.34);
+tl.set("#cp177w2",{color:"#fff"},83.575);
+tl.set("#cp177w3",{color:"#FEDE5C"},83.525);
+tl.set("#cp177w3",{color:"#fff"},83.762);
+tl.set("#cp177w4",{color:"#FEDE5C"},83.712);
+tl.set("#cp177w4",{color:"#fff"},83.899);
+tl.fromTo("#cp178",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},83.899);
+tl.set("#cp178w0",{color:"#FEDE5C"},83.899);
+tl.set("#cp178w0",{color:"#fff"},84.13499999999999);
+tl.set("#cp178w1",{color:"#FEDE5C"},84.085);
+tl.set("#cp178w1",{color:"#fff"},84.321);
+tl.set("#cp178w2",{color:"#FEDE5C"},84.271);
+tl.set("#cp178w2",{color:"#fff"},84.50699999999999);
+tl.set("#cp178w3",{color:"#FEDE5C"},84.457);
+tl.set("#cp178w3",{color:"#fff"},84.88);
+tl.set("#cp178w4",{color:"#FEDE5C"},84.83);
+tl.set("#cp178w4",{color:"#fff"},85.016);
+tl.fromTo("#cp179",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},85.016);
+tl.set("#cp179w0",{color:"#FEDE5C"},85.016);
+tl.set("#cp179w0",{color:"#fff"},85.253);
+tl.set("#cp179w1",{color:"#FEDE5C"},85.203);
+tl.set("#cp179w1",{color:"#fff"},85.439);
+tl.set("#cp179w2",{color:"#FEDE5C"},85.389);
+tl.set("#cp179w2",{color:"#fff"},85.812);
+tl.fromTo("#cp180",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},85.96);
+tl.set("#cp180w0",{color:"#FEDE5C"},85.96);
+tl.set("#cp180w0",{color:"#fff"},86.425);
+tl.set("#cp180w1",{color:"#FEDE5C"},86.375);
+tl.set("#cp180w1",{color:"#fff"},86.583);
+tl.fromTo("#cp181",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},86.583);
+tl.set("#cp181w0",{color:"#FEDE5C"},86.583);
+tl.set("#cp181w0",{color:"#fff"},86.84);
+tl.set("#cp181w1",{color:"#FEDE5C"},86.79);
+tl.set("#cp181w1",{color:"#fff"},87.048);
+tl.set("#cp181w2",{color:"#FEDE5C"},86.998);
+tl.set("#cp181w2",{color:"#fff"},87.25699999999999);
+tl.set("#cp181w3",{color:"#FEDE5C"},87.207);
+tl.set("#cp181w3",{color:"#fff"},87.464);
+tl.fromTo("#cp182",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},87.652);
+tl.set("#cp182w0",{color:"#FEDE5C"},87.652);
+tl.set("#cp182w0",{color:"#fff"},88.024);
+tl.set("#cp182w1",{color:"#FEDE5C"},87.974);
+tl.set("#cp182w1",{color:"#fff"},88.347);
+tl.set("#cp182w2",{color:"#FEDE5C"},88.297);
+tl.set("#cp182w2",{color:"#fff"},88.50699999999999);
+tl.set("#cp182w3",{color:"#FEDE5C"},88.457);
+tl.set("#cp182w3",{color:"#fff"},88.831);
+tl.set("#cp182w4",{color:"#FEDE5C"},88.781);
+tl.set("#cp182w4",{color:"#fff"},88.942);
+tl.fromTo("#cp183",{opacity:0,y:10},{opacity:1,y:0,duration:0.18,ease:"power2.out"},88.942);
+tl.set("#cp183w0",{color:"#FEDE5C"},88.942);
+tl.set("#cp183w0",{color:"#fff"},89.15299999999999);
+tl.set("#cp183w1",{color:"#FEDE5C"},89.103);
+tl.set("#cp183w1",{color:"#fff"},89.314);
+tl.set("#cp183w2",{color:"#FEDE5C"},89.264);
+tl.set("#cp183w2",{color:"#fff"},89.637);
+tl.set("#cp183w3",{color:"#FEDE5C"},89.587);
+tl.set("#cp183w3",{color:"#fff"},89.96);
+tl.fromTo("#cam",{scale:1.0,rotation:-0.25},{scale:1.025,rotation:0.25,duration:3.4,ease:"sine.inOut",repeat:28,yoyo:true},0);
+tl.fromTo("#grain",{x:0,y:0},{x:-48,y:-36,duration:92.82,ease:"steps(1113)"},0);
+tl.set({},{},92.82);
+window.__timelines = window.__timelines || {};
+window.__timelines["root"] = tl;
+</script></body></html>
