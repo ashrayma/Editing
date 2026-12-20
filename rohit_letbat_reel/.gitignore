@@ -1,0 +1,10 @@
+models/
+out/*.wav
+out/*.mp4
+out/*.png
+hf/media/
+hf/gsap.min.js
+clips/
+assets/
+final/*_music_sfx.mp4
+make.log
