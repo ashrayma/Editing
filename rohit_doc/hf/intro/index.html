@@ -72,10 +72,13 @@ html,body{margin:0;background:#000}
 .tsub span{display:inline-block;max-width:1500px;color:#fff;font-size:30px;font-weight:600;line-height:1.3;letter-spacing:.01em}
 .ttl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ttl45{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-size:620px;font-weight:900;letter-spacing:-0.05em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(254,222,92,.16)}
-.ttlname{position:relative;overflow:hidden;font-size:184px;font-weight:900;letter-spacing:-0.035em;line-height:1.02;padding:0 .04em .06em;color:#fff}
+.ttlhow{position:relative;font-size:56px;font-weight:800;color:#fff;margin-bottom:4px}
+.ttlmid{position:relative;font-size:64px;font-weight:800;color:#fff;margin-top:6px}
+.ttlmid b{color:#FEDE5C;font-weight:800}
+.ttlname{position:relative;overflow:hidden;font-size:168px;font-weight:900;letter-spacing:-0.035em;line-height:1.02;padding:0 .04em .06em;color:#fff}
 .ttlname span{display:inline-block}
-.ttlbar{position:relative;width:180px;height:6px;background:#FEDE5C;margin:26px 0 30px;transform-origin:center}
-.ttlsub{position:relative;font-size:50px;font-weight:700;letter-spacing:.02em;color:#FEDE5C}
+.ttlbar{position:relative;width:180px;height:6px;background:#FEDE5C;margin:24px 0 24px;transform-origin:center}
+.ttlsub{position:relative;font-size:62px;font-weight:800;letter-spacing:.02em;color:#FEDE5C}
 .shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);mix-blend-mode:screen}
 .sting{position:absolute;inset:0;overflow:hidden;z-index:970}
 .swy{position:absolute;inset:0;background:#FEDE5C}
@@ -107,7 +110,7 @@ html,body{margin:0;background:#000}
 <div id="bg10" class="clip layer" data-start="17.5" data-duration="1.6" style="z-index:25"><div class="stagebg"></div><img class="bgpic" src="../media/assets_hi_rohit_sydney_balcony.png" style="opacity:0.3"><div class="gridbg" id="bg10g"></div><div class="glow"></div><div class="vig"></div></div>
 <div class="clip wbox" data-start="17.5" data-duration="1.6" style="z-index:26;font-size:118px"><div class="wl" id="wd11l0"><span style="color:#fff">Har baar duniya ne kaha:</span></div><div class="wl" id="wd11l1"><span style="color:#fff"><span style="color:#FEDE5C">ROHIT KHATAM.</span></span></div></div>
 <div id="bg12" class="clip layer" data-start="19.1" data-duration="2.8" style="z-index:27"><div class="stagebg"></div><div class="gridbg" id="bg12g"></div><div class="glow"></div><div class="vig"></div></div>
-<div class="clip ttl" data-start="19.1" data-duration="2.8" style="z-index:28"><div class="ttl45" id="t45">45</div><div class="ttlname" id="tn"><span>ROHIT SHARMA</span><div class="shine" id="tsh"></div></div><div class="ttlbar" id="tb"></div><div class="ttlsub" id="ts">The Most Talented Man</div></div>
+<div class="clip ttl" data-start="19.1" data-duration="2.8" style="z-index:28"><div class="ttl45" id="t45">45</div><div class="ttlhow" id="th">How</div><div class="ttlname" id="tn"><span>ROHIT SHARMA</span><div class="shine" id="tsh"></div></div><div class="ttlmid" id="tm">Became India&#39;s <b>Greatest Captain…</b></div><div class="ttlbar" id="tb"></div><div class="ttlsub" id="ts">Against All Odds</div></div>
 <div class="cun" id="cun"><svg viewBox="0 0 40 24"><path d="M0 0 L18 12 L0 24Z M20 0 L38 12 L20 24Z" fill="#FEDE5C"/></svg>COMING UP NEXT<i id="cund"></i></div>
 <div class="clip tsub" data-start="0.0" data-duration="2.0"><span style="font-size:44px;font-weight:800;color:#FEDE5C">"I lost my captaincy."</span></div>
 <div class="blk" id="blk"></div>
@@ -144,11 +147,13 @@ tl.fromTo("#bg10g",{x:0,y:0},{x:-80,y:-60,duration:1.60,ease:"none"},17.5);
 tl.fromTo("#wd11l0 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},17.65);
 tl.fromTo("#wd11l1 span",{yPercent:110},{yPercent:0,duration:0.7,ease:"expo.out"},17.81);
 tl.fromTo("#bg12g",{x:0,y:0},{x:-80,y:-60,duration:2.80,ease:"none"},19.1);
+tl.fromTo("#th",{opacity:0,y:-16},{opacity:1,y:0,duration:0.4,ease:"power3.out"},19.1);
+tl.fromTo("#tm",{opacity:0,y:20},{opacity:1,y:0,duration:0.5,ease:"power3.out"},19.450000000000003);
 tl.fromTo("#t45",{opacity:0,scale:1.25},{opacity:1,scale:1,duration:2.6,ease:"power2.out"},19.1);
 tl.fromTo("#tn span",{yPercent:110,letterSpacing:"0.12em"},{yPercent:0,letterSpacing:"-0.035em",duration:0.9,ease:"expo.out"},19.150000000000002);
 tl.fromTo("#tsh",{xPercent:-120},{xPercent:120,duration:1.1,ease:"power2.inOut"},19.900000000000002);
 tl.fromTo("#tb",{scaleX:0},{scaleX:1,duration:0.7,ease:"expo.out"},19.55);
-tl.fromTo("#ts",{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:"power3.out"},19.8);
+tl.fromTo("#ts",{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:"power3.out"},19.900000000000002);
 tl.fromTo("#tn",{scale:1.0},{scale:1.04,duration:2.799999999999997,ease:"none"},19.1);
 tl.set("#world",{filter:"grayscale(1) contrast(1.08)"},2.0);
 tl.set("#world",{filter:"grayscale(0) contrast(1)"},19.1);

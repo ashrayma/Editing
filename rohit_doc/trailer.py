@@ -6,7 +6,7 @@
 0 - 2 s    hook: Rohit himself at a post-match presentation, "I lost my captaincy."
 2 - 19 s   letterboxed black-and-white "coming up next" trailer: fast cuts, white flashes, lines lifted from the VO itself, a silence drop
            before "Rohit khatam".
-19 - 22 s  title slam (in colour) (ROHIT SHARMA / The Most Talented Man); the letterbox bars open, cut to the channel intro.
+19 - 22 s  title slam (in colour) (How ROHIT SHARMA Became India's Greatest Captain… / Against All Odds); the letterbox bars open, cut to the channel intro.
 """
 import json
 import os
@@ -55,10 +55,13 @@ EXTRA_CSS = f"""
 .tsub span{{display:inline-block;max-width:1500px;color:#fff;font-size:30px;font-weight:600;line-height:1.3;letter-spacing:.01em}}
 .ttl{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}}
 .ttl45{{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-size:620px;font-weight:900;letter-spacing:-0.05em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(254,222,92,.16)}}
-.ttlname{{position:relative;overflow:hidden;font-size:184px;font-weight:900;letter-spacing:-0.035em;line-height:1.02;padding:0 .04em .06em;color:#fff}}
+.ttlhow{{position:relative;font-size:56px;font-weight:800;color:#fff;margin-bottom:4px}}
+.ttlmid{{position:relative;font-size:64px;font-weight:800;color:#fff;margin-top:6px}}
+.ttlmid b{{color:{Y};font-weight:800}}
+.ttlname{{position:relative;overflow:hidden;font-size:168px;font-weight:900;letter-spacing:-0.035em;line-height:1.02;padding:0 .04em .06em;color:#fff}}
 .ttlname span{{display:inline-block}}
-.ttlbar{{position:relative;width:180px;height:6px;background:{Y};margin:26px 0 30px;transform-origin:center}}
-.ttlsub{{position:relative;font-size:50px;font-weight:700;letter-spacing:.02em;color:{Y}}}
+.ttlbar{{position:relative;width:180px;height:6px;background:{Y};margin:24px 0 24px;transform-origin:center}}
+.ttlsub{{position:relative;font-size:62px;font-weight:800;letter-spacing:.02em;color:{Y}}}
 .shine{{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);mix-blend-mode:screen}}
 .sting{{position:absolute;inset:0;overflow:hidden;z-index:970}}
 .swy{{position:absolute;inset:0;background:{Y}}}
@@ -90,13 +93,15 @@ def build_html():
     # title slam
     D.backdrop(TITLE, STING - TITLE)
     E(f'<div class="clip ttl" {D.clip_attrs(TITLE, STING - TITLE)} style="z-index:{D.z()}"><div class="ttl45" id="t45">45</div>'
-      f'<div class="ttlname" id="tn"><span>ROHIT SHARMA</span><div class="shine" id="tsh"></div></div><div class="ttlbar" id="tb"></div>'
-      f'<div class="ttlsub" id="ts">The Most Talented Man</div></div>')
+      f'<div class="ttlhow" id="th">How</div><div class="ttlname" id="tn"><span>ROHIT SHARMA</span><div class="shine" id="tsh"></div></div><div class="ttlmid" id="tm">Became India&#39;s <b>Greatest Captain…</b></div>'
+      f'<div class="ttlbar" id="tb"></div><div class="ttlsub" id="ts">Against All Odds</div></div>')
+    A(f'tl.fromTo("#th",{{opacity:0,y:-16}},{{opacity:1,y:0,duration:0.4,ease:"power3.out"}},{TITLE})')
+    A(f'tl.fromTo("#tm",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.5,ease:"power3.out"}},{TITLE + 0.35})')
     A(f'tl.fromTo("#t45",{{opacity:0,scale:1.25}},{{opacity:1,scale:1,duration:2.6,ease:"power2.out"}},{TITLE})')
     A(f'tl.fromTo("#tn span",{{yPercent:110,letterSpacing:"0.12em"}},{{yPercent:0,letterSpacing:"-0.035em",duration:0.9,ease:"expo.out"}},{TITLE + 0.05})')
     A(f'tl.fromTo("#tsh",{{xPercent:-120}},{{xPercent:120,duration:1.1,ease:"power2.inOut"}},{TITLE + 0.8})')
     A(f'tl.fromTo("#tb",{{scaleX:0}},{{scaleX:1,duration:0.7,ease:"expo.out"}},{TITLE + 0.45})')
-    A(f'tl.fromTo("#ts",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.6,ease:"power3.out"}},{TITLE + 0.7})')
+    A(f'tl.fromTo("#ts",{{opacity:0,y:24}},{{opacity:1,y:0,duration:0.6,ease:"power3.out"}},{TITLE + 0.8})')
     A(f'tl.fromTo("#tn",{{scale:1.0}},{{scale:1.04,duration:{STING - TITLE},ease:"none"}},{TITLE})')
 
     # colour comes back for the title
