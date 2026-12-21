@@ -63,7 +63,7 @@ SCENES = [
         ("2025", 2, "2", ("d2", "0")), ("2026", 4, "4", ("d3", "4"))], hi="2026")]),
     ("d4", [dict(k="slant", cut="captain_point", h=900, credit=BCCI)]),
     ("d5", [dict(k="bars", title="STRIKE RATE  ·  IN HIS 100s", vmax=135, rows=[
-        ("2019", 106, "106", ("d5", "106")), ("2026", 129, "129", ("d6", "129"))], hi="2026")]),
+        ("2019", 106, "106", ("d5", "strike")), ("2026", 129, "129", ("d6", "129"))], hi="2026")]),
     ("d7", [dict(k="rsq", cut="wc19_six_pak", h=1000, credit=BCCI)]),
     ("d8", [dict(k="wave"), dict(k="pola", src="clip:k264_ton", w=820, rot=-3, credit=STAR)]),
     ("d10", [dict(k="dots", title="ODI SCORES OF 150+  ·  MOST EVER", rows=[("", 9, ("d10", "9th"))], size=92, cols=5)]),

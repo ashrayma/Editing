@@ -119,5 +119,16 @@
     "latest": null,
     "revisions": {},
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "fe2367b4-545c-4d5d-8c15-403321aa82d8",
+      "completedAt": 1797860778890,
+      "output": "/home/user/Editing/rohit_prime_reel/out/video_silent.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
