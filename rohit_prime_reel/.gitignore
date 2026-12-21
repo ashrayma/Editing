@@ -1,0 +1,10 @@
+models/
+out/*.wav
+out/*.mp4
+out/*.png
+hf/media/
+hf/gsap.min.js
+assets/
+make.log
+final/PrimeAt39_reel.mp4
+final/*_music_sfx.mp4
