@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "f4d20e70-1acc-4678-8a9f-182d18e7ee51",
-  "currentRevision": null,
+  "currentRevision": "e92b4beb-ab6f-420b-873b-9271a65bd452",
   "pendingChanges": false,
   "files": {
     "fonts/anton.woff2": {
@@ -17,8 +17,8 @@
       "content": "/root/.cache/hyperframes/history/f4d20e70-1acc-4678-8a9f-182d18e7ee51/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
     },
     "index.html": {
-      "hash": "558227285fd1094d60f98c31bbe884f7d93988ece2f2bdb02a83e1569935c9f4",
-      "content": "/root/.cache/hyperframes/history/f4d20e70-1acc-4678-8a9f-182d18e7ee51/blobs/55/558227285fd1094d60f98c31bbe884f7d93988ece2f2bdb02a83e1569935c9f4"
+      "hash": "b9a32bfee11feca0a297147505266aa5218ed1e8ce1e9faaaf1538ff041adfe3",
+      "content": "/root/.cache/hyperframes/history/f4d20e70-1acc-4678-8a9f-182d18e7ee51/blobs/b9/b9a32bfee11feca0a297147505266aa5218ed1e8ce1e9faaaf1538ff041adfe3"
     },
     "media/Inter-Bold.otf": {
       "hash": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
@@ -109,7 +109,23 @@
       "content": "/root/.cache/hyperframes/history/f4d20e70-1acc-4678-8a9f-182d18e7ee51/blobs/b3/b384a6effacbd2ba6d37eb343d481a9a83456a4971e0881fd1d018d07515b2f1"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "e92b4beb-ab6f-420b-873b-9271a65bd452": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797861199279,
+      "endedAt": 1797861199280,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f4d20e70-1acc-4678-8a9f-182d18e7ee51/blobs/55/558227285fd1094d60f98c31bbe884f7d93988ece2f2bdb02a83e1569935c9f4",
+          "after": "/root/.cache/hyperframes/history/f4d20e70-1acc-4678-8a9f-182d18e7ee51/blobs/b9/b9a32bfee11feca0a297147505266aa5218ed1e8ce1e9faaaf1538ff041adfe3"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -122,13 +138,15 @@
   },
   "renders": {
     "latest": {
-      "id": "fe2367b4-545c-4d5d-8c15-403321aa82d8",
-      "completedAt": 1797860778890,
+      "id": "cb1fb374-baa5-4e51-b4a0-d251f314deda",
+      "completedAt": 1797861517297,
       "output": "/home/user/Editing/rohit_prime_reel/out/video_silent.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "e92b4beb-ab6f-420b-873b-9271a65bd452"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "e92b4beb-ab6f-420b-873b-9271a65bd452"
+    ]
   },
   "pendingArtifactCleanup": []
 }

@@ -39,7 +39,7 @@ TITLES = {
     "q5": [("averages", "sscript", "he averages"), ("under", "anton", "UNDER 20.")],
     "e1": [("yet", "script", "not yet.")],
     "e2": [("40", "anton", "40"), ("World", "sscript", "at that World Cup.")],
-    "e3": [("Crack", "sscript", "crack South Africa"), ("prime", "script", "& it's his prime.")],
+    "e3": [("crack", "sscript", "crack South Africa at 40"), ("prime", "script", "that's his prime.")],
     "e4": [("Prime", "anton", "PRIME?"), ("not", "sscript", "or not?")],
 }
 
