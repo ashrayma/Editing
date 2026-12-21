@@ -5,30 +5,30 @@ just say the line again; I cut out retakes.
 
 ## Script to record
 
-1. Is Rohit Sharma hitting another ODI prime, at the age of thirty-nine?
+1. Is Rohit Sharma hitting another ODI prime, at the age of 39?
 2. Just a year ago, that would have sounded crazy.
 3. If you're a true cricket fan, follow this page. This one is worth the full watch.
 4. He had retired from Tests. The ODI captaincy was gone. And people were writing him off.
-5. Since then? Four ODI hundreds in twenty twenty-six.
-6. Two in a row against Sri Lanka. One sixteen, then one seventy-nine.
+5. Since then? 4 ODI hundreds in 2026.
+6. 2 in a row against Sri Lanka. 116, then 179.
 7. So now, everyone is using the word, prime.
-8. But Rohit's prime already has a year. Twenty nineteen.
-9. Seven hundreds in one year. Five of them at a single World Cup.
-10. So let's put this run next to twenty nineteen, and see if it survives.
-11. Start with the hundreds. Twenty nineteen, seven. Twenty twenty-four, zero.
-12. Twenty twenty-six, four. Not twenty nineteen, but his best year since.
-13. Now, the method. In his twenty nineteen hundreds, he scored at a strike rate of one hundred and six.
-14. In his twenty twenty-six hundreds? One twenty-nine.
+8. But Rohit's prime already has a year. 2019.
+9. 7 hundreds in 1 year. 5 of them at a single World Cup.
+10. So let's put this run next to 2019, and see if it survives.
+11. Start with the hundreds. 2019: 7. 2024: 0.
+12. 2026: 4. Not 2019, but his best year since.
+13. Now, the method. In his 2019 hundreds, he scored at a strike rate of 106.
+14. In his 2026 hundreds? 129.
 15. He is not just batting long anymore. He is batting fast.
-16. And the big ones are back. The one seventy-nine came off one twenty-two balls, with eleven sixes.
-17. His ninth score of one fifty or more. No one in ODI history has more.
+16. And the big ones are back. The 179 came off 122 balls, with 11 sixes.
+17. His 9th score of 150 or more. No one in ODI history has more.
 18. But then comes the question that decides everything. Where?
-19. Three of his four hundreds this year came at home.
-20. And the twenty twenty-seven World Cup is in South Africa, where in thirteen ODI innings, he averages under twenty.
-21. So no, this is not the twenty nineteen prime. Not yet.
-22. He will be forty when that World Cup starts.
+19. 3 of his 4 hundreds this year came at home.
+20. And the 2027 World Cup is in South Africa, where in 13 ODI innings, he averages under 20.
+21. So no, this is not the 2019 prime. Not yet.
+22. He will be 40 when that World Cup starts.
 23. Crack South Africa, and this becomes his prime.
-24. Prime, or not? Follow, and we will track every innings till twenty twenty-seven.
+24. Prime, or not? Follow, and we will track every innings till 2027.
 
 ## On screen (digits, as always)
 
