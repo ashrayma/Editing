@@ -1,0 +1,1776 @@
+{
+ "duration": 103.58,
+ "source": "takes",
+ "lines": [
+  {
+   "id": "b0",
+   "text": "I don't think you've done your studies right.",
+   "caption": "I don't think you've done your studies right.",
+   "start": 0.25,
+   "end": 2.57,
+   "words": [
+    [
+     "I",
+     0.67,
+     0.825
+    ],
+    [
+     "don't",
+     0.825,
+     0.979
+    ],
+    [
+     "think",
+     0.979,
+     1.134
+    ],
+    [
+     "you've",
+     1.134,
+     1.443
+    ],
+    [
+     "done",
+     1.443,
+     1.752
+    ],
+    [
+     "your",
+     1.752,
+     1.906
+    ],
+    [
+     "studies",
+     1.906,
+     2.215
+    ],
+    [
+     "right.",
+     2.215,
+     2.37
+    ]
+   ],
+   "src": "src/presser_hindi.mp4",
+   "src_start": 9.3
+  },
+  {
+   "id": "h1",
+   "text": "Guys honestly, mujhe Shreyas Iyer ki press conference bahut achhi lagi.",
+   "caption": "Honestly, I really liked Shreyas Iyer's press conference.",
+   "start": 2.682,
+   "end": 7.868,
+   "words": [
+    [
+     "Honestly,",
+     2.722,
+     3.74
+    ],
+    [
+     "I",
+     3.74,
+     4.08
+    ],
+    [
+     "really",
+     4.08,
+     4.758
+    ],
+    [
+     "liked",
+     4.758,
+     5.437
+    ],
+    [
+     "Shreyas",
+     5.437,
+     5.776
+    ],
+    [
+     "Iyer's",
+     5.776,
+     6.116
+    ],
+    [
+     "press",
+     6.116,
+     6.455
+    ],
+    [
+     "conference.",
+     6.455,
+     7.812
+    ]
+   ]
+  },
+  {
+   "id": "h2",
+   "text": "Aajkal jab bhi players se unki performance, selection ya criticism ko lekar uncomfortable sawaal poochhe jaate hain,",
+   "caption": "These days, when players face uncomfortable questions on performance, selection or criticism,",
+   "start": 7.911,
+   "end": 12.587,
+   "words": [
+    [
+     "These",
+     7.951,
+     8.302
+    ],
+    [
+     "days,",
+     8.302,
+     8.477
+    ],
+    [
+     "when",
+     8.477,
+     8.653
+    ],
+    [
+     "players",
+     8.653,
+     8.828
+    ],
+    [
+     "face",
+     8.828,
+     9.179
+    ],
+    [
+     "uncomfortable",
+     9.179,
+     10.056
+    ],
+    [
+     "questions",
+     10.056,
+     10.407
+    ],
+    [
+     "on",
+     10.407,
+     10.582
+    ],
+    [
+     "performance,",
+     10.582,
+     11.283
+    ],
+    [
+     "selection",
+     11.283,
+     11.81
+    ],
+    [
+     "or",
+     11.81,
+     11.985
+    ],
+    [
+     "criticism,",
+     11.985,
+     12.511
+    ]
+   ]
+  },
+  {
+   "id": "h3",
+   "text": "toh kai baar woh defensive ho jaate hain, lekin Shreyas ne jis tarah har sawaal handle kiya, woh genuinely impressive tha.",
+   "caption": "they often get defensive. But the way Shreyas handled every question was genuinely impressive.",
+   "start": 12.619,
+   "end": 18.471,
+   "words": [
+    [
+     "they",
+     12.659,
+     12.865
+    ],
+    [
+     "often",
+     12.865,
+     13.276
+    ],
+    [
+     "get",
+     13.276,
+     13.482
+    ],
+    [
+     "defensive.",
+     13.482,
+     14.305
+    ],
+    [
+     "But",
+     14.305,
+     14.511
+    ],
+    [
+     "the",
+     14.511,
+     14.716
+    ],
+    [
+     "way",
+     14.716,
+     14.922
+    ],
+    [
+     "Shreyas",
+     14.922,
+     15.128
+    ],
+    [
+     "handled",
+     15.128,
+     15.539
+    ],
+    [
+     "every",
+     15.539,
+     16.156
+    ],
+    [
+     "question",
+     16.156,
+     16.568
+    ],
+    [
+     "was",
+     16.568,
+     16.773
+    ],
+    [
+     "genuinely",
+     16.773,
+     17.596
+    ],
+    [
+     "impressive.",
+     17.596,
+     18.419
+    ]
+   ]
+  },
+  {
+   "id": "c1",
+   "text": "But if you're a true cricket fan, you must follow this page.",
+   "caption": "But if you're a true cricket fan, you must follow this page.",
+   "start": 18.616,
+   "end": 20.765,
+   "words": [
+    [
+     "But",
+     18.656,
+     18.783
+    ],
+    [
+     "if",
+     18.783,
+     18.909
+    ],
+    [
+     "you're",
+     18.909,
+     19.161
+    ],
+    [
+     "a",
+     19.161,
+     19.288
+    ],
+    [
+     "true",
+     19.288,
+     19.414
+    ],
+    [
+     "cricket",
+     19.414,
+     19.666
+    ],
+    [
+     "fan,",
+     19.666,
+     19.793
+    ],
+    [
+     "you",
+     19.793,
+     19.919
+    ],
+    [
+     "must",
+     19.919,
+     20.045
+    ],
+    [
+     "follow",
+     20.045,
+     20.298
+    ],
+    [
+     "this",
+     20.298,
+     20.424
+    ],
+    [
+     "page.",
+     20.424,
+     20.676
+    ]
+   ]
+  },
+  {
+   "id": "q1",
+   "text": "Sabse pehle unse poochha gaya ki ODI team se bahar hone ke baad, kya Sri Lanka ke against yeh T20 series khud ko prove karne ka bada mauka hai?",
+   "caption": "First: after being left out of the ODI team, is this T20 series against Sri Lanka a big chance to prove himself?",
+   "start": 20.915,
+   "end": 28.119,
+   "words": [
+    [
+     "First:",
+     21.095,
+     21.327
+    ],
+    [
+     "after",
+     21.327,
+     21.79
+    ],
+    [
+     "being",
+     21.79,
+     22.022
+    ],
+    [
+     "left",
+     22.022,
+     22.254
+    ],
+    [
+     "out",
+     22.254,
+     22.485
+    ],
+    [
+     "of",
+     22.485,
+     22.717
+    ],
+    [
+     "the",
+     22.717,
+     22.949
+    ],
+    [
+     "ODI",
+     22.949,
+     23.412
+    ],
+    [
+     "team,",
+     23.412,
+     23.644
+    ],
+    [
+     "is",
+     23.644,
+     23.875
+    ],
+    [
+     "this",
+     23.875,
+     24.107
+    ],
+    [
+     "T20",
+     24.107,
+     24.339
+    ],
+    [
+     "series",
+     24.339,
+     24.802
+    ],
+    [
+     "against",
+     24.802,
+     25.265
+    ],
+    [
+     "Sri",
+     25.265,
+     25.497
+    ],
+    [
+     "Lanka",
+     25.497,
+     25.96
+    ],
+    [
+     "a",
+     25.96,
+     26.192
+    ],
+    [
+     "big",
+     26.192,
+     26.424
+    ],
+    [
+     "chance",
+     26.424,
+     26.887
+    ],
+    [
+     "to",
+     26.887,
+     27.119
+    ],
+    [
+     "prove",
+     27.119,
+     27.582
+    ],
+    [
+     "himself?",
+     27.582,
+     28.045
+    ]
+   ]
+  },
+  {
+   "id": "q1b",
+   "text": "Toh Shreyas ka jawab tha,",
+   "caption": "His answer:",
+   "start": 28.19,
+   "end": 29.023,
+   "words": [
+    [
+     "His",
+     28.25,
+     28.507
+    ],
+    [
+     "answer:",
+     28.507,
+     29.02
+    ]
+   ]
+  },
+  {
+   "id": "b1",
+   "text": "Must be crucial for you. For me, it's just another series.",
+   "caption": "Must be crucial for you. For me, it's just another series.",
+   "start": 29.071,
+   "end": 32.631,
+   "words": [
+    [
+     "Must",
+     29.921,
+     30.095
+    ],
+    [
+     "be",
+     30.095,
+     30.27
+    ],
+    [
+     "crucial",
+     30.27,
+     30.619
+    ],
+    [
+     "for",
+     30.619,
+     30.794
+    ],
+    [
+     "you.",
+     30.794,
+     30.969
+    ],
+    [
+     "For",
+     30.969,
+     31.143
+    ],
+    [
+     "me,",
+     31.143,
+     31.318
+    ],
+    [
+     "it's",
+     31.318,
+     31.493
+    ],
+    [
+     "just",
+     31.493,
+     31.667
+    ],
+    [
+     "another",
+     31.667,
+     32.191
+    ],
+    [
+     "series.",
+     32.191,
+     32.541
+    ]
+   ],
+   "src": "src/presser_hindi.mp4",
+   "src_start": 0.0
+  },
+  {
+   "id": "q2",
+   "text": "Aur jab reporter ne T20 aur ODI performances compare ki,",
+   "caption": "And when the reporter compared his T20 and ODI numbers,",
+   "start": 32.743,
+   "end": 35.827,
+   "words": [
+    [
+     "And",
+     32.783,
+     32.968
+    ],
+    [
+     "when",
+     32.968,
+     33.153
+    ],
+    [
+     "the",
+     33.153,
+     33.338
+    ],
+    [
+     "reporter",
+     33.338,
+     33.893
+    ],
+    [
+     "compared",
+     33.893,
+     34.448
+    ],
+    [
+     "his",
+     34.448,
+     34.633
+    ],
+    [
+     "T20",
+     34.633,
+     34.818
+    ],
+    [
+     "and",
+     34.818,
+     35.003
+    ],
+    [
+     "ODI",
+     35.003,
+     35.373
+    ],
+    [
+     "numbers,",
+     35.373,
+     35.743
+    ]
+   ]
+  },
+  {
+   "id": "b2",
+   "text": "I don't think you've done your studies right.",
+   "caption": "I don't think you've done your studies right.",
+   "start": 35.873,
+   "end": 38.193,
+   "words": [
+    [
+     "I",
+     36.293,
+     36.447
+    ],
+    [
+     "don't",
+     36.447,
+     36.602
+    ],
+    [
+     "think",
+     36.602,
+     36.756
+    ],
+    [
+     "you've",
+     36.756,
+     37.065
+    ],
+    [
+     "done",
+     37.065,
+     37.375
+    ],
+    [
+     "your",
+     37.375,
+     37.529
+    ],
+    [
+     "studies",
+     37.529,
+     37.838
+    ],
+    [
+     "right.",
+     37.838,
+     37.993
+    ]
+   ],
+   "src": "src/presser_hindi.mp4",
+   "src_start": 9.3
+  },
+  {
+   "id": "d1",
+   "text": "Lekin iske baad unhone ek aur important baat kahi.",
+   "caption": "But then he said something even more important.",
+   "start": 38.328,
+   "end": 40.689,
+   "words": [
+    [
+     "But",
+     38.618,
+     38.766
+    ],
+    [
+     "then",
+     38.766,
+     38.913
+    ],
+    [
+     "he",
+     38.913,
+     39.061
+    ],
+    [
+     "said",
+     39.061,
+     39.209
+    ],
+    [
+     "something",
+     39.209,
+     39.653
+    ],
+    [
+     "even",
+     39.653,
+     39.948
+    ],
+    [
+     "more",
+     39.948,
+     40.244
+    ],
+    [
+     "important.",
+     40.244,
+     40.688
+    ]
+   ]
+  },
+  {
+   "id": "b3",
+   "text": "In my mind, I've not been dropped off the team.",
+   "caption": "In my mind, I've not been dropped off the team.",
+   "start": 40.738,
+   "end": 43.258,
+   "words": [
+    [
+     "In",
+     40.828,
+     41.006
+    ],
+    [
+     "my",
+     41.006,
+     41.185
+    ],
+    [
+     "mind,",
+     41.185,
+     41.363
+    ],
+    [
+     "I've",
+     41.363,
+     41.72
+    ],
+    [
+     "not",
+     41.72,
+     41.898
+    ],
+    [
+     "been",
+     41.898,
+     42.076
+    ],
+    [
+     "dropped",
+     42.076,
+     42.433
+    ],
+    [
+     "off",
+     42.433,
+     42.611
+    ],
+    [
+     "the",
+     42.611,
+     42.79
+    ],
+    [
+     "team.",
+     42.79,
+     42.968
+    ]
+   ],
+   "src": "src/presser_hindi.mp4",
+   "src_start": 12.88
+  },
+  {
+   "id": "d2",
+   "text": "Team ek particular combination settle karna chahti thi, aur woh us decision ko respect karte hain.",
+   "caption": "The team wanted to settle a particular combination, and he respects that decision.",
+   "start": 43.325,
+   "end": 47.473,
+   "words": [
+    [
+     "The",
+     43.345,
+     43.516
+    ],
+    [
+     "team",
+     43.516,
+     43.686
+    ],
+    [
+     "wanted",
+     43.686,
+     44.027
+    ],
+    [
+     "to",
+     44.027,
+     44.197
+    ],
+    [
+     "settle",
+     44.197,
+     44.538
+    ],
+    [
+     "a",
+     44.538,
+     44.709
+    ],
+    [
+     "particular",
+     44.709,
+     45.39
+    ],
+    [
+     "combination,",
+     45.39,
+     46.072
+    ],
+    [
+     "and",
+     46.072,
+     46.242
+    ],
+    [
+     "he",
+     46.242,
+     46.413
+    ],
+    [
+     "respects",
+     46.413,
+     46.754
+    ],
+    [
+     "that",
+     46.754,
+     46.924
+    ],
+    [
+     "decision.",
+     46.924,
+     47.435
+    ]
+   ]
+  },
+  {
+   "id": "s1",
+   "text": "Phir sawaal aaya Sanju Samson ko lekar.",
+   "caption": "Then came the question on Sanju Samson.",
+   "start": 47.622,
+   "end": 49.64,
+   "words": [
+    [
+     "Then",
+     47.662,
+     47.816
+    ],
+    [
+     "came",
+     47.816,
+     48.125
+    ],
+    [
+     "the",
+     48.125,
+     48.28
+    ],
+    [
+     "question",
+     48.28,
+     48.589
+    ],
+    [
+     "on",
+     48.589,
+     48.744
+    ],
+    [
+     "Sanju",
+     48.744,
+     49.053
+    ],
+    [
+     "Samson.",
+     49.053,
+     49.362
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "World Cup mein itna achha perform karne ke baad Sanju ko team se bahar kyun kiya gaya?",
+   "caption": "After such a good World Cup, why was Sanju left out?",
+   "start": 49.691,
+   "end": 53.238,
+   "words": [
+    [
+     "After",
+     49.731,
+     50.261
+    ],
+    [
+     "such",
+     50.261,
+     50.525
+    ],
+    [
+     "a",
+     50.525,
+     50.79
+    ],
+    [
+     "good",
+     50.79,
+     51.055
+    ],
+    [
+     "World",
+     51.055,
+     51.319
+    ],
+    [
+     "Cup,",
+     51.319,
+     51.584
+    ],
+    [
+     "why",
+     51.584,
+     51.848
+    ],
+    [
+     "was",
+     51.848,
+     52.113
+    ],
+    [
+     "Sanju",
+     52.113,
+     52.642
+    ],
+    [
+     "left",
+     52.642,
+     52.907
+    ],
+    [
+     "out?",
+     52.907,
+     53.171
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Shreyas ne clearly kaha ki yeh sawaal selectors se poochha jaana chahiye, unse nahi.",
+   "caption": "Shreyas said clearly: ask the selectors, not him.",
+   "start": 53.328,
+   "end": 56.541,
+   "words": [
+    [
+     "Shreyas",
+     53.378,
+     53.655
+    ],
+    [
+     "said",
+     53.655,
+     53.932
+    ],
+    [
+     "clearly:",
+     53.932,
+     54.487
+    ],
+    [
+     "ask",
+     54.487,
+     54.764
+    ],
+    [
+     "the",
+     54.764,
+     55.042
+    ],
+    [
+     "selectors,",
+     55.042,
+     55.873
+    ],
+    [
+     "not",
+     55.873,
+     56.151
+    ],
+    [
+     "him.",
+     56.151,
+     56.428
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Lekin saath hi unhone Sanju ki poore saal ki performances aur team ke liye unke contribution ki bhi tareef ki.",
+   "caption": "But he also praised Sanju's whole year and his contribution to the team.",
+   "start": 56.594,
+   "end": 61.631,
+   "words": [
+    [
+     "But",
+     56.634,
+     56.877
+    ],
+    [
+     "he",
+     56.877,
+     57.121
+    ],
+    [
+     "also",
+     57.121,
+     57.608
+    ],
+    [
+     "praised",
+     57.608,
+     58.095
+    ],
+    [
+     "Sanju's",
+     58.095,
+     58.582
+    ],
+    [
+     "whole",
+     58.582,
+     59.069
+    ],
+    [
+     "year",
+     59.069,
+     59.312
+    ],
+    [
+     "and",
+     59.312,
+     59.556
+    ],
+    [
+     "his",
+     59.556,
+     59.799
+    ],
+    [
+     "contribution",
+     59.799,
+     60.773
+    ],
+    [
+     "to",
+     60.773,
+     61.017
+    ],
+    [
+     "the",
+     61.017,
+     61.26
+    ],
+    [
+     "team.",
+     61.26,
+     61.504
+    ]
+   ]
+  },
+  {
+   "id": "v1",
+   "text": "Aur phir aaya sawaal Vaibhav Sooryavanshi ka.",
+   "caption": "Then came the Vaibhav Sooryavanshi question.",
+   "start": 61.778,
+   "end": 64.084,
+   "words": [
+    [
+     "Then",
+     61.818,
+     62.002
+    ],
+    [
+     "came",
+     62.002,
+     62.368
+    ],
+    [
+     "the",
+     62.368,
+     62.552
+    ],
+    [
+     "Vaibhav",
+     62.552,
+     62.918
+    ],
+    [
+     "Sooryavanshi",
+     62.918,
+     63.652
+    ],
+    [
+     "question.",
+     63.652,
+     64.018
+    ]
+   ]
+  },
+  {
+   "id": "v2",
+   "text": "Reporter ne poochha ki kya unhe pata hai ki poora desh Vaibhav ko apne home ground par khelte hue dekhna chahta hai?",
+   "caption": "Did he know the whole country wants to see Vaibhav play at his home ground?",
+   "start": 64.165,
+   "end": 68.572,
+   "words": [
+    [
+     "Did",
+     64.185,
+     64.41
+    ],
+    [
+     "he",
+     64.41,
+     64.636
+    ],
+    [
+     "know",
+     64.636,
+     64.862
+    ],
+    [
+     "the",
+     64.862,
+     65.088
+    ],
+    [
+     "whole",
+     65.088,
+     65.539
+    ],
+    [
+     "country",
+     65.539,
+     65.991
+    ],
+    [
+     "wants",
+     65.991,
+     66.217
+    ],
+    [
+     "to",
+     66.217,
+     66.443
+    ],
+    [
+     "see",
+     66.443,
+     66.668
+    ],
+    [
+     "Vaibhav",
+     66.668,
+     67.12
+    ],
+    [
+     "play",
+     67.12,
+     67.346
+    ],
+    [
+     "at",
+     67.346,
+     67.572
+    ],
+    [
+     "his",
+     67.572,
+     67.797
+    ],
+    [
+     "home",
+     67.797,
+     68.249
+    ],
+    [
+     "ground?",
+     68.249,
+     68.475
+    ]
+   ]
+  },
+  {
+   "id": "v3",
+   "text": "Toh Shreyas ne kaha, excitement sirf Vaibhav ke liye nahi, poore 11 players ke liye honi chahiye.",
+   "caption": "Shreyas said the excitement should be for all 11 players, not just Vaibhav.",
+   "start": 68.671,
+   "end": 72.421,
+   "words": [
+    [
+     "Shreyas",
+     68.731,
+     68.919
+    ],
+    [
+     "said",
+     68.919,
+     69.106
+    ],
+    [
+     "the",
+     69.106,
+     69.293
+    ],
+    [
+     "excitement",
+     69.293,
+     70.043
+    ],
+    [
+     "should",
+     70.043,
+     70.23
+    ],
+    [
+     "be",
+     70.23,
+     70.418
+    ],
+    [
+     "for",
+     70.418,
+     70.605
+    ],
+    [
+     "all",
+     70.605,
+     70.792
+    ],
+    [
+     "11",
+     70.792,
+     71.354
+    ],
+    [
+     "players,",
+     71.354,
+     71.542
+    ],
+    [
+     "not",
+     71.542,
+     71.729
+    ],
+    [
+     "just",
+     71.729,
+     71.916
+    ],
+    [
+     "Vaibhav.",
+     71.916,
+     72.291
+    ]
+   ]
+  },
+  {
+   "id": "v4",
+   "text": "Aur woh press conference mein playing XI reveal karke team ki information leak nahi kar sakte.",
+   "caption": "And he can't reveal the playing XI in a press conference and leak team information.",
+   "start": 72.476,
+   "end": 76.402,
+   "words": [
+    [
+     "And",
+     72.516,
+     72.69
+    ],
+    [
+     "he",
+     72.69,
+     72.864
+    ],
+    [
+     "can't",
+     72.864,
+     73.038
+    ],
+    [
+     "reveal",
+     73.038,
+     73.386
+    ],
+    [
+     "the",
+     73.386,
+     73.561
+    ],
+    [
+     "playing",
+     73.561,
+     73.735
+    ],
+    [
+     "XI",
+     73.735,
+     73.909
+    ],
+    [
+     "in",
+     73.909,
+     74.083
+    ],
+    [
+     "a",
+     74.083,
+     74.257
+    ],
+    [
+     "press",
+     74.257,
+     74.431
+    ],
+    [
+     "conference",
+     74.431,
+     75.127
+    ],
+    [
+     "and",
+     75.127,
+     75.301
+    ],
+    [
+     "leak",
+     75.301,
+     75.476
+    ],
+    [
+     "team",
+     75.476,
+     75.65
+    ],
+    [
+     "information.",
+     75.65,
+     76.346
+    ]
+   ]
+  },
+  {
+   "id": "k1",
+   "text": "Honestly, mujhe sabse achhi baat yeh lagi ki jab unse baar-baar selection aur team mein changes ko lekar sawaal hue,",
+   "caption": "Honestly, the best part: when he was asked again and again about selection and team changes,",
+   "start": 76.565,
+   "end": 82.297,
+   "words": [
+    [
+     "Honestly,",
+     76.605,
+     77.28
+    ],
+    [
+     "the",
+     77.28,
+     77.505
+    ],
+    [
+     "best",
+     77.505,
+     77.729
+    ],
+    [
+     "part:",
+     77.729,
+     77.954
+    ],
+    [
+     "when",
+     77.954,
+     78.179
+    ],
+    [
+     "he",
+     78.179,
+     78.404
+    ],
+    [
+     "was",
+     78.404,
+     78.629
+    ],
+    [
+     "asked",
+     78.629,
+     79.078
+    ],
+    [
+     "again",
+     79.078,
+     79.528
+    ],
+    [
+     "and",
+     79.528,
+     79.753
+    ],
+    [
+     "again",
+     79.753,
+     80.202
+    ],
+    [
+     "about",
+     80.202,
+     80.652
+    ],
+    [
+     "selection",
+     80.652,
+     81.326
+    ],
+    [
+     "and",
+     81.326,
+     81.551
+    ],
+    [
+     "team",
+     81.551,
+     81.776
+    ],
+    [
+     "changes,",
+     81.776,
+     82.225
+    ]
+   ]
+  },
+  {
+   "id": "k2",
+   "text": "toh unhone kaha ki jo cheezein unke control mein nahi hain,",
+   "caption": "he said, whatever isn't in his control,",
+   "start": 82.333,
+   "end": 85.435,
+   "words": [
+    [
+     "he",
+     82.383,
+     82.681
+    ],
+    [
+     "said,",
+     82.681,
+     82.979
+    ],
+    [
+     "whatever",
+     82.979,
+     83.873
+    ],
+    [
+     "isn't",
+     83.873,
+     84.171
+    ],
+    [
+     "in",
+     84.171,
+     84.469
+    ],
+    [
+     "his",
+     84.469,
+     84.767
+    ],
+    [
+     "control,",
+     84.767,
+     85.363
+    ]
+   ]
+  },
+  {
+   "id": "k3",
+   "text": "unke baare mein sochkar woh apna time waste nahi karna chahte.",
+   "caption": "he doesn't want to waste his time thinking about it.",
+   "start": 85.462,
+   "end": 88.036,
+   "words": [
+    [
+     "he",
+     85.502,
+     85.679
+    ],
+    [
+     "doesn't",
+     85.679,
+     85.855
+    ],
+    [
+     "want",
+     85.855,
+     86.032
+    ],
+    [
+     "to",
+     86.032,
+     86.208
+    ],
+    [
+     "waste",
+     86.208,
+     86.561
+    ],
+    [
+     "his",
+     86.561,
+     86.737
+    ],
+    [
+     "time",
+     86.737,
+     87.09
+    ],
+    [
+     "thinking",
+     87.09,
+     87.443
+    ],
+    [
+     "about",
+     87.443,
+     87.796
+    ],
+    [
+     "it.",
+     87.796,
+     87.972
+    ]
+   ]
+  },
+  {
+   "id": "k4",
+   "text": "Unka focus sirf practice karne, apne game ko improve karne aur jab bhi opportunity mile, team ke liye perform karne par hai.",
+   "caption": "His focus is only on practising, improving his game, and performing for the team whenever he gets the chance.",
+   "start": 88.135,
+   "end": 93.246,
+   "words": [
+    [
+     "His",
+     88.175,
+     88.336
+    ],
+    [
+     "focus",
+     88.336,
+     88.657
+    ],
+    [
+     "is",
+     88.657,
+     88.818
+    ],
+    [
+     "only",
+     88.818,
+     89.139
+    ],
+    [
+     "on",
+     89.139,
+     89.299
+    ],
+    [
+     "practising,",
+     89.299,
+     89.781
+    ],
+    [
+     "improving",
+     89.781,
+     90.263
+    ],
+    [
+     "his",
+     90.263,
+     90.424
+    ],
+    [
+     "game,",
+     90.424,
+     90.745
+    ],
+    [
+     "and",
+     90.745,
+     90.906
+    ],
+    [
+     "performing",
+     90.906,
+     91.388
+    ],
+    [
+     "for",
+     91.388,
+     91.549
+    ],
+    [
+     "the",
+     91.549,
+     91.709
+    ],
+    [
+     "team",
+     91.709,
+     91.87
+    ],
+    [
+     "whenever",
+     91.87,
+     92.352
+    ],
+    [
+     "he",
+     92.352,
+     92.512
+    ],
+    [
+     "gets",
+     92.512,
+     92.673
+    ],
+    [
+     "the",
+     92.673,
+     92.834
+    ],
+    [
+     "chance.",
+     92.834,
+     93.155
+    ]
+   ]
+  },
+  {
+   "id": "e1",
+   "text": "Toh aap unke kisi jawab se agree karo ya disagree, but Shreyas ne difficult questions ko face kiya,",
+   "caption": "Agree or disagree with his answers, Shreyas faced the difficult questions,",
+   "start": 93.417,
+   "end": 98.815,
+   "words": [
+    [
+     "Agree",
+     93.527,
+     94.076
+    ],
+    [
+     "or",
+     94.076,
+     94.35
+    ],
+    [
+     "disagree",
+     94.35,
+     95.173
+    ],
+    [
+     "with",
+     95.173,
+     95.447
+    ],
+    [
+     "his",
+     95.447,
+     95.721
+    ],
+    [
+     "answers,",
+     95.721,
+     96.269
+    ],
+    [
+     "Shreyas",
+     96.269,
+     96.544
+    ],
+    [
+     "faced",
+     96.544,
+     97.092
+    ],
+    [
+     "the",
+     97.092,
+     97.366
+    ],
+    [
+     "difficult",
+     97.366,
+     98.189
+    ],
+    [
+     "questions,",
+     98.189,
+     98.737
+    ]
+   ]
+  },
+  {
+   "id": "e2",
+   "text": "apni position clearly explain ki aur apna composure maintain kiya.",
+   "caption": "explained his position clearly and kept his composure.",
+   "start": 98.861,
+   "end": 101.796,
+   "words": [
+    [
+     "explained",
+     98.891,
+     99.423
+    ],
+    [
+     "his",
+     99.423,
+     99.601
+    ],
+    [
+     "position",
+     99.601,
+     100.133
+    ],
+    [
+     "clearly",
+     100.133,
+     100.488
+    ],
+    [
+     "and",
+     100.488,
+     100.666
+    ],
+    [
+     "kept",
+     100.666,
+     100.843
+    ],
+    [
+     "his",
+     100.843,
+     101.021
+    ],
+    [
+     "composure.",
+     101.021,
+     101.731
+    ]
+   ]
+  },
+  {
+   "id": "e3",
+   "text": "And that's something worth appreciating!",
+   "caption": "And that's something worth appreciating.",
+   "start": 101.883,
+   "end": 103.411,
+   "words": [
+    [
+     "And",
+     101.903,
+     102.041
+    ],
+    [
+     "that's",
+     102.041,
+     102.179
+    ],
+    [
+     "something",
+     102.179,
+     102.593
+    ],
+    [
+     "worth",
+     102.593,
+     102.731
+    ],
+    [
+     "appreciating.",
+     102.731,
+     103.283
+    ]
+   ]
+  }
+ ]
+}
