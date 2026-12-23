@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "f04aa396-dbac-4277-aa47-4bcf8d328206",
-  "currentRevision": null,
+  "currentRevision": "3a6d93e4-59b9-48e5-9a50-fc13bc5697b0",
   "pendingChanges": false,
   "files": {
     "fonts/anton.woff2": {
@@ -17,8 +17,8 @@
       "content": "/root/.cache/hyperframes/history/f04aa396-dbac-4277-aa47-4bcf8d328206/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
     },
     "index.html": {
-      "hash": "5aa95f60631fdfbca87f8e50ae75ea54e428305c1c7eae7781dec78c77b0ed7f",
-      "content": "/root/.cache/hyperframes/history/f04aa396-dbac-4277-aa47-4bcf8d328206/blobs/5a/5aa95f60631fdfbca87f8e50ae75ea54e428305c1c7eae7781dec78c77b0ed7f"
+      "hash": "c2c3714c86e6c3638ea682a9bb29a6e3168729fe6848ed75cfc0c574d6ba4b0c",
+      "content": "/root/.cache/hyperframes/history/f04aa396-dbac-4277-aa47-4bcf8d328206/blobs/c2/c2c3714c86e6c3638ea682a9bb29a6e3168729fe6848ed75cfc0c574d6ba4b0c"
     },
     "media/Inter-Bold.otf": {
       "hash": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
@@ -129,7 +129,23 @@
       "content": "/root/.cache/hyperframes/history/f04aa396-dbac-4277-aa47-4bcf8d328206/blobs/34/34ea508af1748fa805008bb0b582813fb1186235e646ae60306c4bd7beee3a55"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "3a6d93e4-59b9-48e5-9a50-fc13bc5697b0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797947441908,
+      "endedAt": 1797947441910,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f04aa396-dbac-4277-aa47-4bcf8d328206/blobs/5a/5aa95f60631fdfbca87f8e50ae75ea54e428305c1c7eae7781dec78c77b0ed7f",
+          "after": "/root/.cache/hyperframes/history/f04aa396-dbac-4277-aa47-4bcf8d328206/blobs/c2/c2c3714c86e6c3638ea682a9bb29a6e3168729fe6848ed75cfc0c574d6ba4b0c"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -142,13 +158,15 @@
   },
   "renders": {
     "latest": {
-      "id": "bde6d0d5-fd44-4993-9f7d-7c32417d42ac",
-      "completedAt": 1797946728857,
+      "id": "00b0c008-26ef-44e1-8f05-cf609e43fe9c",
+      "completedAt": 1797947789940,
       "output": "/home/user/Editing/shreyas_presser_reel/out/video_silent.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "3a6d93e4-59b9-48e5-9a50-fc13bc5697b0"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "3a6d93e4-59b9-48e5-9a50-fc13bc5697b0"
+    ]
   },
   "pendingArtifactCleanup": []
 }
