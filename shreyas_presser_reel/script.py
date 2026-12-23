@@ -59,11 +59,12 @@ LINES = [
 # "Team abhi... number 4... Ishan... retired" ad-lib (76.7-89.2); "Sanju Sam-" (89.6-91.3); "Reporter ne poochha"
 # cut off (111.2-113.9); "excitement sirf..." false start (122-125.2); the playing-XI line tried 3 times
 # (130.2-141.6); "And honestly..." cut off (147.1-150.5); "Unka focus... improve your game" fumbled (166.6-173.4).
+# Also cut: a false start "Aajkal jab bhi player-" (5.95-8.5), said again in full right after.
 # The follow line was read last (192.7-195); it now comes straight after the hook.
 TAKES = {"V": "vo_raw/voice_182247.m4a", "S": "src/presser_hindi.mp4"}
 RAW = {"S"}  # takes kept at real speed and real pauses (the video is lip-synced to them)
 P = {
-    "b0": ("S", 9.30, 11.62), "h1": ("V", 2.10, 7.84), "h2": ("V", 8.52, 13.82), "h3": ("V", 14.06, 20.64),
+    "b0": ("S", 9.30, 11.62), "h1": ("V", 2.10, 5.95), "h2": ("V", 8.52, 13.82), "h3": ("V", 14.06, 20.64),
     "c1": ("V", 192.66, 194.98), "q1": ("V", 32.66, 40.80), "q1b": ("V", 40.95, 42.06), "b1": ("S", 0.0, 3.56),
     "q2": ("V", 45.70, 49.0), "b2": ("S", 9.30, 11.62), "d1": ("V", 64.76, 67.71), "b3": ("S", 12.88, 15.40),
     "d2": ("V", 71.19, 75.66), "s1": ("V", 91.54, 93.55), "s2": ("V", 93.62, 97.54), "s3": ("V", 98.48, 101.95),
