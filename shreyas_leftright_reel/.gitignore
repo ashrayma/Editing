@@ -1,0 +1,12 @@
+models/
+out/*.wav
+out/*.mp4
+out/*.png
+out/fr/
+hf/media/
+hf/gsap.min.js
+make.log
+final/LeftRight_reel.mp4
+final/LeftRight_music_sfx.mp4
+src/
+assets/clips/*.mp4
