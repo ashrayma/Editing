@@ -1,29 +1,21 @@
 # "Left-right logic: only for Shreyas?" — script for your VO (Hinglish, numbers in digits)
 
-Target length: about 70 s. Read each numbered line, with a short pause between lines.
+Target length: about 70 s. Paragraphs = one breath each; pause briefly between paragraphs.
 
-1. Left-hander chahiye tha, isliye Shreyas Iyer ODI team se bahar hue.
-2. Lekin jis T20 team ke woh captain hain, uske top 9 mein 7 left-handers hain.
-3. Agar aap ek true cricket fan ho, toh is page ko follow zaroor karo.
-4. 12 December, Vizag. Pehle ODI mein Shreyas Iyer bahar, aur number 4 par Ishan Kishan.
-5. Wajah? Top 5 mein ek bhi left-hander nahi tha. Team ko left-right combination chahiye tha.
-6. Fair point. Aur sach yeh bhi hai ki 2026 mein Shreyas ne 13 ODI innings mein sirf 286 runs banaye.
-7. Lekin 10 din baad, Rajkot. Wahi Shreyas, ab T20 captain.
-8. Aur unke top 9 dekho.
-9. Vaibhav, Abhishek, Ishan: left. Shreyas: right. Tilak: left. Naman Dhir: right. Dube, Axar, Arshdeep: left.
-10. 9 mein se 7 left-handers. Aur top 3, teeno left.
-11. Ab thoda peeche chalte hain. 2026 T20 World Cup.
-12. Opposition ke off-spinners hamare left-handed top order ko baandh rahe the.
-13. Toh ek right-hander laaya gaya. Sanju Samson.
-14. Result? 321 runs, final mein 89, aur Player of the Tournament.
-15. Aur aaj? Wahi Sanju playing XI se bahar.
-16. Toh sawaal simple hai.
-17. Agar ODI mein left-right combination itna zaroori hai, toh T20 mein kyun nahi?
-18. Aur agar combination itna important hai, toh World Cup jitaane wala right-hander bahar kyun baitha hai?
-19. Fair, ya double standard? Comment mein batao.
+Gautam Gambhir ke liye sawaal khatam hi nahi ho rahe. Kyunki jis logic se Shreyas Iyer ko ODI team se bahar kiya gaya, wahi logic unki T20 team mein ulta pad gaya hai. Agar aap true cricket fan ho, toh is page ko follow zaroor karo.
+
+12 December, Vizag. Pehle ODI mein Shreyas Iyer bahar, aur number 4 par Ishan Kishan. Wajah? Top 5 mein 1 bhi left-hander nahi tha, aur team ko left-right combination chahiye tha. Fair point. Aur sach yeh bhi hai ki 2026 mein Shreyas ne 13 ODI innings mein sirf 286 runs banaye.
+
+Lekin sirf 10 din baad, Rajkot. Wahi Shreyas, ab T20 captain. Aur unke top 9 dekho. Vaibhav, Abhishek, Ishan, left. Shreyas, right. Tilak, left. Naman Dhir, right. Dube, Axar, Arshdeep, left. Yaani 9 mein se 7 left-handers, aur top 3, teeno left.
+
+Ab thoda peeche chalte hain, 2026 T20 World Cup. Opposition ke off-spinners hamare left-handed top order ko baandh rahe the. Toh ek right-hander laaya gaya, Sanju Samson. Result? 321 runs, final mein 89, aur Player of the Tournament. Aur aaj? Wahi Sanju playing XI se bahar.
+
+Toh sawaal simple hai. Agar ODI mein left-right combination itna zaroori hai, toh T20 mein kyun nahi? Aur agar combination itna important hai, toh World Cup jitaane wala right-hander bahar kyun baitha hai?
+
+Fair, ya double standard? Comment mein batao.
 
 ## On screen (English)
-- Hook: Shreyas's own press conference clip, then the big number **7 OF 9** with 9 bats (left-handers in yellow).
+- Hook: Gambhir photo with "QUESTIONS" stacking up, then Shreyas's press conference clip and the big number **7 OF 9** with 9 bats (left-handers in yellow).
 - Card: VIZAG, 12 DEC: ISHAN AT No. 4 / IYER OUT.
 - Honest counterpoint: 286 RUNS · 13 INNINGS (2026 ODIs).
 - Rajkot top-9 line-up, each name flipping to L or R.
