@@ -639,3 +639,13 @@ ref279670/*.wav
 ref279926/ref.mp4
 ref_vp10/ref.mp4
 ref_vp11/ref.mp4
+kohli100_doc/out/*.mp4
+kohli100_doc/out/*.wav
+kohli100_doc/out/*.log
+kohli100_doc/out/audio_full.*
+kohli100_doc/out/p2-*
+kohli100_doc/out/concat.txt
+kohli100_doc/hf/media/
+kohli100_doc/hf/*/.hyperframes/
+kohli100_doc/models
+kohli100_doc/final/*.mp4
