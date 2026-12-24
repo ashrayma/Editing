@@ -447,8 +447,10 @@ def scene_layer():
         if last:
             end = TOTAL + 1
         pk = 0
+        send = end
         for o in items:
             s = t_at(o["at"]) if "at" in o else start
+            end = t_at(o["until"]) if "until" in o else send
             kd = o["k"]
             if kd == "arch":
                 w, h = o.get("w", 620), 820
