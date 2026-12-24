@@ -2,9 +2,11 @@
 
 Target length: about 65 s. Each paragraph = one breath; pause briefly between paragraphs.
 
-India ka T20 captain Test squad mein nahi hai, aur Test captain T20 squad mein nahi. Aur yeh sirf captains ki kahani nahi hai.
+Ek hot take: jis tarah cricket badal raha hai, mujhe lagta hai yeh generation retire hote hi all-format batters khatam ho jaayenge.
 
 Agar aap true cricket fan ho, toh is page ko follow zaroor karo.
+
+Aur trend bhi yahi keh raha hai. India ka T20 captain Test squad mein nahi hai, aur Test captain T20 squad mein nahi.
 
 T20 squad ke batters dekhiye: Shreyas, Tilak, Abhishek, Vaibhav, Ishan, Prabhsimran aur Naman Dhir. Aur Test squad ke batters: Gill, Jaiswal, Rahul, Padikkal, Sai Sudharsan, Pant aur Jurel.
 
@@ -21,7 +23,8 @@ Toh kya all-format batter khatam ho raha hai? Ya yeh sirf current management ki 
 Aapki kya opinion hai? Comment mein batao.
 
 ## On screen (English)
-- Hook: T20 captain Shreyas vs Test captain Gill, split screen, "NOT IN THE TEST SQUAD" / "NOT IN THE T20 SQUAD".
+- Hook: Kohli and Rohit (the last all-format generation), "HOT TAKE" stamp, then "ALL-FORMAT BATTERS: DYING?".
+- Then Shreyas vs Gill split screen, "NOT IN THE TEST SQUAD" / "NOT IN THE T20 SQUAD".
 - Two overlapping circles (yellow T20, white Test). Batter name chips drop into each as you say them. Overlap stays empty: **0 COMMON BATTERS**.
 - Siraj and Gurnoor Brar slide into the overlap, labelled "both bowlers".
 - 2007 → 2024: Dhoni, Kohli, Rohit as stamps, "ALL-FORMAT, EVERY ONE."
