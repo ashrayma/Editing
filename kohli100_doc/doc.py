@@ -25,6 +25,7 @@ Y, INK, PAPER = "#FEDE5C", "#141518", "#F4F1EA"
 TL = json.load(open(os.path.join(HERE, "out", "timeline.json")))
 LINES = TL["lines"]
 LINE = {l["id"]: l for l in LINES}
+NEXT = {a["id"]: b["start"] for a, b in zip(LINES, LINES[1:])}
 END_CARD = 4.0
 TOTAL = round(TL["duration"] + END_CARD, 2)
 os.makedirs(MEDIA, exist_ok=True)
@@ -127,7 +128,21 @@ def bg(t0, t1, mode):
     return i
 
 
+SCENE = {"start": 0.0, "first": True, "late": []}
+
+
+def early(t):
+    """Never leave a scene empty: its first element lands within 0.4 s."""
+    if SCENE["first"]:
+        SCENE["first"] = False
+        if t > SCENE["start"] + 0.4:
+            SCENE["late"].append((round(SCENE["start"], 2), round(t - SCENE["start"], 2)))
+            return SCENE["start"] + 0.4
+    return t
+
+
 def enter(sel, t, kind="up", d=0.55):
+    t = early(t)
     fr = {"up": "{opacity:0,y:46}", "left": "{opacity:0,x:-70}", "right": "{opacity:0,x:70}", "pop": "{opacity:0,scale:.6}",
           "drop": "{opacity:0,y:-90,rotation:6}", "fade": "{opacity:0}"}[kind]
     to = {"up": "{opacity:1,y:0", "left": "{opacity:1,x:0", "right": "{opacity:1,x:0", "pop": "{opacity:1,scale:1",
@@ -187,6 +202,7 @@ def pola(name, t0, t1, at, cx, cy, w, mode, label=None, desc=None, rot=0.0, bw=F
     if h == maxh:
         w = h * iw / ih
     i = nid("pl")
+    at = early(at)
     cap = ""
     if label:
         cap += f'<div class="p-lab" style="color:{fg(mode)}">{esc(label)}</div>'
@@ -412,7 +428,7 @@ def subtitles(c0, c1):
                 pieces[k - 1] = pieces[k - 1] + nxt
         for k, p in enumerate(pieces):
             a = p[0][1]
-            b = pieces[k + 1][0][1] if k + 1 < len(pieces) else ln["end"] + 0.25
+            b = pieces[k + 1][0][1] if k + 1 < len(pieces) else min(ln["end"] + 0.25, NEXT.get(ln["id"], 1e9) - 0.02)
             a, b = max(a, c0), min(b, c1)
             if b - a > 0.1:
                 add(f'<div class="clip subt" {ca(a, b - a)} style="z-index:900"><span>{esc(" ".join(x[0] for x in p))}</span></div>')
@@ -786,6 +802,7 @@ def build():
             if c0 <= t < c1:
                 t1 = min(t1, c1)
                 bg(t, t1, mode)
+                SCENE["start"], SCENE["first"] = t, True
                 f(t, t1)
         subtitles(c0, c1)
         anim(f'tl.fromTo("#cam",{{scale:1.0,x:-4}},{{scale:1.01,x:4,duration:5.0,ease:"sine.inOut",repeat:{int((c1 - c0) / 5) + 1},yoyo:true}},0)')
@@ -797,6 +814,7 @@ def build():
         print(f"chunk {k}: {c0:7.2f}-{c1:7.2f}  {len(els)} layers")
     json.dump({"total": TOTAL, "events": sorted(events)}, open(os.path.join(HERE, "out", "events.json"), "w"))
     json.dump(chunks, open(os.path.join(HERE, "out", "chunks.json"), "w"))
+    print("scenes whose first element was pulled earlier:", SCENE["late"])
     print(f"doc {TOTAL:.1f}s, {len(sc)} scenes, {len(chunks)} chunks, {len(events)} sfx")
 
 
