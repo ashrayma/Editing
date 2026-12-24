@@ -1,107 +1,52 @@
-# "88 → 100: Kohli's last chase" — long-form script for your VO (Hinglish, numbers in digits)
+# "Virat Kohli: 88 to 100 — The Impossible Chase?" — long-form script (Hinglish, numbers in digits)
 
-Format: YouTube long-form, 16:9, about 8–9 min. Editing style: STYLE.md. Reference: ref_vp10 (stats-desk style: scorecards, calculator, big numbers).
-Read each paragraph as one block; leave a short pause between paragraphs.
+Format: YouTube long-form, 16:9, 9:02 with the end card. Editing style: STYLE.md (from ref_vp11). Story: ref_vp10, rewritten by the creator.
 
-## Script (long-form, about 8–9 min; same story as the reference, beat for beat)
+## Script (the creator's own script, as recorded in vo_raw/voice_215550.m4a; cleaned VO 8:58)
 
-### 1. Cold open: 107 = 107 (0:00)
+### 1. The hook (0:00)
 
-19 December 2026, Ahmedabad. India ke saamne 312 ka target. Shubman Gill 172 not out. Aur doosre end par Virat Kohli, 107 not out. Dono ne milkar 273 runs ki partnership ki, aur India 9 wickets se jeet gaya.
+19 December 2026. Ahmedabad. India ko jeetne ke liye chahiye 312 runs. Ek end par Shubman Gill, jo 172 runs bana chuke hain. Doosre end par Virat Kohli, jo 107 not out hain. India 9 wickets se match jeet jaata hai. Kohli apni 88th international century complete karte hain. Lekin sawaal yeh nahi hai ki Kohli ne ek aur century bana di. Sawaal yeh hai ki kya yeh aadmi cricket history ka sabse bada batting record bhi tod sakta hai? 100 international centuries. Ek aisa number jiske baare mein kabhi lagta tha ki shayad duniya ka koi batsman iske aas-paas bhi nahi pahunch paayega. Sachin Tendulkar ne apne career mein 100 centuries banayi thi. Aur aaj, 14 saal baad, ek aadmi us record se sirf 12 centuries door hai. Lekin kahani mein ek twist hai. Kohli ke paas ab Test cricket nahi hai. T20 International cricket nahi hai. Sirf ODI cricket hai. Aur unki age ho chuki hai 38 saal. Toh kya Virat Kohli sach mein 100 centuries tak pahunch sakte hain? Ya hum fans ek aise record ke peeche bhaag rahe hain, jise todna shayad ab impossible hai? Iska jawaab samajhne ke liye humein wapas jaana padega us din, jab Kohli ne apni pehli century banayi thi.
 
-Lekin is 107 ki kahani 17 saal pehle shuru hui thi. 24 December 2009, Eden Gardens, Kolkata. Wahi opponent, Sri Lanka. Wahi situation, 316 ka chase. Sachin Tendulkar sirf 8 par out ho chuke the. Aur crease par aaya ek 21 saal ka ladka, jisne apni pehli ODI century maari. Score? 107.
+### 2. Where it began (1:02)
 
-Gautam Gambhir ne us din 150 banaye, lekin Player of the Match ka award unhone us ladke ko de diya. Kyunki unhe pata tha, yeh shuruaat hai.
+24 December 2009. Eden Gardens, Kolkata. India ke saamne Sri Lanka ka 316 runs ka target. Sachin Tendulkar sirf 8 runs banakar pavilion laut chuke the. Aur crease par aaye ek 21 saal ke Virat Kohli. Us waqt kisi ko nahi pata tha ki yeh ladka ek din Sachin ke sabse bade records ko challenge karega. Kohli ne 114 balls mein 107 runs banaye. Gautam Gambhir ne doosre end se 150 runs ki innings kheli. India ne match jeeta, aur Gambhir ko Player of the Match award mila. Lekin unhone apna award Kohli ke saath share kiya. Sochiye, ek young player, apna pehla ODI hundred, aur uske saamne ek aisa career khada tha, jiska comparison duniya ke greatest batsman se hone wala tha. Pehla international hundred: 107. Aur 17 saal baad, 88th international hundred: phir 107. Same opponent. Same format. Aur dono innings ke beech ek aisi journey, jo cricket history ki sabse extraordinary journeys mein se ek hai.
 
-Pehla hundred: 107. 88th hundred: 107. Same opponent, same chase, 17 saal ka gap. Aur in dono 107s mein ek farq hai, jo aapko is video ke end mein pata chalega.
+### 3. Sachin's 100th (1:50)
 
-Lekin pehle woh sawaal, jo aaj poora desh pooch raha hai. Kya Virat Kohli 100 international hundreds tak pahunchenge?
+Lekin 100 international centuries ka pressure kya hota hai, yeh samajhna hai toh Sachin ki kahani samajhni padegi. 12 March 2011. World Cup. South Africa ke khilaaf Sachin ne apna 99th international hundred banaya. Ab poore desh ko lag raha tha ki 100th hundred bas aane hi wala hai. India ne World Cup jeeta. Sachin ko teammates ne kandhon par uthaya. Lekin World Cup jeetne ke baad bhi woh 100th hundred nahi aaya. England tour guzra. Australia tour guzra. Aur phir November 2011 mein Wankhede Stadium par West Indies ke khilaaf Sachin 94 runs par out ho gaye. Poora stadium unke hundred ka intezaar kar raha tha. Lekin woh intezaar khatam nahi hua. Har match ke saath pressure badhta gaya. Headlines badalti gayi. Aur Sachin ke har innings ke saath ek hi sawaal jud gaya. Aaj 100th hundred aayega? Finally, 16 March 2012. Bangladesh ke khilaaf Mirpur mein Sachin ne apna 100th international hundred complete kiya. 99 se 100 tak pahunchne mein lage 370 din. Aur ek interesting coincidence dekhiye. Sirf do din baad, 18 March 2012, Pakistan ke khilaaf Asia Cup match mein Virat Kohli ne 183 runs ki innings kheli. Pakistan ka target tha 330. Aur Kohli ne Sachin ke aakhri ODI mein apni batting se poori duniya ko bata diya ki Indian cricket ka agla superstar kaun hone wala hai.
 
-Agar aap true cricket fan ho, toh is channel ko subscribe zaroor karo.
+### 4. Kohli's own drought (2:59)
 
-### 2. The maths (≈1:00)
+Lekin Sachin ka intezaar dekhne wale Kohli ko bhi ek din samajh aaya ki century banana aur century ka intezaar karna, dono alag cheezein hain. 22 November 2019. Kolkata. Bangladesh ke khilaaf India's first pink-ball Test. Kohli ne apna 70th international hundred banaya. Us waqt kisi ne nahi socha hoga ki agla international hundred aane mein unhe lagbhag teen saal lag jaayenge. Captaincy chali gayi. Form gir gayi. Critics badh gaye. Aur jo player kabhi har doosre match mein century banata hua dikhta tha, uske liye 70 se 71 tak pahunchna bhi mushkil ho gaya. Phir aaya 8 September 2022. Asia Cup. Afghanistan ke khilaaf T20 International. 61 balls. 122 not out. Kohli ka 71st international hundred. 1,020 din ke intezaar ke baad. Aur yahan ek baat samajhna zaroori hai. Agar Kohli 70 ke baad 71 tak pahunchne ke liye itna intezaar kar sakte hain, toh 88 ke baad 100 tak ka safar bhi utna simple nahi hone wala.
 
-Pehle simple maths. Sachin Tendulkar ke 100 international hundreds hain. Kohli ke 88. Barabari ke liye chahiye 12, aur Sachin ko peeche chhodne ke liye 13.
+### 5. Sachin's record falls in front of Sachin (3:48)
 
-Ab kuch log kahenge, IPL bhi jodo na. Theek hai, jodte hain. Kohli ke IPL mein 9 hundreds hain, toh total hua 97. Lekin phir Sachin ka bhi 1 IPL hundred judega, aur woh ho jaayenge 101. Toh IPL jodo ya na jodo, gap wahi rehta hai.
+Lekin 2023 mein Kohli ne woh kar dikhaya jo kabhi impossible lagta tha. 15 November 2023. Wankhede Stadium. World Cup semi-final. India versus New Zealand. Sachin stands mein baithe the. Aur Kohli ne 117 runs ki innings khelkar apna 50th ODI hundred complete kar diya. Sachin ka record tha 49 ODI hundreds. Kohli ne usse peeche chhod diya. Aur sabse khoobsurat moment century ke baad aaya. Kohli ne apna bat uthaya, Sachin ki taraf dekha, aur unke saamne jhukkar salute kiya. Yeh sirf ek record break nahi tha. Yeh ek generation ka doosri generation ko tribute tha. Lekin ab Kohli ke saamne Sachin ka sabse bada record tha. 100 international hundreds.
 
-Aur ek baat yaad rakhna. Is race mein har century ki value same hai. 2010 mein Gwalior mein Sachin ne ODI cricket ka pehla double century maara, 200 not out. Lekin list mein woh bhi sirf 1 century gina gaya.
+### 6. Only one format left (4:25)
 
-### 3. Sachin's 370 days (≈1:45)
+Aur yahin se calculation difficult ho jaati hai. June 2024 mein India ne T20 World Cup jeeta. Kohli ne trophy jeetne ke baad T20 International cricket se retirement announce kar di. May 2025 mein unhone Test cricket ko bhi goodbye keh diya. Aur ab unke international career mein sirf ODI cricket bacha hai. Matlab Sachin ke 100 international hundreds tak pahunchne ke liye Kohli ko apni saari remaining centuries sirf ek format mein banani hongi. Aaj unke paas 57 ODI hundreds hain, 30 Test hundreds aur 1 T20I hundred. Total: 88. Sachin ki barabari ke liye 12 aur. Record todne ke liye 13. Aur ODI cricket mein Kohli already Sachin ko peeche chhod chuke hain. Lekin international cricket ke overall record ki baat alag hai.
 
-Aur 100 ka number kitna bhaari hota hai, yeh Sachin se better koi nahi jaanta.
+### 7. Is he still the same player? (5:02)
 
-12 March 2011, Nagpur, World Cup, South Africa ke khilaf. Sachin ka 99th international hundred. Sabko laga 100th bas kuch hi dino ki baat hai.
+Ab ek uncomfortable question. Kya aaj ka Kohli, 2016 se 2019 wala Kohli hai? Woh period jab Kohli century ko almost routine bana chuke the. 2017 se 2018 ke beech unki batting ek alag hi level par thi. 2018 mein West Indies ke khilaaf lagataar teen ODI hundreds. Guwahati mein 140. Visakhapatnam mein 157 not out. Pune mein 107. Teen consecutive matches. Teen centuries. Aur yahi woh standard hai jiske basis par aaj fans Kohli se expectations rakhte hain. Lekin cricket mein sabse dangerous cheez hoti hai past performance ko future guarantee samajhna. Kohli ab bhi world-class hain. Lekin 100 tak pahunchne ke liye sirf world-class hona kaafi nahi hai. Unhe consistently century conversion karna hoga. Unhe fitness maintain karni hogi. Aur sabse important, unhe playing opportunities milti rehni chahiye.
 
-2 April 2011 ko India World Cup jeet gaya. Sachin ko team ne kandhon par uthaya. Lekin 100th nahi aaya. Phir England tour aaya. Nahi aaya. November 2011, Mumbai, Wankhede, West Indies ke khilaf Test. Sachin 94 par the, poora stadium khada tha. Aur Sachin caught. Phir Australia tour. Phir bhi nahi aaya.
+### 8. An innings bigger than 100 (5:46)
 
-Har match ke pehle ek hi headline: kya aaj aayega Sachin ka 100th? Aur yeh intezaar khatam hua 16 March 2012 ko, Mirpur mein, Bangladesh ke khilaf. Poore 370 din baad. Aur ironically, us din India 5 wickets se match haar gaya.
+Aur yahan main ek aur baat kehna chahta hoon. Kya greatness ko sirf centuries se measure karna chahiye? 23 October 2022. Melbourne Cricket Ground. India versus Pakistan. T20 World Cup. Target 160 runs ka. India 31 par 4 wickets kho chuka tha. Match Pakistan ke control mein tha. Aur phir Kohli ne woh innings kheli jise cricket fans shayad kabhi nahi bhoolenge. Haris Rauf ke 19th over mein do consecutive sixes. Aur aakhir mein Kohli 82 not out. India match jeet gaya. Century nahi thi. 100 runs bhi nahi the. Lekin us innings ka impact kisi bhi century se kam nahi tha. Isiliye 100 international hundreds ka record extraordinary zaroor hai, lekin Kohli ki greatness us number ki mohtaaj nahi hai.
 
-### 4. The baton (≈2:45)
+### 9. The real challenge (6:21)
 
-Aur ab is kahani ka sabse khoobsurat hissa. Sirf 2 din baad, 18 March 2012, Dhaka, Asia Cup, Pakistan ke khilaf. Sachin Tendulkar ka 463rd aur aakhri ODI.
+Ab wapas aate hain asli sawaal par. Kya Kohli ke paas 12 aur international centuries banane ka time hai? Unke career mein ab sirf ODIs hain. Aur 2027 World Cup bhi saamne hai. Har series mein unhe centuries banane ka mauka nahi milega. Kabhi conditions difficult hongi. Kabhi opposition better hogi. Kabhi team ko unse century ke bajaye match-winning 50 ya 70 runs ki zaroorat hogi. Aur age ka factor bhi ignore nahi kiya ja sakta. 38 saal ki age mein international cricket khelna aur agle kuch saalon tak consistently perform karna, dono alag challenges hain. Lekin Kohli ke favour mein ek cheez hai. Unka ODI record. 57 centuries. Chase karte hue extraordinary consistency. Aur woh hunger, jo unki batting mein aaj bhi nazar aati hai. 19 December 2026 ko Sri Lanka ke khilaaf unki 107 not out ki innings iska latest example hai. Woh innings shayad unki sabse aggressive century nahi thi. Lekin usmein maturity thi, game awareness thi, aur partnership ko build karne ki ability thi. Aur kabhi-kabhi greatness ka matlab 100 balls mein 100 banana nahi hota. Greatness ka matlab hota hai team ko jeet tak lekar jaana.
 
-Pakistan ne 329 banaye. Target bahut bada tha. Aur jis ladke ne woh match akele jitaya, woh tha 23 saal ka Virat Kohli. 148 balls mein 183 runs. Sachin ke aakhri ODI mein. Jaise Sachin ne khud baton pass kar diya ho.
+### 10. The two 107s (7:21)
 
-### 5. Kohli's own wait: 1,020 days (≈3:20)
+Ab ek baar phir wapas chalte hain Kolkata 2009 aur Ahmedabad 2026. Dono innings ka score same tha. 107. Lekin in dono innings ke beech ka difference dekhiye. Kolkata mein 21 saal ka Kohli apni pehli ODI century bana raha tha. Ahmedabad mein 38 saal ka Kohli apni 88th international century complete kar raha tha. Ek innings ne duniya ko bataya tha ki ek naya superstar aa gaya hai. Doosri innings ne yaad dilaya ki itne saalon baad bhi us superstar ki bhookh khatam nahi hui. 17 saal. 88 international hundreds. 57 ODI hundreds. Aur saamne ab bhi wahi 100 ka number.
 
-Lekin Kohli ko bhi pata chalna tha ki hundred ka intezaar kya hota hai.
+### 11. The final question (7:52)
 
-23 November 2019, Kolkata, Bangladesh ke khilaf India ka pehla pink-ball Test. Kohli ka 70th international hundred. Aur uske baad? Kuch nahi. Ek saal guzra, do saal guzre. Captaincy chali gayi, form chali gayi, aur har taraf ek hi sawaal: Kohli khatam ho gaye kya?
-
-Aur phir 8 September 2022, Dubai, Asia Cup, Afghanistan ke khilaf. Ek T20 match mein, 61 balls mein 122 not out. 71st hundred, poore 1,020 din baad. Sachin ne 100th ke liye 370 din intezaar kiya tha. Kohli ne 71st ke liye 1,020 din.
-
-### 6. 49 → 50 (≈4:15)
-
-Lekin us drought ke baad jo Kohli wapas aaya, woh pehle se bhi khatarnaak tha.
-
-15 November 2023, Wankhede, World Cup semi-final, New Zealand ke khilaf. Wahi Wankhede jahan Sachin 94 par out hue the. Sachin stands mein baithe the. Aur Kohli ne 117 maare. ODI cricket ka 50th hundred. Woh record jo kabhi nahi tootna tha, Sachin ke saamne, Sachin ke shehar mein toota. Aur Kohli ne bat utha kar, jhuk kar, Sachin ko salaam kiya.
-
-### 7. Only ODIs left (≈4:50)
-
-Lekin uske baad Kohli ne ek ek karke darwaaze band kiye. June 2024 mein T20 World Cup jeet kar T20I se retirement. Aur May 2025 mein Test cricket se bhi, 30 Test hundreds ke saath.
-
-Aaj Kohli ke 57 ODI hundreds hain, 30 Test hundreds, aur 1 T20I hundred. Total 88. Matlab baaki ke 12 hundreds sirf ek format se aayenge: ODI.
-
-### 8. Dubai 2025 (≈5:20)
-
-Aur ODI mein Kohli ko hundred se kaun rok sakta hai?
-
-23 February 2025, Dubai, Champions Trophy, Pakistan. India ko jeet ke liye 2 runs chahiye the, aur Kohli 96 par. Single lete toh 97 par match khatam. Double lete toh 98. Kohli ne four maara. Match bhi jeeta, aur 100 not out.
-
-### 9. The chase-master myth (≈5:45)
-
-Isiliye unhe chase master kehte hain. Lekin numbers ek interesting baat bataate hain. Chase karte hue Kohli ne 172 innings mein 31 hundreds maare, yaani 18.0 percent. Aur pehle batting karte hue 140 innings mein 26 hundreds, yaani 18.6 percent. Matlab chase ho ya na ho, Kohli ka hundred rate lagbhag same hai. Woh chase master nahi, hundred master hain.
-
-### 10. The real calculation (≈6:15)
-
-Ab asli calculation. Kohli ne 312 ODI innings mein 57 hundreds maare. 312 divided by 57, yaani har 5.47 innings mein 1 hundred. Is rate se 12 aur hundreds ke liye chahiye lagbhag 66 innings.
-
-Aur 2026 mein Kohli ne poore saal mein 16 ODI innings kheli. Is speed se 66 innings mein lagenge 4 saal se zyada. Tab tak Kohli 42 ke ho jaayenge.
-
-### 11. The 30-innings window (≈6:45)
-
-Lekin ruko. Kya ho agar Kohli sirf 30 innings aur khelein? Kya 30 innings mein 12 hundreds possible hain?
-
-Jawab hai haan, kyunki Kohli yeh pehle kar chuke hain. 6 July 2017, Jamaica se shuru karke agli 30 ODI innings mein Kohli ne 2,193 runs banaye, aur 12 hundreds maare. October 2018 mein West Indies ke khilaf toh lagatar 3: Guwahati mein 140, Vizag mein 157 not out, aur Pune mein 107.
-
-Problem yeh hai ki aaj ka Kohli, 2018 wala Kohli nahi hai. Unki last 30 innings mein runs aaye 1,563. Aur sabse bada farq hai conversion. Us peak mein Kohli ne 17 baar 50 se zyada banaye, aur unme se 12 ko hundred mein badla. Last 30 innings mein 15 baar 50 plus, lekin hundreds sirf 7.
-
-### 12. Are hundreds everything? (≈7:30)
-
-Aur yahan ek sawaal aur hai. Kya hundreds hi greatness ka measure hain?
-
-Melbourne, 23 October 2022, T20 World Cup, Pakistan ke khilaf. 160 ka chase, India 31 par 4 wickets. 90,000 log MCG mein. 19th over mein Haris Rauf ko lagatar 2 sixes. Kohli 82 not out, aur India jeet gaya. Kohli ki shaayad sabse badi innings. Century? 0. Lekin us innings ko koi nahi bhool sakta.
-
-### 13. The answer in the two 107s (≈8:05)
-
-Toh last mein, wapas chalte hain un do 107s par. Kolkata 2009 mein, 114 balls mein 107, jisme 50 runs boundaries se aaye aur 57 daudkar. Ahmedabad 2026 mein, 111 balls mein 107 not out, jisme sirf 36 runs boundaries se, aur 71 runs daudkar.
-
-38 saal ki umar mein, 21 saal wale Kohli se 14 runs zyada daud kar banaye. Bhookh kam nahi hui, badh gayi hai.
-
-88 se 100 tak ka safar lamba hai. Lekin agar koi yeh kar sakta hai, toh woh yahi hai.
-
-Aapko kya lagta hai, Virat Kohli 100 tak pahunchenge? Haan ya naa, comment mein zaroor batao. Aur aisi hi cricket stories ke liye, channel ko subscribe karo.
+Toh kya Virat Kohli 100 international centuries tak pahunch sakte hain? Mera maanna hai, impossible nahi hai. Lekin easy bhi bilkul nahi hai. Unhe 12 aur hundreds chahiye. Aur unke paas ab sirf ODI cricket hai. Agar woh apni fitness, form aur consistency maintain karte hain, toh possibility zaroor hai. Lekin agar woh 100 tak nahi bhi pahunchte, toh kya unki greatness kam ho jaayegi? Bilkul nahi. Sachin Tendulkar ka 100 hundreds ka record cricket history ka ek monument hai. Aur Virat Kohli ne apne career mein itna kuch achieve kiya hai ki unhe kisi ek number se define karna unfair hoga. Lekin imagine kijiye. Ek din Kohli apna 100th international hundred complete karte hain. Aur scoreboard par woh number 100 dikhta hai. Toh woh sirf ek record nahi hoga. Woh 17 saal ki journey ka final chapter hoga. Ek aise ladke ki journey, jisne 2009 mein apna pehla 107 banaya tha. Aur jisne apne idol ke 100 hundreds ke record ko challenge karne ki himmat ki. Ab faisla aapka hai. Kya Virat Kohli Sachin Tendulkar ke 100 international hundreds ke record ki barabari karenge? Ya 88 hi unke career ka final number reh jaayega? Comments mein apni prediction zaroor bataiye. Aur agar aap bhi Virat Kohli ki is extraordinary journey ke fan hain, toh channel ko subscribe karna mat bhooliye.
 
 ## On screen (our look: charcoal, yellow, white; ideas from the reference, not its design)
 - 0:00 Ahmedabad 107* celebration clip, "107*" big; then a split card: KOLKATA 2009 · 107 (114) · target 316 | AHMEDABAD 2026 · 107* (111) · target 312.
