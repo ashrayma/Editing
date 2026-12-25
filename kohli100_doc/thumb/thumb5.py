@@ -30,7 +30,12 @@ OPTS = {
 }
 BG, FG = b64(os.path.join(HERE, "bg_user.jpg")), b64(os.path.join(HERE, "fg_user.png"))
 outs = []
+import sys
+ONLY = sys.argv[1:]
+LOWW = 720 if ONLY else 860
 for name, (bf, txt, fill, qc, extra) in OPTS.items():
+    if ONLY and name not in ONLY:
+        continue
     html = f"""<html><head><meta charset="utf-8"><style>{FONTS}
 body{{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;background:#0b0c10}}
 .a{{position:absolute}}
@@ -50,16 +55,16 @@ body{{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;backg
 <div class="a bg"></div><div class="a tint"></div><div class="a lights"></div><div class="a halo"></div>
 <div class="a top" id=t><span class=g style="background-image:{GOLD}">100</span>&nbsp;<span class=g style="background-image:{PEARL}">CENTURIES</span></div>
 <img class="a fg" src="{FG}"><div class="a shade"></div>
-<div class="a low" id=l><span class=g>{txt}</span><b>?</b></div>
+<div class="a low" id=l>{f'<span class=g>{txt}?</span>' if ONLY else f'<span class=g>{txt}</span><b>?</b>'}</div>
 <script>
 document.fonts.ready.then(()=>{{
- for (const [id,w,max] of [['t',1095,420],['l',860,200]]) {{
+ for (const [id,w,max] of [['t',1095,420],['l',{LOWW},200]]) {{
    const e=document.getElementById(id); let s=60; e.style.fontSize=s+'px';
    while(e.scrollWidth<w && s<max){{s+=2;e.style.fontSize=s+'px'}}
  }}
  document.body.dataset.ok=1}});
 </script></body></html>"""
-    page, out = os.path.join(HERE, f"_{name}.html"), os.path.join(HERE, f"thumb_{name}.png")
+    page, out = os.path.join(HERE, f"_{name}.html"), os.path.join(HERE, f"thumb_{name}{'_final' if ONLY else ''}.png")
     open(page, "w").write(html)
     subprocess.run(["node", "-e", "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});"
                     f"await p.goto('file://{page}');await p.waitForSelector('body[data-ok]');await p.waitForTimeout(300);await p.screenshot({{path:'{out}'}});await b.close()}})()"], check=True)
@@ -73,4 +78,4 @@ for i, (n, im) in enumerate(outs):
     x, y = (i % 2) * 640, (i // 2) * 220
     sheet.paste(im.resize((640, 360)).crop((0, 140, 640, 360)), (x, y))
     ImageDraw.Draw(sheet).text((x + 8, y + 4), n, fill="#FEDE5C")
-sheet.save(os.path.join(HERE, "F_sheet.jpg"), quality=90); print("ok")
+ONLY or sheet.save(os.path.join(HERE, "F_sheet.jpg"), quality=90); print("ok")
