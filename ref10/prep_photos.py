@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, DST = os.path.join(HERE, "assets", "user"), os.path.join(HERE, "assets", "u")
 os.makedirs(DST, exist_ok=True)
-CROP = {}
+CROP = {"surya": (0.22, 0.2, 0.78, 0.62)}  # head + shoulders for the small round face
 MANUAL = {  # helmet crest circles (x, y, r) in OUTPUT pixels (long side 1100), read off gridded proofs
     "ishan_2023": [(528, 65, 22)], "ishan_2023b": [(626, 153, 30)], "asia23": [(578, 66, 16)], "india_recall": [(292, 62, 20), (312, 80, 22), (324, 98, 14)],
     "wc_bat": [(522, 86, 18), (527, 104, 20)], "cuttack_bat": [(789, 207, 36)], "cuttack_celeb": [(751, 300, 22)],

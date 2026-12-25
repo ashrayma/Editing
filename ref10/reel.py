@@ -101,7 +101,7 @@ def fade(i, start, dur, fin=0.35, fout=0.3):
 
 # ----------------------------------------------------------------------------- building blocks
 
-POS = {"cuttack_celeb": "69% 45%", "cuttack_bat": "70% 40%", "rizwan": "56% 30%", "wc_trophy": "35% 40%", "ishan_2023b": "57% 30%"}
+POS = {"cuttack_celeb": "69% 45%", "cuttack_bat": "70% 40%", "rizwan": "56% 30%", "wc_trophy": "35% 40%", "ishan_2023b": "57% 30%", "sanju": "46% 30%", "surya": "50% 30%"}
 
 
 def still(name, start, dur, dim=0.45, blur=0, push=(1.14, 1.0), drift=(0, -40), z=2, grade="", fin=0.4, fout=0.35, pos=None):
@@ -844,7 +844,7 @@ def build_scenes():
     split(R(102.9), R(107.6) - R(102.9), R(102.95), R(104.6), "ishan_2023b", "57% 30%", "2023", "cuttack_celeb", "69% 45%", "2026")
 
     # ---------------- END: Ishan or Sanju?
-    split(R(107.6), TOTAL - R(107.6), R(107.65), R(110.9), "wc_trophy", "35% 40%", "ISHAN", "sanju", "50% 25%", "SANJU?", mid="OR")
+    split(R(107.6), TOTAL - R(107.6), R(107.65), R(110.9), "wc_trophy", "35% 40%", "ISHAN", "sanju", "46% 30%", "SANJU?", mid="OR")
     ec = nid("ec")
     box(ec, CAP_END, TOTAL - CAP_END, "endq", "", '<div class="eqq">ONE NAME IN THE COMMENTS</div><div class="eqf">FOLLOW FOR MORE</div>')
     events.append((CAP_END, "ding"))
