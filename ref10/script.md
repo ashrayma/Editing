@@ -70,3 +70,54 @@ Dropped:
 - "82 at No. 3". His batting position isn't confirmed.
 - "Do Bihari top 3". Unclear and unverified.
 - "Highest T20I run-scorer in a calendar year" without "Full Member". Austria's Karanbir Singh made 1,488 in 2025, so the script always says Full Member.
+
+## VO edit (creator's take, src/vo_raw.m4a, 113 s raw -> 74.1 s)
+- Pieces (raw s): 1.30–17.42, 21.75–30.10, 33.70–54.30, 60.60–86.73, 89.00–112.30. Speed x1.12, long pauses shrunk.
+- Cut:
+  - The false start "December 2023, South Africa tour…" (17.4–21.7).
+  - The doubled "na selection, na koi possibility" (first take, 30.1–33.7).
+  - The World Cup stats line said three times (54.4–60.5); the last clean take at 60.6 is kept.
+  - The doubled "aur usi innings mein" (86.7–89.0).
+- Checked by re-transcribing the cut: no repeats.
+- Said on the take vs the script: "highest ever from any Test-playing nation". That is the same as Full Member (all 12 Full Members play Tests), so it's correct.
+
+Raw word map (for scene times):
+- **Hook**
+  - two years ago… T20 history: 1.5–8.1
+  - 1343 ek hi saal mein: 8.2–10.6
+  - Rizwan nahi: 10.8
+  - Surya: 11.7
+  - …full member…: 12.6–16.3
+- **The fall**
+  - aur shuruaat toh dekho: 16.3–17.4
+  - December 2023 SA tour… laut aaye: 21.8–25.3
+  - mentally thak: 25.7–26.6
+  - Feb 2024… contract bhi chala gaya: 27.1–30.0
+  - na selection na possibility: 33.8–35.5
+  - log bole career khatam: 35.5–37.0
+- **The comeback**
+  - par Ishan ne… blame nahi kiya: 37.5–39.1
+  - Jharkhand ke captain: 39.2–40.2
+  - Mushtaq Ali 517: 40.2–44.0
+  - final 49 pe 101: 44.4–45.8
+  - pehla title ever: 46.0–48.3
+  - sirf 2 din baad phone aaya: 49.4–50.9
+  - T20 WC squad mein Ishan Kishan: 50.9–53.3
+- **The World Cup**
+  - WC 317 SR 193: 60.6–64.2
+  - final se ek din pehle… cousin: 64.8–68.1
+  - phir bhi final 25 pe 54… champion: 68.6–72.3
+- **Follow CTA**: 75.3–78.6
+- **Cuttack and the record**
+  - December 2026 Cuttack: 80.3–81.6
+  - India 36 pe 3: 81.9–82.9
+  - Ishan aate hain: 82.9–83.9
+  - 54 pe 82: 84.3–86.4
+  - aur isi innings mein Rizwan 1326 khatam: 89.05–92.8
+  - 1343 ek calendar year: 93.3–95.4
+  - highest… Test-playing nation: 95.4–101.0
+- **Close**
+  - Dec 2023 ka Ishan aur Dec 2026 ka Ishan: 102.9–106.0
+  - zameen aasmaan: 106.0–107.0
+  - T20 mein keeper kaun: 107.6–109.9
+  - Ishan ya Sanju: 110.4–111.8
