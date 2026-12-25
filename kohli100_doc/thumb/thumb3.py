@@ -14,8 +14,8 @@ body{{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;backg
 .a{{position:absolute}}
 .bg{{inset:0;background:url({H('bg_user.jpg')}) center/cover}}
 .vig{{inset:0;background:radial-gradient(ellipse 70% 75% at 52% 55%,rgba(20,30,60,0) 30%,rgba(10,12,18,.75) 100%),linear-gradient(180deg,rgba(10,14,28,.35),rgba(10,14,28,0) 40%)}}
-.glow{{left:330px;top:200px;width:700px;height:480px;background:radial-gradient(ellipse at center,rgba(254,222,92,.28),rgba(254,222,92,0) 70%)}}
-.top{{left:222px;top:8px;text-align:left;font-family:Anton;font-size:178px;line-height:1;letter-spacing:4px;word-spacing:10px;white-space:nowrap;
+.glow{{left:250px;top:120px;width:800px;height:560px;background:radial-gradient(ellipse at center,rgba(254,222,92,.28),rgba(254,222,92,0) 70%)}}
+.top{{left:190px;top:4px;text-align:left;font-family:Anton;font-size:178px;line-height:1;letter-spacing:4px;word-spacing:10px;white-space:nowrap;
   color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.45)}}
 .top b{{font-weight:400;color:#FEDE5C}}
 .fg{{left:0;top:0;width:1280px;height:720px;filter:drop-shadow(0 0 28px rgba(0,0,0,.5))}}
@@ -29,7 +29,7 @@ body{{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;backg
 <div class="a top"><b>100</b> CENTURIES</div>
 <img class="a fg" src="{H('fg_user.png')}"><div class="a shade"></div>
 <div class="a low">IMPOSSIBLE<b>?</b></div>
-<img class="a logo" src="{b64(os.path.join(HERE, '..', '..', 'kohli_countdown', 'assets', 'logo.png'))}">
+<!--logo removed--><img style="display:none" class="a logo" src="{b64(os.path.join(HERE, '..', '..', 'kohli_countdown', 'assets', 'logo.png'))}">
 </body></html>"""
 page, out = os.path.join(HERE, "_tC.html"), os.path.join(HERE, "thumb_C.png")
 open(page, "w").write(html)
