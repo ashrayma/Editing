@@ -14,7 +14,14 @@ FONTS = f"""@font-face{{font-family:BSD;src:url({FD('big-shoulders-display-latin
 @font-face{{font-family:MB;src:url({FD('montserrat-latin-900-normal.woff2')})}}
 @font-face{{font-family:BN;src:url({FD('bebas-neue-latin-400-normal.woff2')})}}"""
 BG, FG = b64(os.path.join(HERE, "bg_user.jpg")), b64(os.path.join(HERE, "fg_user.png"))
+D1 = ("LG", "linear-gradient(180deg,#FFF3C4 0%,#F4D27A 45%,#C9963A 100%)", None,
+      "linear-gradient(180deg,rgba(14,36,92,.72),rgba(8,18,48,.85))", "MB", "#ffffff", "#F4C95D")
 LOOKS = {
+ "D1a": D1[:2] + ("linear-gradient(180deg,#FFC27A 0%,#FF9A3C 50%,#F06A1E 100%)",) + D1[3:],   # saffron
+ "D1b": D1[:2] + ("linear-gradient(180deg,#E9FBFF 0%,#8FE3FF 50%,#38B8F0 100%)",) + D1[3:],   # ice blue
+ "D1c": D1[:2] + ("linear-gradient(180deg,#FFFFFF 0%,#FBE7B0 55%,#E9C46A 100%)",) + D1[3:],   # pearl to gold
+}
+OLD = {
  # name: (top font, 100 fill, CENTURIES fill, bg tint, bottom font, bottom fill, ? colour)
  "D1": ("LG", "linear-gradient(180deg,#FFF3C4 0%,#F4D27A 45%,#C9963A 100%)", "linear-gradient(180deg,#ffffff,#e9edf5)",
         "linear-gradient(180deg,rgba(14,36,92,.72),rgba(8,18,48,.85))", "MB", "#ffffff", "#F4C95D"),
@@ -37,7 +44,7 @@ body{{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;backg
 .n{{background-image:{c100}}} .c{{background-image:{cc}}}
 .fg{{left:0;top:0;width:1280px;height:720px;filter:drop-shadow(0 0 30px rgba(0,0,0,.55))}}
 .shade{{left:0;right:0;bottom:0;height:240px;background:linear-gradient(0deg,rgba(6,8,14,.8) 15%,rgba(6,8,14,0))}}
-.low{{left:50%;transform:translateX(-50%);bottom:4px;white-space:nowrap;font-family:{bf};line-height:.9;color:{bc};text-shadow:0 8px 30px rgba(0,0,0,.6)}}
+.low{{left:50%;transform:translateX(-50%);bottom:18px;white-space:nowrap;font-family:{bf};line-height:.9;color:{bc};text-shadow:0 8px 30px rgba(0,0,0,.6)}}
 .low b{{font-weight:inherit;color:{qc}}}
 </style></head><body>
 <div class="a bg"></div><div class="a tint"></div><div class="a lights"></div><div class="a halo"></div>
@@ -46,7 +53,7 @@ body{{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;backg
 <div class="a low" id=l>IMPOSSIBLE<b>?</b></div>
 <script>
 document.fonts.ready.then(()=>{{
- for (const [id,w,max] of [['t',1095,420],['l',1180,240]]) {{
+ for (const [id,w,max] of [['t',1095,420],['l',860,240]]) {{
    const e=document.getElementById(id); let s=60; e.style.fontSize=s+'px';
    while(e.scrollWidth<w && s<max){{s+=2;e.style.fontSize=s+'px'}}
    const r=document.createRange(); r.selectNodeContents(e); const wd=r.getBoundingClientRect().width;
