@@ -13,6 +13,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import shutil
 
 from PIL import Image
@@ -67,6 +68,13 @@ def media(path):
 
 
 def add(h):
+    m = re.match(r"<\w+([^>]*)>", h)
+    attrs = m.group(1) if m else ""
+    if SCENE.get("on") and 'class="clip' in attrs and not re.search(r'class="clip (bg|subt|credit|subchip|wstripe)', attrs):
+        zi = re.search(r"z-index:(\d+)", attrs)
+        w = nid("ex")
+        h = f'<div class="exw" id="{w}" style="z-index:{zi.group(1) if zi else 10}">{h}</div>'
+        SCENE["ids"].append(w)
     els.append(h)
 
 
@@ -83,6 +91,10 @@ def ca(t0, dur):
 
 
 def ph(name):
+    if name.startswith("st:"):
+        p = os.path.join("assets", "st", name[3:] + ".jpg")
+        with Image.open(os.path.join(HERE, p)) as im:
+            return p, im.size
     p = next(os.path.join("assets", "ph", name + e) for e in (".jpg", ".png", ".webp")
              if os.path.exists(os.path.join(HERE, "assets", "ph", name + e)))
     with Image.open(os.path.join(HERE, p)) as im:
@@ -119,35 +131,76 @@ def fg(mode):
 
 # ----------------------------------------------------------------------------- building blocks
 
-def bg(t0, t1, mode):
+def bg(t0, t1, mode, trans=None):
     i = nid("bg")
     dots = "".join(f'<i style="left:{x}%;top:{y}%;width:{s}px;height:{s}px"></i>'
                    for x, y, s in ((8, 14, 220), (78, 10, 160), (64, 66, 260), (22, 74, 140), (44, 30, 110), (90, 52, 190)))
     add(f'<div id="{i}" class="clip bg bg-{mode}" {ca(t0, t1 - t0)} style="z-index:{z()}"><div class="bok" id="{i}b">{dots}</div></div>')
     anim(f'tl.fromTo("#{i}b",{{x:0,y:0}},{{x:-60,y:-30,duration:{max(0.5, t1 - t0):.2f},ease:"none"}},{L(t0)})')
+    if trans:
+        T0 = L(t0)
+        cx, cy = [(50, 50), (85, 20), (15, 80), (70, 70), (30, 30)][_n[0] % 5]
+        fr, to = {
+            "circle": (f'"circle(0% at {cx}% {cy}%)"', f'"circle(150% at {cx}% {cy}%)"'),
+            "wipeL": ('"inset(0% 100% 0% 0%)"', '"inset(0% 0% 0% 0%)"'),
+            "wipeR": ('"inset(0% 0% 0% 100%)"', '"inset(0% 0% 0% 0%)"'),
+            "wipeUp": ('"inset(100% 0% 0% 0%)"', '"inset(0% 0% 0% 0%)"'),
+            "diag": ('"polygon(0% 0%, 0% 0%, 0% 0%)"', '"polygon(0% 0%, 260% 0%, 0% 260%)"'),
+            "diag2": ('"polygon(100% 100%, 100% 100%, 100% 100%)"', '"polygon(100% 100%, -160% 100%, 100% -160%)"'),
+        }[trans]
+        anim(f'tl.fromTo("#{i}",{{clipPath:{fr}}},{{clipPath:{to},duration:0.6,ease:"power3.inOut"}},{T0})')
+        anim(f'tl.set("#{i}",{{clipPath:"none"}},{L(t0 + 0.62)})')
+        if trans in ("wipeL", "wipeR", "wipeUp"):
+            j = nid("ws")
+            vert = trans == "wipeUp"
+            st = "left:0;right:0;height:26px;top:100%" if vert else "top:0;bottom:0;width:26px;left:" + ("0%" if trans == "wipeL" else "100%")
+            add(f'<div id="{j}" class="clip wstripe" {ca(t0, 0.7)} style="{st};z-index:{z()}"></div>')
+            prop = ("top", "100%", "-3%") if vert else ("left", "-2%", "100%") if trans == "wipeL" else ("left", "100%", "-2%")
+            anim(f'tl.fromTo("#{j}",{{{prop[0]}:"{prop[1]}"}},{{{prop[0]}:"{prop[2]}",duration:0.6,ease:"power3.inOut"}},{T0})')
+        cue(t0, "whoosh", 0.35)
     return i
 
 
-SCENE = {"start": 0.0, "first": True, "late": []}
+SCENE = {"start": 0.0, "first": True, "late": [], "ids": [], "on": False, "txt": "up", "k": 0}
+_pk = [0]
+POLA_STYLES = ["drop", "flip", "slide", "zoom", "spin", "rise", "slide", "flip"]
+TXT_STYLES = ["wipe", "up", "blur", "wipe", "rise", "up"]
+EXITS = ["up", "left", "scale", "right", "blur", "down"]
+TRANS = ["circle", "wipeL", "diag", "wipeUp", "circle", "wipeR", "diag2"]
+EXIT_TW = {"up": "{y:-80,opacity:0}", "left": "{x:-260,opacity:0}", "right": "{x:260,opacity:0}", "scale": "{scale:0.84,opacity:0}",
+           "blur": '{opacity:0,filter:"blur(16px)"}', "down": "{y:110,opacity:0}"}
 
 
 def early(t):
     """Never leave a scene empty: its first element lands within 0.4 s."""
     if SCENE["first"]:
         SCENE["first"] = False
-        if t > SCENE["start"] + 0.4:
+        if t > SCENE["start"] + 0.2:
             SCENE["late"].append((round(SCENE["start"], 2), round(t - SCENE["start"], 2)))
-            return SCENE["start"] + 0.4
+            return SCENE["start"] + 0.2
     return t
 
 
 def enter(sel, t, kind="up", d=0.55):
     t = early(t)
+    if kind == "slide":
+        kind = "slideL"
     fr = {"up": "{opacity:0,y:46}", "left": "{opacity:0,x:-70}", "right": "{opacity:0,x:70}", "pop": "{opacity:0,scale:.6}",
-          "drop": "{opacity:0,y:-90,rotation:6}", "fade": "{opacity:0}"}[kind]
+          "drop": "{opacity:0,y:-120,rotation:8}", "fade": "{opacity:0}",
+          "flip": "{opacity:0,rotationY:-95,transformPerspective:1400}", "slideL": "{opacity:0,x:-820,rotation:-14}",
+          "slideR": "{opacity:0,x:820,rotation:14}", "zoom": '{opacity:0,scale:1.45,filter:"blur(16px)"}',
+          "spin": "{opacity:0,scale:.25,rotation:-35}", "rise": "{opacity:0,y:200}",
+          "wipe": '{clipPath:"inset(-30% 100% -30% -5%)",x:-36}', "blur": '{opacity:0,filter:"blur(14px)",y:18}',
+          "fadeL": "{opacity:0,x:-44}", "slam": '{opacity:0,scale:2.3,filter:"blur(10px)"}',
+          "power": '{scaleY:0.02,filter:"brightness(4)"}'}[kind]
     to = {"up": "{opacity:1,y:0", "left": "{opacity:1,x:0", "right": "{opacity:1,x:0", "pop": "{opacity:1,scale:1",
-          "drop": "{opacity:1,y:0,rotation:0", "fade": "{opacity:1"}[kind]
-    ease = "back.out(1.7)" if kind in ("pop", "drop") else "power3.out"
+          "drop": "{opacity:1,y:0,rotation:0", "fade": "{opacity:1",
+          "flip": "{opacity:1,rotationY:0", "slideL": "{opacity:1,x:0,rotation:0", "slideR": "{opacity:1,x:0,rotation:0",
+          "zoom": '{opacity:1,scale:1,filter:"blur(0px)"', "spin": "{opacity:1,scale:1,rotation:0", "rise": "{opacity:1,y:0",
+          "wipe": '{clipPath:"inset(-30% -5% -30% -5%)",x:0', "blur": '{opacity:1,filter:"blur(0px)",y:0', "fadeL": "{opacity:1,x:0",
+          "slam": '{opacity:1,scale:1,filter:"blur(0px)"', "power": '{scaleY:1,filter:"brightness(1)"'}[kind]
+    ease = {"pop": "back.out(1.7)", "drop": "back.out(1.5)", "spin": "back.out(1.4)", "slam": "expo.out", "power": "power4.out",
+            "slideL": "expo.out", "slideR": "expo.out", "flip": "back.out(1.2)"}.get(kind, "power3.out")
     if t <= 0.05 + OFF[0] and OFF[0] == 0:  # the very first frame shows everything already in place
         return
     anim(f'tl.fromTo("{sel}",{fr},{to},duration:{d},ease:"{ease}"}},{L(t)})')
@@ -165,13 +218,15 @@ def words(t0, t1, items, mode, x=150, width=1620, align="left", top=None, gap=10
         elif kind == "ser":
             inner = f'<div class="w-ser" style="color:{fg(mode)}">{rich(text, mode)}</div>'
         elif kind == "big":
-            inner = f'<div class="w-cap" style="font-size:150px;color:{fg(mode)}">{rich(text, mode)}</div>'
+            inner = f'<div class="w-cap" style="font-size:var(--big,150px);color:{fg(mode)}">{rich(text, mode)}</div>'
         elif kind == "strike":
             inner = f'<div class="w-cap w-strike" style="color:{fg(mode)}">{rich(text, mode)}<b id="{i}s{k}"></b></div>'
         else:
             inner = f'<div class="w-cap" style="color:{fg(mode)}">{rich(text, mode)}</div>'
         parts.append(f'<div id="{i}p{k}" style="margin-bottom:{gap}px">{inner}</div>')
     pos = f"top:{top}px" if top is not None else "top:50%;transform:translateY(-54%)"
+    if width < 1200:
+        pos += ";--cap:104px;--big:122px"
     add(f'<div class="clip wbox" {ca(t0, t1 - t0)} style="left:{x}px;width:{width}px;text-align:{align};{pos};z-index:{z(5)}">{"".join(parts)}</div>')
     for k, (kind, text, at) in enumerate(items):
         if isinstance(at, tuple):  # strike-through: (appear, strike)
@@ -179,7 +234,8 @@ def words(t0, t1, items, mode, x=150, width=1620, align="left", top=None, gap=10
             anim(f'tl.fromTo("#{i}s{k}",{{scaleX:0}},{{scaleX:1,duration:0.35,ease:"power2.out"}},{L(st)})')
             anim(f'tl.to("#{i}p{k}",{{opacity:.45,duration:0.3}},{L(st)})')
             cue(st, "whoosh", 0.4)
-        enter(f"#{i}p{k}", max(t0, at), "pop" if kind in ("num", "big") else "up")
+        style = "slam" if kind == "num" else "fadeL" if kind == "ser" else "pop" if kind == "tag" else SCENE["txt"]
+        enter(f"#{i}p{k}", max(t0, at), style, 0.6 if style in ("wipe", "slam") else 0.55)
         cue(max(t0, at), "impact" if kind in ("num", "big") else "soft", 0.5 if kind in ("num", "big") else 0.3)
     return i
 
@@ -190,11 +246,26 @@ def counter(i, target, t, d=1.0, dec=0, comma=False, suffix=""):
          f'onUpdate:()=>{{e.textContent={fmt}+"{suffix}"}}}},{L(t)})}})()')
 
 
+def credit_for(name):
+    if name.startswith("st:"):
+        src = name[3:].split("_")[0]
+        return "VIDEO STILL: " + {"wc23": "ICC", "mcg22": "ICC", "ac22": "ACC"}.get(src, "BCCI")
+    return CREDIT.get(name, BCCI)
+
+
 def credit(t0, t1, txt, mode):
-    add(f'<div class="clip credit cr-{mode}" {ca(t0, t1 - t0)} style="z-index:{z()}">{esc(txt)}</div>')
+    seen = SCENE.setdefault("cr", {})
+    if seen.get("_s") != SCENE["start"]:
+        seen.clear()
+        seen["_s"] = SCENE["start"]
+    if txt in seen:
+        return
+    n = len(seen) - 1
+    seen[txt] = n
+    add(f'<div class="clip credit cr-{mode}" {ca(t0, t1 - t0)} style="z-index:{z()};margin-bottom:{n * 24}px">{esc(txt)}</div>')
 
 
-def pola(name, t0, t1, at, cx, cy, w, mode, label=None, desc=None, rot=0.0, bw=False, dim=None, maxh=640):
+def pola(name, t0, t1, at, cx, cy, w, mode, label=None, desc=None, rot=0.0, bw=False, dim=None, maxh=640, style=None):
     """Polaroid card: white border, name in caps below, one italic line under it. Never upscaled past 2x."""
     p, (iw, ih) = ph(name)
     w = min(w, iw * 2)
@@ -212,14 +283,21 @@ def pola(name, t0, t1, at, cx, cy, w, mode, label=None, desc=None, rot=0.0, bw=F
     add(f'<div id="{i}" class="clip pola" {ca(at, t1 - at)} style="left:{cx - w / 2 - 14:.0f}px;top:{cy - h / 2 - 14:.0f}px;z-index:{z(3)}">'
         f'<div class="p-card" style="width:{w:.0f}px;height:{h:.0f}px;transform:rotate({rot}deg)"><div class="p-in" id="{i}m" style="filter:{flt}">'
         f'<img src="{media(p)}"></div></div><div class="p-cap" id="{i}c">{cap}</div></div>')
-    enter(f"#{i}", at, "drop", 0.6)
+    if style is None:
+        style = POLA_STYLES[_pk[0] % len(POLA_STYLES)]
+        _pk[0] += 1
+    if style == "slide":
+        style = "slideR" if cx > W / 2 else "slideL"
+    enter(f"#{i}", at, style, 0.75)
     if label or desc:
-        enter(f"#{i}c", at + 0.35, "up", 0.4)
+        enter(f"#{i}c", at + 0.4, "wipe", 0.5)
+    dx = -22 if cx > W / 2 else 22
+    anim(f'tl.fromTo("#{i} .p-card",{{x:0,y:0}},{{x:{dx},y:-8,duration:{max(0.5, t1 - at - 0.8):.2f},ease:"sine.inOut"}},{L(at + 0.8)})')
     anim(f'tl.fromTo("#{i}m img",{{scale:1}},{{scale:1.07,duration:{max(0.5, t1 - at):.2f},ease:"none"}},{L(at)})')
     if dim:
         anim(f'tl.to("#{i}",{{opacity:.35,filter:"grayscale(1)",duration:0.4}},{L(dim)})')
     cue(at, "click", 0.5)
-    credit(at, t1, CREDIT.get(name, BCCI), mode)
+    credit(at, t1, credit_for(name), mode)
     return i
 
 
@@ -240,6 +318,42 @@ def tv(name, t0, t1, cx, cy, w, mode, source):
     return i
 
 
+_vl = {}
+
+
+def vlen(name):
+    if name not in _vl:
+        _vl[name] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                          os.path.join(HERE, "clips", name + ".mp4")], capture_output=True, text=True).stdout)
+    return _vl[name]
+
+
+VCREDIT = {"wc": "ICC", "mcg": "ICC", "ac": "ACC"}
+
+
+def tvclip(name, t0, t1, cx, cy, w, mode, source, vin=0.0, pos="50% 40%", zoom=1.0):
+    """A clip playing inside the TV set: the set rises in, the screen powers on, the picture slowly pushes in."""
+    sw, sh = w - 40, (w - 40) * 9 / 16
+    i = nid("tc")
+    t0 = early(t0)
+    play = min(t1 - t0, vlen(name) - vin)
+    add(f'<div id="{i}" class="clip tvset" {ca(t0, t1 - t0)} style="left:{cx - w / 2:.0f}px;top:{cy - (sh + 40) / 2:.0f}px;width:{w:.0f}px;z-index:{z(3)}">'
+        f'<div class="tv-bez" style="height:{sh + 40:.0f}px"><div class="tv-scr" id="{i}s" style="width:{sw:.0f}px;height:{sh:.0f}px">'
+        f'<div id="{i}m" style="position:absolute;inset:0;transform:scale({zoom});transform-origin:50% 25%">'
+        f'<img src="{media("clips/" + name + "_last.jpg")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos}">'
+        f'<video src="{media("clips/" + name + ".mp4")}" muted playsinline class="clip" {ca(t0, play)} data-media-start="{vin}" '
+        f'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos}"></video></div>'
+        f'<div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div>'
+        f'<div class="tv-src" style="color:{fg(mode)}">{esc(source)}</div></div>')
+    enter(f"#{i}", t0, "rise", 0.6)
+    enter(f"#{i}s", t0 + 0.25, "power", 0.45)
+    anim(f'tl.fromTo("#{i}m",{{scale:{zoom}}},{{scale:{zoom * 1.08:.3f},duration:{max(0.5, t1 - t0):.2f},ease:"none"}},{L(t0)})')
+    cue(t0, "whoosh", 0.4)
+    cue(t0 + 0.25, "click", 0.4)
+    credit(t0, t1, "VIDEO: " + VCREDIT.get(name.split("_")[0], "BCCI"), mode)
+    return i
+
+
 def bignum(t0, t1, at, value, label, mode, x=None, size=380, lead=None, count=True, dec=0, comma=False, suffix="", top=None):
     i = nid("bn")
     col = Y if mode == "ink" else INK
@@ -251,7 +365,10 @@ def bignum(t0, t1, at, value, label, mode, x=None, size=380, lead=None, count=Tr
         xs += f";top:{top}px;transform:none"
     add(f'<div class="clip nbox" {ca(t0, t1 - t0)} style="{xs};z-index:{z(5)}" id="{i}b">{ld}<div class="n-big" style="font-size:{size}px;color:{col}">'
         f'<span id="{i}">{esc(value)}</span></div><div class="w-tag tag-{mode}" style="display:inline-block">{esc(label)}</div></div>')
-    enter(f"#{i}b", at, "pop", 0.6)
+    enter(f"#{i}b", at, "slam", 0.7)
+    rx = f"left:{x}px;width:{size * 0.5 * len(value):.0f}px" if x is not None else "left:0;right:0"
+    add(f'<div class="clip ring2" id="{i}r" {ca(at, 1.4)} style="{rx};z-index:{z()}"><i></i></div>')
+    anim(f'tl.fromTo("#{i}r i",{{scale:0.2,opacity:0.9}},{{scale:1.9,opacity:0,duration:1.2,ease:"power2.out"}},{L(at + 0.05)})')
     if count and num > 0:
         counter(i, num, at, 1.0 if num < 200 else 1.4, dec, comma, sfx)
     cue(at, "impact", 0.6)
@@ -436,6 +553,23 @@ def subtitles(c0, c1):
 
 # ----------------------------------------------------------------------------- the edit
 
+def side(name, a, b, at=None, pos="right", mode="ink", label=None, desc=None, w=600, maxh=640, cy=500, style=None, rot=None, dim=None, bw=False):
+    """Photo on one side of the frame (the words take the other side)."""
+    cx = 1450 if pos == "right" else 470
+    r = rot if rot is not None else (2.5 if pos == "right" else -2.5)
+    return pola(name, a, b, a + 0.05 if at is None else at, cx, cy, w, mode, label, desc, rot=r, maxh=maxh, style=style, dim=dim, bw=bw)
+
+
+def TX(a, b, items, mode, pos="left", top=None):
+    """Words beside a side photo."""
+    x, width = (150, 960) if pos == "left" else (870, 960)
+    return words(a, b, items, mode, x=x, width=width, top=top)
+
+
+def TVL(name, a, b, mode, source, vin=0.0, pos="50% 40%", zoom=1.0, cx=640, w=1040):
+    return tvclip(name, a, b, cx, 520, w, mode, source, vin=vin, pos=pos, zoom=zoom)
+
+
 def scenes():
     S = []
 
@@ -443,183 +577,243 @@ def scenes():
         S.append((t, mode, f))
 
     # 1 — the hook ------------------------------------------------------------------------------------------
-    sc(0.0, "ink", lambda a, b: (tv("kohli26_raise", a, b, 640, 520, 1040, "ink", "IND v SL · 3RD ODI · AHMEDABAD · 19 DEC 2026"),
+    sc(0.0, "ink", lambda a, b: (TVL("ahm_raise", a, b, "ink", "IND v SL · 3RD ODI · AHMEDABAD · 19 DEC 2026", pos="50% 62%"),
                                 words(a, b, [("ser", "19 December 2026,", a), ("cap", "AHMEDABAD.", A("a01", "Ahmedabad")),
                                              ("tag", "TARGET  312", A("a01", "312"))], "ink", x=1230, width=600)))
-    sc(A("a02"), "paper", lambda a, b: (bignum(a, b, a + 0.1, "172*", "SHUBMAN GILL", "paper", x=230, size=300, lead="At one end,"),
-                                       pola("kohli26_walkout", a, b, A("a03", "Kohli"), 1360, 470, 560, "paper", "VIRAT KOHLI", "107 not out at the other", rot=3),
-                                       words(a, b, [("tag", "STAND · 273", A("a03", "Kohli"))], "paper", x=760, width=400, align="center", top=900)))
-    sc(A("a03", "India"), "ink", lambda a, b: words(a, b, [("ser", "India win by", a), ("cap", "*9* WICKETS.", A("a03", "9"))], "ink"))
-    sc(A("a03", "88th"), "yel", lambda a, b: bignum(a, b, a + 0.05, "88", "INTERNATIONAL CENTURY", "yel", lead="Kohli's", size=420))
-    sc(A("a04"), "ink", lambda a, b: words(a, b, [("ser", "But the question isn't", a), ("strike", "ANOTHER CENTURY.", (A("a04", "another"), A("a04", "It's"))),
-                                                   ("ser", "It's whether he can break", A("a04", "break")), ("cap", "THE *BIGGEST* RECORD.", A("a04", "biggest"))], "ink"))
-    sc(A("a05"), "yel", lambda a, b: bignum(a, b, a + 0.05, "100", "INTERNATIONAL CENTURIES", "yel", size=460))
-    sc(A("a06"), "paper", lambda a, b: words(a, b, [("ser", "A number no batter, it once seemed,", a), ("cap", "WOULD EVEN GET *CLOSE* TO.", A("a06", "close"))], "paper"))
-    sc(A("a07"), "ink", lambda a, b: (pola("sachin_raise", a, b, a, 470, 500, 420, "ink", "SACHIN TENDULKAR", "100 international hundreds", rot=-2),
+    sc(A("a02"), "paper", lambda a, b: (bignum(a, b, a + 0.1, "172*", "SHUBMAN GILL", "paper", x=180, size=280, lead="At one end,"),
+                                       tvclip("ahm_gill", a, b, 1300, 470, 960, "paper", "GILL'S HUNDRED · AHMEDABAD 2026", pos="50% 70%"),
+                                       words(a, b, [("tag", "STAND · 273", A("a03", "Kohli"))], "paper", x=180, width=600, top=860)))
+    sc(A("a03", "India"), "ink", lambda a, b: (TX(a, b, [("ser", "India win by", a), ("cap", "*9* WICKETS.", A("a03", "9"))], "ink"),
+                                              side("st:ahm26_18.0", a, b, mode="ink", label="AHMEDABAD", desc="a full house celebrates")))
+    sc(A("a03", "88th"), "yel", lambda a, b: (side("kohli26_walkout", a, b, pos="left", mode="yel", label="VIRAT KOHLI", desc="107 not out"),
+                                             bignum(a, b, a + 0.05, "88", "INTERNATIONAL CENTURY", "yel", x=1000, size=420, lead="Kohli's")))
+    sc(A("a04"), "ink", lambda a, b: (TX(a, b, [("ser", "But the question isn't", a), ("strike", "ANOTHER CENTURY.", (A("a04", "another"), A("a04", "It's"))),
+                                                ("ser", "It's whether he can break", A("a04", "break")), ("cap", "THE *BIGGEST* RECORD.", A("a04", "biggest"))], "ink"),
+                                     side("L_kohli_cap_glasses", a, b, mode="ink", w=640)))
+    sc(A("a05"), "yel", lambda a, b: (side("sachin_raise", a, b, pos="left", mode="yel", label="SACHIN TENDULKAR", desc="the only man with 100", w=460),
+                                     bignum(a, b, a + 0.05, "100", "INTERNATIONAL CENTURIES", "yel", x=900, size=420)))
+    sc(A("a06"), "paper", lambda a, b: (TX(a, b, [("ser", "A number no batter, it once seemed,", a), ("cap", "WOULD EVEN GET *CLOSE* TO.", A("a06", "close"))], "paper"),
+                                       side("L_st_nz_raise", a, b, mode="paper", label="SACHIN", desc="out on his own")))
+    sc(A("a07"), "ink", lambda a, b: (pola("L_st_raise_tall", a, b, a, 470, 500, 420, "ink", "SACHIN TENDULKAR", "100 international hundreds", rot=-2),
                                      words(a, b, [("ser", "14 years later,", A("a07", "14")), ("cap", "*12* AWAY.", A("a07", "12"))], "ink", x=900, width=880, top=250),
                                      progress(a, b, A("a07", "one"), 88, "ink", top=600, label="ONE MAN · INTL HUNDREDS", left=900)))
-    sc(A("a08"), "paper", lambda a, b: (words(a, b, [("ser", "But there's", a), ("cap", "A *TWIST*.", A("a08", "twist"))], "paper", top=220),
-                                       chips(a, b, [("TESTS", A("a08", "Tests"), "strike"), ("T20Is", A("a08", "T20"), "strike"), ("ODIs ONLY", A("a08", "Only"), "hi")], "paper", top=600)))
-    sc(A("a09"), "yel", lambda a, b: bignum(a, b, a + 0.05, "38", "YEARS OLD", "yel", lead="And he is now", size=420))
-    sc(A("a10"), "ink", lambda a, b: words(a, b, [("ser", "So,", a), ("cap", "CAN HE REALLY", a + 0.3), ("cap", "REACH *100*?", A("a10", "100"))], "ink"))
-    sc(A("a11"), "paper", lambda a, b: words(a, b, [("ser", "Or are we fans chasing", a), ("cap", "THE *IMPOSSIBLE*?", A("a11", "impossible"))], "paper"))
-    sc(A("a12"), "ink", lambda a, b: (words(a, b, [("ser", "To answer that,", a), ("cap", "GO BACK TO", A("a12", "back")), ("cap", "*CENTURY NO. 1*.", A("a12", "first"))], "ink"),
+    sc(A("a08"), "paper", lambda a, b: (words(a, b, [("ser", "But there's", a), ("cap", "A *TWIST*.", A("a08", "twist"))], "paper", top=220, width=900),
+                                       chips(a, b, [("TESTS", A("a08", "Tests"), "strike"), ("T20Is", A("a08", "T20"), "strike"), ("ODIs ONLY", A("a08", "Only"), "hi")], "paper", top=600),
+                                       pola("kohli_test_back", a, b, a + 0.05, 1560, 420, 440, "paper", "NO MORE WHITES", "Tests: retired", rot=3, maxh=520)))
+    sc(A("a09"), "yel", lambda a, b: (side("L_kohli_hands", a, b, pos="left", mode="yel", label="VIRAT KOHLI", desc="born 5 November 1988"),
+                                     bignum(a, b, a + 0.05, "38", "YEARS OLD", "yel", x=1050, size=420, lead="And he is now")))
+    sc(A("a10"), "ink", lambda a, b: (TX(a, b, [("ser", "So,", a), ("cap", "CAN HE REALLY", a + 0.3), ("cap", "REACH *100*?", A("a10", "100"))], "ink"),
+                                     side("L_kohli_t20_lookup", a, b, mode="ink")))
+    sc(A("a11"), "paper", lambda a, b: (TX(a, b, [("ser", "Or are we fans chasing", a), ("cap", "THE *IMPOSSIBLE*?", A("a11", "impossible"))], "paper", pos="right"),
+                                       side("L_kohli_odi_bat_raise", a, b, pos="left", mode="paper")))
+    sc(A("a12"), "ink", lambda a, b: (TX(a, b, [("ser", "To answer that,", a), ("cap", "GO BACK TO", A("a12", "back")), ("cap", "*CENTURY NO. 1*.", A("a12", "first"))], "ink"),
+                                     side("st:kol09_0.8", a, b, mode="ink", label="2009", desc="where it all began", style="zoom"),
                                      subscribe_chip(a + 0.4)))
     # 2 — where it began ------------------------------------------------------------------------------------
-    sc(A("b01"), "ink", lambda a, b: (tv("young_kohli", a, b, 640, 520, 1040, "ink", "KOLKATA · 24 DECEMBER 2009"),
+    sc(A("b01"), "ink", lambda a, b: (TVL("kol_bat", a, b, "ink", "IND v SL · 4TH ODI · EDEN GARDENS · 24 DEC 2009", pos="50% 30%"),
                                      words(a, b, [("ser", "24 December 2009,", a), ("cap", "EDEN GARDENS.", A("b01", "Eden")), ("tag", "TARGET  316", A("b01", "316"))], "ink", x=1230, width=600)))
     sc(A("b01", "Sachin"), "paper", lambda a, b: (pola("sachin_helmet", a, b, a, 560, 470, 520, "paper", "SACHIN TENDULKAR", "gone for 8", rot=-3, dim=A("b01", "out")),
                                                  pola("kohli_hobart_fist", a, b, A("b01", "out"), 1360, 470, 560, "paper", "VIRAT KOHLI", "aged 21", rot=3)))
-    sc(A("b02"), "ink", lambda a, b: words(a, b, [("ser", "Nobody knew then that this boy would", a), ("cap", "CHALLENGE *SACHIN'S*", A("b02", "challenge")), ("cap", "BIGGEST RECORDS.", A("b02", "biggest"))], "ink"))
-    sc(A("b03"), "yel", lambda a, b: bignum(a, b, a + 0.05, "107", "OFF 114 BALLS", "yel", lead="His first ODI hundred:", size=420))
+    sc(A("b02"), "ink", lambda a, b: (TX(a, b, [("ser", "Nobody knew then that this boy would", a), ("cap", "CHALLENGE *SACHIN'S*", A("b02", "challenge")), ("cap", "BIGGEST RECORDS.", A("b02", "biggest"))], "ink"),
+                                     side("st:kol09_25.5", a, b, mode="ink", label="THE BOY", desc="Kolkata, 2009")))
+    sc(A("b03"), "yel", lambda a, b: (tvclip("kol_100", a, b, 560, 500, 880, "yel", "KOHLI · MAIDEN ODI HUNDRED · 2009", pos="50% 30%"),
+                                     bignum(a, b, a + 0.3, "107", "OFF 114 BALLS", "yel", x=1150, size=360, lead="His first ODI hundred:")))
     sc(A("b04"), "paper", lambda a, b: (pola("gambhir", a, b, a, 520, 470, 380, "paper", "GAUTAM GAMBHIR", "150 at the other end", rot=-3),
                                        words(a, b, [("tag", "PLAYER OF THE MATCH", A("b04", "Player")), ("ser", "…but he", A("b04", "shared")), ("cap", "*SHARED* IT", A("b04", "shared")),
                                                     ("cap", "WITH KOHLI.", A("b04", "Kohli"))], "paper", x=900, width=900)))
-    sc(A("b05"), "ink", lambda a, b: words(a, b, [("ser", "Imagine: a first ODI hundred,", a), ("ser", "and a career that would be compared with", A("b05", "career")),
-                                                   ("big", "THE *GREATEST*.", A("b05", "greatest"))], "ink"))
+    sc(A("b05"), "ink", lambda a, b: (TX(a, b, [("ser", "Imagine: a first ODI hundred,", a), ("ser", "and a career that would be compared with", A("b05", "career")),
+                                                ("big", "THE *GREATEST*.", A("b05", "greatest"))], "ink"),
+                                     side("st:kol09_44.6", a, b, mode="ink", label="THE MAIDEN HUNDRED", desc="congratulated by Sri Lanka")))
     sc(A("b06"), "paper", lambda a, b: (pola("kohli_2012", a, b, a, 520, 450, 560, "paper", "2009", "1st international hundred: 107", rot=-3),
                                        pola("kohli26_follow", a, b, A("b06", "17"), 1400, 450, 560, "paper", "2026", "88th international hundred: 107", rot=3),
                                        words(a, b, [("big", "107", A("b06", "107", 2))], "paper", x=760, width=400, align="center", top=360)))
-    sc(A("b07"), "ink", lambda a, b: words(a, b, [("cap", "SAME OPPONENT.", a), ("cap", "SAME FORMAT.", A("b07", "format")), ("ser", "and between them, one of the most", A("b07", "between")),
-                                                   ("cap", "*EXTRAORDINARY* JOURNEYS.", A("b07", "extraordinary"))], "ink"))
+    sc(A("b07"), "ink", lambda a, b: (TX(a, b, [("cap", "SAME OPPONENT.", a), ("cap", "SAME FORMAT.", A("b07", "format")), ("ser", "and between them, one of the most", A("b07", "between")),
+                                                ("cap", "*EXTRAORDINARY* JOURNEYS.", A("b07", "extraordinary"))], "ink", pos="right"),
+                                     side("st:ahm26_9.5", a, b, pos="left", mode="ink", label="v SRI LANKA", desc="17 years later, Ahmedabad")))
     # 3 — Sachin's 100th ------------------------------------------------------------------------------------
-    sc(A("c01"), "paper", lambda a, b: (words(a, b, [("ser", "To understand the pressure of 100,", a), ("cap", "UNDERSTAND", A("c01", "understand", 2)), ("cap", "*SACHIN*.", A("c01", "Sachin"))], "paper", width=780),
-                                       pola("sachin_lookup", a, b, A("c01", "Sachin"), 1400, 500, 620, "paper", rot=2)))
-    sc(A("c02"), "ink", lambda a, b: (bignum(a, b, A("c02", "99th"), "99", "INTERNATIONAL HUNDREDS", "ink", x=1180, size=340, lead="v South Africa, Nagpur"),
-                                     words(a, b, [("ser", "World Cup,", a), ("cap", "12 MARCH", a + 0.2), ("cap", "2011.", a + 0.5)], "ink", width=800)))
-    sc(A("c03"), "paper", lambda a, b: words(a, b, [("ser", "The whole country felt", a), ("cap", "THE 100TH WAS", A("c03", "100th")), ("cap", "*AROUND THE CORNER*.", A("c03", "corner"))], "paper"))
+    sc(A("c01"), "paper", lambda a, b: (TX(a, b, [("ser", "To understand the pressure of 100,", a), ("cap", "UNDERSTAND", A("c01", "understand", 2)), ("cap", "*SACHIN*.", A("c01", "Sachin"))], "paper"),
+                                       side("sachin_lookup", a, b, mode="paper", w=620)))
+    sc(A("c02"), "ink", lambda a, b: (side("L_sachin_drive", a, b, pos="left", mode="ink", label="SACHIN TENDULKAR", desc="World Cup 2011", w=480),
+                                     words(a, b, [("ser", "World Cup,", a), ("cap", "12 MARCH 2011.", a + 0.2)], "ink", x=900, width=960, top=170),
+                                     bignum(a, b, A("c02", "99th"), "99", "INTERNATIONAL HUNDREDS", "ink", x=1000, size=300, top=420, lead="v South Africa, Nagpur")))
+    sc(A("c03"), "paper", lambda a, b: (TX(a, b, [("ser", "The whole country felt", a), ("cap", "THE 100TH WAS", A("c03", "100th")), ("cap", "*AROUND THE CORNER*.", A("c03", "corner"))], "paper", pos="right"),
+                                       side("L_sachin_99", a, b, pos="left", mode="paper", label="ONE TO GO", desc="99 and counting")))
     sc(A("c04"), "ink", lambda a, b: (pola("wc2011", a, b, a, 560, 500, 440, "ink", "WORLD CUP 2011", "carried on their shoulders", rot=-3),
                                      words(a, b, [("ser", "But even after the World Cup,", A("c04", "even")), ("cap", "NO *100TH*.", A("c04", "didn't"))], "ink", x=980, width=820)))
     sc(A("c05"), "paper", lambda a, b: (pola("sachin_dejected", a, b, A("c05", "November"), 450, 500, 360, "paper", "WANKHEDE · NOV 2011", "out for 94", rot=-3),
                                        rows(a, b, [("ENGLAND TOUR", a + 0.1, "x", False), ("AUSTRALIA TOUR", A("c05", "Australia"), "x", False),
                                                    ("v WEST INDIES · *94*", A("c05", "94"), "x", True)], "paper", x=900, top=330)))
-    sc(A("c06"), "ink", lambda a, b: words(a, b, [("ser", "The whole stadium", a), ("big", "WAS *WAITING*.", A("c06", "waiting"))], "ink"))
-    sc(A("c07"), "paper", lambda a, b: (words(a, b, [("ser", "Every innings, one question:", A("c07", "every", 2)), ("big", "*TODAY*?", A("c07", "today"))], "paper", width=800),
-                                       chips(a, b, [("PRESSURE ↑", A("c07", "pressure"), "plain"), ("HEADLINES", A("c07", "headlines"), "plain")], "paper", top=780, x=150)))
+    sc(A("c06"), "ink", lambda a, b: (TX(a, b, [("ser", "The whole stadium", a), ("big", "WAS *WAITING*.", A("c06", "waiting"))], "ink"),
+                                     side("L_sachin_bat", a, b, mode="ink", label="EVERY BALL", desc="a nation holding its breath")))
+    sc(A("c07"), "paper", lambda a, b: (words(a, b, [("ser", "Every innings, one question:", A("c07", "every", 2)), ("big", "*TODAY*?", A("c07", "today"))], "paper", width=900, top=200),
+                                       chips(a, b, [("PRESSURE ↑", A("c07", "pressure"), "plain"), ("HEADLINES", A("c07", "headlines"), "plain")], "paper", top=700, x=150),
+                                       side("L_st_nz_tall", a, b, mode="paper")))
     sc(A("c08"), "ink", lambda a, b: (tv("sachin_100", a, b, 640, 520, 1040, "ink", "BAN v IND · ASIA CUP · MIRPUR · 16 MAR 2012"),
                                      words(a, b, [("ser", "Finally,", a), ("cap", "MIRPUR.", A("c08", "Mirpur")), ("big", "*100*.", A("c08", "100th"))], "ink", x=1230, width=600)))
     sc(A("c09"), "yel", lambda a, b: calendar(a, b, "99th", "100th", a + 0.6, "yel"))
-    sc(A("c10"), "paper", lambda a, b: words(a, b, [("ser", "And here's", a), ("big", "A *COINCIDENCE*.", A("c10", "coincidence"))], "paper"))
-    sc(A("c10", "Just"), "ink", lambda a, b: (pola("kohli_183", a, b, a + 0.1, 560, 480, 640, "ink", "VIRAT KOHLI", "v Pakistan · Mirpur · 18 Mar 2012", rot=-2),
-                                             words(a, b, [("ser", "Just 2 days later,", a), ("num", "183", A("c10", "183"))], "ink", x=1100, width=760)))
-    sc(A("c11"), "paper", lambda a, b: (pola("kohli_sachin", a, b, a, 560, 490, 470, "paper", "SACHIN'S LAST ODI", "Kohli and Sachin, 2012", rot=-2),
+    sc(A("c10"), "paper", lambda a, b: (TX(a, b, [("ser", "And here's", a), ("big", "A *COINCIDENCE*.", A("c10", "coincidence"))], "paper"),
+                                       side("st:mir183_0.4", a, b, mode="paper", label="v PAKISTAN", desc="Mirpur, 2 days later")))
+    sc(A("c10", "Just"), "ink", lambda a, b: (TVL("mir_100", a, b, "ink", "IND v PAK · ASIA CUP · MIRPUR · 18 MAR 2012", pos="50% 35%"),
+                                             words(a, b, [("ser", "Just 2 days later,", a), ("num", "183", A("c10", "183"))], "ink", x=1230, width=620)))
+    sc(A("c11"), "paper", lambda a, b: (tvclip("mir_sachin", a, b, 600, 500, 960, "paper", "SACHIN & KOHLI · MIRPUR 2012 · SACHIN'S LAST ODI", pos="50% 35%"),
                                        words(a, b, [("tag", "TARGET  330", A("c11", "330")), ("ser", "Kohli showed the world", A("c11", "showed")), ("cap", "THE *NEXT*", A("c11", "next")),
-                                                    ("cap", "SUPERSTAR.", A("c11", "superstar"))], "paper", x=1000, width=820)))
+                                                    ("cap", "SUPERSTAR.", A("c11", "superstar"))], "paper", x=1160, width=700)))
     # 4 — Kohli's own drought -------------------------------------------------------------------------------
-    sc(A("d01"), "ink", lambda a, b: (words(a, b, [("ser", "Scoring a century and waiting for one", a)], "ink", top=260, align="center", x=150, width=1620),
-                                     chips(a, b, [("SCORING", A("d01", "scoring"), "plain"), ("≠", A("d01", "waiting"), "plain"), ("WAITING", A("d01", "waiting"), "hi")], "ink", top=520, x=470)))
-    sc(A("d02"), "paper", lambda a, b: (tv("kohli_test_raise", a, b, 640, 520, 1040, "paper", "IND v BAN · PINK-BALL TEST · KOLKATA · 22 NOV 2019"),
+    sc(A("d01"), "ink", lambda a, b: (words(a, b, [("ser", "Scoring a century and waiting for one", a)], "ink", top=230, width=1000),
+                                     chips(a, b, [("SCORING", A("d01", "scoring"), "plain"), ("≠", A("d01", "waiting"), "plain"), ("WAITING", A("d01", "waiting"), "hi")], "ink", top=480, x=150),
+                                     side("L_kohli_test_lookup", a, b, mode="ink", w=560)))
+    sc(A("d02"), "paper", lambda a, b: (TVL("k70", a, b, "paper", "IND v BAN · PINK-BALL TEST · KOLKATA · 23 NOV 2019", zoom=1.14),
                                        bignum(a, b, A("d03"), "70", "INTERNATIONAL HUNDREDS", "paper", x=1260, size=340)))
-    sc(A("d03", "No"), "ink", lambda a, b: words(a, b, [("ser", "No one imagined the next would take", a), ("big", "ALMOST *3 YEARS*.", A("d03", "3"))], "ink"))
+    sc(A("d03", "No"), "ink", lambda a, b: (TX(a, b, [("ser", "No one imagined the next would take", a), ("big", "ALMOST *3 YEARS*.", A("d03", "3"))], "ink"),
+                                           side("st:kol70_23.5", a, b, mode="ink", label="THE 70TH", desc="Kolkata, November 2019")))
     sc(A("d04"), "paper", lambda a, b: (pola("kohli_bw", a, b, a, 560, 500, 640, "paper", rot=-2, bw=True),
                                        rows(a, b, [("CAPTAINCY", A("d04", "captaincy"), "x", False), ("FORM", A("d04", "form"), "x", False), ("CRITICS ↑", A("d04", "critics"), "", False)], "paper", x=1100, top=360, width=700)))
-    sc(A("d05"), "ink", lambda a, b: (words(a, b, [("ser", "Once, a century every other match.", a), ("ser", "Now, even", A("d05", "found")), ("cap", "70 → 71", A("d05", "70"))], "ink", top=200),
-                                     road(a, b, a + 0.4, "ink", 70, 71, "THE LONGEST GAP", top=760)))
-    sc(A("d06"), "paper", lambda a, b: (tv("kohli_ac22", a, b, 640, 520, 1040, "paper", "ASIA CUP · IND v AFG · DUBAI · 8 SEP 2022"),
+    sc(A("d05"), "ink", lambda a, b: (words(a, b, [("ser", "Once, a century every other match.", a), ("ser", "Now, even", A("d05", "found")), ("cap", "70 → 71", A("d05", "70"))], "ink", top=170, width=1000),
+                                     pola("L_k16_bat_helmet", a, b, a + 0.05, 1540, 330, 460, "ink", "2016–2019", "a hundred every other match", rot=3, maxh=360),
+                                     road(a, b, a + 0.4, "ink", 70, 71, "THE LONGEST GAP", top=780)))
+    sc(A("d06"), "paper", lambda a, b: (TVL("ac_100", a, b, "paper", "ASIA CUP · IND v AFG · DUBAI · 8 SEP 2022", pos="50% 25%"),
                                        words(a, b, [("ser", "8 September 2022,", a), ("tag", "T20 INTERNATIONAL", A("d06", "T20")), ("ser", "off 61 balls,", A("d06", "61")),
                                                     ("num", "122*", A("d06", "122"))], "paper", x=1230, width=620)))
-    sc(A("d07"), "yel", lambda a, b: bignum(a, b, a + 0.05, "71", "INTERNATIONAL HUNDRED", "yel", size=440))
-    sc(A("d08"), "ink", lambda a, b: bignum(a, b, a + 0.05, "1,020", "DAYS OF WAITING", "ink", size=380, comma=True, lead="after"))
-    sc(A("d09"), "paper", lambda a, b: (words(a, b, [("ser", "If 70 → 71 took that long,", a), ("cap", "88 → 100 WON'T BE", A("d09", "88")), ("cap", "*SIMPLE*.", A("d09", "simple"))], "paper", top=170),
-                                       road(a, b, A("d09", "road"), "paper", top=760)))
+    sc(A("d07"), "yel", lambda a, b: (side("st:ac22_15.6", a, b, pos="left", mode="yel", label="THE RING KISS", desc="Dubai, 8 Sep 2022"),
+                                     bignum(a, b, a + 0.05, "71", "INTERNATIONAL HUNDRED", "yel", x=1080, size=440)))
+    sc(A("d08"), "ink", lambda a, b: (side("st:ac22_12.8", a, b, pos="left", mode="ink", label="THE WAIT ENDS", desc="bat raised, helmet off"),
+                                     bignum(a, b, a + 0.05, "1,020", "DAYS OF WAITING", "ink", x=920, size=330, comma=True, lead="after")))
+    sc(A("d09"), "paper", lambda a, b: (words(a, b, [("ser", "If 70 → 71 took that long,", a), ("cap", "88 → 100 WON'T BE", A("d09", "88")), ("cap", "*SIMPLE*.", A("d09", "simple"))], "paper", top=150, width=1100),
+                                       pola("L_k_mcg_back", a, b, a + 0.05, 1560, 330, 320, "paper", "THE ROAD AHEAD", rot=3, maxh=420),
+                                       road(a, b, A("d09", "road"), "paper", top=800)))
     # 5 — Sachin's record, in front of Sachin --------------------------------------------------------------
-    sc(A("e01"), "ink", lambda a, b: words(a, b, [("ser", "But in 2023, Kohli did", a), ("big", "THE *IMPOSSIBLE*.", A("e01", "impossible"))], "ink"))
-    sc(A("e02"), "paper", lambda a, b: (tv("kohli_wank_leap", a, b, 640, 520, 1040, "paper", "WORLD CUP SEMI-FINAL · IND v NZ · WANKHEDE · 15 NOV 2023"),
-                                       words(a, b, [("ser", "15 November 2023,", a), ("cap", "WANKHEDE.", A("e02", "Wankhede"))], "paper", x=1230, width=620, top=260),
-                                       words(a, b, [("tag", "SACHIN IN THE STANDS", A("e02", "Sachin"))], "paper", x=1230, width=620, top=470)))
-    sc(A("e03"), "yel", lambda a, b: bignum(a, b, A("e03", "50th"), "50", "ODI HUNDREDS", "yel", size=440, lead="117 v New Zealand,"))
+    sc(A("e01"), "ink", lambda a, b: (TX(a, b, [("ser", "But in 2023, Kohli did", a), ("big", "THE *IMPOSSIBLE*.", A("e01", "impossible"))], "ink"),
+                                     side("st:wc23_6.2", a, b, mode="ink", label="WORLD CUP 2023", desc="Wankhede, Mumbai")))
+    sc(A("e02"), "paper", lambda a, b: (TVL("wc_50", a, b, "paper", "WORLD CUP SEMI-FINAL · IND v NZ · WANKHEDE · 15 NOV 2023", cx=600, w=980),
+                                       words(a, b, [("ser", "15 November 2023,", a), ("cap", "WANKHEDE.", A("e02", "Wankhede"))], "paper", x=1210, width=640, top=200),
+                                       pola("st:wc23_20.6", a, b, A("e02", "Sachin"), 1520, 640, 420, "paper", "IN THE STANDS", "Sachin Tendulkar", rot=3, maxh=300)))
+    sc(A("e03"), "yel", lambda a, b: (side("st:wc23_22.3", a, b, pos="left", mode="yel", label="117 v NEW ZEALAND", desc="the record breaks"),
+                                     bignum(a, b, A("e03", "50th"), "50", "ODI HUNDREDS", "yel", x=1080, size=440)))
     sc(A("e04"), "ink", lambda a, b: (tiles(a, A("e04", "beautiful"), [("SACHIN", "49", a + 0.1, "", 0), ("KOHLI", "50", A("e04", "past"), "", 0)], "ink", top=330),
-                                     words(a, A("e04", "beautiful"), [("tag", "ODI HUNDREDS", a)], "ink", top=230, align="center")))
+                                     words(a, A("e04", "beautiful"), [("tag", "ODI HUNDREDS", a)], "ink", top=230, align="center"),
+                                     pola("L_st_odi_2003", a, A("e04", "beautiful"), a + 0.05, 300, 520, 380, "ink", rot=-4, maxh=460),
+                                     pola("st:wc23_24.3", a, A("e04", "beautiful"), A("e04", "past"), 1620, 520, 420, "ink", rot=4, maxh=460)))
     sc(A("e04", "beautiful"), "paper", lambda a, b: (pola("kohli_wank_bow", a, b, a + 0.1, 760, 480, 980, "paper", "THE BOW", "Kohli to Sachin, Wankhede 2023", rot=-1),
                                                     words(a, b, [("cap", "*BOWED*.", A("e04", "bowed"))], "paper", x=1430, width=420, top=420)))
-    sc(A("e05"), "ink", lambda a, b: words(a, b, [("strike", "JUST A RECORD.", (a, A("e05", "It", 2))), ("ser", "One generation's", A("e05", "generation")), ("big", "*TRIBUTE*.", A("e05", "tribute"))], "ink"))
-    sc(A("e06"), "paper", lambda a, b: (words(a, b, [("ser", "Now, Sachin's biggest record:", a)], "paper", top=280),
-                                       progress(a, b, A("e06", "100"), 88, "paper", top=520, label="100 INTERNATIONAL HUNDREDS")))
+    sc(A("e05"), "ink", lambda a, b: (TX(a, b, [("strike", "JUST A RECORD.", (a, A("e05", "It", 2))), ("ser", "One generation's", A("e05", "generation")), ("big", "*TRIBUTE*.", A("e05", "tribute"))], "ink"),
+                                     tvclip("wc_sachin", a, b, 1440, 500, 760, "ink", "SACHIN APPLAUDS · WANKHEDE 2023", pos="50% 30%")))
+    sc(A("e06"), "paper", lambda a, b: (words(a, b, [("ser", "Now, Sachin's biggest record:", a)], "paper", top=260, width=1000),
+                                       pola("sachin_young", a, b, a + 0.05, 1560, 300, 380, "paper", rot=3, maxh=330),
+                                       progress(a, b, A("e06", "100"), 88, "paper", top=620, label="100 INTERNATIONAL HUNDREDS")))
     # 6 — only one format left -----------------------------------------------------------------------------
-    sc(A("f01"), "ink", lambda a, b: words(a, b, [("ser", "And this is where", a), ("big", "THE MATHS GETS *HARD*.", A("f01", "hard"))], "ink"))
+    sc(A("f01"), "ink", lambda a, b: (TX(a, b, [("ser", "And this is where", a), ("big", "THE MATHS GETS *HARD*.", A("f01", "hard"))], "ink"),
+                                     side("L_kohli_odi_helmet_bat", a, b, mode="ink")))
     sc(A("f01", "June"), "paper", lambda a, b: (words(a, b, [("tag", "WHAT'S LEFT", a)], "paper", top=200, align="center"),
                                                tiles(a, b, [("T20Is", "1", a + 0.1, "RETIRED", A("f01", "retired")), ("TESTS", "30", a + 0.25, "RETIRED", A("f02", "goodbye")),
                                                             ("ODIs", "57", a + 0.4, "", 0)], "paper", top=320, total=("88", A("f05"))),
                                                chips(A("f02", "only"), b, [("ONLY ODIs LEFT", A("f02", "only"), "hi")], "paper", top=840, x=740)))
-    sc(A("f05", "12"), "yel", lambda a, b: words(a, b, [("cap", "88 + *12* = 100", a), ("ser", "to equal Sachin", a + 0.3), ("cap", "88 + *13* = 101", A("f05", "13")), ("ser", "to beat him", A("f05", "13"))], "yel"))
+    sc(A("f05", "12"), "yel", lambda a, b: (TX(a, b, [("cap", "88 + *12* = 100", a), ("ser", "to equal Sachin", a + 0.3), ("cap", "88 + *13* = 101", A("f05", "13")), ("ser", "to beat him", A("f05", "13"))], "yel"),
+                                           side("L_kohli_point_wc", a, b, mode="yel")))
     sc(A("f06"), "ink", lambda a, b: (tiles(a, b, [("KOHLI · ODI", "57", a, "", 0), ("SACHIN · ODI", "49", a + 0.2, "", 0), ("KOHLI · ALL", "88", A("f06", "overall"), "", 0),
                                                    ("SACHIN · ALL", "100", A("f06", "overall") + 0.2, "", 0)], "ink", top=380),
                                      words(a, b, [("tag", "HUNDREDS", a)], "ink", top=260, align="center")))
     # 7 — is he still the same player? -----------------------------------------------------------------------
-    sc(A("g01"), "paper", lambda a, b: words(a, b, [("ser", "Now,", a), ("big", "AN *UNCOMFORTABLE*", a + 0.4), ("big", "QUESTION.", a + 0.8)], "paper"))
+    sc(A("g01"), "paper", lambda a, b: (TX(a, b, [("ser", "Now,", a), ("big", "AN *UNCOMFORTABLE*", a + 0.4), ("big", "QUESTION.", a + 0.8)], "paper"),
+                                       side("L_kohli_2023_hands", a, b, mode="paper")))
     sc(A("g02"), "ink", lambda a, b: (pola("kohli_star", a, b, a, 520, 470, 600, "ink", "2016–2019", "centuries on repeat", rot=-3),
                                      pola("kohli_lookup", a, b, A("g02", "Kohli", 2), 1400, 470, 600, "ink", "TODAY", "38 years old", rot=3),
                                      words(a, b, [("big", "?", A("g02", "2019"))], "ink", x=760, width=400, align="center", top=360)))
-    sc(A("g03"), "paper", lambda a, b: words(a, b, [("ser", "The years when centuries became", a), ("big", "*ROUTINE*.", A("g03", "routine")), ("ser", "2018, v West Indies:", A("g03", "2018")),
-                                                     ("cap", "3 IN A ROW.", A("g03", "row"))], "paper"))
+    sc(A("g03"), "paper", lambda a, b: (TX(a, b, [("ser", "The years when centuries became", a), ("big", "*ROUTINE*.", A("g03", "routine")), ("ser", "2018, v West Indies:", A("g03", "2018")),
+                                                  ("cap", "3 IN A ROW.", A("g03", "row"))], "paper"),
+                                       side("L_k16_pune", a, b, mode="paper", label="PUNE · OCT 2018", desc="the 3rd in a row")))
     sc(A("g04"), "ink", lambda a, b: (words(a, b, [("tag", "v WEST INDIES · OCTOBER 2018", a)], "ink", top=230, align="center"),
                                      tiles(a, b, [("GUWAHATI", "140", A("g04", "140"), "", 0), ("VISAKHAPATNAM", "157*", A("g04", "157"), "", 0), ("PUNE", "107", A("g04", "107"), "", 0)], "ink", top=340,
                                            total=("3 IN 3", A("g04", "3")))))
-    sc(A("g05"), "paper", lambda a, b: words(a, b, [("ser", "That's the standard", a), ("cap", "FANS STILL *EXPECT*.", A("g05", "fans"))], "paper"))
-    sc(A("g06"), "ink", lambda a, b: words(a, b, [("ser", "The most dangerous thing in cricket:", a), ("big", "PAST ≠ *FUTURE*.", A("g06", "past"))], "ink"))
+    sc(A("g05"), "paper", lambda a, b: (TX(a, b, [("ser", "That's the standard", a), ("cap", "FANS STILL *EXPECT*.", A("g05", "fans"))], "paper", pos="right"),
+                                       side("L_kohli_odi_celebrate_wide", a, b, pos="left", mode="paper", w=640)))
+    sc(A("g06"), "ink", lambda a, b: (TX(a, b, [("ser", "The most dangerous thing in cricket:", a), ("big", "PAST ≠ *FUTURE*.", A("g06", "past"))], "ink"),
+                                     side("L_k16_raise", a, b, mode="ink", label="THE PAST", desc="2016")))
     sc(A("g06", "Kohli"), "paper", lambda a, b: (pola("kohli_dubai", a, b, a, 520, 490, 420, "paper", "STILL WORLD-CLASS", "Dubai, 2025", rot=-3),
                                                 words(a, b, [("ser", "But world-class alone", A("g06", "But")), ("cap", "WON'T GET HIM", A("g06", "won't")), ("cap", "TO *100*.", A("g06", "100"))], "paper", x=950, width=860)))
     sc(A("g07"), "ink", lambda a, b: (words(a, b, [("tag", "TO GET TO 100", a)], "ink", x=980, width=800, top=240),
                                      checklist(a, b, [("Keep converting starts", A("g07", "converting")), ("Stay fit", A("g07", "fit")), ("Keep getting games", A("g07", "games"))], "ink", x=980, top=340),
                                      pola("kohli_arms", a, b, a, 500, 500, 560, "ink", rot=-2)))
     # 8 — an innings bigger than 100 ---------------------------------------------------------------------------
-    sc(A("h01"), "paper", lambda a, b: words(a, b, [("ser", "Should greatness be measured", a), ("big", "ONLY IN *CENTURIES*?", A("h01", "centuries"))], "paper"))
-    sc(A("h02"), "ink", lambda a, b: (tv("mcg_shot", a, b, 640, 520, 1040, "ink", "T20 WORLD CUP · IND v PAK · MCG · 23 OCT 2022"),
+    sc(A("h01"), "paper", lambda a, b: (TX(a, b, [("ser", "Should greatness be measured", a), ("big", "ONLY IN *CENTURIES*?", A("h01", "centuries"))], "paper"),
+                                       side("L_kohli_fists_wc", a, b, mode="paper", w=640)))
+    sc(A("h02"), "ink", lambda a, b: (TVL("mcg_six", a, b, "ink", "T20 WORLD CUP · IND v PAK · MCG · 23 OCT 2022", pos="50% 30%"),
                                      words(a, b, [("ser", "23 October 2022,", a), ("cap", "MELBOURNE.", A("h02", "Melbourne")), ("tag", "IND v PAK", A("h02", "Pakistan"))], "ink", x=1230, width=620)))
-    sc(A("h03"), "yel", lambda a, b: (bignum(a, b, A("h03", "31"), "31/4", "CHASING 160", "yel", size=420, count=False, lead="India were")))
-    sc(A("h04"), "paper", lambda a, b: (pola("kohli_mcg_roar", a, b, A("h04", "then"), 560, 490, 680, "paper", rot=-2),
+    sc(A("h03"), "yel", lambda a, b: (side("L_kohli_mcg_helmet", a, b, pos="left", mode="yel", label="MCG · 2022", desc="the top order gone"),
+                                     bignum(a, b, A("h03", "31"), "31/4", "CHASING 160", "yel", x=1000, size=400, count=False, lead="India were")))
+    sc(A("h04"), "paper", lambda a, b: (pola("kohli_mcg_roar", a, b, a, 560, 490, 680, "paper", rot=-2),
                                        words(a, b, [("ser", "Pakistan in control.", a), ("ser", "Then, the innings", A("h04", "then")), ("cap", "FANS MAY *NEVER*", A("h04", "never")), ("cap", "FORGET.", A("h04", "forget"))], "paper", x=1020, width=800)))
     sc(A("h05"), "ink", lambda a, b: (balls(a, b, [("•", a + 0.1, False), ("1", a + 0.2, False), ("1", a + 0.3, False), ("2", a + 0.4, False),
-                                                    ("6", A("h05", "sixes"), True), ("6", A("h05", "sixes") + 0.35, True)], "ink", top=170, label="HARIS RAUF · 19TH OVER"),
-                                     bignum(a, b, A("h05", "82"), "82*", "KOHLI · NOT OUT", "ink", size=260, count=True, top=440)))
-    sc(A("h06"), "paper", lambda a, b: words(a, b, [("cap", "INDIA WON.", a), ("strike", "A CENTURY.", (A("h06", "It"), A("h06", "wasn't"))), ("ser", "but its impact was", A("h06", "impact")),
-                                                     ("cap", "*BIGGER*.", A("h06", "bigger"))], "paper"))
-    sc(A("h06", "100", 2), "yel", lambda a, b: words(a, b, [("ser", "100 hundreds is extraordinary.", a), ("ser", "But Kohli's greatness", A("h06", "greatness")), ("big", "ISN'T A *NUMBER*.", A("h06", "number"))], "yel"))
+                                                    ("6", A("h05", "sixes"), True), ("6", A("h05", "sixes") + 0.35, True)], "ink", top=130, label="HARIS RAUF · 19TH OVER"),
+                                     tvclip("mcg_end", a, b, 560, 640, 820, "ink", "KOHLI · 82* · MCG 2022", pos="50% 30%"),
+                                     bignum(a, b, A("h05", "82"), "82*", "KOHLI · NOT OUT", "ink", x=1150, size=260, count=True, top=470)))
+    sc(A("h06"), "paper", lambda a, b: (TX(a, b, [("cap", "INDIA WON.", a), ("strike", "A CENTURY.", (A("h06", "It"), A("h06", "wasn't"))), ("ser", "but its impact was", A("h06", "impact")),
+                                                  ("cap", "*BIGGER*.", A("h06", "bigger"))], "paper"),
+                                       side("st:mcg22_57.5", a, b, mode="paper", label="82 NOT OUT", desc="bigger than a hundred")))
+    sc(A("h06", "100", 2), "yel", lambda a, b: (TX(a, b, [("ser", "100 hundreds is extraordinary.", a), ("ser", "But Kohli's greatness", A("h06", "greatness")), ("big", "ISN'T A *NUMBER*.", A("h06", "number"))], "yel", pos="right"),
+                                               side("mcg_wave", a, b, pos="left", mode="yel", label="THE MCG", desc="a night fans never forget")))
     # 9 — the real challenge -----------------------------------------------------------------------------------
-    sc(A("i01"), "ink", lambda a, b: (words(a, b, [("ser", "Back to", a), ("cap", "THE *REAL* QUESTION.", A("i01", "real")), ("ser", "time for 12 more?", A("i01", "time"))], "ink", top=170),
-                                     road(a, b, A("i01", "12"), "ink", top=760)))
-    sc(A("i02"), "paper", lambda a, b: (chips(a, b, [("ODIs ONLY", a + 0.1, "hi"), ("2027 WORLD CUP →", A("i02", "2027"), "plain")], "paper", top=480, x=330)))
-    sc(A("i03"), "ink", lambda a, b: (words(a, b, [("ser", "Not every series gives a chance at 100.", a)], "ink", top=230, align="center"),
+    sc(A("i01"), "ink", lambda a, b: (words(a, b, [("ser", "Back to", a), ("cap", "THE *REAL* QUESTION.", A("i01", "real")), ("ser", "time for 12 more?", A("i01", "time"))], "ink", top=150, width=1100),
+                                     pola("L_kohli_oppo_roar", a, b, a + 0.05, 1540, 320, 480, "ink", rot=3, maxh=360),
+                                     road(a, b, A("i01", "12"), "ink", top=800)))
+    sc(A("i02"), "paper", lambda a, b: (chips(a, b, [("ODIs ONLY", a + 0.1, "hi"), ("2027 WORLD CUP →", A("i02", "2027"), "plain")], "paper", top=300, x=150),
+                                       pola("L_wc2027_launch", a, b, A("i02", "2027"), 1300, 560, 900, "paper", "WORLD CUP 2027", "South Africa · Zimbabwe · Namibia", rot=2, maxh=480)))
+    sc(A("i03"), "ink", lambda a, b: (words(a, b, [("ser", "Not every series gives a chance at 100.", a)], "ink", top=200, width=1000),
                                      chips(a, b, [("TOUGH CONDITIONS", A("i03", "conditions"), "plain"), ("BETTER OPPOSITION", A("i03", "opposition"), "plain"),
-                                                  ("A 50 OR 70 WILL DO", A("i03", "50"), "hi")], "ink", top=520, x=170)))
-    sc(A("i04"), "paper", lambda a, b: (bignum(a, b, a + 0.1, "38", "AGE CAN'T BE IGNORED", "paper", x=230, size=400, count=False),
-                                       words(a, b, [("ser", "Playing at 38,", A("i04", "Playing")), ("ser", "and performing for years more:", A("i04", "performing")),
+                                                  ("A 50 OR 70 WILL DO", A("i03", "50"), "hi")], "ink", top=420, x=150),
+                                     side("L_k_odi_drive", a, b, mode="ink", w=560, cy=560)))
+    sc(A("i04"), "paper", lambda a, b: (side("L_k_test_sky", a, b, pos="left", mode="paper", label="AGE 38", desc="it can't be ignored"),
+                                       words(a, b, [("num", "38", a + 0.1), ("ser", "Playing at 38,", A("i04", "Playing")), ("ser", "and performing for years more:", A("i04", "performing")),
                                                     ("cap", "*TWO* CHALLENGES.", A("i04", "two"))], "paper", x=900, width=900)))
     sc(A("i05"), "ink", lambda a, b: (pola("kohli_ct_walk", a, b, a, 560, 490, 760, "ink", rot=-2),
                                      bignum(a, b, A("i05", "57"), "57", "ODI CENTURIES", "ink", x=1200, size=340, lead="In his favour:")))
-    sc(A("i06"), "paper", lambda a, b: words(a, b, [("ser", "Extraordinary in chases,", a), ("ser", "and a hunger you can still see:", A("i06", "hunger")), ("big", "THE *HUNGER*.", A("i06", "still"))], "paper"))
-    sc(A("i07"), "ink", lambda a, b: (tv("kohli26_pull", a, b, 640, 520, 1040, "ink", "IND v SL · AHMEDABAD · 19 DEC 2026"),
+    sc(A("i06"), "paper", lambda a, b: (TX(a, b, [("ser", "Extraordinary in chases,", a), ("ser", "and a hunger you can still see:", A("i06", "hunger")), ("big", "THE *HUNGER*.", A("i06", "still"))], "paper"),
+                                       side("L_kohli_test_roar", a, b, mode="paper")))
+    sc(A("i07"), "ink", lambda a, b: (TVL("ahm_walk", a, b, "ink", "IND v SL · AHMEDABAD · 19 DEC 2026", pos="50% 60%"),
                                      words(a, b, [("ser", "The latest example:", a), ("num", "107*", A("i07", "107")), ("tag", "v SRI LANKA", A("i07", "Sri"))], "ink", x=1230, width=620)))
     sc(A("i08"), "paper", lambda a, b: (words(a, b, [("strike", "MOST AGGRESSIVE.", (a, A("i08", "But"))), ("ser", "But it had", A("i08", "But"))], "paper", x=150, width=800),
                                        checklist(a, b, [("Maturity", A("i08", "maturity")), ("Game awareness", A("i08", "awareness")), ("Building a partnership", A("i08", "partnership"))], "paper", x=1000, top=380)))
-    sc(A("i09"), "yel", lambda a, b: words(a, b, [("strike", "100 OFF 100 BALLS.", (a, A("i09", "It's"))), ("ser", "Greatness is", A("i09", "It's")), ("big", "TAKING THE TEAM", A("i09", "taking")),
-                                                   ("big", "*OVER THE LINE*.", A("i09", "line"))], "yel"))
+    sc(A("i09"), "yel", lambda a, b: (TX(a, b, [("strike", "100 OFF 100 BALLS.", (a, A("i09", "It's"))), ("ser", "Greatness is", A("i09", "It's")), ("big", "TAKING THE TEAM", A("i09", "taking")),
+                                                ("big", "*OVER THE LINE*.", A("i09", "line"))], "yel"),
+                                     side("L_k_mohali_knees", a, b, mode="yel", label="MOHALI 2016", desc="chase done, team home", w=640)))
     # 10 — the two 107s ----------------------------------------------------------------------------------------
-    sc(A("j01"), "ink", lambda a, b: (words(a, b, [("ser", "Kolkata 2009. Ahmedabad 2026.", a), ("big", "107 · 107", a + 0.6)], "ink", top=380, align="center")))
+    sc(A("j01"), "ink", lambda a, b: (words(a, b, [("ser", "Kolkata 2009. Ahmedabad 2026.", a), ("big", "107 · 107", a + 0.6)], "ink", top=400, align="center"),
+                                     pola("st:kol09_28.3", a, b, a + 0.05, 260, 300, 380, "ink", rot=-5, maxh=300),
+                                     pola("st:ahm26_14.6", a, b, a + 0.2, 1660, 300, 380, "ink", rot=5, maxh=300)))
     sc(A("j01", "look"), "paper", lambda a, b: (pola("kohli_roar_young", a, b, a + 0.1, 520, 470, 600, "paper", "21 YEARS OLD", "the first 107", rot=-3),
                                                pola("kohli_celebrate", a, b, A("j02"), 1400, 470, 600, "paper", "38 YEARS OLD", "the hunger is the same", rot=3),
                                                words(a, b, [("ser", "the difference", a)], "paper", x=760, width=400, align="center", top=880)))
-    sc(A("j03"), "ink", lambda a, b: words(a, b, [("ser", "One told the world:", a), ("cap", "A NEW *SUPERSTAR*.", A("j03", "superstar")), ("ser", "The other:", A("j03", "other")),
-                                                   ("cap", "THE *HUNGER* STAYS.", A("j03", "hunger"))], "ink"))
+    sc(A("j03"), "ink", lambda a, b: (TX(a, b, [("ser", "One told the world:", a), ("cap", "A NEW *SUPERSTAR*.", A("j03", "superstar")), ("ser", "The other:", A("j03", "other")),
+                                                ("cap", "THE *HUNGER* STAYS.", A("j03", "hunger"))], "ink"),
+                                     side("st:mir183_46.5", a, b, mode="ink", label="THE SUPERSTAR", desc="Mirpur, 2012")))
     sc(A("j04"), "paper", lambda a, b: (tiles(a, b, [("YEARS", "17", a + 0.1, "", 0), ("INTL HUNDREDS", "88", A("j04", "88"), "", 0), ("ODI HUNDREDS", "57", A("j04", "57"), "", 0)], "paper", top=220),
                                        progress(a, b, A("j04", "number"), 88, "paper", top=700, label="STILL AHEAD: 100")))
     # 11 — the final question ----------------------------------------------------------------------------------
-    sc(A("k01"), "yel", lambda a, b: words(a, b, [("ser", "So,", a), ("big", "CAN HE REACH", a + 0.3), ("big", "*100*?", A("k01", "100"))], "yel"))
-    sc(A("k02"), "ink", lambda a, b: (words(a, b, [("cap", "NOT IMPOSSIBLE.", A("k02", "impossible")), ("cap", "NOT *EASY*.", A("k02", "easy"))], "ink", top=230),
-                                     chips(a, b, [("12 MORE", A("k02", "12"), "hi"), ("ODIs ONLY", A("k02", "only"), "plain")], "ink", top=640, x=150)))
-    sc(A("k03"), "paper", lambda a, b: (checklist(a, A("k03", "But"), [("Fitness", A("k03", "fitness")), ("Form", A("k03", "form")), ("Consistency", A("k03", "consistency"))], "paper", x=700, top=330)))
-    sc(A("k03", "But"), "ink", lambda a, b: words(a, b, [("ser", "And if he doesn't get there,", a), ("big", "LESS *GREAT*?", A("k03", "great"))], "ink"))
+    sc(A("k01"), "yel", lambda a, b: (TX(a, b, [("ser", "So,", a), ("big", "CAN HE REACH", a + 0.3), ("big", "*100*?", A("k01", "100"))], "yel"),
+                                     side("st:ac22_0.3", a, b, mode="yel", style="zoom")))
+    sc(A("k02"), "ink", lambda a, b: (words(a, b, [("cap", "NOT IMPOSSIBLE.", A("k02", "impossible")), ("cap", "NOT *EASY*.", A("k02", "easy"))], "ink", top=230, width=1000),
+                                     chips(a, b, [("12 MORE", A("k02", "12"), "hi"), ("ODIs ONLY", A("k02", "only"), "plain")], "ink", top=640, x=150),
+                                     side("L_kohli_ac22_helmet", a, b, mode="ink", w=640)))
+    sc(A("k03"), "paper", lambda a, b: (checklist(a, A("k03", "But"), [("Fitness", A("k03", "fitness")), ("Form", A("k03", "form")), ("Consistency", A("k03", "consistency"))], "paper", x=1000, top=330),
+                                       side("L_kohli_kiss2", a, A("k03", "But"), pos="left", mode="paper")))
+    sc(A("k03", "But"), "ink", lambda a, b: (TX(a, b, [("ser", "And if he doesn't get there,", a), ("big", "LESS *GREAT*?", A("k03", "great"))], "ink"),
+                                            side("L_kohli_trophy_kiss", a, b, mode="ink")))
     sc(A("k04"), "paper", lambda a, b: (words(a, b, [("big", "*NOT AT ALL*.", a)], "paper", top=110, align="center"),
                                        pola("sachin_trophy", a, b, A("k04", "Sachin's"), 560, 600, 380, "paper", "A MONUMENT", "Sachin's 100 hundreds", rot=-3, maxh=520),
                                        pola("kohli_byjus", a, b, A("k04", "Kohli"), 1360, 600, 620, "paper", "MORE THAN A NUMBER", "Kohli's career", rot=3, maxh=520)))
-    sc(A("k05"), "ink", lambda a, b: (words(a, b, [("ser", "But imagine. One day…", a)], "ink", top=170, align="center"), scoreboard(a, b, A("k05", "scoreboard"), "ink")))
-    sc(A("k06"), "paper", lambda a, b: words(a, b, [("strike", "JUST A RECORD.", (a, A("k06", "It", 2))), ("ser", "the final chapter of", A("k06", "final")), ("big", "A *17-YEAR* JOURNEY.", A("k06", "17"))], "paper"))
+    sc(A("k05"), "ink", lambda a, b: (words(a, b, [("ser", "But imagine. One day…", a)], "ink", top=170, align="center"), scoreboard(a, b, A("k05", "scoreboard"), "ink"),
+                                     pola("st:ac22_10.5", a, b, a + 0.1, 290, 560, 360, "ink", rot=-4, maxh=440),
+                                     pola("L_kohli_mcg_fist", a, b, a + 0.3, 1630, 560, 360, "ink", rot=4, maxh=440)))
+    sc(A("k06"), "paper", lambda a, b: (TX(a, b, [("strike", "JUST A RECORD.", (a, A("k06", "It", 2))), ("ser", "the final chapter of", A("k06", "final")), ("big", "A *17-YEAR* JOURNEY.", A("k06", "17"))], "paper"),
+                                       side("st:kol70_19.5", a, b, mode="paper", label="17 YEARS", desc="and still smiling")))
     sc(A("k07"), "ink", lambda a, b: (pola("kohli_hobart_jump", a, b, a, 560, 480, 640, "ink", "THE BOY", "who idolised Sachin", rot=-3),
                                      pola("sachin_delhi_raise", a, b, A("k07", "idol's"), 1400, 480, 380, "ink", "HIS IDOL", "100 hundreds", rot=3)))
     sc(A("k08"), "paper", lambda a, b: (words(a, b, [("ser", "Now it's", a), ("big", "YOUR *CALL*.", a + 0.4)], "paper", top=170, align="center"),
-                                       chips(a, b, [("100 ✓", A("k08", "equal"), "hi"), ("88 ✕", A("k08", "88"), "plain")], "paper", top=520, x=640),
-                                       words(a, b, [("tag", "COMMENT YOUR PREDICTION ↓", A("k08", "Tell"))], "paper", top=780, align="center")))
-    sc(A("k09"), "ink", lambda a, b: words(a, b, [("ser", "If you're a fan of this journey,", a), ("big", "*SUBSCRIBE*.", A("k09", "subscribe"))], "ink"))
+                                       chips(a, b, [("100 ✓", A("k08", "equal"), "hi"), ("88 ✕", A("k08", "88"), "plain")], "paper", top=520, x=760),
+                                       pola("L_st_2010_sa", a, b, a + 0.1, 330, 560, 420, "paper", "SACHIN", "100", rot=-4, maxh=420),
+                                       pola("st:ac22_6.5", a, b, a + 0.3, 1590, 560, 420, "paper", "KOHLI", "88 and counting", rot=4, maxh=420),
+                                       words(a, b, [("tag", "COMMENT YOUR PREDICTION ↓", A("k08", "Tell"))], "paper", top=840, align="center")))
+    sc(A("k09"), "ink", lambda a, b: (TX(a, b, [("ser", "If you're a fan of this journey,", a), ("big", "*SUBSCRIBE*.", A("k09", "subscribe"))], "ink"),
+                                     side("st:wc23_13.2", a, b, mode="ink")))
     return S
 
 
@@ -655,8 +849,14 @@ html,body{{margin:0;background:#000}}
 .bg-paper .bok i{{background:rgba(20,21,24,.045)}}
 .bg-yel .bok i{{background:rgba(255,255,255,.2)}}
 .wbox{{position:absolute}}
+.exw{{position:absolute;inset:0;pointer-events:none}}
+.wstripe{{position:absolute;background:{Y};box-shadow:0 0 30px rgba(254,222,92,.6)}}
+.ring2{{position:absolute;top:50%;height:0;pointer-events:none}}
+.ring2 i{{position:absolute;left:50%;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border:6px solid {Y};border-radius:50%}}
+.tv-glare{{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%);pointer-events:none}}
+.tv-scr{{position:relative}}
 .w-ser{{font-family:"PF";font-style:italic;font-size:58px;line-height:1.18}}
-.w-cap{{position:relative;display:inline-block;font-family:"Anton";font-size:124px;line-height:1.02;letter-spacing:.005em;text-transform:uppercase}}
+.w-cap{{position:relative;display:inline-block;font-family:"Anton";font-size:var(--cap,124px);line-height:1.02;letter-spacing:.005em;text-transform:uppercase}}
 .w-strike b{{position:absolute;left:-2%;right:-2%;top:52%;height:12px;background:#e0483e;transform-origin:left;transform:scaleX(0)}}
 .w-num{{font-family:"Anton";font-size:300px;line-height:.95}}
 .w-tag{{display:inline-block;padding:10px 20px;border-radius:8px;font-family:"IDisp";font-weight:800;font-size:26px;letter-spacing:.2em}}
@@ -801,9 +1001,18 @@ def build():
             t1 = sc[j + 1][0] if j + 1 < len(sc) else TOTAL
             if c0 <= t < c1:
                 t1 = min(t1, c1)
-                bg(t, t1, mode)
-                SCENE["start"], SCENE["first"] = t, True
+                SCENE["on"] = False
+                bg(t, min(t1 + 0.65, c1), mode, None if t <= c0 + 0.01 else TRANS[j % len(TRANS)])
+                SCENE.update(start=t, first=True, ids=[], on=True, txt=TXT_STYLES[j % len(TXT_STYLES)])
                 f(t, t1)
+                SCENE["on"] = False
+                if t1 - t > 1.4 and j + 1 < len(sc):
+                    ex = EXITS[j % len(EXITS)]
+                    ids = SCENE["ids"]
+                    for n, w in enumerate(ids):
+                        st = t1 - 0.3 - min(0.12, 0.035 * (len(ids) - 1 - n))
+                        anim(f'tl.fromTo("#{w}",{{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"}},'
+                             f'{{...{EXIT_TW[ex]},duration:0.28,ease:"power2.in",immediateRender:false}},{L(st)})')
         subtitles(c0, c1)
         anim(f'tl.fromTo("#cam",{{scale:1.0,x:-4}},{{scale:1.01,x:4,duration:5.0,ease:"sine.inOut",repeat:{int((c1 - c0) / 5) + 1},yoyo:true}},0)')
         d = os.path.join(HF, f"c{k}")

@@ -649,3 +649,5 @@ kohli100_doc/hf/media/
 kohli100_doc/hf/*/.hyperframes/
 kohli100_doc/models
 kohli100_doc/final/*.mp4
+kohli100_doc/clips_raw/
+kohli100_doc/clips/*.mp4
