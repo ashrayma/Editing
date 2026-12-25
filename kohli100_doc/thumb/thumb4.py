@@ -12,6 +12,10 @@ FD = lambda n: b64(os.path.join(HERE, "fonts", n))
 FONTS = f"""@font-face{{font-family:BSD;src:url({FD('big-shoulders-display-latin-900-normal.woff2')})}}
 @font-face{{font-family:LG;src:url({FD('league-gothic-latin-400-normal.woff2')})}}
 @font-face{{font-family:MB;src:url({FD('montserrat-latin-900-normal.woff2')})}}
+@font-face{{font-family:AF;src:url({FD('abril-fatface-latin-400-normal.woff2')})}}
+@font-face{{font-family:KS;src:url({FD('kaushan-script-latin-400-normal.woff2')})}}
+@font-face{{font-family:PM;src:url({FD('permanent-marker-latin-400-normal.woff2')})}}
+@font-face{{font-family:CZ;src:url({FD('cinzel-latin-900-normal.woff2')})}}
 @font-face{{font-family:BN;src:url({FD('bebas-neue-latin-400-normal.woff2')})}}"""
 BG, FG = b64(os.path.join(HERE, "bg_user.jpg")), b64(os.path.join(HERE, "fg_user.png"))
 D1 = ("LG", "linear-gradient(180deg,#FFF3C4 0%,#F4D27A 45%,#C9963A 100%)", None,
@@ -21,6 +25,8 @@ LOOKS = {
  "D1b": D1[:2] + ("linear-gradient(180deg,#E9FBFF 0%,#8FE3FF 50%,#38B8F0 100%)",) + D1[3:],   # ice blue
  "D1c": D1[:2] + ("linear-gradient(180deg,#FFFFFF 0%,#FBE7B0 55%,#E9C46A 100%)",) + D1[3:],   # pearl to gold
 }
+PEARL = "linear-gradient(180deg,#FFFFFF 0%,#FBE7B0 55%,#E9C46A 100%)"
+LOOKS = {f"E{i}": (D1[0], D1[1], PEARL, D1[3], f, "#ffffff", "#F4C95D") for i, f in enumerate(["AF", "KS", "PM", "CZ"], 1)}
 OLD = {
  # name: (top font, 100 fill, CENTURIES fill, bg tint, bottom font, bottom fill, ? colour)
  "D1": ("LG", "linear-gradient(180deg,#FFF3C4 0%,#F4D27A 45%,#C9963A 100%)", "linear-gradient(180deg,#ffffff,#e9edf5)",
@@ -50,7 +56,7 @@ body{{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;backg
 <div class="a bg"></div><div class="a tint"></div><div class="a lights"></div><div class="a halo"></div>
 <div class="a top" id=t><span class=n>100</span>&nbsp;<span class=c>CENTURIES</span></div>
 <img class="a fg" src="{FG}"><div class="a shade"></div>
-<div class="a low" id=l>IMPOSSIBLE<b>?</b></div>
+<div class="a low" id=l>{"Impossible" if bf == "KS" else "IMPOSSIBLE"}<b>?</b></div>
 <script>
 document.fonts.ready.then(()=>{{
  for (const [id,w,max] of [['t',1095,420],['l',860,240]]) {{
