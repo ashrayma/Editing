@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Creator's photos -> assets/u: blur BCCI crests on caps/helmets/mics (same gold-ring detector as the interview),
-crop the ICC courtesy strip, cut headline screenshots to the headline, resize to 1100 px on the long side. The automatic detector (crests()) missed most
-crests in stills, so photos use MANUAL circles; crests() is kept for reference."""
+"""Creator's photos -> assets/u: blur helmet crests (MANUAL circles read off gridded proofs), resize to 1100 px on the long side."""
 import os
-import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, DST = os.path.join(HERE, "assets", "user"), os.path.join(HERE, "assets", "u")
 os.makedirs(DST, exist_ok=True)
 CROP = {}
+MANUAL = {  # helmet crest circles (x, y, r) in OUTPUT pixels (long side 1100), read off gridded proofs
+    "ishan_2023": [(528, 65, 22)], "ishan_2023b": [(626, 153, 30)], "asia23": [(578, 66, 16)], "india_recall": [(292, 62, 20), (312, 80, 22), (324, 98, 14)],
+    "wc_bat": [(522, 86, 18), (527, 104, 20)], "cuttack_bat": [(789, 207, 36)], "cuttack_celeb": [(751, 300, 22)],
+}
 for f in sorted(os.listdir(SRC)):
     name = os.path.splitext(f)[0]
     im = Image.open(os.path.join(SRC, f)).convert("RGB")

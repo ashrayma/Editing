@@ -101,7 +101,7 @@ def fade(i, start, dur, fin=0.35, fout=0.3):
 
 # ----------------------------------------------------------------------------- building blocks
 
-POS = {"pune_fall": "85% 50%", "pune_close": "40% 50%", "finger": "42% 50%", "pune_limp": "46% 50%", "bowl_load": "44% 50%"}
+POS = {"cuttack_celeb": "69% 45%", "cuttack_bat": "70% 40%", "rizwan": "56% 30%", "wc_trophy": "35% 40%", "ishan_2023b": "57% 30%"}
 
 
 def still(name, start, dur, dim=0.45, blur=0, push=(1.14, 1.0), drift=(0, -40), z=2, grade="", fin=0.4, fout=0.35, pos=None):
@@ -750,7 +750,7 @@ def bars(start, dur, t_riz, t_ish, t_rec):
     i = nid("br")
     rows = ""
     for k, (img, nm, yr, v, col) in enumerate([("rizwan", "rizwan", "2021", 1326, "#F2F2F2"), ("cuttack_celeb", "ishan kishan", "2026", 1343, Y)]):
-        rows += (f'<div class="brow" id="{i}r{k}"><div class="bph"><img src="{media(img)}"></div><div class="bcol"><div class="bnm">{nm} <span>{yr}</span></div>'
+        rows += (f'<div class="brow" id="{i}r{k}"><div class="bph"><img src="{media(img)}" style="object-position:{POS.get(img, "50% 25%")}"></div><div class="bcol"><div class="bnm">{nm} <span>{yr}</span></div>'
                  f'<div class="btrk"><div class="bbar" id="{i}b{k}" style="background:{col}"></div></div><div class="bv anton" id="{i}v{k}" style="color:{col}">1200</div></div></div>')
     box(i, start, dur, "bars", "z-index:42", f'<div class="bhd">MOST T20I RUNS IN A CALENDAR YEAR</div><div class="bsub">FULL MEMBER BATTERS</div>{rows}'
         f'<div class="bax">axis starts at 1,200</div>')
@@ -773,7 +773,7 @@ def minis(start, dur, items):
     for k, (img, nm, t, x) in enumerate(items):
         i = nid("mn")
         box(i, t, start + dur - t, "mini", f"left:{x}px;top:1040px;z-index:44",
-            f'<div class="mph"><img src="{media(img)}"></div><div class="mnm">{nm}</div><div class="mx"></div>')
+            f'<div class="mph"><img src="{media(img)}" style="object-position:{POS.get(img, "50% 25%")}"></div><div class="mnm">{nm}</div><div class="mx"></div>')
         anim(f'tl.fromTo("#{i}",{{scale:0}},{{scale:1,duration:0.45,ease:"back.out(2.2)"}},{r2(t)})')
         anim(f'tl.fromTo("#{i} .mx",{{scale:2.4,opacity:0}},{{scale:1,opacity:1,duration:0.25,ease:"power4.in"}},{r2(t + 0.45)})')
         anim(f'tl.to("#{i}",{{opacity:0,duration:0.25}},{r2(start + dur - 0.25)})')
@@ -799,23 +799,23 @@ def build_scenes():
 
     # ---------------- THE LINE: fall -> comeback -> World Cup -> Cuttack
     nodes = [
-        dict(img="ishan_2023", grey=True, ring="dash", color="w", label="THE BREAK", lines=[
+        dict(img="ishan_2023", pos="48% 15%", grey=True, ring="dash", color="w", label="THE BREAK", lines=[
             (R(21.8), "date", "DEC 2023"), (R(22.6), "ttl", "left the sa tour midway"), (R(25.7), "cap", "mentally exhausted.")]),
-        dict(img="ishan_break", grey=True, ring="petals", color="r", label="NO CONTRACT", lines=[
+        dict(img="ishan_break", pos="40% 20%", grey=True, ring="petals", color="r", label="NO CONTRACT", lines=[
             (R(27.1), "date", "FEB 2024"), (R(28.6), "sk", "central contract"), (R(33.8), "cap", "no selection. no possibility."),
             (R(35.5), "mid red", "career over?")]),
-        dict(img="smat_captain", ring="rays", color="y", label="CAPTAIN", loop=True, lines=[
+        dict(img="smat_captain", pos="50% 12%", ring="rays", color="y", label="CAPTAIN", loop=True, lines=[
             (R(39.2), "date", "SMAT 2025"), (R(39.4), "ttl", "jharkhand captain"), (R(40.6), "big", "517"), (R(42.0), "cap", "runs in the tournament")]),
-        dict(img="smat_trophy", ring="blob", color="g", label="MAIDEN TITLE", lines=[
+        dict(img="smat_captain", pos="50% 70%", ring="blob", color="g", label="MAIDEN TITLE", lines=[
             (R(44.4), "date", "SMAT FINAL"), (R(44.6), "big", "101"), (R(45.3), "cap", "off 49 balls"), (R(46.2), "mid", "first title ever")]),
-        dict(img="india_recall", ring="dash", color="y", label="RECALLED", loop=True, lines=[
+        dict(img="india_recall", pos="27% 30%", ring="dash", color="y", label="RECALLED", loop=True, lines=[
             (R(49.4), "date", "2 DAYS LATER"), (R(50.9), "ttl", "t20 world cup squad"), (R(52.0), "cap", "20 dec 2025. he is back.")]),
-        dict(img="wc_bat", ring="rays", color="w", label="WORLD CUP", lines=[
+        dict(img="wc_bat", pos="44% 35%", ring="rays", color="w", label="WORLD CUP", lines=[
             (R(60.6), "date", "T20 WORLD CUP 2026"), (R(61.4), "big", "317"), (R(62.2), "cap", "runs"), (R(63.0), "mid", "sr 193")]),
-        dict(img="wc_trophy", ring="petals", color="y", label="CHAMPIONS", lines=[
+        dict(img="wc_trophy", pos="35% 40%", ring="petals", color="y", label="CHAMPIONS", lines=[
             (R(64.8), "date", "THE FINAL"), (R(65.4), "cap", "a day after losing his cousin"), (R(68.9), "big", "54"),
             (R(70.0), "cap", "off 25 balls"), (R(70.9), "mid", "champions")]),
-        dict(img="cuttack_bat", ring="rays", color="y", label="RECORD NIGHT", loop=True, lines=[
+        dict(img="cuttack_bat", pos="70% 50%", ring="rays", color="y", label="RECORD NIGHT", loop=True, lines=[
             (R(80.3), "date", "DEC 2026 · CUTTACK"), (R(81.9), "mid red", "36/3"), (R(84.3), "big", "82"), (R(85.2), "cap", "off 54 balls")]),
     ]
     times = [R(21.8), R(27.1), R(39.2), R(44.4), R(49.4), R(60.6), R(64.8), R(80.3)]
@@ -841,10 +841,10 @@ def build_scenes():
     bars(R(89.05), R(102.9) - R(89.05), R(89.3), R(93.3), R(95.4))
 
     # ---------------- Dec 2023 vs Dec 2026
-    split(R(102.9), R(107.6) - R(102.9), R(102.95), R(104.6), "ishan_2023", "50% 30%", "2023", "cuttack_celeb", "50% 30%", "2026")
+    split(R(102.9), R(107.6) - R(102.9), R(102.95), R(104.6), "ishan_2023b", "57% 30%", "2023", "cuttack_celeb", "69% 45%", "2026")
 
     # ---------------- END: Ishan or Sanju?
-    split(R(107.6), TOTAL - R(107.6), R(107.65), R(110.9), "wc_trophy", "50% 30%", "ISHAN", "sanju", "50% 25%", "SANJU?", mid="OR")
+    split(R(107.6), TOTAL - R(107.6), R(107.65), R(110.9), "wc_trophy", "35% 40%", "ISHAN", "sanju", "50% 25%", "SANJU?", mid="OR")
     ec = nid("ec")
     box(ec, CAP_END, TOTAL - CAP_END, "endq", "", '<div class="eqq">ONE NAME IN THE COMMENTS</div><div class="eqf">FOLLOW FOR MORE</div>')
     events.append((CAP_END, "ding"))
