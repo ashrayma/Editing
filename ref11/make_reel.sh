@@ -2,7 +2,7 @@
 # Kohli 88+12=100: photos (crest blur + sticker cut-outs) -> best-take VO -> mixed-style composition + soundtrack -> render -> mux -14 LUFS
 set -e
 cd "$(dirname "$0")"
-python3 prep_photos.py > /dev/null
+[ -d assets/u ] || python3 prep_photos.py > /dev/null
 python3 build_vo.py
 rm -rf reel && mkdir -p reel/media && python3 reel.py
 HF=../../anderson/node_modules/.bin/hyperframes
