@@ -378,7 +378,7 @@ CAPS = [
     (55.94, "So to reach Sachin's *100* in *one year*,"), (63.2, "Kohli has to break *another Sachin record* first."),
     (70.3, "And the twist: Kohli now plays *only ODIs*."), (73.42, "Most ODI hundreds in a year? *9*,"),
     (76.56, "also *Sachin*, in *1998*."), (78.7, "Difficult? *Very*."), (80.6, "Impossible?"), (82.1, "This is *Virat Kohli*."),
-    (83.28, "So tell me: will Kohli reach *100* in *2027*?"), (87.0, "*Yes* or *no*?"),
+    (83.28, "So tell me: will Kohli reach *100* in *2027*?"),
 ]
 
 
