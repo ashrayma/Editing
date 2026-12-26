@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* v2: one face only. Kohli big (graded, rim-lit) | torn B&W walk-away panel left | storm sky + red smoke | grunge text + brush strip. */
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(assets/inter900.woff2)}
+html,body{margin:0;background:#000}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0a0c10}
+svg.fx{position:absolute;inset:0;width:100%;height:100%}
+.vig{position:absolute;inset:0;background:radial-gradient(75% 85% at 62% 40%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}
+/* Kohli */
+.kwrap{position:absolute;left:520px;top:-6px;height:800px}
+.koh{height:800px;display:block;filter:contrast(1.22) saturate(1.12) brightness(1.04)
+  drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(14px 0 26px rgba(255,40,40,.55)) drop-shadow(-12px 0 30px rgba(120,190,255,.35))}
+.grade{position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(110deg,rgba(0,120,160,.55),rgba(255,150,60,.25) 55%,rgba(200,20,30,.5))}
+/* torn walk-away panel */
+.paper{position:absolute;left:-10px;top:180px;width:430px;height:560px;background:#f2efe8;
+  clip-path:polygon(0 3%,8% 0,18% 4%,30% 1%,44% 6%,58% 2%,70% 7%,84% 3%,100% 9%,95% 20%,99% 33%,93% 47%,98% 61%,92% 75%,97% 90%,93% 100%,0 100%);
+  filter:drop-shadow(0 0 12px #000)}
+.panel{position:absolute;left:-10px;top:192px;width:416px;height:540px;overflow:hidden;
+  clip-path:polygon(0 3%,8% 0,18% 4%,30% 1%,44% 6%,58% 2%,70% 7%,84% 3%,98% 9%,93% 20%,97% 33%,91% 47%,96% 61%,90% 75%,95% 90%,91% 100%,0 100%)}
+.panel .sky{position:absolute;inset:0;background:url(assets/stands_bw.jpg) center 30%/cover;filter:blur(3px) brightness(.75) contrast(1.3)}
+.panel .lite{position:absolute;inset:0;background:radial-gradient(60% 45% at 65% 10%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%)}
+.panel img{position:absolute;left:40px;bottom:-40px;height:470px;filter:grayscale(1) contrast(1.35) brightness(.95) drop-shadow(0 0 12px rgba(0,0,0,.6))}
+.tag{position:absolute;left:26px;top:150px;font:400 44px/1 Anton;color:#fff;background:#D7141A;padding:8px 16px 6px;transform:rotate(-5deg);box-shadow:0 10px 24px rgba(0,0,0,.75);letter-spacing:1px;z-index:5}
+.shade{position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 72%)}
+/* text */
+.txt{position:absolute;left:250px;right:0;bottom:96px;text-align:center;font:400 150px/.88 Anton;letter-spacing:2px;color:#fff;transform:skew(-7deg) rotate(-2deg);
+  -webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.6),0 0 50px rgba(0,0,0,.9);
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence baseFrequency='.55' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.4 2.15'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>")}
+.txt .y{color:#FFE600}
+.strip{position:absolute;left:330px;right:30px;bottom:16px;height:74px;background:#D7141A;transform:rotate(-2deg);
+  clip-path:polygon(2% 14%,6% 4%,30% 9%,60% 2%,97% 7%,100% 30%,98% 60%,100% 88%,70% 96%,40% 92%,4% 100%,0 70%,3% 45%);
+  display:flex;align-items:center;justify-content:center;font:400 54px/1 Anton;color:#fff;letter-spacing:3px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+</style></head><body>
+<div id="t">
+  <svg class="fx" viewBox="0 0 1280 720" preserveAspectRatio="none">
+    <defs>
+      <filter id="cloud" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0045 .009" numOctaves="6" seed="11"/>
+        <feColorMatrix values="0 0 0 0 .55  0 0 0 0 .58  0 0 0 0 .64  1.6 0 0 0 -.55"/></filter>
+      <filter id="smoke" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .012" numOctaves="5" seed="3"/>
+        <feColorMatrix values="0 0 0 0 .9  0 0 0 0 .05  0 0 0 0 .08  1.8 0 0 0 -.7"/></filter>
+      <radialGradient id="rg" cx=".92" cy=".72" r=".55"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+      <mask id="rm"><rect width="1280" height="720" fill="url(#rg)"/></mask>
+      <radialGradient id="gl" cx=".62" cy=".32" r=".45"><stop offset="0" stop-color="#8fa3c0" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1280" height="720" fill="#0d1016"/>
+    <rect width="1280" height="720" filter="url(#cloud)" opacity=".9"/>
+    <rect width="1280" height="720" fill="url(#gl)"/>
+    <rect width="1280" height="720" filter="url(#smoke)" mask="url(#rm)"/>
+  </svg>
+  <div class="kwrap"><img class="koh" src="assets/portrait_c.png"></div>
+  <div class="grade"></div>
+  <div class="vig"></div>
+  <div class="paper"></div>
+  <div class="panel"><div class="sky"></div><div class="lite"></div><img src="assets/bye_c.png"></div>
+  <div class="tag" id="tag"></div>
+  <div class="shade"></div>
+  <div class="txt" id="txt"></div>
+  <div class="strip"><span id="strip"></span></div>
+  <div class="grain"></div>
+</div>
+<script>
+const V = {
+  a: {txt: 'WHO PUSHED<br><span class="y">HIM?</span>', strip: 'KUMBLE • GANGULY • GAMBHIR', tag: '770 SHORT'},
+  b: {txt: 'PUSHED<br><span class="y">OUT?</span>', strip: 'KUMBLE • GANGULY • GAMBHIR', tag: '770 SHORT'},
+  c: {txt: '<span class="y">770</span> SHORT', strip: '9,230 RUNS • 123 TESTS • 30 HUNDREDS', tag: 'WHY?'},
+}[location.hash.slice(1) || 'a'];
+document.getElementById('txt').innerHTML = V.txt;
+document.getElementById('strip').textContent = V.strip; if (V.strip.length > 30) document.querySelector('.strip').style.fontSize = '42px';
+document.getElementById('tag').textContent = V.tag;
+</script></body></html>

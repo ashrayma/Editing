@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* "Why did Virat Kohli REALLY leave Test cricket?" - documentary format:
+   main character left (glow, pops off a darkened bg) | paper tear | the unrevealed side right (blurred suspects) | big text + red number box */
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(assets/inter900.woff2)}
+html,body{margin:0}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#07101c}
+/* dark blue floodlit stadium (the photo's own stadium, blurred + graded blue) */
+.bg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;object-position:80% 30%;
+    filter:blur(30px) brightness(.42) saturate(.6) hue-rotate(160deg)}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,60,.35),rgba(4,8,16,.75))}
+.fl{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(220,235,255,.5) 0,rgba(160,200,255,.15) 30%,rgba(0,0,0,0) 70%)}
+/* the glow that lifts Kohli off the background */
+.glow{position:absolute;left:60px;top:40px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.38) 0,rgba(255,230,170,.12) 40%,rgba(0,0,0,0) 70%)}
+.koh{position:absolute;left:-10px;bottom:-90px;height:830px;filter:brightness(1.08) contrast(1.08) saturate(1.05) drop-shadow(0 0 26px rgba(255,240,210,.35))}
+/* paper tear */
+svg.tear{position:absolute;left:600px;top:-20px;width:130px;height:760px;filter:drop-shadow(0 0 18px rgba(0,0,0,.85))}
+/* right: the suspects, not revealed */
+.sus{position:absolute;filter:blur(4px) brightness(.4) grayscale(1) contrast(1.2) drop-shadow(0 0 14px rgba(120,170,255,.35))}
+.g{left:668px;height:330px;bottom:236px}
+svg.sil{position:absolute;bottom:250px;width:220px;height:330px;filter:blur(2px) drop-shadow(0 0 2px rgba(150,190,255,.7)) drop-shadow(0 0 14px rgba(120,170,255,.35))}
+.q{position:absolute;font:400 84px/1 Anton;color:#E5202A;text-shadow:0 6px 18px rgba(0,0,0,.8)}
+.rdark{position:absolute;left:640px;top:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.7) 80%)}
+/* text */
+.big{position:absolute;left:712px;top:468px;white-space:nowrap;font:400 104px/1 Anton;color:#fff;letter-spacing:1px;text-shadow:0 8px 30px rgba(0,0,0,.85)}
+.big span{color:#FEDE5C}
+.box{position:absolute;left:716px;top:590px;font:400 46px/1 Anton;color:#fff;background:#D7141A;padding:8px 20px 10px;letter-spacing:1.5px;
+     box-shadow:0 12px 30px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+</style></head><body><div id="t">
+<img class="bg" src="assets/bye.jpg"><div class="tint"></div>
+<div class="fl" style="left:-60px;top:-140px"></div><div class="fl" style="left:1050px;top:-150px"></div>
+<div class="glow"></div>
+<img class="koh" src="assets/bye.png">
+<!-- three blurred suspects: two silhouettes + Ganguly, darkened beyond recognition except the outline -->
+<svg class="sil" style="left:676px" viewBox="0 0 200 300"><path fill="#05070b" d="M100 20c30 0 48 24 48 54s-18 58-48 58-48-28-48-58 18-54 48-54zM10 300c0-80 40-140 90-140s90 60 90 140z"/></svg>
+<svg class="sil" style="left:1062px" viewBox="0 0 200 300"><path fill="#05070b" d="M100 20c30 0 48 24 48 54s-18 58-48 58-48-28-48-58 18-54 48-54zM10 300c0-80 40-140 90-140s90 60 90 140z"/></svg>
+<img class="sus g" src="assets/ganguly.png">
+<div class="rdark"></div>
+<div class="q" style="left:768px;top:66px">?</div><div class="q" style="left:910px;top:26px;font-size:104px">?</div><div class="q" style="left:1152px;top:66px">?</div>
+<svg class="tear" viewBox="0 0 130 760" preserveAspectRatio="none"><polygon id="tp" fill="#ece6d6" points=""/></svg>
+<div class="big">NO FAREWELL<span>.</span></div>
+<div class="box">123 TESTS · 9,230 RUNS</div>
+</div>
+<script>
+// irregular torn edge (fixed seed so every render is identical)
+let s=7,r=()=>(s=(s*16807)%2147483647)/2147483647,L=[],R=[];
+for(let y=0;y<760;y+=6+r()*10){L.push([56+(r()-.5)*20,y]);R.push([84+(r()-.5)*20,y])}
+L.push([52,760]);R.push([88,760]);
+document.getElementById('tp').setAttribute('points',L.concat(R.reverse()).map(p=>p.join(',')).join(' '));
+</script>
+</body></html>
