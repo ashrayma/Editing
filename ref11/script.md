@@ -3,25 +3,21 @@
 Reference: src/ref.mp4 (48 s). It asks whether Kohli can break Sachin's record of 12 international hundreds in a calendar year during 2027.
 Our angle: Kohli is on 88. 88 + 12 = 100. Twelve hundreds in 2027 would equal Sachin's record AND reach 100 in the same year. Twist: he only plays ODIs now, and nobody has ever scored more than 9 ODI hundreds in a year.
 
-## VO script (Hinglish, ~200 words, ~70 s)
+## VO script v2 (creator's flow, Hinglish, ~170 words, ~60 s)
 
-Kya Virat Kohli 2027 mein woh kar sakte hain jo cricket history mein aaj tak kisi ne nahi kiya? Ek hi saal mein Sachin ka record bhi barabar, aur 100 international centuries bhi.
+Hum sab ko pata hai ki Virat Kohli ki 88 international centuries ho chuki hain. Sachin ke 100 ki barabari ke liye unhe sirf 12 aur chahiye, aur Sachin se aage nikalne ke liye 13. Lekin sawaal yeh hai, kya ek hi saal mein 12 centuries lagana possible bhi hai?
 
-Pehle record samjho. Ek calendar year mein sabse zyada international centuries: 12. Sachin Tendulkar, 1998. 28 saal ho gaye, aur yeh record aaj bhi Sachin ke naam hai.
+Chalo dekhte hain, yeh pehle kisne kiya hai. Aur usse pehle, agar aap sachche cricket fan ho, toh is page ko follow zaroor karo.
 
-Sabse kareeb kaun pahuncha? Virat Kohli. 2017 mein 11 centuries, aur agle hi saal 2018 mein phir se 11. Ricky Ponting bhi 2003 mein 11 pe aakar ruk gaye. 11 tak aaye, par 12 ko koi nahi chhoo paya.
+Toh poori cricket history mein sirf ek hi player hai jisne ek saal mein 12 international centuries lagayi hain, aur woh hai khud 100 centuries wala insaan, God of Cricket, Sachin Tendulkar. 1998 mein 12 centuries, aur 28 saal baad bhi yeh record unhi ke naam hai.
 
-Ab Kohli abhi kahan hain? 19 December 2026, Ahmedabad, Sri Lanka ke khilaaf 57th ODI century, aur total ho gaya 88 international centuries.
+Kohli iske sabse kareeb aaye: 2017 mein 11, aur agle hi saal 2018 mein phir se 11. Ricky Ponting bhi 2003 mein 11 pe ruk gaye. Par 12 tak koi nahi pahuncha.
 
-Agar aap sachche cricket fan ho, toh follow karo, kyunki ab aata hai asli math.
-
-88 plus 12 kitna hota hai? 100. Matlab agar Kohli 2027 mein 12 centuries maar dein, toh ek hi saal mein Sachin ka 12 wala record barabar, aur woh 100 ka aankda jo aaj tak sirf Sachin ne chhua hai.
-
-Par twist yeh hai: Kohli ab sirf ODI khelte hain. Aur ODI mein ek saal mein sabse zyada centuries? 9, woh bhi Sachin ke, 1998 mein. Matlab Kohli ko woh karna hoga jo ODI cricket mein aaj tak kabhi hua hi nahi.
+Matlab Sachin ke 100 tak pahunchne ke liye Kohli ko pehle Sachin ka ek aur record todna hoga. Aur twist yeh hai ki Kohli ab sirf ODI khelte hain, aur ODI mein ek saal mein sabse zyada centuries hain 9, woh bhi Sachin ke naam.
 
 Mushkil hai? Bahut. Namumkin? Yeh Virat Kohli hai.
 
-Toh aap batao, 2027 mein Kohli 100 tak pahunchenge? Haan ya na?
+Toh aap batao, Kohli 100 tak pahunchenge? Haan ya na?
 
 ---
 
@@ -29,7 +25,7 @@ Toh aap batao, 2027 mein Kohli 100 tak pahunchenge? Haan ya na?
 
 | VO | On screen |
 |---|---|
-| Hook | Frame 0: Kohli with his bat raised. "88 + 12 = 100" teased as "100?" |
+| Hook | Frame 0: Kohli with his bat raised. Counter to 88, then "+12 = 100 (EQUAL)" and "+13 = 101 (PASS)". |
 | Record: 12 | Sachin cutout (white sticker outline, like the reference) on a 1998 clip. Counter to 12. "1998" year chip. |
 | 28 saal | "28 YEARS" stamp. |
 | Kohli 2017 / 2018 | Year chips 2017 and 2018, each with a counter to 11 on Kohli footage. |
