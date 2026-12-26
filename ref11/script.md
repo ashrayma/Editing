@@ -59,3 +59,15 @@ Not claimed:
 - That 2027 is Kohli's last year. The reference says so, but it's speculation.
 - The Test/ODI split for 2017, 2018 and 2003. Sources differ, and it isn't needed.
 - How many ODIs India will play in 2027. The schedule isn't confirmed.
+
+## VO edit (build_vo.py)
+Raw 88.5 s -> 66.5 s (pauses shrunk, x1.1). Cuts: the broken-off "to unhe pehle Sachin ka ek aur rec…" (59.78-63.15), replaced by the clean retake, and the trailing "aur Sachin ka ek aur rog…" (66.75-70.3). Re-transcribed after the cut: no repeats.
+
+## Edit plan (a mix of the house styles)
+- Hook, 0-14 s: Kohli ton still, counter to 88, then "+12 = 100 EQUAL" and "+13 = 101 PASS" (ref9 counters).
+- Follow card at "true cricket fan", before the reveal (ref10 CTA).
+- Reveal, 20-30 s: Sachin as a sticker cutout over his 1998 photo, counter to 12, "ONLY ONE PLAYER EVER" (cutout style from the reference).
+- 30-44 s: a flowing year line, as in ref10: 1998 Sachin 12, then 2003 Ponting 11, then 2017 Kohli 11, then 2018 Kohli 11, then a dashed "2027 ?" node.
+- "Koi nahi pahuncha": a leaderboard bar race of 12 / 11 / 11 / 11.
+- Twist: "ONLY ODIs", with ODI one-year bars: record 9 vs the 12 needed.
+- End: Sachin and Kohli split, "100 IN 2027? YES or NO".
