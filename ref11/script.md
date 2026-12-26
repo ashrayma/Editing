@@ -3,7 +3,7 @@
 Reference: src/ref.mp4 (48 s). It asks whether Kohli can break Sachin's record of 12 international hundreds in a calendar year during 2027.
 Our angle: Kohli is on 88. 88 + 12 = 100. Twelve hundreds in 2027 would equal Sachin's record AND reach 100 in the same year. Twist: he only plays ODIs now, and nobody has ever scored more than 9 ODI hundreds in a year.
 
-## VO script v2 (creator's flow, Hinglish, ~170 words, ~60 s)
+## VO script FINAL (all fixes applied, Hinglish, ~180 words, ~60 s)
 
 Hum sab ko pata hai ki Virat Kohli ki 88 international centuries ho chuki hain. Sachin ke 100 ki barabari ke liye unhe sirf 12 aur chahiye, aur Sachin se aage nikalne ke liye 13. Lekin agar yeh 2027 mein hi karna ho, toh sawaal yeh hai, kya ek hi saal mein 12 centuries lagana possible bhi hai?
 
@@ -13,11 +13,11 @@ Toh poori cricket history mein sirf ek hi player hai jisne ek saal mein 12 inter
 
 Kohli iske sabse kareeb aaye: 2017 mein 11, aur agle hi saal 2018 mein phir se 11. Ricky Ponting bhi 2003 mein 11 pe ruk gaye. Par 12 tak koi nahi pahuncha.
 
-Matlab agar Kohli ek hi saal mein Sachin ke 100 tak pahunchna chahein, toh unhe pehle Sachin ka ek aur record todna hoga. Aur twist yeh hai ki Kohli ab sirf ODI khelte hain, aur ODI mein ek saal mein sabse zyada centuries hain 9, woh bhi Sachin ke naam.
+Matlab agar Kohli ek hi saal mein Sachin ke 100 tak pahunchna chahein, toh unhe pehle Sachin ka ek aur record todna hoga. Aur twist yeh hai ki Kohli ab sirf ODI khelte hain, aur ODI mein ek saal mein sabse zyada centuries hain 9, woh bhi Sachin ke naam, 1998 mein.
 
 Mushkil hai? Bahut. Namumkin? Yeh Virat Kohli hai.
 
-Toh aap batao, Kohli 100 tak pahunchenge? Haan ya na?
+Toh aap batao, kya Kohli 2027 mein 100 tak pahunchenge? Haan ya na?
 
 ---
 
