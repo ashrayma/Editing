@@ -5,7 +5,7 @@ Our angle: Kohli is on 88. 88 + 12 = 100. Twelve hundreds in 2027 would equal Sa
 
 ## VO script v2 (creator's flow, Hinglish, ~170 words, ~60 s)
 
-Hum sab ko pata hai ki Virat Kohli ki 88 international centuries ho chuki hain. Sachin ke 100 ki barabari ke liye unhe sirf 12 aur chahiye, aur Sachin se aage nikalne ke liye 13. Lekin sawaal yeh hai, kya ek hi saal mein 12 centuries lagana possible bhi hai?
+Hum sab ko pata hai ki Virat Kohli ki 88 international centuries ho chuki hain. Sachin ke 100 ki barabari ke liye unhe sirf 12 aur chahiye, aur Sachin se aage nikalne ke liye 13. Lekin agar yeh 2027 mein hi karna ho, toh sawaal yeh hai, kya ek hi saal mein 12 centuries lagana possible bhi hai?
 
 Chalo dekhte hain, yeh pehle kisne kiya hai. Aur usse pehle, agar aap sachche cricket fan ho, toh is page ko follow zaroor karo.
 
@@ -13,7 +13,7 @@ Toh poori cricket history mein sirf ek hi player hai jisne ek saal mein 12 inter
 
 Kohli iske sabse kareeb aaye: 2017 mein 11, aur agle hi saal 2018 mein phir se 11. Ricky Ponting bhi 2003 mein 11 pe ruk gaye. Par 12 tak koi nahi pahuncha.
 
-Matlab Sachin ke 100 tak pahunchne ke liye Kohli ko pehle Sachin ka ek aur record todna hoga. Aur twist yeh hai ki Kohli ab sirf ODI khelte hain, aur ODI mein ek saal mein sabse zyada centuries hain 9, woh bhi Sachin ke naam.
+Matlab agar Kohli ek hi saal mein Sachin ke 100 tak pahunchna chahein, toh unhe pehle Sachin ka ek aur record todna hoga. Aur twist yeh hai ki Kohli ab sirf ODI khelte hain, aur ODI mein ek saal mein sabse zyada centuries hain 9, woh bhi Sachin ke naam.
 
 Mushkil hai? Bahut. Namumkin? Yeh Virat Kohli hai.
 
@@ -38,17 +38,24 @@ Toh aap batao, Kohli 100 tak pahunchenge? Haan ya na?
 | Close | "DIFFICULT? VERY. IMPOSSIBLE? IT'S KOHLI." |
 | End | "100 IN 2027?" with YES / NO panels and "COMMENT ONE WORD · FOLLOW FOR MORE". |
 
-## Fact-check
+## Fact-check (v2 script, re-checked 26 Dec 2026)
 
-Verified:
-- Most international hundreds in a calendar year: Sachin Tendulkar, 12 in 1998. Nine of them were ODI hundreds, which is still the most ODI hundreds anyone has scored in a calendar year.
-- Kohli scored 11 international hundreds in 2017 and 11 in 2018. Ponting scored 11 in 2003. The script doesn't state the Test/ODI split, because sources disagree on it.
-- Kohli has 88 international hundreds (57 ODI, 30 Test, 1 T20I). The 88th was the 57th ODI hundred vs Sri Lanka in Ahmedabad on 19 Dec 2026, checked for the ref9 reel.
-- Kohli has retired from Test and T20I cricket, so in 2027 he plays ODIs only.
-- Sachin is the only player with 100 international hundreds.
-- 1998 to 2026 is 28 years.
+| Claim in VO | Status | Source |
+|---|---|---|
+| Kohli has 88 international centuries | Verified: 57 ODI, 30 Test, 1 T20I. The 88th was 107* vs SL, Ahmedabad, 19 Dec 2026 | Wikipedia list; ref9 check |
+| 12 more to equal Sachin's 100, 13 to pass | Verified: 88 + 12 = 100, 88 + 13 = 101 | Arithmetic |
+| Only one player has 12 international hundreds in a calendar year: Sachin, 1998 | Verified: the next best is 11 | ESPNcricinfo all-formats calendar-year table |
+| Sachin is the only player with 100 international hundreds | Verified | ESPNcricinfo, Wikipedia |
+| "28 saal baad bhi" | Verified: 1998 to 2026 | Arithmetic |
+| Kohli 11 in 2017, 11 in 2018 | Verified | ESPNcricinfo all-formats table |
+| Ponting 11 in 2003 | Verified | ESPNcricinfo all-formats table |
+| Kohli only plays ODIs now | Verified: T20I retirement after the 2024 T20 WC; Test retirement 12 May 2025 | ICC, ESPNcricinfo |
+| Most ODI hundreds in a calendar year: 9, Sachin, 1998 | Verified: the next best is 7. No source shows anyone passing it through 2026 | ESPNcricinfo ODI calendar-year table, CricPrism |
+
+Fixed in v2:
+- "To reach 100, Kohli must first break another Sachin record" is only true if he does it in ONE year. Without that, he could reach 100 over two or three years. The script now says "agar yeh 2027 mein hi karna ho" and "agar Kohli ek hi saal mein…".
 
 Not claimed:
-- That 2027 is Kohli's last year. The reference says so, but it's speculation, so the script doesn't.
+- That 2027 is Kohli's last year. The reference says so, but it's speculation.
+- The Test/ODI split for 2017, 2018 and 2003. Sources differ, and it isn't needed.
 - How many ODIs India will play in 2027. The schedule isn't confirmed.
-- That only three players have ever reached 11 in a year. That's unverified, so the script doesn't say it.
