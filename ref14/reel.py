@@ -905,11 +905,16 @@ def build_scenes():
     kids(6.55, 7.85, 9.3)
 
     # ---------------- the trip: both ways
-    route(8.9, 16.9 - 8.9, 11.46, 12.68, [(9.0, "CHRISTMAS · FAMILY TRIP", 330), (12.7, "BOTH WAYS", 410)])
-    scrim(13.7, 16.9 - 13.7, a=0.78, z=35)
-    slam("STOPPED.", 14.35, 16.9 - 14.35, 560, size=150)
-    slam("HUNG ON.", 15.3, 16.9 - 15.3, 740, size=150)
-    slam("BANGED ON THE WINDOWS.", 16.15, 16.9 - 16.15, 920, size=96, color=RED)
+    route(8.9, 11.4 - 8.9, 9.6, 10.5, [(9.0, "CHRISTMAS · FAMILY TRIP", 330)])
+    # the real footage (creator-supplied; faces, plate and mirror blurred, muted): prep_clips.py -> assets/v/mob.mp4
+    flash(11.4)
+    vfull("mob", 11.4, 16.9 - 11.4, dim=0.25, z=38)
+    tag("ON THE HIGHWAY", 11.45, 12.68 - 11.45, 70, 330, size=44, z=46)
+    tag("BOTH WAYS", 12.7, 16.9 - 12.7, 70, 330, size=44, z=46)
+    tag("REAL FOOTAGE · FACES BLURRED", 11.5, 16.9 - 11.5, 70, 1700, color="#F2F2F2", size=26, z=46)
+    slam("STOPPED.", 14.35, 16.9 - 14.35, 560, size=150, z=44)
+    slam("HUNG ON.", 15.3, 16.9 - 15.3, 740, size=150, z=44)
+    slam("BANGED ON THE WINDOWS.", 16.15, 16.9 - 16.15, 920, size=96, color=RED, z=44)
 
     # ---------------- Kohli's own words (exact, on our cards)
     still("flick_look", 16.9, 27.28 - 16.9, dim=0.72, blur=8, push=(1.15, 1.0), drift=(0, -20), fin=0.1)

@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 : # photos reused from ref9/ref11 (already crest-blurred) in assets/u
+[ -f assets/v/mob.mp4 ] || python3 prep_clips.py
 python3 build_vo.py
 rm -rf reel && mkdir -p reel/media && python3 reel.py
 HF=../../anderson/node_modules/.bin/hyperframes
