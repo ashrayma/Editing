@@ -12,13 +12,13 @@ SR = 44100
 src = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob("vo_raw/hook.*"))[0]
 a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                                  capture_output=True).stdout, np.float32)
-idx = np.where(np.abs(a) > 0.01)[0]
+idx = np.where(np.abs(a) > 0.02)[0]
 a = a[max(0, idx[0] - int(0.15 * SR)): idx[-1] + int(0.35 * SR)]
 sf.write("out/hook.wav", a, SR)
 hop = int(0.02 * SR)
 rms = np.sqrt(np.convolve(a ** 2, np.ones(hop) / hop, "same"))[::hop]
 db = 20 * np.log10(rms + 1e-9)
-voiced = db > db.max() - 42
+voiced = db > max(db.max() - 42, np.percentile(db, 10) + 9)
 regs, i = [], 0
 while i < len(voiced):
     if voiced[i]:
