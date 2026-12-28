@@ -1,5 +1,5 @@
 {
-"duration": 38.43,
+"duration": 37.15,
 "sents": [
 {
 "i": "h0",
@@ -35,25 +35,25 @@
 "i": "h5",
 "text": "Lekin November 2026 mein… wahi Mumbai Indians, jo 9th position par aa chuki thi, unhone Rohit ko phone kiya.",
 "start": 17.93,
-"end": 24.71
+"end": 23.43
 },
 {
 "i": "h6",
 "text": "Aur Rohit ka pehla jawab tha: “Main taiyaar nahi hoon.”",
-"start": 25.03,
-"end": 27.09
+"start": 23.75,
+"end": 25.81
 },
 {
 "i": "h7",
 "text": "Toh phir aisa kya hua ki 40 saal ki umar mein, jis team ne unhe hataya tha… usi team ke captain woh phir se ban gaye?",
-"start": 27.44,
-"end": 33.56
+"start": 26.16,
+"end": 32.28
 },
 {
 "i": "h8",
 "text": "Iska jawaab samajhne ke liye… is kahani ko shuru se samajhna hoga.",
-"start": 34.36,
-"end": 37.16
+"start": 33.08,
+"end": 35.88
 }
 ]
 }
