@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:A;src:url(assets/Anton.ttf)}
+*{margin:0;box-sizing:border-box}body{background:#444}
+.t{position:relative;width:1280px;height:720px;overflow:hidden;font-family:A;color:#fff;text-transform:uppercase;line-height:1}
+.t>*{position:absolute}.full{position:absolute;inset:0}
+svg{overflow:visible}
+</style>
+<!-- A: the verdict, crossed out -->
+<div class=t id=a style="background:radial-gradient(circle at 70% 42%,#2f7dff 0,#0b2f8f 32%,#050d2b 72%)">
+ <div class=full style="background:repeating-conic-gradient(from 0deg at 70% 45%,#ffffff12 0 5deg,transparent 5deg 12deg)"></div>
+ <img src=assets/smile.png style="height:800px;left:628px;top:-22px;filter:contrast(1.08) saturate(1.15) brightness(1.06) drop-shadow(0 0 3px #fff) drop-shadow(0 0 26px #6fb0ff)">
+ <div class=full style="background:linear-gradient(0deg,#030818 0,#030818cc 20%,transparent 46%)"></div>
+ <div style="left:44px;top:150px;font-size:132px;line-height:1.14;text-shadow:0 6px 22px #000a">Every<br>time.</div>
+ <div style="left:40px;bottom:30px;font-size:212px;color:#ff2a22;text-shadow:0 8px 26px #000">Finished</div>
+ <svg class=full width=1280 height=720><path d="M24 612 C240 566 480 596 770 536 C560 612 330 626 90 668" fill=none stroke="#ffe100" stroke-width=20 stroke-linecap=round stroke-linejoin=round style="filter:drop-shadow(0 5px 6px #000a)" /></svg>
+</div>
+<!-- B: sacked / captain -->
+<div class=t id=b style="background:linear-gradient(180deg,#ffd21f,#ff8a00)">
+ <div class=full style="background:repeating-conic-gradient(from 0deg at 76% 45%,#ffffff30 0 6deg,transparent 6deg 14deg)"></div>
+ <img src=assets/smile.png style="height:720px;left:690px;top:2px;filter:contrast(1.08) saturate(1.15) brightness(1.05) drop-shadow(0 0 4px #fff)">
+ <div class=full style="filter:drop-shadow(7px 0 0 #fff) drop-shadow(8px 0 12px #0009)"><div id=torn class=full style="background:radial-gradient(circle at 28% 40%,#5b5f66,#15171a 70%)">
+  <img src=assets/stare.png style="position:absolute;height:1130px;left:-112px;top:20px;filter:grayscale(1) contrast(1.2) brightness(.86)"></div></div>
+ <div class=full style="background:linear-gradient(0deg,#000 0,#000c 24%,transparent 50%)"></div>
+ <div style="left:40px;bottom:88px;font-size:180px;color:#ff2a22;text-shadow:0 6px 20px #000">Sacked</div>
+ <div style="left:672px;bottom:88px;font-size:180px;color:#ffe100;text-shadow:0 6px 20px #000">Captain</div>
+</div>
+<!-- C: the years -->
+<div class=t id=c style="background:radial-gradient(circle at 72% 40%,#a51616 0,#3b0707 40%,#0a0202 78%)">
+ <img src=assets/stare.png style="height:1330px;left:415px;top:14px;filter:contrast(1.14) saturate(1.1) drop-shadow(0 0 3px #ffd9a0) drop-shadow(0 0 34px #ff5a2a)">
+ <div class=full style="background:linear-gradient(90deg,#0a0202 0,#0a0202e0 30%,transparent 56%),linear-gradient(0deg,#0a0202 0,transparent 30%)"></div>
+ <div id=yrs style="left:50px;top:22px;font-size:128px;line-height:1.1;color:#b9b2b0"><div>2011</div><div>2023</div><div>2025</div></div>
+ <svg class=full width=1280 height=720 id=x></svg>
+ <div style="left:46px;bottom:12px;font-size:244px;color:#ffe100;text-shadow:0 0 40px #ffb000a0,0 8px 20px #000">2027?</div>
+</div>
+<script>
+let s=7,r=()=>(s=(s*16807)%2147483647)/2147483647,p=['0 0'];
+for(let y=0;y<=720;y+=12)p.push(`${655-y*.07+(r()-.5)*20}px ${y}px`);p.push('0 720px');torn.style.clipPath=`polygon(${p})`;
+let h='';for(let i=0;i<3;i++){let y=22+141*i+70;h+=`<path d="M34 ${y+22} Q170 ${y-22} 330 ${y-14}" fill="none" stroke="#ff2a22" stroke-width="20" stroke-linecap="round"/>`}x.innerHTML=h;
+</script>
