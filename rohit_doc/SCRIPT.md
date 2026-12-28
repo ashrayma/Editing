@@ -371,3 +371,9 @@ Aur aisi aur stories ke liye The Cricket Lounge ko subscribe kar lijiye.
 Because cricket is never just about the score.
 
 It's about the stories behind it.
+
+## v2 (Kohli-doc style + new 40 s hook)
+Rebuild after a container reset: `npm install` in doc_video; `pip install "opencv-contrib-python-headless<5" scipy soundfile`;
+EDSR_x4.pb into models/; `bash prep_clips.sh && python3 upscale.py && python3 stills.py && python3 segment.py`.
+Hook VO -> `vo_raw/hook.*`, then `python3 hook_align.py && python3 doc2.py && ONLY=0 ./render_all2.sh && python3 score2.py && ./finish2.sh`.
+Chunk 0 is the hook alone; chunks 1+ do not depend on the hook length (render them once with `ONLY="1 2 3 4 5 6 7"`).

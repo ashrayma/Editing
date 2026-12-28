@@ -1,0 +1,583 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Anton";src:url(../media/anton.woff2)}
+@font-face{font-family:"PF";font-style:italic;font-weight:400;src:url(../media/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:"PF";font-style:italic;font-weight:700;src:url(../media/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:"PF";font-style:normal;font-weight:400;src:url(../media/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:"IDisp";font-weight:600;src:url(../media/InterDisplay-SemiBold.otf)}
+@font-face{font-family:"IDisp";font-weight:800;src:url(../media/InterDisplay-ExtraBold.otf)}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#141518;font-family:"IDisp",system-ui,sans-serif}
+#cam{position:absolute;inset:-16px;transform-origin:50% 50%}
+#world{position:absolute;inset:16px}
+.bg{position:absolute;inset:0;overflow:hidden}
+.bg-ink{background:radial-gradient(90% 90% at 50% 40%,#1d1e22 0%,#141518 75%)}
+.bg-paper{background:radial-gradient(90% 90% at 50% 40%,#fbf9f4 0%,#ece8de 100%)}
+.bg-yel{background:radial-gradient(90% 90% at 50% 40%,#ffe676 0%,#f6d44a 100%)}
+.bok{position:absolute;inset:-80px}
+.bok i{position:absolute;border-radius:50%;filter:blur(3px)}
+.bg-ink .bok i{background:rgba(255,255,255,.035)}
+.bg-paper .bok i{background:rgba(20,21,24,.045)}
+.bg-yel .bok i{background:rgba(255,255,255,.2)}
+.wbox{position:absolute}
+.exw{position:absolute;inset:0;pointer-events:none}
+.wstripe{position:absolute;background:#FEDE5C;box-shadow:0 0 30px rgba(254,222,92,.6)}
+.ring2{position:absolute;top:50%;height:0;pointer-events:none}
+.ring2 i{position:absolute;left:50%;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border:6px solid #FEDE5C;border-radius:50%}
+.tv-glare{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.tv-scr{position:relative}
+.w-ser{font-family:"PF";font-style:italic;font-size:58px;line-height:1.18}
+.w-cap{position:relative;display:inline-block;font-family:"Anton";font-size:var(--cap,124px);line-height:1.02;letter-spacing:.005em;text-transform:uppercase}
+.w-strike b{position:absolute;left:-2%;right:-2%;top:52%;height:12px;background:#e0483e;transform-origin:left;transform:scaleX(0)}
+.w-num{font-family:"Anton";font-size:300px;line-height:.95}
+.w-tag{display:inline-block;padding:10px 20px;border-radius:8px;font-family:"IDisp";font-weight:800;font-size:26px;letter-spacing:.2em}
+.tag-ink{background:#FEDE5C;color:#141518}
+.tag-paper{background:#141518;color:#FEDE5C}
+.tag-yel{background:#141518;color:#fff}
+.kY{color:#FEDE5C}
+.kM{background:linear-gradient(transparent 58%,#FEDE5C 58%,#FEDE5C 92%,transparent 92%);padding:0 .06em}
+.kW{background:linear-gradient(transparent 58%,#fff 58%,#fff 92%,transparent 92%);padding:0 .06em}
+.nbox{position:absolute;top:50%;transform:translateY(-56%)}
+.n-big{font-family:"Anton";line-height:.95;margin-bottom:18px}
+.credit{position:absolute;right:46px;bottom:22px;font-size:14px;font-weight:800;letter-spacing:.18em}
+.cr-ink{color:rgba(255,255,255,.55)}.cr-paper,.cr-yel{color:rgba(20,21,24,.55)}
+.pola{position:absolute}
+.p-card{background:#fff;padding:14px;box-shadow:0 26px 60px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.2)}
+.p-in{width:100%;height:100%;overflow:hidden}
+.p-in img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.p-cap{margin-top:26px;padding-left:6px}
+.p-lab{font-family:"Anton";font-size:46px;letter-spacing:.02em}
+.p-desc{font-family:"PF";font-style:italic;font-size:30px;opacity:.85;margin-top:2px}
+.tvset{position:absolute}
+.tv-bez{position:relative;background:linear-gradient(180deg,#1c1d21,#0c0c0e);border-radius:20px;padding:20px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.06)}
+.tv-scr{overflow:hidden;border-radius:6px;background:#000}
+.tv-scr img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.tv-led{position:absolute;right:26px;bottom:6px;width:8px;height:8px;border-radius:50%;background:#e0483e}
+.tv-stand{width:180px;height:26px;margin:0 auto;background:linear-gradient(180deg,#0c0c0e,#26272b);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.tv-src{margin-top:16px;text-align:center;font-size:17px;font-weight:800;letter-spacing:.2em;opacity:.6}
+.tiles{position:absolute;left:0;right:0;text-align:center}
+.t-row{display:inline-flex;gap:40px}
+.tile{position:relative;width:340px;height:330px;border-radius:22px;background:#141518;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.t-v{font-family:"Anton";font-size:170px;line-height:1;color:#FEDE5C}
+.t-l{margin-top:14px;font-size:24px;font-weight:800;letter-spacing:.2em;color:#fff}
+.t-stamp{position:absolute;left:40px;right:40px;top:62%;padding:6px 0;border:5px solid #e0483e;color:#e0483e;font-family:"Anton";font-size:52px;letter-spacing:.1em;opacity:0;background:rgba(20,21,24,.85)}
+.t-stamp:empty{display:none}
+.t-total{margin-top:44px;font-size:30px;font-weight:800;letter-spacing:.25em}
+.t-total span{font-family:"Anton";font-size:110px;letter-spacing:0;vertical-align:middle;margin-left:18px}
+.pbar{position:absolute;left:180px;right:180px}
+.pb-lab{font-size:24px;font-weight:800;letter-spacing:.22em;margin-bottom:22px}
+.pb-track{position:relative;height:46px;border-radius:23px}
+.pb-ink{background:rgba(255,255,255,.1)}.pb-paper{background:rgba(20,21,24,.1)}.pb-yel{background:rgba(20,21,24,.12)}
+.pb-fill{position:absolute;left:0;top:0;bottom:0;border-radius:23px;background:#FEDE5C;box-shadow:0 0 0 3px #141518 inset}
+.pb-mark{position:absolute;top:-14px;bottom:-14px;width:4px;background:#141518;display:none}
+.pb-nums{position:relative;height:120px;margin-top:16px}
+.pb-nums span{position:absolute;transform:translateX(-50%);font-family:"Anton";font-size:76px}
+.pb-nums .pb-end{left:100% !important;transform:translateX(24px) !important;top:-98px}
+.pb-nums em{white-space:nowrap;position:absolute;top:-150px;transform:translateX(-50%);font-style:normal;padding:8px 18px;border-radius:8px;background:#e0483e;color:#fff;font-weight:800;font-size:26px;letter-spacing:.18em}
+.rows{position:absolute}
+.row{position:relative;display:flex;align-items:center;gap:26px;font-family:"Anton";font-size:var(--fs,72px);line-height:1.08;margin-bottom:calc(var(--fs,72px)*.3);width:fit-content}
+.row-ink{color:#fff}.row-paper,.row-yel{color:#141518}
+.r-m{font-family:"IDisp";font-size:48px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.r-x{background:#e0483e}.r-ok{background:#2f9e5b}
+.ring{position:absolute;right:-26px;top:-14px;width:150px;height:110px;border:6px solid #e0483e;border-radius:50%}
+.cal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:60px;padding-bottom:120px}
+.c-card{width:420px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.25);text-align:center;padding-bottom:26px}
+.c-top{background:#e0483e;color:#fff;font-weight:800;font-size:30px;letter-spacing:.2em;padding:18px 0}
+.c-day{font-family:"Anton";font-size:220px;line-height:1.05;color:#141518}
+.c-sub{font-family:"PF";font-style:italic;font-size:40px;color:#141518}
+.c-arrow{font-family:"Anton";font-size:120px;color:#141518}
+.c-days{position:absolute;bottom:110px;left:0;right:0;text-align:center;font-family:"Anton";font-size:110px;color:#141518}
+.road{position:absolute;left:260px;right:260px;height:160px}
+.rd-line{position:absolute;left:0;right:0;top:60px;height:10px;border-radius:5px;transform-origin:left}
+.rd-ink .rd-line{background:rgba(255,255,255,.25)}.rd-paper .rd-line,.rd-yel .rd-line{background:rgba(20,21,24,.25)}
+.rd-dot{position:absolute;top:50px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #141518 inset}
+.rd-paper .rd-dot{background:#F4F1EA}
+.rd-on{background:#FEDE5C !important}
+.rd-dot b{position:absolute;top:44px;left:50%;transform:translateX(-50%);font-family:"Anton";font-size:46px;font-weight:400;white-space:nowrap}
+.rd-ink .rd-dot b{color:#fff}.rd-paper .rd-dot b{color:#141518}
+.rd-flag{position:absolute;top:-30px;margin-left:-10px;font-size:64px}
+.rd-man{position:absolute;left:-14px;top:-40px;width:36px;height:90px;background:#FEDE5C;border-radius:18px 18px 8px 8px;box-shadow:0 0 0 4px #141518}
+.rd-man::before{content:"";position:absolute;left:4px;top:-34px;width:28px;height:28px;border-radius:50%;background:#FEDE5C;box-shadow:0 0 0 4px #141518}
+.rd-lab{position:absolute;left:50%;top:-70px;transform:translateX(-50%);padding:10px 22px;border-radius:8px;background:#e0483e;color:#fff;font-weight:800;font-size:28px;letter-spacing:.2em;white-space:nowrap}
+.ck{position:absolute}
+.ck-row{display:flex;align-items:center;gap:30px;margin-bottom:34px;font-family:"PF";font-style:italic;font-size:62px}
+.ck-ink .ck-row{color:#fff}.ck-paper .ck-row{color:#141518}
+.ck-box{width:74px;height:74px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.ck-ink .ck-box{box-shadow:inset 0 0 0 5px rgba(255,255,255,.7)}.ck-paper .ck-box{box-shadow:inset 0 0 0 5px #141518}
+.ck-box b{font-family:"IDisp";font-size:58px;font-weight:800;color:#2f9e5b}
+.chips{position:absolute;display:flex;gap:34px;flex-wrap:wrap}
+.chip{position:relative;padding:34px 48px;border-radius:22px;font-family:"Anton";font-size:84px;line-height:1;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.chip-ink{background:#26272c;color:#fff}.chip-paper,.chip-yel{background:#fff;color:#141518}
+.chip-hi{background:#FEDE5C !important;color:#141518 !important}
+.chip b{position:absolute;left:8%;right:8%;top:50%;height:10px;background:#e0483e;transform:scaleX(0);transform-origin:left}
+.chip-plain b,.chip-hi b{display:none}
+.balls{position:absolute;left:0;right:0;text-align:center}
+.b-row{display:inline-flex;gap:30px}
+.ball{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:"Anton";font-size:64px}
+.ball-ink{background:#2a2b30;color:#fff}.ball-paper{background:#fff;color:#141518}
+.ball-hot{background:#e0483e !important;color:#fff !important;box-shadow:0 0 40px rgba(224,72,62,.6)}
+.sboard{position:absolute;left:50%;top:330px;transform:translateX(-50%);padding:24px;border-radius:24px;background:#08090a;box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 3px #2a2b30}
+.sb-in{padding:30px 90px;border-radius:14px;background:repeating-linear-gradient(0deg,#0f1012 0 4px,#121316 4px 8px);text-align:center}
+.sb-name{font-family:"Anton";font-size:60px;letter-spacing:.12em;color:#e9e2c8}
+.sb-score{font-family:"Anton";font-size:300px;line-height:1;color:#e9e2c8;font-variant-numeric:tabular-nums}
+.sb-lab{font-size:24px;font-weight:800;letter-spacing:.24em;color:rgba(233,226,200,.7)}
+.subchip{position:absolute;right:52px;top:120px;display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:30px;background:#e62117;color:#fff;font-weight:800;font-size:24px;letter-spacing:.12em;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.endc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.endc img{width:760px}
+.ec-sub{margin-top:30px;font-family:"PF";font-style:italic;font-size:46px;color:#fff}
+.subt{position:absolute;left:0;right:0;bottom:30px;text-align:center}
+.subt span{display:inline-block;max-width:1400px;padding:6px 16px;border-radius:8px;background:rgba(14,15,17,.74);color:#fff;font-size:27px;font-weight:600;line-height:1.3}
+.brand{position:absolute;right:40px;top:30px;z-index:950;padding:8px 14px;border-radius:10px;background:rgba(20,21,24,.85)}
+.brand img{width:180px;display:block}
+.vsw{position:absolute;left:960px;top:50%;transform:translateY(-52%);width:880px}
+.vs-card{display:flex;align-items:center;gap:36px;padding:28px 40px;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.vs-ink{background:#26272c;color:#fff}.vs-paper,.vs-yel{background:#fff;color:#141518}
+.vs-big{font-family:"Anton";font-size:112px;line-height:1;color:#FEDE5C;min-width:150px}
+.vs-paper .vs-big,.vs-yel .vs-big{color:#141518}
+.vs-name{font-family:"Anton";font-size:54px;line-height:1.05;text-transform:uppercase}
+.vs-sub{font-family:"PF";font-style:italic;font-size:34px;opacity:.85}
+.vs-vs{margin:18px 0 18px 60px;font-family:"Anton";font-size:64px;color:#e0483e}
+.phone{position:absolute;left:1250px;top:120px;width:420px;height:820px;border-radius:64px;background:#0c0c0e;padding:18px;box-sizing:border-box;box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 3px #2a2b30;transform-origin:50% 60%}
+.ph-scr{position:relative;width:100%;height:100%;border-radius:48px;overflow:hidden;background:#000}
+.ph-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.ph-time{position:absolute;top:70px;left:0;right:0;text-align:center;font-family:"Anton";font-size:64px;color:#fff;letter-spacing:.04em}
+.ph-call{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,75,160,.92),rgba(0,40,100,.96));text-align:center;color:#fff}
+.ph-in{margin-top:120px;font-weight:800;font-size:22px;letter-spacing:.3em;opacity:.8}
+.ph-who{margin-top:26px;font-family:"Anton";font-size:76px;line-height:1.02}
+.ph-bt{position:absolute;left:0;right:0;bottom:90px;display:flex;justify-content:space-around}
+.ph-bt i{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:48px}
+.ph-no{background:#e0483e}.ph-ok{background:#2fbf5b}
+</style></head><body>
+<div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-fps="30" data-duration="160.08">
+<div id="cam"><div id="world">
+<div id="bg60" class="clip bg bg-ink" data-start="0.0" data-duration="7.41" style="z-index:125"><div class="bok" id="bg60b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex62" style="z-index:128"><div id="pl61" class="clip pola" data-start="0.05" data-duration="6.71" style="left:976px;top:185px;z-index:128"><div class="p-card" style="width:800px;height:563px;transform:rotate(2.5deg)"><div class="p-in" id="pl61m" style="filter:none"><img src="../media/assets_hi_asiacup18_trophy.png"></div></div><div class="p-cap" id="pl61c"></div></div></div>
+<div class="clip credit cr-ink" data-start="0.05" data-duration="6.71" style="z-index:129;margin-bottom:0px">PHOTO: BCCI</div>
+<div class="exw" id="ex64" style="z-index:134"><div class="clip wbox" data-start="0.0" data-duration="6.76" style="left:120px;width:800px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:134"><div id="tw63p0" style="margin-bottom:10px"><div class="w-cap" style="color:#fff">If you&#x27;re a true cricket fan, you must follow this page.</div></div><div id="tw63p1" style="margin-bottom:10px"><div class="w-ser" style="color:#fff">Subscribe to The Cricket Lounge.</div></div></div></div>
+<div class="clip subchip" data-start="0.4" data-duration="4.0" style="z-index:960" id="sc65"><i>▶</i><span id="sc65t">SUBSCRIBE</span></div>
+<div id="bg66" class="clip bg bg-paper" data-start="6.76" data-duration="6.63" style="z-index:135"><div class="bok" id="bg66b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex68" style="z-index:138"><div id="tc67" class="clip tvset" data-start="6.76" data-duration="5.98" style="left:260px;top:102px;width:1400px;z-index:138"><div class="tv-bez" style="height:805px"><div class="tv-scr" id="tc67s" style="width:1360px;height:765px"><div id="tc67m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_rohit_edit_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_rohit_edit.mp4" muted playsinline class="clip" data-start="6.76" data-duration="5.98" data-media-start="2.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#141518">CRICKET AUSTRALIA</div></div></div>
+<div class="clip credit cr-paper" data-start="6.76" data-duration="5.98" style="z-index:139;margin-bottom:0px">VIDEO: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex70" style="z-index:144"><div class="clip wbox" data-start="6.76" data-duration="5.98" style="left:280px;width:1400px;text-align:left;top:40px;z-index:144"><div id="tw69p0" style="margin-bottom:10px"><div class="w-tag tag-paper">NOT JUST A CAREER. A COMEBACK STORY.</div></div></div></div>
+<div id="bg71" class="clip bg bg-yel" data-start="12.74" data-duration="6.73" style="z-index:145"><div class="bok" id="bg71b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws72" class="clip wstripe" data-start="12.74" data-duration="0.7" style="top:0;bottom:0;width:26px;left:100%;z-index:146"></div>
+<div class="exw" id="ex74" style="z-index:149"><div id="tc73" class="clip tvset" data-start="12.74" data-duration="6.08" style="left:870px;top:204px;width:1020px;z-index:149"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc73s" style="width:980px;height:551px"><div id="tc73m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_rohit_edit_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_rohit_edit.mp4" muted playsinline class="clip" data-start="12.74" data-duration="6.08" data-media-start="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#141518"></div></div></div>
+<div class="clip credit cr-yel" data-start="12.74" data-duration="6.08" style="z-index:150;margin-bottom:0px">VIDEO: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex76" style="z-index:155"><div class="clip wbox" data-start="12.74" data-duration="6.08" style="left:120px;width:800px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:155"><div id="tw75p0" style="margin-bottom:10px"><div class="w-tag tag-yel">CHAPTER 1</div></div><div id="tw75p1" style="margin-bottom:10px"><div class="w-cap" style="font-size:var(--big,150px);color:#141518">The Beginning</div></div><div id="tw75p2" style="margin-bottom:10px"><div class="w-ser" style="color:#141518">1987</div></div></div></div>
+<div id="bg77" class="clip bg bg-ink" data-start="18.82" data-duration="10.09" style="z-index:156"><div class="bok" id="bg77b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex79" style="z-index:159"><div id="tc78" class="clip tvset" data-start="18.82" data-duration="9.44" style="left:260px;top:102px;width:1400px;z-index:159"><div class="tv-bez" style="height:805px"><div class="tv-scr" id="tc78s" style="width:1360px;height:765px"><div id="tc78m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_rohit_edit_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_rohit_edit.mp4" muted playsinline class="clip" data-start="18.82" data-duration="9.44" data-media-start="10.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#fff">CRICKET AUSTRALIA</div></div></div>
+<div class="clip credit cr-ink" data-start="18.82" data-duration="9.44" style="z-index:160;margin-bottom:0px">VIDEO: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex81" style="z-index:165"><div class="clip wbox" data-start="18.82" data-duration="9.44" style="left:280px;width:1400px;text-align:left;top:40px;z-index:165"><div id="tw80p0" style="margin-bottom:10px"><div class="w-tag tag-ink">NO TROPHIES. NO CAPTAINCY. NO GUARANTEE.</div></div></div></div>
+<div id="bg82" class="clip bg bg-yel" data-start="28.26" data-duration="8.77" style="z-index:166"><div class="bok" id="bg82b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex84" style="z-index:169"><div id="pl83" class="clip pola" data-start="28.31" data-duration="8.07" style="left:982px;top:116px;z-index:169"><div class="p-card" style="width:788px;height:700px;transform:rotate(2.5deg)"><div class="p-in" id="pl83m" style="filter:none"><img src="../media/assets_st_young_20yo_46.9.jpg"></div></div><div class="p-cap" id="pl83c"></div></div></div>
+<div class="clip credit cr-yel" data-start="28.31" data-duration="8.07" style="z-index:170;margin-bottom:0px">VIDEO STILL: ICC</div>
+<div class="exw" id="ex86" style="z-index:175"><div class="clip nbox" data-start="28.26" data-duration="8.12" style="left:120px;z-index:175" id="bn85b"><div class="n-big" style="font-size:123px;color:#141518"><span id="bn85">30 April 1987</span></div><div class="w-tag tag-yel" style="display:inline-block">BORN IN NAGPUR</div><div class="w-ser" id="bn85u" style="color:#141518;margin-top:18px;font-size:46px">Raised in Borivali, Mumbai</div></div></div>
+<div class="exw" id="ex87" style="z-index:176"><div class="clip ring2" id="bn85r" data-start="28.51" data-duration="1.4" style="left:120px;width:800px;z-index:176"><i></i></div></div>
+<div id="bg88" class="clip bg bg-ink" data-start="36.38" data-duration="10.23" style="z-index:177"><div class="bok" id="bg88b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws89" class="clip wstripe" data-start="36.38" data-duration="0.7" style="top:0;bottom:0;width:26px;left:0%;z-index:178"></div>
+<div class="exw" id="ex91" style="z-index:181"><div id="pl90" class="clip pola" data-start="36.43" data-duration="9.53" style="left:976px;top:241px;z-index:181"><div class="p-card" style="width:800px;height:450px;transform:rotate(2.5deg)"><div class="p-in" id="pl90m" style="filter:none"><img src="../media/assets_st_young_rohit_edit_24.3.jpg"></div></div><div class="p-cap" id="pl90c"></div></div></div>
+<div class="clip credit cr-ink" data-start="36.43" data-duration="9.53" style="z-index:182;margin-bottom:0px">VIDEO STILL: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex93" style="z-index:187"><div class="clip wbox" data-start="36.38" data-duration="9.58" style="left:120px;width:800px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:187"><div id="tw92p0" style="margin-bottom:10px"><div class="w-cap" style="color:#fff">Money was tight.</div></div><div id="tw92p1" style="margin-bottom:10px"><div class="w-cap" style="color:#fff">Raised by <span class="kY">grandparents</span></div></div><div id="tw92p2" style="margin-bottom:10px"><div class="w-cap" style="color:#fff">and his <span class="kY">uncle</span>.</div></div></div></div>
+<div id="bg94" class="clip bg bg-paper" data-start="45.96" data-duration="8.09" style="z-index:188"><div class="bok" id="bg94b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex96" style="z-index:191"><div id="pl95" class="clip pola" data-start="46.01" data-duration="7.39" style="left:122px;top:116px;z-index:191"><div class="p-card" style="width:788px;height:700px;transform:rotate(-2.5deg)"><div class="p-in" id="pl95m" style="filter:none"><img src="../media/assets_st_young_20yo_73.7.jpg"></div></div><div class="p-cap" id="pl95c"></div></div></div>
+<div class="clip credit cr-paper" data-start="46.01" data-duration="7.39" style="z-index:192;margin-bottom:0px">VIDEO STILL: ICC</div>
+<div class="exw" id="ex98" style="z-index:197"><div class="clip wbox" data-start="45.96" data-duration="7.44" style="left:1080px;width:740px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:197"><div id="tw97p0" style="margin-bottom:10px"><div class="w-tag tag-paper">THE FIRST DREAM</div></div><div id="tw97p1" style="margin-bottom:10px"><div class="w-cap" style="color:#141518">He wanted to be</div></div><div id="tw97p2" style="margin-bottom:10px"><div class="w-cap" style="color:#141518">an <span class="kM">OFF-SPINNER.</span></div></div></div></div>
+<div id="bg99" class="clip bg bg-ink" data-start="53.4" data-duration="4.21" style="z-index:198"><div class="bok" id="bg99b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws100" class="clip wstripe" data-start="53.4" data-duration="0.7" style="left:0;right:0;height:26px;top:100%;z-index:199"></div>
+<div class="exw" id="ex102" style="z-index:202"><div id="tc101" class="clip tvset" data-start="53.4" data-duration="3.56" style="left:870px;top:204px;width:1020px;z-index:202"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc101s" style="width:980px;height:551px"><div id="tc101m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_dinesh_lad_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_dinesh_lad.mp4" muted playsinline class="clip" data-start="53.4" data-duration="3.56" data-media-start="30.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#fff"></div></div></div>
+<div class="clip credit cr-ink" data-start="53.4" data-duration="3.56" style="z-index:203;margin-bottom:0px">VIDEO: PODCAST / SPORTS TAK</div>
+<div class="exw" id="ex104" style="z-index:208"><div class="clip wbox" data-start="53.4" data-duration="3.56" style="left:100px;width:780px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:208"><div id="tw103p0" style="margin-bottom:10px"><div class="w-tag tag-ink">THE COACH</div></div><div id="tw103p1" style="margin-bottom:10px"><div class="w-cap" style="color:#fff">Dinesh Lad</div></div></div></div>
+<div id="bg105" class="clip bg bg-paper" data-start="56.96" data-duration="6.99" style="z-index:209"><div class="bok" id="bg105b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex107" style="z-index:212"><div id="tc106" class="clip tvset" data-start="56.96" data-duration="6.34" style="left:30px;top:204px;width:1020px;z-index:212"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc106s" style="width:980px;height:551px"><div id="tc106m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_dinesh_lad_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_dinesh_lad.mp4" muted playsinline class="clip" data-start="56.96" data-duration="6.34" data-media-start="55.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#141518"></div></div></div>
+<div class="clip credit cr-paper" data-start="56.96" data-duration="6.34" style="z-index:213;margin-bottom:0px">VIDEO: PODCAST / SPORTS TAK</div>
+<div class="exw" id="ex109" style="z-index:218"><div class="clip wbox" data-start="56.96" data-duration="6.34" style="left:1100px;width:760px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:218"><div id="tw108p0" style="margin-bottom:10px"><div class="w-cap" style="color:#141518">No money for fees.</div></div><div id="tw108p1" style="margin-bottom:10px"><div class="w-ser" style="color:#141518">Lad sir got him a scholarship.</div></div></div></div>
+<div id="bg110" class="clip bg bg-ink" data-start="63.3" data-duration="5.09" style="z-index:219"><div class="bok" id="bg110b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws111" class="clip wstripe" data-start="63.3" data-duration="0.7" style="top:0;bottom:0;width:26px;left:100%;z-index:220"></div>
+<div class="exw" id="ex113" style="z-index:223"><div id="tc112" class="clip tvset" data-start="63.3" data-duration="4.44" style="left:870px;top:204px;width:1020px;z-index:223"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc112s" style="width:980px;height:551px"><div id="tc112m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_dinesh_lad_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_dinesh_lad.mp4" muted playsinline class="clip" data-start="63.3" data-duration="4.44" data-media-start="84.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#fff"></div></div></div>
+<div class="clip credit cr-ink" data-start="63.3" data-duration="4.44" style="z-index:224;margin-bottom:0px">VIDEO: PODCAST / SPORTS TAK</div>
+<div class="exw" id="ex115" style="z-index:229"><div class="clip wbox" data-start="63.3" data-duration="4.44" style="left:100px;width:780px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:229"><div id="tw114p0" style="margin-bottom:10px"><div class="w-cap" style="color:#fff">A new turn</div></div></div></div>
+<div id="bg116" class="clip bg bg-paper" data-start="67.74" data-duration="9.01" style="z-index:230"><div class="bok" id="bg116b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex118" style="z-index:233"><div id="tc117" class="clip tvset" data-start="67.74" data-duration="8.36" style="left:870px;top:204px;width:1020px;z-index:233"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc117s" style="width:980px;height:551px"><div id="tc117m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_20yo_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_20yo.mp4" muted playsinline class="clip" data-start="67.74" data-duration="8.36" data-media-start="100" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#141518"></div></div></div>
+<div class="clip credit cr-paper" data-start="67.74" data-duration="8.36" style="z-index:234;margin-bottom:0px">VIDEO: ICC</div>
+<div class="exw" id="ex120" style="z-index:239"><div class="clip wbox" data-start="67.74" data-duration="8.36" style="left:120px;width:800px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:239"><div id="tw119p0" style="margin-bottom:10px"><div class="w-cap" style="font-size:var(--big,150px);color:#141518">BOWLER</div></div><div id="tw119p1" style="margin-bottom:10px"><div class="w-cap" style="font-size:var(--big,150px);color:#141518">↓ <span class="kM">BATTER</span></div></div></div></div>
+<div id="bg121" class="clip bg bg-ink" data-start="76.1" data-duration="9.13" style="z-index:240"><div class="bok" id="bg121b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex123" style="z-index:243"><div id="tc122" class="clip tvset" data-start="76.1" data-duration="8.48" style="left:870px;top:204px;width:1020px;z-index:243"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc122s" style="width:980px;height:551px"><div id="tc122m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_20yo_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_20yo.mp4" muted playsinline class="clip" data-start="76.1" data-duration="8.48" data-media-start="60.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#fff"></div></div></div>
+<div class="clip credit cr-ink" data-start="76.1" data-duration="8.48" style="z-index:244;margin-bottom:0px">VIDEO: ICC</div>
+<div class="exw" id="ex125" style="z-index:249"><div class="clip wbox" data-start="76.1" data-duration="8.48" style="left:100px;width:780px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:249"><div id="tw124p0" style="margin-bottom:10px"><div class="w-tag tag-ink">MUMBAI</div></div><div id="tw124p1" style="margin-bottom:10px"><div class="w-cap" style="color:#fff">Runs everywhere</div></div><div id="tw124p2" style="margin-bottom:10px"><div class="w-ser" style="color:#fff">School cricket, then domestic cricket.</div></div></div></div>
+<div id="bg126" class="clip bg bg-yel" data-start="84.58" data-duration="5.27" style="z-index:250"><div class="bok" id="bg126b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws127" class="clip wstripe" data-start="84.58" data-duration="0.7" style="top:0;bottom:0;width:26px;left:0%;z-index:251"></div>
+<div class="exw" id="ex129" style="z-index:254"><div id="pl128" class="clip pola" data-start="84.63" data-duration="4.57" style="left:976px;top:241px;z-index:254"><div class="p-card" style="width:800px;height:450px;transform:rotate(2.5deg)"><div class="p-in" id="pl128m" style="filter:none"><img src="../media/assets_st_young_rohit_edit_31.3.jpg"></div></div><div class="p-cap" id="pl128c"></div></div></div>
+<div class="clip credit cr-yel" data-start="84.63" data-duration="4.57" style="z-index:255;margin-bottom:0px">VIDEO STILL: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex131" style="z-index:260"><div class="clip nbox" data-start="84.58" data-duration="4.62" style="left:120px;z-index:260" id="bn130b"><div class="n-big" style="font-size:340px;color:#141518"><span id="bn130">2007</span></div><div class="w-tag tag-yel" style="display:inline-block">INDIA DEBUT</div></div></div>
+<div class="exw" id="ex132" style="z-index:261"><div class="clip ring2" id="bn130r" data-start="84.83" data-duration="1.4" style="left:120px;width:680px;z-index:261"><i></i></div></div>
+<div id="bg133" class="clip bg bg-ink" data-start="89.2" data-duration="5.63" style="z-index:262"><div class="bok" id="bg133b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex135" style="z-index:265"><div id="tc134" class="clip tvset" data-start="89.2" data-duration="4.98" style="left:30px;top:204px;width:1020px;z-index:265"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc134s" style="width:980px;height:551px"><div id="tc134m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_20yo_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_20yo.mp4" muted playsinline class="clip" data-start="89.2" data-duration="4.98" data-media-start="36.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#fff"></div></div></div>
+<div class="clip credit cr-ink" data-start="89.2" data-duration="4.98" style="z-index:266;margin-bottom:0px">VIDEO: ICC</div>
+<div class="exw" id="ex137" style="z-index:271"><div class="clip wbox" data-start="89.2" data-duration="4.98" style="left:1100px;width:760px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:271"><div id="tw136p0" style="margin-bottom:10px"><div class="w-tag tag-ink">T20 WORLD CUP 2007</div></div><div id="tw136p1" style="margin-bottom:10px"><div class="w-cap" style="color:#fff">Making a name</div></div></div></div>
+<div id="bg138" class="clip bg bg-yel" data-start="94.18" data-duration="9.35" style="z-index:272"><div class="bok" id="bg138b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws139" class="clip wstripe" data-start="94.18" data-duration="0.7" style="left:0;right:0;height:26px;top:100%;z-index:273"></div>
+<div class="exw" id="ex141" style="z-index:276"><div id="tc140" class="clip tvset" data-start="94.18" data-duration="8.7" style="left:870px;top:204px;width:1020px;z-index:276"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc140s" style="width:980px;height:551px"><div id="tc140m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_20yo_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_20yo.mp4" muted playsinline class="clip" data-start="94.18" data-duration="8.7" data-media-start="64" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#141518"></div></div></div>
+<div class="clip credit cr-yel" data-start="94.18" data-duration="8.7" style="z-index:277;margin-bottom:0px">VIDEO: ICC</div>
+<div class="exw" id="ex143" style="z-index:282"><div class="clip nbox" data-start="94.18" data-duration="8.7" style="left:120px;z-index:282" id="bn142b"><div class="n-big" style="font-size:340px;color:#141518"><span id="bn142">30*</span></div><div class="w-tag tag-yel" style="display:inline-block">VS PAKISTAN, T20 WORLD CUP FINAL</div></div></div>
+<div class="exw" id="ex144" style="z-index:283"><div class="clip ring2" id="bn142r" data-start="94.43" data-duration="1.4" style="left:120px;width:510px;z-index:283"><i></i></div></div>
+<div id="bg145" class="clip bg bg-paper" data-start="102.88" data-duration="7.15" style="z-index:284"><div class="bok" id="bg145b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex147" style="z-index:287"><div id="pl146" class="clip pola" data-start="102.93" data-duration="6.45" style="left:122px;top:116px;z-index:287"><div class="p-card" style="width:788px;height:700px;transform:rotate(-2.5deg)"><div class="p-in" id="pl146m" style="filter:none"><img src="../media/assets_st_young_20yo_113.9.jpg"></div></div><div class="p-cap" id="pl146c"></div></div></div>
+<div class="clip credit cr-paper" data-start="102.93" data-duration="6.45" style="z-index:288;margin-bottom:0px">VIDEO STILL: ICC</div>
+<div class="exw" id="ex149" style="z-index:293"><div class="clip wbox" data-start="102.88" data-duration="6.5" style="left:1080px;width:740px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:293"><div id="tw148p0" style="margin-bottom:10px"><div class="w-cap" style="color:#141518">A World Cup winner</div></div><div id="tw148p1" style="margin-bottom:10px"><div class="w-cap" style="color:#141518"><span class="kM">at 20.</span></div></div></div></div>
+<div id="bg150" class="clip bg bg-yel" data-start="109.38" data-duration="4.17" style="z-index:294"><div class="bok" id="bg150b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws151" class="clip wstripe" data-start="109.38" data-duration="0.7" style="top:0;bottom:0;width:26px;left:100%;z-index:295"></div>
+<div class="exw" id="ex153" style="z-index:298"><div id="tc152" class="clip tvset" data-start="109.38" data-duration="3.52" style="left:870px;top:204px;width:1020px;z-index:298"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc152s" style="width:980px;height:551px"><div id="tc152m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_rohit_edit_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_rohit_edit.mp4" muted playsinline class="clip" data-start="109.38" data-duration="3.52" data-media-start="10" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#141518"></div></div></div>
+<div class="clip credit cr-yel" data-start="109.38" data-duration="3.52" style="z-index:299;margin-bottom:0px">VIDEO: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex155" style="z-index:304"><div class="clip wbox" data-start="109.38" data-duration="3.52" style="left:120px;width:800px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:304"><div id="tw154p0" style="margin-bottom:10px"><div class="w-tag tag-yel">CHAPTER 2</div></div><div id="tw154p1" style="margin-bottom:10px"><div class="w-cap" style="font-size:var(--big,150px);color:#141518">Talent vs Consistency</div></div><div id="tw154p2" style="margin-bottom:10px"><div class="w-ser" style="color:#141518">2008</div></div></div></div>
+<div id="bg156" class="clip bg bg-ink" data-start="112.9" data-duration="9.05" style="z-index:305"><div class="bok" id="bg156b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex158" style="z-index:308"><div id="tc157" class="clip tvset" data-start="112.9" data-duration="8.4" style="left:260px;top:102px;width:1400px;z-index:308"><div class="tv-bez" style="height:805px"><div class="tv-scr" id="tc157s" style="width:1360px;height:765px"><div id="tc157m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_rohit_edit_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_rohit_edit.mp4" muted playsinline class="clip" data-start="112.9" data-duration="8.4" data-media-start="2.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#fff">CRICKET AUSTRALIA</div></div></div>
+<div class="clip credit cr-ink" data-start="112.9" data-duration="8.4" style="z-index:309;margin-bottom:0px">VIDEO: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex160" style="z-index:314"><div class="clip wbox" data-start="112.9" data-duration="8.4" style="left:280px;width:1400px;text-align:left;top:40px;z-index:314"><div id="tw159p0" style="margin-bottom:10px"><div class="w-tag tag-ink">TALENT. TIMING. RANGE.</div></div></div></div>
+<div id="bg161" class="clip bg bg-paper" data-start="121.3" data-duration="5.79" style="z-index:315"><div class="bok" id="bg161b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex163" style="z-index:318"><div id="tc162" class="clip tvset" data-start="121.3" data-duration="5.14" style="left:260px;top:102px;width:1400px;z-index:318"><div class="tv-bez" style="height:805px"><div class="tv-scr" id="tc162s" style="width:1360px;height:765px"><div id="tc162m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_rohit_edit_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_rohit_edit.mp4" muted playsinline class="clip" data-start="121.3" data-duration="5.14" data-media-start="34.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#141518">CRICKET AUSTRALIA</div></div></div>
+<div class="clip credit cr-paper" data-start="121.3" data-duration="5.14" style="z-index:319;margin-bottom:0px">VIDEO: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex165" style="z-index:324"><div class="clip wbox" data-start="121.3" data-duration="5.14" style="left:280px;width:1400px;text-align:left;top:40px;z-index:324"><div id="tw164p0" style="margin-bottom:10px"><div class="w-tag tag-paper">BRILLIANT ONE DAY. STRUGGLING THE NEXT.</div></div></div></div>
+<div id="bg166" class="clip bg bg-ink" data-start="126.44" data-duration="9.25" style="z-index:325"><div class="bok" id="bg166b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws167" class="clip wstripe" data-start="126.44" data-duration="0.7" style="top:0;bottom:0;width:26px;left:0%;z-index:326"></div>
+<div class="exw" id="ex169" style="z-index:329"><div id="tc168" class="clip tvset" data-start="126.44" data-duration="8.6" style="left:30px;top:204px;width:1020px;z-index:329"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc168s" style="width:980px;height:551px"><div id="tc168m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_rohit_edit_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_rohit_edit.mp4" muted playsinline class="clip" data-start="126.44" data-duration="8.6" data-media-start="20" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#fff"></div></div></div>
+<div class="clip credit cr-ink" data-start="126.44" data-duration="8.6" style="z-index:330;margin-bottom:0px">VIDEO: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex171" style="z-index:335"><div class="clip wbox" data-start="126.44" data-duration="8.6" style="left:960px;width:900px;text-align:left;top:349px;--cap:104px;--big:122px;z-index:335"><div id="tw170p0" style="margin-bottom:10px"><div class="w-tag tag-ink">TEAM MANAGEMENT</div></div></div></div>
+<div class="exw" id="ex173" style="z-index:340"><div class="clip rows" data-start="126.44" data-duration="8.6" style="left:960px;top:439px;width:900px;--fs:58px;z-index:340"><div class="row row-ink" id="rw172r0"><span>Middle order</span></div><div class="row row-ink" id="rw172r1"><span>Opening experiments</span></div><div class="row row-ink" id="rw172r2"><span>Dropped from the XI</span></div></div></div>
+<div id="bg174" class="clip bg bg-yel" data-start="135.04" data-duration="10.49" style="z-index:341"><div class="bok" id="bg174b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex176" style="z-index:344"><div id="pl175" class="clip pola" data-start="135.09" data-duration="9.79" style="left:976px;top:165px;z-index:344"><div class="p-card" style="width:800px;height:601px;transform:rotate(2.5deg)"><div class="p-in" id="pl175m" style="filter:none"><img src="../media/assets_hi_dhoni_rohit_caps.png"></div></div><div class="p-cap" id="pl175c"></div></div></div>
+<div class="clip credit cr-yel" data-start="135.09" data-duration="9.79" style="z-index:345;margin-bottom:0px">PHOTO: BCCI</div>
+<div class="exw" id="ex178" style="z-index:350"><div class="clip nbox" data-start="135.04" data-duration="9.84" style="left:120px;z-index:350" id="bn177b"><div class="n-big" style="font-size:340px;color:#141518"><span id="bn177">2011</span></div><div class="w-tag tag-yel" style="display:inline-block">A WORLD CUP AT HOME</div></div></div>
+<div class="exw" id="ex179" style="z-index:351"><div class="clip ring2" id="bn177r" data-start="135.29" data-duration="1.4" style="left:120px;width:680px;z-index:351"><i></i></div></div>
+<div id="bg180" class="clip bg bg-paper" data-start="144.88" data-duration="4.05" style="z-index:352"><div class="bok" id="bg180b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws181" class="clip wstripe" data-start="144.88" data-duration="0.7" style="left:0;right:0;height:26px;top:100%;z-index:353"></div>
+<div class="exw" id="ex183" style="z-index:356"><div id="pl182" class="clip pola" data-start="144.93" data-duration="3.35" style="left:166px;top:269px;z-index:356"><div class="p-card" style="width:700px;height:394px;transform:rotate(-2.5deg)"><div class="p-in" id="pl182m" style="filter:none"><img src="../media/assets_st_young_rohit_edit_38.2.jpg"></div></div><div class="p-cap" id="pl182c"></div></div></div>
+<div class="clip credit cr-paper" data-start="144.93" data-duration="3.35" style="z-index:357;margin-bottom:0px">VIDEO STILL: CRICKET AUSTRALIA</div>
+<div class="exw" id="ex185" style="z-index:362"><div class="clip wbox" data-start="144.88" data-duration="3.4" style="left:960px;width:900px;text-align:left;top:290px;--cap:104px;--big:122px;z-index:362"><div id="tw184p0" style="margin-bottom:10px"><div class="w-tag tag-paper">2011 WORLD CUP SQUAD</div></div></div></div>
+<div class="exw" id="ex187" style="z-index:367"><div class="clip rows" data-start="144.88" data-duration="3.4" style="left:960px;top:380px;width:900px;--fs:52px;z-index:367"><div class="row row-paper" id="rw186r0"><span>Sachin Tendulkar</span></div><div class="row row-paper" id="rw186r1"><span>Virender Sehwag</span></div><div class="row row-paper" id="rw186r2"><span>Gautam Gambhir</span></div><div class="row row-paper" id="rw186r3"><span>Virat Kohli</span></div><div class="row row-paper" id="rw186r4"><span>Rohit Sharma</span></div></div></div>
+<div id="bg188" class="clip bg bg-ink" data-start="148.28" data-duration="1.87" style="z-index:368"><div class="bok" id="bg188b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div class="exw" id="ex190" style="z-index:371"><div id="pl189" class="clip pola" data-start="148.33" data-duration="1.17" style="left:982px;top:116px;z-index:371"><div class="p-card" style="width:788px;height:700px;transform:rotate(2.5deg)"><div class="p-in" id="pl189m" style="filter:none"><img src="../media/assets_st_young_20yo_100.5.jpg"></div></div><div class="p-cap" id="pl189c"></div></div></div>
+<div class="clip credit cr-ink" data-start="148.33" data-duration="1.17" style="z-index:372;margin-bottom:0px">VIDEO STILL: ICC</div>
+<div class="exw" id="ex192" style="z-index:377"><div class="clip wbox" data-start="148.28" data-duration="1.22" style="left:120px;width:800px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:377"><div id="tw191p0" style="margin-bottom:10px"><div class="w-cap" style="font-size:var(--big,150px);color:#fff">NOT IN</div></div><div id="tw191p1" style="margin-bottom:10px"><div class="w-cap" style="font-size:var(--big,150px);color:#fff"><span class="kY">THE SQUAD.</span></div></div></div></div>
+<div id="bg193" class="clip bg bg-paper" data-start="149.5" data-duration="10.58" style="z-index:378"><div class="bok" id="bg193b"><i style="left:8%;top:14%;width:220px;height:220px"></i><i style="left:78%;top:10%;width:160px;height:160px"></i><i style="left:64%;top:66%;width:260px;height:260px"></i><i style="left:22%;top:74%;width:140px;height:140px"></i><i style="left:44%;top:30%;width:110px;height:110px"></i><i style="left:90%;top:52%;width:190px;height:190px"></i></div></div>
+<div id="ws194" class="clip wstripe" data-start="149.5" data-duration="0.7" style="top:0;bottom:0;width:26px;left:100%;z-index:379"></div>
+<div class="exw" id="ex196" style="z-index:382"><div id="tc195" class="clip tvset" data-start="149.5" data-duration="10.58" style="left:870px;top:204px;width:1020px;z-index:382"><div class="tv-bez" style="height:591px"><div class="tv-scr" id="tc195s" style="width:980px;height:551px"><div id="tc195m" style="position:absolute;inset:0;transform:scale(1.0);transform-origin:50% 25%"><img src="../media/clipsn_young_20yo_last.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"><video src="../media/clipsn_young_20yo.mp4" muted playsinline class="clip" data-start="149.5" data-duration="10.58" data-media-start="92.0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%"></video></div><div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div><div class="tv-src" style="color:#141518"></div></div></div>
+<div class="clip credit cr-paper" data-start="149.5" data-duration="10.58" style="z-index:383;margin-bottom:0px">VIDEO: ICC</div>
+<div class="exw" id="ex198" style="z-index:388"><div class="clip wbox" data-start="149.5" data-duration="10.58" style="left:100px;width:780px;text-align:left;top:50%;transform:translateY(-54%);--cap:94px;--big:112px;z-index:388"><div id="tw197p0" style="margin-bottom:10px"><div class="w-cap" style="color:#141518">A World Cup winner in 2007.</div></div><div id="tw197p1" style="margin-bottom:10px"><div class="w-ser" style="color:#141518">Left out at home in 2011.</div></div></div></div>
+<div class="clip subt" data-start="0.12" data-duration="3.18" style="z-index:900"><span>Is kahaani mein jaane se pehle, agar aap ek true cricket fan</span></div>
+<div class="clip subt" data-start="3.3" data-duration="3.53" style="z-index:900"><span>hain, toh The Cricket Lounge ko subscribe zaroor kar lijiye.</span></div>
+<div class="clip subt" data-start="6.88" data-duration="3.715" style="z-index:900"><span>Kyunki aage jo aap dekhne wale hain, woh sirf ek career nahi,</span></div>
+<div class="clip subt" data-start="10.595" data-duration="1.995" style="z-index:900"><span>ek comeback ki kahaani hai.</span></div>
+<div class="clip subt" data-start="12.86" data-duration="3.325" style="z-index:900"><span>Lekin is kahaani ko samajhne ke liye humein Mumbai Indians ke</span></div>
+<div class="clip subt" data-start="16.185" data-duration="2.585" style="z-index:900"><span>dressing room se bahut peeche jaana hoga.</span></div>
+<div class="clip subt" data-start="18.94" data-duration="3.812" style="z-index:900"><span>Us waqt, jab Rohit Sharma ke paas na IPL trophies thi, na</span></div>
+<div class="clip subt" data-start="22.752" data-duration="5.298" style="z-index:900"><span>captaincy, aur na hi koi guarantee ki woh kabhi India ke liye khel payega.</span></div>
+<div class="clip subt" data-start="28.38" data-duration="4.404" style="z-index:900"><span>Rohit Sharma ka janm 30 April 1987 ko Nagpur mein hua, lekin</span></div>
+<div class="clip subt" data-start="32.784" data-duration="3.506" style="z-index:900"><span>unki parvarish Mumbai ke Borivali mein hui.</span></div>
+<div class="clip subt" data-start="36.5" data-duration="3.564" style="z-index:900"><span>Family ki financial condition strong nahi thi, isliye Rohit</span></div>
+<div class="clip subt" data-start="40.064" data-duration="3.504" style="z-index:900"><span>apne grandparents aur uncle ke saath rehte the, jabki unke</span></div>
+<div class="clip subt" data-start="43.567" data-duration="2.223" style="z-index:900"><span>parents doosri jagah rehte the.</span></div>
+<div class="clip subt" data-start="46.08" data-duration="3.804" style="z-index:900"><span>Cricket ka shauk bachpan se tha, lekin shuruaat mein Rohit ek</span></div>
+<div class="clip subt" data-start="49.884" data-duration="3.406" style="z-index:900"><span>batsman nahi, balki off-spinner banna chahte the.</span></div>
+<div class="clip subt" data-start="53.52" data-duration="3.31" style="z-index:900"><span>Unke talent ko pehchana coach Dinesh Lad ne.</span></div>
+<div class="clip subt" data-start="57.08" data-duration="3.615" style="z-index:900"><span>Rohit ke paas academy ki fees dene ke paise nahi the, lekin</span></div>
+<div class="clip subt" data-start="60.695" data-duration="2.555" style="z-index:900"><span>Lad sir ne unhe scholarship dilwayi.</span></div>
+<div class="clip subt" data-start="63.42" data-duration="4.15" style="z-index:900"><span>Aur yahin se Rohit ki cricket journey ne ek naya mod liya.</span></div>
+<div class="clip subt" data-start="67.86" data-duration="3.729" style="z-index:900"><span>Coach ne unki bowling se zyada unki batting mein potential</span></div>
+<div class="clip subt" data-start="71.589" data-duration="4.401" style="z-index:900"><span>dekha, aur dheere-dheere Rohit ek specialist batter banne lage.</span></div>
+<div class="clip subt" data-start="76.22" data-duration="3.548" style="z-index:900"><span>School cricket mein unhone apni batting se sabko impress kiya,</span></div>
+<div class="clip subt" data-start="79.768" data-duration="4.642" style="z-index:900"><span>aur phir domestic cricket mein Mumbai ke liye khelte hue apni jagah banayi.</span></div>
+<div class="clip subt" data-start="84.7" data-duration="4.41" style="z-index:900"><span>2007 mein Rohit ko India ke liye debut karne ka mauka mila.</span></div>
+<div class="clip subt" data-start="89.32" data-duration="4.79" style="z-index:900"><span>Usi saal unhone inaugural T20 World Cup mein bhi apni pehchaan banayi.</span></div>
+<div class="clip subt" data-start="94.3" data-duration="3.732" style="z-index:900"><span>Pakistan ke against final mein unki 30 not out ki important</span></div>
+<div class="clip subt" data-start="98.032" data-duration="4.778" style="z-index:900"><span>innings ne India ko ek competitive total tak pahunchane mein madad ki.</span></div>
+<div class="clip subt" data-start="103.0" data-duration="3.763" style="z-index:900"><span>India World Cup jeet gaya, aur Rohit ke career ki shuruaat ek</span></div>
+<div class="clip subt" data-start="106.763" data-duration="2.447" style="z-index:900"><span>World Cup winner ke roop mein hui.</span></div>
+<div class="clip subt" data-start="109.5" data-duration="3.31" style="z-index:900"><span>Lekin yahan se unka career seedha upar nahi gaya.</span></div>
+<div class="clip subt" data-start="113.02" data-duration="3.854" style="z-index:900"><span>Rohit ke paas talent tha, timing thi, aur shots ki ek</span></div>
+<div class="clip subt" data-start="116.874" data-duration="4.276" style="z-index:900"><span>unbelievable range thi, lekin consistency ki kami thi.</span></div>
+<div class="clip subt" data-start="121.42" data-duration="3.058" style="z-index:900"><span>Kabhi woh ek brilliant innings khelte, aur phir agle kuch</span></div>
+<div class="clip subt" data-start="124.478" data-duration="1.852" style="z-index:900"><span>matches mein struggle karte.</span></div>
+<div class="clip subt" data-start="126.56" data-duration="3.354" style="z-index:900"><span>Team management unhe kabhi middle order mein bhejta, kabhi</span></div>
+<div class="clip subt" data-start="129.914" data-duration="3.527" style="z-index:900"><span>opening ka experiment karta, aur kabhi unhe playing eleven se</span></div>
+<div class="clip subt" data-start="133.441" data-duration="1.449" style="z-index:900"><span>bahar bhi kar deta.</span></div>
+<div class="clip subt" data-start="135.16" data-duration="4.015" style="z-index:900"><span>2011 World Cup aaya, aur Rohit ko laga hoga ki jis tournament</span></div>
+<div class="clip subt" data-start="139.175" data-duration="3.817" style="z-index:900"><span>mein India apni home conditions mein khel raha hai, usmein</span></div>
+<div class="clip subt" data-start="142.992" data-duration="1.798" style="z-index:900"><span>unhe bhi mauka milega.</span></div>
+<div class="clip subt" data-start="145.0" data-duration="4.41" style="z-index:900"><span>Lekin jab final squad announce hui, Rohit ka naam usmein nahi tha.</span></div>
+<div class="clip subt" data-start="149.62" data-duration="3.822" style="z-index:900"><span>Sochiye, ek aisa player jo kuch saal pehle hi India ke liye</span></div>
+<div class="clip subt" data-start="153.442" data-duration="3.692" style="z-index:900"><span>World Cup jeet chuka tha, woh apne hi desh mein hone wale</span></div>
+<div class="clip subt" data-start="157.134" data-duration="2.876" style="z-index:900"><span>World Cup squad ka hissa nahi ban paya.</span></div>
+</div></div>
+<div class="brand"><img src="../media/logo.png"></div>
+</div>
+<script src="../media/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#bg60b",{x:0,y:0},{x:-60,y:-30,duration:7.41,ease:"none"},0.0);
+tl.fromTo("#pl61",{opacity:0,y:200},{opacity:1,y:0,duration:0.75,ease:"power3.out"},0.05);
+tl.fromTo("#pl61 .p-card",{x:0,y:0},{x:-22,y:-8,duration:5.91,ease:"sine.inOut"},0.85);
+tl.fromTo("#pl61m img",{scale:1},{scale:1.07,duration:6.71,ease:"none"},0.05);
+tl.fromTo("#tw63p0",{opacity:0,y:200},{opacity:1,y:0,duration:0.55,ease:"power3.out"},0.2);
+tl.fromTo("#tw63p1",{opacity:0,x:-44},{opacity:1,x:0,duration:0.55,ease:"power3.out"},0.8);
+tl.fromTo("#sc65",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.45,ease:"back.out(1.7)"},0.4);
+tl.call(()=>{document.getElementById("sc65t").textContent="SUBSCRIBE"},null,0.4);
+tl.call(()=>{document.getElementById("sc65t").textContent="SUBSCRIBED ✓"},null,2.0);
+tl.to("#sc65",{background:"#2a2b30",duration:0.2},2.0);
+tl.to("#sc65",{opacity:0,y:-20,duration:0.4},3.95);
+tl.fromTo("#ex62",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},6.425);
+tl.fromTo("#ex64",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},6.46);
+tl.fromTo("#bg66b",{x:0,y:0},{x:-60,y:-30,duration:6.63,ease:"none"},6.76);
+tl.fromTo("#bg66",{clipPath:"circle(0% at 85% 20%)"},{clipPath:"circle(150% at 85% 20%)",duration:0.6,ease:"power3.inOut"},6.76);
+tl.set("#bg66",{clipPath:"none"},7.38);
+tl.fromTo("#tc67",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},6.76);
+tl.fromTo("#tc67s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},7.01);
+tl.fromTo("#tc67m",{scale:1.0},{scale:1.080,duration:5.98,ease:"none"},6.76);
+tl.fromTo("#tw69p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},7.26);
+tl.fromTo("#ex68",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},12.405);
+tl.fromTo("#ex70",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},12.44);
+tl.fromTo("#bg71b",{x:0,y:0},{x:-60,y:-30,duration:6.73,ease:"none"},12.74);
+tl.fromTo("#bg71",{clipPath:"inset(0% 0% 0% 100%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},12.74);
+tl.set("#bg71",{clipPath:"none"},13.36);
+tl.fromTo("#ws72",{left:"100%"},{left:"-2%",duration:0.6,ease:"power3.inOut"},12.74);
+tl.fromTo("#tc73",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},12.74);
+tl.fromTo("#tc73s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},12.99);
+tl.fromTo("#tc73m",{scale:1.0},{scale:1.080,duration:6.08,ease:"none"},12.74);
+tl.fromTo("#tw75p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},12.89);
+tl.fromTo("#tw75p1",{clipPath:"inset(-30% 100% -30% -5%)",x:-36},{clipPath:"inset(-30% -5% -30% -5%)",x:0,duration:0.6,ease:"power3.out"},13.19);
+tl.fromTo("#tw75p2",{opacity:0,x:-44},{opacity:1,x:0,duration:0.55,ease:"power3.out"},13.64);
+tl.fromTo("#ex74",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},18.485);
+tl.fromTo("#ex76",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},18.52);
+tl.fromTo("#bg77b",{x:0,y:0},{x:-60,y:-30,duration:10.09,ease:"none"},18.82);
+tl.fromTo("#bg77",{clipPath:"polygon(100% 100%, 100% 100%, 100% 100%)"},{clipPath:"polygon(100% 100%, -160% 100%, 100% -160%)",duration:0.6,ease:"power3.inOut"},18.82);
+tl.set("#bg77",{clipPath:"none"},19.44);
+tl.fromTo("#tc78",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},18.82);
+tl.fromTo("#tc78s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},19.07);
+tl.fromTo("#tc78m",{scale:1.0},{scale:1.080,duration:9.44,ease:"none"},18.82);
+tl.fromTo("#tw80p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},19.32);
+tl.fromTo("#ex79",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},27.925);
+tl.fromTo("#ex81",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},27.96);
+tl.fromTo("#bg82b",{x:0,y:0},{x:-60,y:-30,duration:8.77,ease:"none"},28.26);
+tl.fromTo("#bg82",{clipPath:"circle(0% at 15% 80%)"},{clipPath:"circle(150% at 15% 80%)",duration:0.6,ease:"power3.inOut"},28.26);
+tl.set("#bg82",{clipPath:"none"},28.88);
+tl.fromTo("#pl83",{opacity:0,x:820,rotation:14},{opacity:1,x:0,rotation:0,duration:0.75,ease:"expo.out"},28.31);
+tl.fromTo("#pl83 .p-card",{x:0,y:0},{x:-22,y:-8,duration:7.27,ease:"sine.inOut"},29.11);
+tl.fromTo("#pl83m img",{scale:1},{scale:1.07,duration:8.07,ease:"none"},28.31);
+tl.fromTo("#bn85b",{opacity:0,scale:2.3,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.7,ease:"expo.out"},28.51);
+tl.fromTo("#bn85r i",{scale:0.2,opacity:0.9},{scale:1.9,opacity:0,duration:1.2,ease:"power2.out"},28.56);
+tl.fromTo("#ex84",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{scale:0.84,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},36.01);
+tl.fromTo("#ex86",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{scale:0.84,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},36.045);
+tl.fromTo("#ex87",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{scale:0.84,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},36.08);
+tl.fromTo("#bg88b",{x:0,y:0},{x:-60,y:-30,duration:10.23,ease:"none"},36.38);
+tl.fromTo("#bg88",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},36.38);
+tl.set("#bg88",{clipPath:"none"},37.0);
+tl.fromTo("#ws89",{left:"-2%"},{left:"100%",duration:0.6,ease:"power3.inOut"},36.38);
+tl.fromTo("#pl90",{opacity:0,rotationY:-95,transformPerspective:1400},{opacity:1,rotationY:0,duration:0.75,ease:"back.out(1.2)"},36.43);
+tl.fromTo("#pl90 .p-card",{x:0,y:0},{x:-22,y:-8,duration:8.73,ease:"sine.inOut"},37.23);
+tl.fromTo("#pl90m img",{scale:1},{scale:1.07,duration:9.53,ease:"none"},36.43);
+tl.fromTo("#tw92p0",{clipPath:"inset(-30% 100% -30% -5%)",x:-36},{clipPath:"inset(-30% -5% -30% -5%)",x:0,duration:0.6,ease:"power3.out"},37.48);
+tl.fromTo("#tw92p1",{clipPath:"inset(-30% 100% -30% -5%)",x:-36},{clipPath:"inset(-30% -5% -30% -5%)",x:0,duration:0.6,ease:"power3.out"},38.38);
+tl.fromTo("#tw92p2",{clipPath:"inset(-30% 100% -30% -5%)",x:-36},{clipPath:"inset(-30% -5% -30% -5%)",x:0,duration:0.6,ease:"power3.out"},39.28);
+tl.fromTo("#ex91",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},45.625);
+tl.fromTo("#ex93",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},45.66);
+tl.fromTo("#bg94b",{x:0,y:0},{x:-60,y:-30,duration:8.09,ease:"none"},45.96);
+tl.fromTo("#bg94",{clipPath:"polygon(0% 0%, 0% 0%, 0% 0%)"},{clipPath:"polygon(0% 0%, 260% 0%, 0% 260%)",duration:0.6,ease:"power3.inOut"},45.96);
+tl.set("#bg94",{clipPath:"none"},46.58);
+tl.fromTo("#pl95",{opacity:0,y:-120,rotation:8},{opacity:1,y:0,rotation:0,duration:0.75,ease:"back.out(1.5)"},46.01);
+tl.fromTo("#pl95 .p-card",{x:0,y:0},{x:22,y:-8,duration:6.59,ease:"sine.inOut"},46.81);
+tl.fromTo("#pl95m img",{scale:1},{scale:1.07,duration:7.39,ease:"none"},46.01);
+tl.fromTo("#tw97p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},46.16);
+tl.fromTo("#tw97p1",{opacity:0,y:200},{opacity:1,y:0,duration:0.55,ease:"power3.out"},47.06);
+tl.fromTo("#tw97p2",{opacity:0,y:200},{opacity:1,y:0,duration:0.55,ease:"power3.out"},47.96);
+tl.fromTo("#ex96",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},53.065);
+tl.fromTo("#ex98",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},53.1);
+tl.fromTo("#bg99b",{x:0,y:0},{x:-60,y:-30,duration:4.21,ease:"none"},53.4);
+tl.fromTo("#bg99",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},53.4);
+tl.set("#bg99",{clipPath:"none"},54.02);
+tl.fromTo("#ws100",{top:"100%"},{top:"-3%",duration:0.6,ease:"power3.inOut"},53.4);
+tl.fromTo("#tc101",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},53.4);
+tl.fromTo("#tc101s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},53.65);
+tl.fromTo("#tc101m",{scale:1.0},{scale:1.080,duration:3.56,ease:"none"},53.4);
+tl.fromTo("#tw103p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},53.7);
+tl.fromTo("#tw103p1",{opacity:0,y:46},{opacity:1,y:0,duration:0.55,ease:"power3.out"},54.15);
+tl.fromTo("#ex102",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},56.625);
+tl.fromTo("#ex104",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},56.66);
+tl.fromTo("#bg105b",{x:0,y:0},{x:-60,y:-30,duration:6.99,ease:"none"},56.96);
+tl.fromTo("#bg105",{clipPath:"circle(0% at 50% 50%)"},{clipPath:"circle(150% at 50% 50%)",duration:0.6,ease:"power3.inOut"},56.96);
+tl.set("#bg105",{clipPath:"none"},57.58);
+tl.fromTo("#tc106",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},56.96);
+tl.fromTo("#tc106s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},57.21);
+tl.fromTo("#tc106m",{scale:1.0},{scale:1.080,duration:6.34,ease:"none"},56.96);
+tl.fromTo("#tw108p0",{clipPath:"inset(-30% 100% -30% -5%)",x:-36},{clipPath:"inset(-30% -5% -30% -5%)",x:0,duration:0.6,ease:"power3.out"},57.71);
+tl.fromTo("#tw108p1",{opacity:0,x:-44},{opacity:1,x:0,duration:0.55,ease:"power3.out"},58.16);
+tl.fromTo("#ex107",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},62.965);
+tl.fromTo("#ex109",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},63.0);
+tl.fromTo("#bg110b",{x:0,y:0},{x:-60,y:-30,duration:5.09,ease:"none"},63.3);
+tl.fromTo("#bg110",{clipPath:"inset(0% 0% 0% 100%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},63.3);
+tl.set("#bg110",{clipPath:"none"},63.92);
+tl.fromTo("#ws111",{left:"100%"},{left:"-2%",duration:0.6,ease:"power3.inOut"},63.3);
+tl.fromTo("#tc112",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},63.3);
+tl.fromTo("#tc112s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},63.55);
+tl.fromTo("#tc112m",{scale:1.0},{scale:1.080,duration:4.44,ease:"none"},63.3);
+tl.fromTo("#tw114p0",{opacity:0,y:46},{opacity:1,y:0,duration:0.55,ease:"power3.out"},64.05);
+tl.fromTo("#ex113",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},67.405);
+tl.fromTo("#ex115",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},67.44);
+tl.fromTo("#bg116b",{x:0,y:0},{x:-60,y:-30,duration:9.01,ease:"none"},67.74);
+tl.fromTo("#bg116",{clipPath:"polygon(100% 100%, 100% 100%, 100% 100%)"},{clipPath:"polygon(100% 100%, -160% 100%, 100% -160%)",duration:0.6,ease:"power3.inOut"},67.74);
+tl.set("#bg116",{clipPath:"none"},68.36);
+tl.fromTo("#tc117",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},67.74);
+tl.fromTo("#tc117s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},67.99);
+tl.fromTo("#tc117m",{scale:1.0},{scale:1.080,duration:8.36,ease:"none"},67.74);
+tl.fromTo("#tw119p0",{opacity:0,filter:"blur(14px)",y:18},{opacity:1,filter:"blur(0px)",y:0,duration:0.55,ease:"power3.out"},68.84);
+tl.fromTo("#tw119p1",{opacity:0,filter:"blur(14px)",y:18},{opacity:1,filter:"blur(0px)",y:0,duration:0.55,ease:"power3.out"},69.74);
+tl.fromTo("#ex118",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{scale:0.84,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},75.765);
+tl.fromTo("#ex120",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{scale:0.84,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},75.8);
+tl.fromTo("#bg121b",{x:0,y:0},{x:-60,y:-30,duration:9.13,ease:"none"},76.1);
+tl.fromTo("#bg121",{clipPath:"circle(0% at 85% 20%)"},{clipPath:"circle(150% at 85% 20%)",duration:0.6,ease:"power3.inOut"},76.1);
+tl.set("#bg121",{clipPath:"none"},76.72);
+tl.fromTo("#tc122",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},76.1);
+tl.fromTo("#tc122s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},76.35);
+tl.fromTo("#tc122m",{scale:1.0},{scale:1.080,duration:8.48,ease:"none"},76.1);
+tl.fromTo("#tw124p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},76.4);
+tl.fromTo("#tw124p1",{clipPath:"inset(-30% 100% -30% -5%)",x:-36},{clipPath:"inset(-30% -5% -30% -5%)",x:0,duration:0.6,ease:"power3.out"},76.85);
+tl.fromTo("#tw124p2",{opacity:0,x:-44},{opacity:1,x:0,duration:0.55,ease:"power3.out"},77.3);
+tl.fromTo("#ex123",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},84.245);
+tl.fromTo("#ex125",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},84.28);
+tl.fromTo("#bg126b",{x:0,y:0},{x:-60,y:-30,duration:5.27,ease:"none"},84.58);
+tl.fromTo("#bg126",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},84.58);
+tl.set("#bg126",{clipPath:"none"},85.2);
+tl.fromTo("#ws127",{left:"-2%"},{left:"100%",duration:0.6,ease:"power3.inOut"},84.58);
+tl.fromTo("#pl128",{opacity:0,rotationY:-95,transformPerspective:1400},{opacity:1,rotationY:0,duration:0.75,ease:"back.out(1.2)"},84.63);
+tl.fromTo("#pl128 .p-card",{x:0,y:0},{x:-22,y:-8,duration:3.77,ease:"sine.inOut"},85.43);
+tl.fromTo("#pl128m img",{scale:1},{scale:1.07,duration:4.57,ease:"none"},84.63);
+tl.fromTo("#bn130b",{opacity:0,scale:2.3,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.7,ease:"expo.out"},84.83);
+tl.fromTo("#bn130r i",{scale:0.2,opacity:0.9},{scale:1.9,opacity:0,duration:1.2,ease:"power2.out"},84.88);
+tl.fromTo("#ex129",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},88.83);
+tl.fromTo("#ex131",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},88.865);
+tl.fromTo("#ex132",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},88.9);
+tl.fromTo("#bg133b",{x:0,y:0},{x:-60,y:-30,duration:5.63,ease:"none"},89.2);
+tl.fromTo("#bg133",{clipPath:"polygon(0% 0%, 0% 0%, 0% 0%)"},{clipPath:"polygon(0% 0%, 260% 0%, 0% 260%)",duration:0.6,ease:"power3.inOut"},89.2);
+tl.set("#bg133",{clipPath:"none"},89.82);
+tl.fromTo("#tc134",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},89.2);
+tl.fromTo("#tc134s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},89.45);
+tl.fromTo("#tc134m",{scale:1.0},{scale:1.080,duration:4.98,ease:"none"},89.2);
+tl.fromTo("#tw136p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},89.5);
+tl.fromTo("#tw136p1",{opacity:0,y:46},{opacity:1,y:0,duration:0.55,ease:"power3.out"},89.95);
+tl.fromTo("#ex135",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},93.845);
+tl.fromTo("#ex137",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},93.88);
+tl.fromTo("#bg138b",{x:0,y:0},{x:-60,y:-30,duration:9.35,ease:"none"},94.18);
+tl.fromTo("#bg138",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},94.18);
+tl.set("#bg138",{clipPath:"none"},94.8);
+tl.fromTo("#ws139",{top:"100%"},{top:"-3%",duration:0.6,ease:"power3.inOut"},94.18);
+tl.fromTo("#tc140",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},94.18);
+tl.fromTo("#tc140s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},94.43);
+tl.fromTo("#tc140m",{scale:1.0},{scale:1.080,duration:8.70,ease:"none"},94.18);
+tl.fromTo("#bn142b",{opacity:0,scale:2.3,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.7,ease:"expo.out"},94.43);
+tl.fromTo("#bn142r i",{scale:0.2,opacity:0.9},{scale:1.9,opacity:0,duration:1.2,ease:"power2.out"},94.48);
+(()=>{const o={v:0},e=document.getElementById("bn142");tl.to(o,{v:30.0,duration:1.0,ease:"power2.out",onUpdate:()=>{e.textContent=(o.v).toFixed(0)+"*"}},94.43)})();
+tl.fromTo("#ex141",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},102.51);
+tl.fromTo("#ex143",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},102.545);
+tl.fromTo("#ex144",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},102.58);
+tl.fromTo("#bg145b",{x:0,y:0},{x:-60,y:-30,duration:7.15,ease:"none"},102.88);
+tl.fromTo("#bg145",{clipPath:"circle(0% at 50% 50%)"},{clipPath:"circle(150% at 50% 50%)",duration:0.6,ease:"power3.inOut"},102.88);
+tl.set("#bg145",{clipPath:"none"},103.5);
+tl.fromTo("#pl146",{opacity:0,x:-820,rotation:-14},{opacity:1,x:0,rotation:0,duration:0.75,ease:"expo.out"},102.93);
+tl.fromTo("#pl146 .p-card",{x:0,y:0},{x:22,y:-8,duration:5.65,ease:"sine.inOut"},103.73);
+tl.fromTo("#pl146m img",{scale:1},{scale:1.07,duration:6.45,ease:"none"},102.93);
+tl.fromTo("#tw148p0",{opacity:0,y:46},{opacity:1,y:0,duration:0.55,ease:"power3.out"},103.98);
+tl.fromTo("#tw148p1",{opacity:0,y:46},{opacity:1,y:0,duration:0.55,ease:"power3.out"},104.88);
+tl.fromTo("#ex147",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},109.045);
+tl.fromTo("#ex149",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},109.08);
+tl.fromTo("#bg150b",{x:0,y:0},{x:-60,y:-30,duration:4.17,ease:"none"},109.38);
+tl.fromTo("#bg150",{clipPath:"inset(0% 0% 0% 100%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},109.38);
+tl.set("#bg150",{clipPath:"none"},110.0);
+tl.fromTo("#ws151",{left:"100%"},{left:"-2%",duration:0.6,ease:"power3.inOut"},109.38);
+tl.fromTo("#tc152",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},109.38);
+tl.fromTo("#tc152s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},109.63);
+tl.fromTo("#tc152m",{scale:1.0},{scale:1.080,duration:3.52,ease:"none"},109.38);
+tl.fromTo("#tw154p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},109.53);
+tl.fromTo("#tw154p1",{opacity:0,filter:"blur(14px)",y:18},{opacity:1,filter:"blur(0px)",y:0,duration:0.55,ease:"power3.out"},109.83);
+tl.fromTo("#tw154p2",{opacity:0,x:-44},{opacity:1,x:0,duration:0.55,ease:"power3.out"},110.28);
+tl.fromTo("#ex153",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{scale:0.84,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},112.565);
+tl.fromTo("#ex155",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{scale:0.84,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},112.6);
+tl.fromTo("#bg156b",{x:0,y:0},{x:-60,y:-30,duration:9.05,ease:"none"},112.9);
+tl.fromTo("#bg156",{clipPath:"polygon(100% 100%, 100% 100%, 100% 100%)"},{clipPath:"polygon(100% 100%, -160% 100%, 100% -160%)",duration:0.6,ease:"power3.inOut"},112.9);
+tl.set("#bg156",{clipPath:"none"},113.52);
+tl.fromTo("#tc157",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},112.9);
+tl.fromTo("#tc157s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},113.15);
+tl.fromTo("#tc157m",{scale:1.0},{scale:1.080,duration:8.40,ease:"none"},112.9);
+tl.fromTo("#tw159p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},113.4);
+tl.fromTo("#ex158",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},120.965);
+tl.fromTo("#ex160",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},121.0);
+tl.fromTo("#bg161b",{x:0,y:0},{x:-60,y:-30,duration:5.79,ease:"none"},121.3);
+tl.fromTo("#bg161",{clipPath:"circle(0% at 85% 20%)"},{clipPath:"circle(150% at 85% 20%)",duration:0.6,ease:"power3.inOut"},121.3);
+tl.set("#bg161",{clipPath:"none"},121.92);
+tl.fromTo("#tc162",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},121.3);
+tl.fromTo("#tc162s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},121.55);
+tl.fromTo("#tc162m",{scale:1.0},{scale:1.080,duration:5.14,ease:"none"},121.3);
+tl.fromTo("#tw164p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},121.8);
+tl.fromTo("#ex163",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},126.105);
+tl.fromTo("#ex165",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{opacity:0,filter:"blur(16px)"},duration:0.28,ease:"power2.in",immediateRender:false},126.14);
+tl.fromTo("#bg166b",{x:0,y:0},{x:-60,y:-30,duration:9.25,ease:"none"},126.44);
+tl.fromTo("#bg166",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},126.44);
+tl.set("#bg166",{clipPath:"none"},127.06);
+tl.fromTo("#ws167",{left:"-2%"},{left:"100%",duration:0.6,ease:"power3.inOut"},126.44);
+tl.fromTo("#tc168",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},126.44);
+tl.fromTo("#tc168s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},126.69);
+tl.fromTo("#tc168m",{scale:1.0},{scale:1.080,duration:8.60,ease:"none"},126.44);
+tl.fromTo("#tw170p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},126.54);
+tl.fromTo("#rw172r0",{opacity:0,x:-70},{opacity:1,x:0,duration:0.45,ease:"power3.out"},127.44);
+tl.fromTo("#rw172r1",{opacity:0,x:-70},{opacity:1,x:0,duration:0.45,ease:"power3.out"},130.04);
+tl.fromTo("#rw172r2",{opacity:0,x:-70},{opacity:1,x:0,duration:0.45,ease:"power3.out"},132.94);
+tl.fromTo("#ex169",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},134.67);
+tl.fromTo("#ex171",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},134.705);
+tl.fromTo("#ex173",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:110,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},134.74);
+tl.fromTo("#bg174b",{x:0,y:0},{x:-60,y:-30,duration:10.49,ease:"none"},135.04);
+tl.fromTo("#bg174",{clipPath:"polygon(0% 0%, 0% 0%, 0% 0%)"},{clipPath:"polygon(0% 0%, 260% 0%, 0% 260%)",duration:0.6,ease:"power3.inOut"},135.04);
+tl.set("#bg174",{clipPath:"none"},135.66);
+tl.fromTo("#pl175",{opacity:0,scale:1.45,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.75,ease:"power3.out"},135.09);
+tl.fromTo("#pl175 .p-card",{x:0,y:0},{x:-22,y:-8,duration:8.99,ease:"sine.inOut"},135.89);
+tl.fromTo("#pl175m img",{scale:1},{scale:1.07,duration:9.79,ease:"none"},135.09);
+tl.fromTo("#bn177b",{opacity:0,scale:2.3,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.7,ease:"expo.out"},135.29);
+tl.fromTo("#bn177r i",{scale:0.2,opacity:0.9},{scale:1.9,opacity:0,duration:1.2,ease:"power2.out"},135.34);
+tl.fromTo("#ex176",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},144.51);
+tl.fromTo("#ex178",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},144.545);
+tl.fromTo("#ex179",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{y:-80,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},144.58);
+tl.fromTo("#bg180b",{x:0,y:0},{x:-60,y:-30,duration:4.05,ease:"none"},144.88);
+tl.fromTo("#bg180",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},144.88);
+tl.set("#bg180",{clipPath:"none"},145.5);
+tl.fromTo("#ws181",{top:"100%"},{top:"-3%",duration:0.6,ease:"power3.inOut"},144.88);
+tl.fromTo("#pl182",{opacity:0,scale:.25,rotation:-35},{opacity:1,scale:1,rotation:0,duration:0.75,ease:"back.out(1.4)"},144.93);
+tl.fromTo("#pl182 .p-card",{x:0,y:0},{x:22,y:-8,duration:2.55,ease:"sine.inOut"},145.73);
+tl.fromTo("#pl182m img",{scale:1},{scale:1.07,duration:3.35,ease:"none"},144.93);
+tl.fromTo("#tw184p0",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.55,ease:"back.out(1.7)"},144.98);
+tl.fromTo("#rw186r0",{opacity:0,x:-70},{opacity:1,x:0,duration:0.45,ease:"power3.out"},145.08);
+tl.fromTo("#rw186r1",{opacity:0,x:-70},{opacity:1,x:0,duration:0.45,ease:"power3.out"},145.48);
+tl.fromTo("#rw186r2",{opacity:0,x:-70},{opacity:1,x:0,duration:0.45,ease:"power3.out"},145.88);
+tl.fromTo("#rw186r3",{opacity:0,x:-70},{opacity:1,x:0,duration:0.45,ease:"power3.out"},146.28);
+tl.fromTo("#rw186r4",{opacity:0,x:-70},{opacity:1,x:0,duration:0.45,ease:"power3.out"},147.08);
+tl.fromTo("#ex183",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},147.91);
+tl.fromTo("#ex185",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},147.945);
+tl.fromTo("#ex187",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:-260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},147.98);
+tl.fromTo("#bg188b",{x:0,y:0},{x:-60,y:-30,duration:1.87,ease:"none"},148.28);
+tl.fromTo("#bg188",{clipPath:"circle(0% at 70% 70%)"},{clipPath:"circle(150% at 70% 70%)",duration:0.6,ease:"power3.inOut"},148.28);
+tl.set("#bg188",{clipPath:"none"},148.9);
+tl.fromTo("#pl189",{opacity:0,y:200},{opacity:1,y:0,duration:0.75,ease:"power3.out"},148.33);
+tl.fromTo("#pl189 .p-card",{x:0,y:0},{x:-22,y:-8,duration:0.50,ease:"sine.inOut"},149.13);
+tl.fromTo("#pl189m img",{scale:1},{scale:1.07,duration:1.17,ease:"none"},148.33);
+tl.fromTo("#tw191p0",{opacity:0,filter:"blur(14px)",y:18},{opacity:1,filter:"blur(0px)",y:0,duration:0.55,ease:"power3.out"},148.78);
+tl.fromTo("#tw191p1",{opacity:0,filter:"blur(14px)",y:18},{opacity:1,filter:"blur(0px)",y:0,duration:0.55,ease:"power3.out"},149.08);
+tl.fromTo("#bg193b",{x:0,y:0},{x:-60,y:-30,duration:10.58,ease:"none"},149.5);
+tl.fromTo("#bg193",{clipPath:"inset(0% 0% 0% 100%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:0.6,ease:"power3.inOut"},149.5);
+tl.set("#bg193",{clipPath:"none"},150.12);
+tl.fromTo("#ws194",{left:"100%"},{left:"-2%",duration:0.6,ease:"power3.inOut"},149.5);
+tl.fromTo("#tc195",{opacity:0,y:200},{opacity:1,y:0,duration:0.6,ease:"power3.out"},149.5);
+tl.fromTo("#tc195s",{scaleY:0.02,filter:"brightness(4)"},{scaleY:1,filter:"brightness(1)",duration:0.45,ease:"power4.out"},149.75);
+tl.fromTo("#tc195m",{scale:1.0},{scale:1.080,duration:10.58,ease:"none"},149.5);
+tl.fromTo("#tw197p0",{clipPath:"inset(-30% 100% -30% -5%)",x:-36},{clipPath:"inset(-30% -5% -30% -5%)",x:0,duration:0.6,ease:"power3.out"},150.25);
+tl.fromTo("#tw197p1",{opacity:0,x:-44},{opacity:1,x:0,duration:0.55,ease:"power3.out"},150.7);
+tl.fromTo("#ex196",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},159.745);
+tl.fromTo("#ex198",{x:0,y:0,scale:1,opacity:1,filter:"blur(0px)"},{...{x:260,opacity:0},duration:0.28,ease:"power2.in",immediateRender:false},159.78);
+tl.fromTo("#cam",{scale:1.0,x:-4},{scale:1.01,x:4,duration:5.0,ease:"sine.inOut",repeat:33,yoyo:true},0);
+tl.set({},{},160.08);
+window.__timelines = window.__timelines || {};
+window.__timelines["root"] = tl;
+</script></body></html>

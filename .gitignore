@@ -651,3 +651,10 @@ kohli100_doc/models
 kohli100_doc/final/*.mp4
 kohli100_doc/clips_raw/
 kohli100_doc/clips/*.mp4
+rohit_doc/hf2/media/
+rohit_doc/hf2/*/.hyperframes/
+rohit_doc/assets/st/
+rohit_doc/out/*.wav
+rohit_doc/out/*.mp4
+rohit_doc/out/*.m4a
+rohit_doc/out/render2_*.log
