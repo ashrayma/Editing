@@ -693,8 +693,9 @@ TXT_L, TXT_R = (120, 800), (1080, 740)   # text columns beside a side photo (pho
 def media_side(a, b, mode, pos, img=None, vid=None, vin=0.0, label=None, w=800, dim=None):
     """Photo (polaroid) or clip (TV set) on one side. Nothing given: a fresh photo from the chapter pool."""
     if vid:
-        cx = 1380 if pos == "right" else 540
-        return tvclip(vid, a, b, cx, 500, 1020, mode, label or "", vin=vin, pos="50% 35%")
+        tw = 1020 if w >= 800 else 880
+        cx = 1920 - 40 - tw / 2 if pos == "right" else 40 + tw / 2
+        return tvclip(vid, a, b, cx, 500, tw, mode, label or "", vin=vin, pos="50% 35%")
     name = want(img) if img else pick()
     return side(name, a, b, pos=pos, mode=mode, label=label, w=w, dim=dim)
 
@@ -789,9 +790,9 @@ def listing(a, b, items, title=None, times=None, img=None, vid=None, vin=0.0, st
     times = times or stagger(a, b, len(items))
     m = "x" if strike else ("ok" if mark in ("&#10003;", "&#127942;") else "")
     longest = max(len(U(x)) for x in items)
-    fs = 72 if longest <= 18 else 58 if longest <= 26 else 46 if longest <= 36 else 40
+    fs = 76 if longest <= 18 else 62 if longest <= 26 else 52 if longest <= 36 else 46
     if len(items) >= 5:
-        fs = min(fs, 52)
+        fs = min(fs, 56)
     h = len(items) * fs * 1.38
     top = int(560 - h / 2)
     if title:
@@ -1125,7 +1126,7 @@ def scenes():
     at(T(184), "words", ["It is how many times", "you get back up."], hi=("get back up.",))
     P(T(185), "rohit_asiacup22_trophy", "right", head="Rohit has shown it, again and again")
     at(T(186), "versus", ("RECORDS", "The batter", "3 double tons, 264"), ("TROPHIES", "The captain", "5 IPL, 2 ICC"), img="rohit_wc19_ton_flags")
-    at(T(188), "versus", ("DHONI", "or", "?"), ("ROHIT", "your pick", "?"), img="dhoni_rohit_caps")
+    at(T(188), "versus", ("DHONI", "", ""), ("ROHIT", "", ""), img="dhoni_rohit_caps")
     at(T(189), "words", ["Tell us in the comments."], hi=("comments.",))
     at(T(190), "subscribe", "The stories behind the records.", "Subscribe to The Cricket Lounge.")
     at(T(191), "words", ["Records are remembered.", "Stories make legends."], hi=("legends.",), img="rohit_wc19_ton_raise")
