@@ -658,3 +658,4 @@ rohit_doc/out/*.wav
 rohit_doc/out/*.mp4
 rohit_doc/out/*.m4a
 rohit_doc/out/render2_*.log
+rohit_doc/out/.*hf-transaction*
