@@ -20,7 +20,7 @@ const chunks = require('./out/chunks2.json');
         const s = +el.dataset.start, d = +el.dataset.duration;
         const on = t >= s && t < s + d;
         el.style.visibility = on ? '' : 'hidden';
-        if (el.tagName === 'VIDEO' && on) { vids.push(new Promise(r => { el.addEventListener('seeked', r, { once: true }); setTimeout(r, 1500); })); el.currentTime = (+el.dataset.mediaStart || 0) + t - s; }
+        if (el.tagName === 'VIDEO' && on) { vids.push(new Promise(r => { el.addEventListener('seeked', r, { once: true }); setTimeout(r, 5000); })); el.preload="auto"; el.currentTime = (+el.dataset.mediaStart || 0) + t - s; }
       });
       await Promise.all(vids);
     }, lt);

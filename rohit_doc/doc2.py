@@ -371,23 +371,154 @@ def vlen(name):
 
 
 
+SHOTS = json.load(open(os.path.join(HERE, "out", "shots.json")))
+BAD = {  # (from, to) seconds: graphics, black, logos, commentators, other players' name straps, lap/hand close-ups, 2-shots
+    "asiacup18_final": [(41, 57), (165, 169)],
+    "barbados_interview": [(11, 26), (39, 53)],
+    "dinesh_lad": [(0, 68), (81, 88), (101, 115), (128, 135)],   # keeps Lad's single medium shots only
+    "knock_264": [(35, 37.5), (58, 61)],
+    "lost_captaincy": [(48, 52)],
+    "mi_throne_king": [(7, 8.2)],
+    "nz_pune_2024": [(65, 67)],
+    "young_20yo": [(0, 2.2), (6, 7.2), (14, 49.5), (51, 53.5), (59, 60.5), (90, 94.5), (106, 107.5)],
+}
+INTERVIEW = {"dinesh_lad", "lost_captaincy", "barbados_interview"}
+USED_SEG = {}
+_vs, _sf = {}, {}
+_SFP = os.path.join(HERE, "out", "segfaces.json")   # YuNet (models/yunet.onnx, opencv/face_detection_yunet on Hugging Face)
+if os.path.exists(_SFP):
+    _sf.update(json.load(open(_SFP)))
+
+
+def vsize(name):
+    if name not in _vs:
+        o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0",
+                            os.path.join(HERE, "clipsn", name + ".mp4")], capture_output=True, text=True).stdout.strip().split(",")
+        _vs[name] = (int(o[0]), int(o[1]))
+    return _vs[name]
+
+
+def segface(name, t):
+    """Biggest face at time t of a clip: [cx, cy, h] as fractions, or None (cached in out/segfaces.json)."""
+    key = f"{name}@{t:.1f}"
+    if key not in _sf:
+        import cv2
+        jp = "/tmp/_seg.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", os.path.join(HERE, "clipsn", name + ".mp4"), "-frames:v", "1", jp])
+        im = cv2.imread(jp)
+        f = None
+        if im is not None:
+            H_, W_ = im.shape[:2]
+            det = cv2.FaceDetectorYN.create(os.path.join(HERE, "models", "yunet.onnx"), "", (W_, H_), 0.7)
+            _, fs = det.detect(im)
+            fs = [r for r in (fs if fs is not None else []) if r[3] > H_ * 0.06]
+            if len(fs):
+                x, y, w_, h_ = max(fs, key=lambda r: r[2] * r[3])[:4]
+                f = [round(float(x + w_ / 2) / W_, 3), round(float(y + h_ / 2) / H_, 3), round(float(h_) / H_, 3)]
+        _sf[key] = f
+        json.dump(_sf, open(_SFP, "w"))
+    return _sf[key]
+
+
+def segments(name):
+    """Usable pieces of a clip: shots minus BAD ranges, long shots split into ~3 s pieces (different moments)."""
+    out = []
+    for sh in SHOTS[name]:
+        a, b = sh["a"] + 0.15, sh["b"] - 0.1
+        for x, y in BAD.get(name, []):
+            if a < y and b > x:
+                if a >= x and b <= y:
+                    a = b
+                elif a >= x:
+                    a = y
+                else:
+                    b = x
+        while b - a >= 1.0:
+            n = 1 if b - a < 4.5 else int((b - a) // 3.0)
+            step = (b - a) / n
+            for k in range(n):
+                out.append((round(a + k * step, 2), round(a + (k + 1) * step, 2)))
+            break
+    return out
+
+
+def plan(name, vin, dur):
+    """Distinct pieces for `dur` seconds, starting near `vin`, never reusing a piece shown earlier in the video."""
+    seg = segments(name)
+    if not seg:
+        return [(vin, dur)]
+    start = next((k for k, (a, b) in enumerate(seg) if b > vin + 0.5), 0)
+    order = seg[start:] + seg[:start]
+    fresh = [s for s in order if USED_SEG.get((name, s[0]), 0) == 0]
+    pool = fresh + sorted([s for s in order if s not in fresh], key=lambda s: USED_SEG[(name, s[0])])
+    out, left = [], dur
+    for a, b in pool:
+        if left <= 0.05:
+            break
+        d = min(b - a, 3.2 if dur > 4.0 else dur, left)
+        if left - d < 0.9:   # never leave a sliver: this piece runs to the end of the scene
+            d = left
+        out.append((a, round(d, 3)))
+        USED_SEG[(name, a)] = USED_SEG.get((name, a), 0) + 1
+        left -= d
+    if left > 0.05:  # ran out: stretch the last piece (frozen on its poster frame at worst)
+        a, d = out[-1]
+        out[-1] = (a, round(d + left, 3))
+    return out
+
+
+def framing(name, t, sw, sh):
+    """object-position + zoom + origin so the face sits about 40% down, chest-up for interviews; capped against blur."""
+    vw, vh = vsize(name)
+    sc = max(sw / vw, sh / vh)
+    SW, SH = vw * sc, vh * sc
+    f = segface(name, t)
+    if not f:
+        return "50% 40%", 1.0, "50% 45%"
+    fx, fy, fh = f
+    px = min(1, max(0, (fx * SW - 0.5 * sw) / (SW - sw))) if SW > sw + 1 else 0.5
+    py = min(1, max(0, (fy * SH - 0.40 * sh) / (SH - sh))) if SH > sh + 1 else 0.5
+    X = (fx * SW - px * (SW - sw)) / sw
+    Y = (fy * SH - py * (SH - sh)) / sh
+    hs = fh * SH / sh
+    want = 0.42 if name in INTERVIEW else 0.24
+    zz = min(max(1.0, want / max(hs, 0.01)), 2.4 / sc, 1.9 if name in INTERVIEW else 1.3)
+    return f"{px * 100:.0f}% {py * 100:.0f}%", round(max(1.0, zz), 3), f"{X * 100:.0f}% {Y * 100:.0f}%"
+
+
 def tvclip(name, t0, t1, cx, cy, w, mode, source, vin=0.0, pos="50% 40%", zoom=1.0):
-    """A clip playing inside the TV set: the set rises in, the screen powers on, the picture slowly pushes in."""
-    sw, sh = w - 40, (w - 40) * 9 / 16
+    """A clip in the TV set (a portrait frame for vertical clips): the set rises in, the screen powers on, then it cuts
+    between different shots of the clip every ~3 s, each framed on the face and gently pushed in."""
+    vw, vh = vsize(name)
+    vert = vw / vh < 0.8
+    if vert:
+        sh = min(780, (w - 40) * 9 / 16 * 1.45)
+        sw = sh * 9 / 16
+        w = sw + 40
+    else:
+        sw, sh = w - 40, (w - 40) * 9 / 16
     i = nid("tc")
     t0 = early(t0)
-    play = min(t1 - t0, vlen(name) - vin)
+    pieces = plan(name, vin, t1 - t0)
+    vids, t = "", t0
+    for k, (a, d) in enumerate(pieces):
+        op, zz, org = framing(name, a + min(d, 3.0) / 2, sw, sh)
+        vids += (f'<div class="clip" id="{i}v{k}" {ca(t, d + (0.0 if k == len(pieces) - 1 else 0.04))} style="position:absolute;inset:0;'
+                 f'transform-origin:{org}"><video src="{media("clipsn/" + name + ".mp4")}" muted playsinline class="clip" {ca(t, d)} '
+                 f'data-media-start="{a}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{op}"></video></div>')
+        anim(f'tl.fromTo("#{i}v{k}",{{scale:{zz}}},{{scale:{zz * 1.05:.3f},duration:{max(0.3, d):.2f},ease:"none"}},{L(t)})')
+        if k:
+            anim(f'tl.fromTo("#{i}v{k}",{{opacity:0}},{{opacity:1,duration:0.12}},{L(t)})')
+        t += d
+    poster = media("clipsn/" + name + "_last.jpg")
     add(f'<div id="{i}" class="clip tvset" {ca(t0, t1 - t0)} style="left:{cx - w / 2:.0f}px;top:{cy - (sh + 40) / 2:.0f}px;width:{w:.0f}px;z-index:{z(3)}">'
         f'<div class="tv-bez" style="height:{sh + 40:.0f}px"><div class="tv-scr" id="{i}s" style="width:{sw:.0f}px;height:{sh:.0f}px">'
-        f'<div id="{i}m" style="position:absolute;inset:0;transform:scale({zoom});transform-origin:50% 25%">'
-        f'<img src="{media("clipsn/" + name + "_last.jpg")}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos}">'
-        f'<video src="{media("clipsn/" + name + ".mp4")}" muted playsinline class="clip" {ca(t0, play)} data-media-start="{vin}" '
-        f'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{pos}"></video></div>'
+        f'<div id="{i}m" style="position:absolute;inset:0">'
+        f'<img src="{poster}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">{vids}</div>'
         f'<div class="tv-glare"></div></div><i class="tv-led"></i></div><div class="tv-stand"></div>'
         f'<div class="tv-src" style="color:{fg(mode)}">{esc(source)}</div></div>')
     enter(f"#{i}", t0, "rise", 0.6)
     enter(f"#{i}s", t0 + 0.25, "power", 0.45)
-    anim(f'tl.fromTo("#{i}m",{{scale:{zoom}}},{{scale:{zoom * 1.08:.3f},duration:{max(0.5, t1 - t0):.2f},ease:"none"}},{L(t0)})')
     cue(t0, "whoosh", 0.4)
     cue(t0 + 0.25, "click", 0.4)
     credit(t0, t1, "VIDEO: " + VCREDIT.get(name, "BCCI"), mode)
