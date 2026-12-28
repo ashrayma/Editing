@@ -443,8 +443,12 @@ def segments(name):
 
 
 def plan(name, vin, dur):
-    """Distinct pieces for `dur` seconds, starting near `vin`, never reusing a piece shown earlier in the video."""
+    """Distinct pieces for `dur` seconds, starting near `vin`, never reusing a piece shown earlier in the video.
+    vin=(from, until) keeps to one window of the clip (e.g. only the 2013 title in a 5-titles montage)."""
     seg = segments(name)
+    if isinstance(vin, tuple):
+        seg = [s for s in seg if vin[0] - 0.3 <= s[0] < vin[1]] or seg
+        vin = vin[0]
     if not seg:
         return [(vin, dur)]
     start = next((k for k, (a, b) in enumerate(seg) if b > vin + 0.5), 0)
@@ -754,12 +758,12 @@ def HT_(k, frac=0.0):
 
 ST = lambda *n: ["st:" + x for x in n]  # noqa: E731
 POOLS = {
-    "young": ST("young_20yo_46.9", "young_rohit_edit_24.3", "young_20yo_73.7", "young_rohit_edit_31.3", "young_20yo_113.9",
-                "young_rohit_edit_38.2", "young_20yo_100.5", "young_rohit_edit_3.5", "young_20yo_127.3", "young_rohit_edit_17.4"),
+    "young": ST("young_20yo_46.9", "young_20yo_73.7", "young_20yo_113.9",
+                "young_20yo_100.5", "young_20yo_127.3"),
     "lad": ST("dinesh_lad_46.7", "dinesh_lad_100.1", "dinesh_lad_73.4", "dinesh_lad_86.8"),
     "opener": ["dhoni_rohit_hug", "dhoni_rohit_caps"] + ST("knock_264_21.1", "rohit_ritika_37.7", "rohit_ritika_8.7", "knock_264_33.2", "knock_264_9.1"),
     "wc19": ["rohit_wc19_shot", "rohit_wc19_six_pak", "rohit_wc19_ton_raise", "rohit_wc19_ton_flags", "rohit_wc19_ton_sa"],
-    "test": ST("nz_pune_2024_29.9", "nz_pune_2024_43.1") + ["rohit_wc19_ton_sa"],
+    "test": ST("nz_pune_2024_29.9", "nz_pune_2024_43.1"),
     "mi": ["rohit_mi_bat_raise", "rohit_mi_45_back"] + ST("mi_throne_king_7.9", "mi_5_trophies_7.7", "mi_5_trophies_1.1",
                                                                           "mi_throne_king_11.0", "mi_5_trophies_9.9", "mi_throne_king_1.6"),
     "india": ["rohit_captain_point", "kohli_rohit_asiacup22", "rohit_asiacup22_trophy", "asiacup23_trophy", "asiacup18_trophy",
@@ -827,11 +831,19 @@ def media_side(a, b, mode, pos, img=None, vid=None, vin=0.0, label=None, w=800, 
         tw = 1020 if w >= 800 else 880
         cx = 1920 - 40 - tw / 2 if pos == "right" else 40 + tw / 2
         return tvclip(vid, a, b, cx, 500, tw, mode, label or "", vin=vin, pos="50% 35%")
+    if img == "none":   # nothing relevant to show: the type takes the whole frame, centred
+        NOMEDIA[0] = True
+        return None
     name = want(img) if img else pick()
     return side(name, a, b, pos=pos, mode=mode, label=label, w=w, dim=dim)
 
 
+NOMEDIA = [False]
+
+
 def text_col(a, b, items, mode, pos, top=None):
+    if NOMEDIA[0]:
+        return words(a, b, items, mode, x=260, width=1400, align="center", top=top)
     x, width = TXT_L if pos == "left" else TXT_R
     return words(a, b, items, mode, x=x, width=width, top=top)
 
@@ -886,7 +898,8 @@ def stat(a, b, big, label, sub=None, img=None, vid=None, vin=0.0, side_="right",
     pos = side_ if side_ in ("left", "right") else "right"
     media_side(a, b, mode, pos, img=img, vid=vid, vin=vin)
     count = bool(re.fullmatch(r"\d+\*?", big)) and not re.fullmatch(r"(19|20)\d\d", big)
-    bignum(a, b, a + 0.25, U(big), U(label).upper(), mode, x=120 if pos == "right" else 1090, size=_numsize(big, size + 40),
+    bignum(a, b, a + 0.25, U(big), U(label).upper(), mode, x=None if NOMEDIA[0] else 120 if pos == "right" else 1090,
+           size=_numsize(big, size + 40, 1500 if NOMEDIA[0] else 800),
            count=count, sub=U(sub) if sub else None)
 
 
@@ -926,9 +939,10 @@ def listing(a, b, items, title=None, times=None, img=None, vid=None, vin=0.0, st
         fs = min(fs, 56)
     h = len(items) * fs * 1.38
     top = int(560 - h / 2)
+    lx = 510 if NOMEDIA[0] else 960
     if title:
-        words(a, b, [("tag", U(title), a + 0.1)], mode, x=960, width=900, top=top - 90)
-    rows(a, b, [(U(x), max(a + 0.2, t), m, False) for x, t in zip(items, times)], mode, x=960, top=top, width=900, fs=fs)
+        words(a, b, [("tag", U(title), a + 0.1)], mode, x=lx, width=900, top=top - 90)
+    rows(a, b, [(U(x), max(a + 0.2, t), m, False) for x, t in zip(items, times)], mode, x=lx, top=top, width=900, fs=fs)
 
 
 def years_row(a, b, yrs, times, label, vid=None, vin=0.0, mode="ink"):
@@ -1004,11 +1018,11 @@ def hook_world(a, b):
 
 def hook_call(a, b):
     t9, tc = HT_(5, 0.42), HT_(5, 0.78)
-    p, _ = ph("st:mi_throne_king_7.9")
-    mark("st:mi_throne_king_7.9")
+    p, _ = ph("rohit_mi_bat_raise")
+    mark("rohit_mi_bat_raise")
     i = nid("ph")
     add(f'<div class="clip phone" id="{i}" {ca(a, b - a)} style="z-index:{z(5)}"><div class="ph-scr"><img src="{media(p)}">'
-        f'<div class="ph-time">NOV 2026</div><div class="ph-call" id="{i}c"><div class="ph-in">INCOMING CALL</div>'
+        f'<div class="ph-call" id="{i}c"><div class="ph-in">INCOMING CALL</div>'
         f'<div class="ph-who">MUMBAI<br>INDIANS</div><div class="ph-bt"><i class="ph-no">\u2715</i><i class="ph-ok" id="{i}k">\u260E</i></div></div></div></div>')
     enter(f"#{i}", a + 0.1, "rise", 0.7)
     anim(f'tl.fromTo("#{i}c",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.45,ease:"power3.out"}},{L(tc)})')
@@ -1018,8 +1032,8 @@ def hook_call(a, b):
     anim(f'tl.fromTo("#{i}k",{{scale:1}},{{scale:1.18,duration:0.45,yoyo:true,repeat:{2 * n + 1},ease:"sine.inOut"}},{L(tc + 0.3)})')
     for k in range(n + 1):
         cue(tc + 0.3 + k * 0.9, "tick", 0.5)
-    credit(a, b, "VIDEO STILL: MUMBAI INDIANS", "ink")
-    bignum(a, b, t9, "9th", "MUMBAI INDIANS, IPL 2026", "ink", x=TXT_L[0], size=360, count=False, lead="November 2026\u2026")
+    credit(a, b, "PHOTO: MUMBAI INDIANS", "ink")
+    bignum(a, b, a + 0.3, "9th", "MUMBAI INDIANS, IPL 2026", "ink", x=TXT_L[0], size=360, count=False, lead="November 2026\u2026")
 
 
 def hook_answer(a, b):
@@ -1029,17 +1043,16 @@ def hook_answer(a, b):
 
 
 def hook_40(a, b):
-    side("rohit_mi_bat_raise", a, b, pos="right", mode="ink", label="MUMBAI INDIANS")
-    mark("rohit_mi_bat_raise")
+    side("rohit_mi_45_back", a, b, pos="right", mode="ink", label="MUMBAI INDIANS")
+    mark("rohit_mi_45_back")
     bignum(a, b, HT_(7, 0.2), "40", "YEARS OLD", "ink", x=TXT_L[0], size=340, top=150)
     words(a, b, [("cap", "Captain of the team", HT_(7, 0.55)), ("big", "that *dropped him?*", HT_(7, 0.75))], "ink", x=TXT_L[0], width=TXT_L[1], top=600)
 
 
 def hook_rewind(a, b):
-    tvclip("young_rohit_edit", a, b, 600, 480, 1040, "paper", "WHERE IT ALL BEGAN", vin=2.0, pos="50% 35%")
     i = nid("rw")
-    add(f'<div class="clip wbox" {ca(a, b - a)} style="left:1180px;width:640px;top:300px;text-align:center;z-index:{z(5)}">'
-        f'<div class="w-tag tag-paper" id="{i}t">\u23EA REWIND</div><div class="w-num" style="color:{INK};font-size:260px" id="{i}">2026</div></div>')
+    add(f'<div class="clip wbox" {ca(a, b - a)} style="left:0;right:0;top:330px;text-align:center;z-index:{z(5)}">'
+        f'<div class="w-tag tag-paper" id="{i}t">\u23EA REWIND</div><div class="w-num" style="color:{INK};font-size:340px" id="{i}">2026</div><div class="w-ser" style="color:{INK};font-size:52px;margin-top:10px">Where it all began.</div></div>')
     enter(f"#{i}t", a + 0.1, "pop", 0.4)
     anim(f'(()=>{{const o={{v:2026}},e=document.getElementById("{i}");tl.to(o,{{v:1987,duration:{max(1.0, min(2.4, b - a - 0.8)):.2f},'
          f'ease:"power2.inOut",onUpdate:()=>{{e.textContent=Math.round(o.v)}}}},{L(a + 0.4)})}})()')
@@ -1081,13 +1094,13 @@ def scenes():
     hk(HT_(8), "paper", hook_rewind)
     # ---------------- CTA + into the story
     at(T(15), "subscribe", "If you're a true cricket fan, you must follow this page.", "Subscribe to The Cricket Lounge.", pool="mi", img="asiacup18_trophy")
-    at(T(16), "vfull", "young_rohit_edit", 2.0, tag="NOT JUST A CAREER. A COMEBACK STORY.")
+    at(T(16), "words", ["Not just a career.", "A comeback story."], hi=("comeback story.",), img="none")
     # ---------------- 1: THE BEGINNING
-    at(T(17), "chapter", 1, "The Beginning", "1987", vid="young_rohit_edit", vin=0, pool="young")
-    at(T(18), "vfull", "young_rohit_edit", 10.0, tag="NO TROPHIES. NO CAPTAINCY. NO GUARANTEE.")
-    at(T(19), "stat", "30 April 1987", "Born in Nagpur", sub="Raised in Borivali, Mumbai", size=170)
-    at(T(20), "words", ["Money was tight.", "Raised by grandparents", "and his uncle."], hi=("grandparents", "uncle"))
-    at(T(21), "words", ["He wanted to be", "an OFF-SPINNER."], hi=("OFF-SPINNER.",), tag="THE FIRST DREAM")
+    at(T(17), "chapter", 1, "The Beginning", "1987", img="none", pool="young")
+    at(T(18), "vfull", "young_20yo", 71.0, tag="NO TROPHIES. NO CAPTAINCY. NO GUARANTEE.")
+    at(T(19), "stat", "30 April 1987", "Born in Nagpur", sub="Raised in Borivali, Mumbai", size=170, img="none")
+    at(T(20), "words", ["Money was tight.", "Raised by grandparents", "and his uncle."], hi=("grandparents", "uncle"), img="none")
+    at(T(21), "words", ["He wanted to be", "an OFF-SPINNER."], hi=("OFF-SPINNER.",), tag="THE FIRST DREAM", img="none")
     at(T(22), "vcard", "dinesh_lad", 30.0, "right", tag="THE COACH", head="Dinesh Lad", pool="lad")
     at(T(23), "vcard", "dinesh_lad", 55.0, "left", head="No money for fees.", sub="Lad sir got him a scholarship.")
     at(T(24), "vcard", "dinesh_lad", 84.0, "right", head="A new turn")
@@ -1098,12 +1111,12 @@ def scenes():
     at(T(29), "stat", "30*", "vs Pakistan, T20 World Cup final", vid="young_20yo", vin=64)
     at(T(30), "words", ["A World Cup winner", "at 20."], hi=("at 20.",), img="st:young_20yo_113.9")
     # ---------------- 2: TALENT vs CONSISTENCY
-    at(T(31), "chapter", 2, "Talent vs Consistency", "2008", vid="young_rohit_edit", vin=10)
-    at(T(32), "vfull", "young_rohit_edit", 2.0, tag="TALENT. TIMING. RANGE.")
-    at(T(33), "vfull", "young_rohit_edit", 34.0, tag="BRILLIANT ONE DAY. STRUGGLING THE NEXT.")
+    at(T(31), "chapter", 2, "Talent vs Consistency", "2008", vid="young_20yo", vin=113.0)
+    at(T(32), "vfull", "young_20yo", 54.0, tag="TALENT. TIMING. RANGE.")
+    at(T(33), "words", ["Brilliant one day.", "Struggling the next."], hi=("Struggling",), img="none")
     at(T(34), "listing", ["Middle order", "Opening experiments", "Dropped from the XI"], title="TEAM MANAGEMENT",
-       times=[T(34, 1.0), T(34, 3.6), T(34, 6.5)], vid="young_rohit_edit", vin=20)
-    at(T(35), "stat", "2011", "A World Cup at home", img="dhoni_rohit_caps")
+       times=[T(34, 1.0), T(34, 3.6), T(34, 6.5)], img="none")
+    at(T(35), "stat", "2011", "A World Cup at home", img="none")
     at(T(36), "listing", ["Sachin Tendulkar", "Virender Sehwag", "Gautam Gambhir", "Virat Kohli", "Rohit Sharma"], title="2011 WORLD CUP SQUAD",
        times=[T(36, 0.2), T(36, 0.6), T(36, 1.0), T(36, 1.4), T(36, 2.2)], mark="\u2014")
     at(T(36, 3.4), "words", ["NOT IN", "THE SQUAD."], hi=("THE SQUAD.",))
@@ -1134,14 +1147,14 @@ def scenes():
     at(T(60), "words", ["White-ball star.", "Test spot? Not secure."], hi=("Not secure.",))
     at(T(61), "listing", ["A chance in the middle order", "Injuries", "Questions over his form"], title="IN AND OUT",
        times=[T(61, 0.3), T(61, 2.6), T(61, 5.4)])
-    at(T(62), "stat", "2019", "Opening in Tests", sub="vs South Africa, Visakhapatnam")
-    at(T(63), "stat", "176 & 127", "A hundred in both innings", sub="His first Test as an opener", size=200)
+    at(T(62), "stat", "2019", "Opening in Tests", sub="vs South Africa, Visakhapatnam", img="none")
+    at(T(63), "stat", "176 & 127", "A hundred in both innings", sub="His first Test as an opener", size=200, img="none")
     at(T(64), "words", ["Not just a", "white-ball specialist."], hi=("white-ball specialist.",))
     # ---------------- 4: THE CAPTAIN
-    at(T(66), "chapter", 4, "The Captain", "2013", vid="mi_5_trophies", vin=0, pool="mi")
+    at(T(66), "chapter", 4, "The Captain", "2013", vid="mi_5_trophies", vin=(0.0, 2.6), pool="mi")
     P(T(67), "rohit_mi_bat_raise", "right", head="A new chapter: captaincy")
-    at(T(68), "vfull", "mi_5_trophies", 0.0, tag="MUMBAI INDIANS CAPTAIN, 2013")
-    at(T(69), "vfull", "mi_throne_king", 2.0, tag="FIRST IPL TITLE, THE SAME YEAR")
+    at(T(68), "vfull", "mi_5_trophies", (2.6, 5.2), tag="MUMBAI INDIANS CAPTAIN, 2013")
+    at(T(69), "words", ["First IPL title.", "The same year."], hi=("The same year.",), img="none")
     at(T(70), "years_row", ["2013", "2015", "2017", "2019", "2020"], [T(70, 0.1), T(70, 1.2), T(70, 2.2), T(70, 3.2), T(70, 4.4)],
        "IPL TITLES AS CAPTAIN", vid="mi_5_trophies", vin=3)
     at(T(71), "stat", "5", "IPL titles", sub="Joint-most by any captain", vid="mi_throne_king", vin=8, size=360)
@@ -1212,7 +1225,7 @@ def scenes():
     P(T(139), "rohit_captain_point", "left", head="All he wanted: to play")
     # ---------------- 9: THE ANSWER
     at(T(140), "chapter", 9, "The Answer", "2025", img="rohit_trophy_2025")
-    at(T(141), "stat", "121*", "vs Australia, Sydney", sub="Never take Rohit lightly")
+    at(T(141), "stat", "121*", "vs Australia, Sydney", sub="Never take Rohit lightly", img="none")
     P(T(142), "rohit_ct25_potm", "right", tag="CHAMPIONS TROPHY 2025", head="Leading India again")
     at(T(143), "stat", "76", "in the final vs New Zealand", sub="Player of the Match", img="rohit_ct25_potm", size=340)
     at(T(144), "listing", ["T20 World Cup 2024", "Champions Trophy 2025"], title="ICC TROPHIES AS CAPTAIN",
@@ -1276,6 +1289,7 @@ def scenes():
         prev = mode
 
         def run(a, b, typ=typ, args=args, kw=kw, pool=pool, mode=mode):
+            NOMEDIA[0] = False
             if pool:
                 POOL[0] = pool
             if typ == "hook":
