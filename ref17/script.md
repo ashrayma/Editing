@@ -3,19 +3,15 @@
 Reference: 52 s reel (Jaiswal's last ODI → dropped → VHT 106*, 166*, 133* = 405*, "dismissed 0" → "India ODI team: locked").
 Our angle: same story, updated with today's 4th hundred, mixed English / Hindi / Hinglish like ref16.
 
-## VO script (natural language switching, ~55 s)
+## VO script (creator's final, 29 Dec, as recorded)
 
-Yashasvi Jaiswal ko out karna… almost impossible ho gaya hai. Vijay Hazare Trophy mein चार centuries, और चारों में not out!
+Yashasvi Jaiswal is not just knocking on the door of India's 2027 ODI World Cup team… he's literally banging it down! चार centuries, चारों unbeaten! Vijay Hazare Trophy में Jaiswal का ऐसा तूफान आया है कि गेंदबाज़ उन्हें आउट करना ही भूल गए हैं. Jharkhand के खिलाफ 106 not out. Saurashtra के खिलाफ 166 not out. Hyderabad के खिलाफ 133 not out. And today, against Haryana, another unbeaten 137! 664 runs in just seven innings, average of 221.33! And with his fourth hundred, he's equalled Prithvi Shaw's record for most centuries by a Mumbai batter in one Vijay Hazare Trophy season.
 
-Pehle Jharkhand ke against 106 not out. Phir Saurashtra ke against 166 not out. Phir Hyderabad ke against 133 not out. 405 runs, and not a single dismissal. And today, against Haryana? One more unbeaten hundred. चौथी century, और फिर भी कोई उन्हें आउट नहीं कर पाया. Mumbai ke liye ek season mein chaar hundreds, that equals Prithvi Shaw's record.
+लेकिन सवाल सिर्फ इन centuries का नहीं है. This is the same Yashasvi Jaiswal who scored an unbeaten 110 against Afghanistan in his last ODI appearance. Six ODIs, 285 runs, two centuries, average of 71.25! And yet, he hasn't been able to cement his place in India's ODI setup. एक तरफ World Cup 2027 की तैयारी चल रही है, और दूसरी तरफ एक ऐसा left-handed opener है जो लगातार centuries बना रहा है, लेकिन उसे ODI team में मौका ही नहीं मिल रहा. At this point, Jaiswal isn't asking for an opportunity. He's making a statement.
 
-Aur agar aap sachche cricket fan ho, toh abhi follow karo, kyunki asli kahani ab shuru hoti hai.
+So tell me, should Yashasvi Jaiswal be in India's 2027 ODI World Cup squad? IN or OUT? Comment below!
 
-Because this is the same Yashasvi Jaiswal whose last ODI ended with 110 not out against Afghanistan, in June 2026. और उसके बाद? Team से बाहर. New Zealand ODIs, no Jaiswal. Sirf 6 ODIs ka career, and the door is still locked.
-
-One year before the World Cup, a left-handed opener is scoring hundreds for fun, and India's ODI team still can't find a seat for him. He's not knocking on the door anymore. He's breaking it down.
-
-Toh aap batao, World Cup 2027 ki team mein Jaiswal… IN ya OUT? Ek word mein comments mein likho.
+New numbers verified: 137* v Haryana (136 b, retired hurt, 29 Dec): RR, ANI. 664 runs in 7 inns at 221.33: Rajasthan Royals report (ANI has 661 at 220.33: same 3 dismissals, counting difference). ODI career 6 matches, 285 runs, avg 71.25, 2 hundreds (HS 116*): ICC, ESPNcricinfo.
 
 ---
 
