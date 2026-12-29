@@ -136,7 +136,6 @@ def frame(t):
         if k==0 and j==0:al=float(1-sm(l1-.16,l1,lt))
         put(im,f"{k}_{j}",712,al)
     put(im,"title",330,float(1-sm(14.2,15,t)))
-    put(im,"credit",1788,.8)
     im*=float(sm(-.5,.45,t))*float(1-sm(DUR-.7,DUR-.03,t))
     return np.clip(im,0,255).astype("u1")
 if __name__=="__main__":

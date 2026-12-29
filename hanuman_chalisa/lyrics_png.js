@@ -8,6 +8,5 @@ await p.evaluate(()=>document.fonts.ready);
 const shot=async(s,f,css='')=>{const w=await p.evaluate(([s,css])=>{t.style.cssText=css;t.textContent=s;const r=document.createRange();r.selectNodeContents(t);return r.getBoundingClientRect().width},[s,css]);if(w>930)console.log('WIDE',w,s);await p.screenshot({path:f,omitBackground:true,clip:{x:0,y:0,width:1080,height:140}})};
 const L=fs.readFileSync(__dirname+'/lyrics.txt','utf8').trim().split('\n');
 for(let i=0;i<L.length;i++){const h=L[i].split('|');for(let j=0;j<2;j++)await shot(h[j],`${__dirname}/assets/lyrics/${i}_${j}.png`)}
-await shot('Visuals: @devotional_folks',__dirname+'/assets/lyrics/credit.png','font:500 28px M');
 await shot('॥ श्री हनुमान चालीसा ॥',__dirname+'/assets/lyrics/title.png','font-size:46px');
 await b.close()})()
