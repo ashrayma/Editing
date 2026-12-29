@@ -3,17 +3,17 @@
 Reference: English VO, 64 s, "Kohli vs Hashim Amla, who actually had the better Test career?" (totals, peaks, home/away, country splits).
 Our angle: same face-off, only numbers we could verify, the 52-run gap as the hook, overseas split as the big reveal.
 
-## VO script (mixed English / Hindi / Hinglish, one flow, ~60 s)
+## VO script (creator's final, as recorded 29 Dec: natural English / Hindi / Hinglish switching)
 
-Virat vs Amla, who had the better Test career? Naam bolne se pehle, numbers dekho. Virat finished with 9,230 runs, average 46.85, 30 hundreds. Aur Amla? 9,282 runs, average 46.64, 28 hundreds. Poore career ke baad, sirf 52 runs ka farak! Itna close fight toh T20 ke last over mein bhi nahi hota.
+Virat Kohli vs Hashim Amla… Who actually had the better Test career? दोनों के नाम देखोगे, तो शायद फैसला करना मुश्किल हो जाएगा. Because their numbers are unbelievably close. Virat Kohli finished his Test career with 9,230 runs, an average of 46.85 and 30 centuries. And Hashim Amla? 9,282 runs, average 46.64 and 28 centuries. पूरे करियर में सिर्फ 52 runs का अंतर! That's how close these two legends were.
 
-But when it comes to peak, Virat was on another level. 2019 tak uska Test average 55 ke paar chala gaya tha. Ghar pe? 55 Tests, 4,336 runs, average 55.58. And Down Under, seven Test hundreds. Australia mein jaake unhe unke ghar mein maarna, yeh Virat ka style tha.
+But numbers alone don't tell the whole story. जब बात peak की आती है, Virat Kohli was simply extraordinary. 2019 तक उनका Test average 55 के पार जा चुका था. अपने घर में 55 Tests, 4,336 runs और 55.58 का average. And then came Australia. Seven Test centuries Down Under! ऑस्ट्रेलिया की धरती पर जाकर, उनके bowlers के सामने इस तरह dominate करना… not everyone can do that.
 
-Aur agar aap sachche cricket fan ho, toh abhi follow karo, kyunki asli twist ab aata hai.
+[follow line, recorded separately at the end of the take and moved here:] But before we get into it, if you are a true cricket fan, you must follow this page.
 
-Away from home, Virat averaged 41.51. England mein toh sirf 33.21. Ab Amla ko dekho. Between 2010 and 2014, sirf away Tests mein: 20 matches, 10 hundreds, average… 75.10! India mein 60 se upar ka average, aur The Oval pe 311 not out, South Africa's first ever Test triple hundred. Ek taraf Virat ka peak aur ghar ka dominance, doosri taraf Amla ki har condition mein same class.
+लेकिन अब कहानी में एक ऐसा मोड़ आता है, जो शायद आपको सोचने पर मजबूर कर देगा. Because away from home, Virat averaged 41.51. England में तो उनका average सिर्फ 33.21 था. Now look at Hashim Amla. Between 2010 and 2014, Amla played 20 away Tests, scored 10 centuries and averaged an unbelievable 75.10! जी हाँ, सिर्फ विदेशी परिस्थितियों में 75 से ऊपर का average. India में भी 60 से ज्यादा का average. और The Oval में 311 not out… South Africa का पहला Test triple hundred.
 
-So be honest, no bias. Better Test career kiska? Ek word mein comments mein likho: Virat ya Amla?
+One was known for his aggression and dominance. The other for his elegance and consistency. दोनों का अंदाज़ अलग था, दोनों की greatness अलग थी. But when you put their careers side by side, choosing one becomes incredibly difficult. So, no fan wars. No bias. Just cricket. Who had the better Test career? Virat Kohli or Hashim Amla? Comment your answer. And follow for more such cricket debates!
 
 ---
 
