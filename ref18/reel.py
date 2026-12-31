@@ -46,7 +46,7 @@ def BT(src):
 
 M = R
 R = lambda t: t  # noqa: E731  (times below are already on the reel clock)
-CAP_END = 66.5
+CAP_END = 65.4
 
 
 els, js, events = [], [], []
