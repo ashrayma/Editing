@@ -32,8 +32,11 @@ def nid(p="e"):
     return f"{p}{_n[0]}"
 
 
+MAP = [lambda t: t]
+
+
 def L(t):
-    return round(t - OFF[0], 3)
+    return round(MAP[0](t) - OFF[0], 3)
 
 
 def esc(t):
@@ -55,7 +58,7 @@ def anim(a):
 
 
 def cue(t, kind, gain=1.0):
-    events.append((round(t, 3), kind, gain))
+    events.append((round(MAP[0](t), 3), kind, gain))
 
 
 def put(h):
@@ -182,7 +185,7 @@ def vid(t, t1, src, x, y, w, h, ms, pos="50% 50%", credit=None, kind="pop", rot=
     cr = f'<div class="cr">{esc(credit)}</div>' if credit else ""
     put(f'<div class="card" id="{i}" style="left:{x - w / 2:.0f}px;top:{y - h / 2:.0f}px;width:{w:.0f}px;height:{h:.0f}px;z-index:5">'
         f'<div class="rot" style="transform:rotate({rot}deg)"><div class="ci"><video src="{media(src)}" class="clip" data-start="{L(t)}" '
-        f'data-duration="{t1 - t:.3f}" data-media-start="{ms}" muted playsinline style="object-position:{pos};transform:scale({scale});'
+        f'data-duration="{MAP[0](t1) - MAP[0](t):.3f}" data-media-start="{ms}" muted playsinline style="object-position:{pos};transform:scale({scale});'
         f'transform-origin:{pos}"></video></div>{cr}</div></div>')
     enter(f"#{i}", t, kind, 0.6)
     return i

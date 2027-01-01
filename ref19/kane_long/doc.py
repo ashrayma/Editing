@@ -14,7 +14,63 @@ from engine import (BLUE, H, INK, PAPER, RED, W, Y, anim, boxgrid, cam, cam_set,
                     leave, line, nid, note, num, put, rich, small, stamp, strike, txt, vid)
 
 HERE = E.HERE
-VO_LEN = 338.66
+
+
+def _mk_map():
+    """Old edit times (out/pieces_v1.json) -> new edit times (out/pieces.json), through the raw recording."""
+    p1 = os.path.join(HERE, "out", "pieces_v1.json")
+    new = json.load(open(os.path.join(HERE, "out", "pieces.json")))
+    old = json.load(open(p1)) if os.path.exists(p1) else new
+    def raw2new(r, clip):
+        best = None
+        for q in new:
+            if q.get("clip") != clip:
+                continue
+            if q["raw"][0] - 1e-6 <= r <= q["raw"][1] + 1e-6:
+                return q["new"][0] + r - q["raw"][0]
+            d = min(abs(r - q["raw"][0]), abs(r - q["raw"][1]))
+            if best is None or d < best[0]:
+                best = (d, q["new"][0] if abs(r - q["raw"][0]) < abs(r - q["raw"][1]) else q["new"][1])
+        return best[1]
+    pts = []
+    for q in old:
+        for f in (0.0, 1.0):
+            t = q["new"][0] + f * (q["new"][1] - q["new"][0])
+            pts.append((t, raw2new(q["raw"][0] + f * (q["raw"][1] - q["raw"][0]), q.get("clip"))))
+        # interior points so a cut inside a piece maps sensibly
+        k = q["new"][0] + 0.25
+        while k < q["new"][1] - 0.1:
+            pts.append((k, raw2new(q["raw"][0] + k - q["new"][0], q.get("clip"))))
+            k += 0.25
+    pts.sort()
+    return pts, new[-1]["new"][1]
+
+
+_PTS, _VEND = _mk_map()
+
+
+def MAP(t):
+    if t <= _PTS[0][0]:
+        return t
+    for (a, x), (b, y) in zip(_PTS, _PTS[1:]):
+        if a <= t <= b:
+            return x + (y - x) * (t - a) / max(1e-6, b - a)
+    return _PTS[-1][1] + t - _PTS[-1][0]
+
+
+E.MAP[0] = MAP
+
+
+def INV(t):
+    lo, hi = -50.0, 500.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if MAP(m) < t:
+            lo = m
+        else:
+            hi = m
+    return (lo + hi) / 2
+VO_LEN = _VEND
 END_CARD = 4.2
 TOTAL = round(VO_LEN + 0.4 + END_CARD, 2)
 
@@ -22,7 +78,7 @@ CR = {"wtc_mace_team": "ICC", "icc_no1": "ICC", "knighting_sadiq": "PA", "knight
       "eng_champions_2019": "ICC", "kane_2019_consoled": "GETTY IMAGES", "sachin_bharat_ratna": "PIB", "sachin_bharat_ratna_pranab": "PIB",
       "vizzy_1936": "ARCHIVE", "vizzy_smile": "ARCHIVE", "amarnath_1936": "ARCHIVE", "viv_richards": "ARCHIVE", "bradman": "ARCHIVE",
       "kane_cap_smile": "NZC", "kane_look_up": "NZC", "sir_kane_poster": "NZC", "dhoni": "WIKIMEDIA COMMONS",
-      "sachin_shades": "WIKIMEDIA COMMONS", "hadlee_trophy": "SPORT NATION", "kane_ton_helmet": "NZC"}
+      "sachin_shades": "WIKIMEDIA COMMONS", "gavaskar": "GETTY IMAGES", "hadlee_wiki": "WIKIMEDIA COMMONS", "hadlee_trophy": "SPORT NATION", "kane_ton_helmet": "NZC"}
 
 
 def C(name):
@@ -94,7 +150,7 @@ SUBS = [
     (314.86, 319.57, "So India's only cricketing Sir gave the title up himself."),
     (319.95, 325.88, "And today our legends don't need a Sir. The world calls Sachin God, and Dhoni Thala."),
     (326.39, 329.98, "And Kane, that email wasn't spam. You deserve it."),
-    (330.42, 336.14, "Now you tell me: if there were no Article 18, who would be India's first Sir? Sachin, or Dhoni?"),
+    (330.42, 336.14, "Now you tell me: if there were no Article 18, who would be India's first Sir? Sachin, or Gavaskar?"),
     (336.63, 338.68, "Just one name, in the comments."),
 ]
 
@@ -452,7 +508,7 @@ def b_wtc(a, b):
 def b_knights(a, b):
     small(a + 0.1, "New Zealand's cricketing knights", 960, 110, w=900, anchor="tc", align="center")
     card(a + 0.3, "sir_kane_poster", 1200, 470, 420, rot=2, kind="slideR", credit=C("sir_kane_poster"), cap="**Sir Kane Williamson** · 2027")
-    card(191.8, "hadlee_trophy", 650, 470, 420, 520, rot=-2, kind="slideL", credit=C("hadlee_trophy"), pos="50% 12%", cap="**Sir Richard Hadlee** · 1990")
+    card(191.8, "hadlee_wiki", 650, 470, 420, 520, rot=-2, kind="slideL", credit=C("hadlee_wiki"), pos="50% 30%", cap="**Sir Richard Hadlee** · 1990")
     num(189.5, "2nd", 1620, 330, size=120, count=False, lw=300)
     put('<div id="q2" class="qstrip"><span class="qmk">\u201c</span>It\'s an honour to be recognised, but it\'s not an achievement '
         'or something you set out to receive.<span class="qby">Kane Williamson</span></div>')
@@ -462,10 +518,13 @@ def b_knights(a, b):
 
 @board(202.55, "dark", "in")
 def b_clip(a, b):
-    vid(202.68, 216.5, "assets/in/clip1.mp4", 1330, 520, 500, 889, 17.49, credit="VIDEO: SPORT NATION", kind="slideR", rot=1.5)
+    # Kane only: first his words over the two knights, then the interview cropped to Kane (no channel graphics)
+    card(a + 0.1, "hadlee_wiki", 1100, 470, 360, 440, rot=-2, kind="slideL", credit=C("hadlee_wiki"), pos="50% 30%")
+    card(a + 0.3, "sir_kane_poster", 1560, 470, 360, rot=2, kind="slideR", credit=C("sir_kane_poster"))
+    i = vid(207.89, 216.5, "assets/in/kane_iv.mp4", 1290, 500, 960, 640, 0.0, credit="VIDEO: SPORT NATION", kind="zoom", rot=1.0)
     small(a + 0.2, "Kane on joining Sir Richard Hadlee", 150, 300, w=700, size=24)
-    txt(202.9, "Sir Richard is an absolute **legend**…", 150, 360, size=54, w=760, italic=True)
-    txt(210.9, "…whether you have a **WhatsApp group** or something.", 150, 560, size=44, w=760, italic=True)
+    txt(202.9, "Sir Richard is an absolute **legend**…", 150, 360, size=54, w=640, italic=True)
+    txt(210.9, "…whether you have a **WhatsApp group** or something.", 150, 560, size=44, w=640, italic=True)
     cue(202.6, "soft", 0.3)
 
 
@@ -614,9 +673,9 @@ def b_collage(a, b):
     items = [("vizzy_1936", 960, 480, 380, -2, "50% 30%"), ("amarnath_1936", 480, 300, 300, 3, "50% 25%"),
              ("sachin_bharat_ratna_pranab", 1460, 300, 340, -3, "50% 30%"), ("bradman", 470, 760, 250, -4, "50% 15%"),
              ("viv_richards", 1470, 770, 260, 4, "50% 30%"), ("sir_kane_poster", 180, 530, 260, 2, "50% 30%"),
-             ("kane_2019_consoled", 1760, 540, 320, -2, "50% 50%"), ("hadlee_trophy", 960, 880, 240, 2, "50% 12%")]
+             ("kane_2019_consoled", 1760, 540, 320, -2, "50% 50%"), ("hadlee_wiki", 960, 880, 240, 2, "50% 30%")]
     for k, (img, x, y, w, r, pos) in enumerate(items):
-        hh = w * 1.15 if img in ("hadlee_trophy", "bradman", "sachin_shades") else None
+        hh = w * 1.15 if img in ("hadlee_wiki", "bradman", "sachin_shades") else None
         card(a + 0.05 + k * 0.06, img, x, y, w, hh, rot=r, kind="fade", credit=C(img), pos=pos, d=0.3)
     cam_set(2.4, 960, 480)
     cam(a + 0.4, 1.0, 960, 540, 2.6, "power2.inOut")
@@ -643,7 +702,7 @@ def b_deserve(a, b):
 def b_final(a, b):
     txt(a + 0.1, "No Article 18… who'd be India's **first Sir**?", 960, 120, size=58, w=1700, align="center", anchor="tc")
     card(333.2, "sachin_shades", 600, 590, 440, 520, rot=-2, kind="slideL", credit=C("sachin_shades"), pos="50% 20%", cap="**Sachin**")
-    card(334.4, "dhoni", 1320, 590, 440, 520, rot=2, kind="slideR", credit=C("dhoni"), pos="50% 18%", cap="**Dhoni**")
+    card(334.4, "gavaskar", 1320, 590, 440, 520, rot=2, kind="slideR", credit=C("gavaskar"), pos="52% 30%", cap="**Gavaskar**")
     put('<div id="or" class="tx" style="left:960px;top:560px;transform:translate(-50%,-50%);font-size:90px;font-style:italic">or</div>')
     enter("#or", 334.0, "pop", 0.4)
     small(336.7, "One name · in the comments", 960, 960, w=900, anchor="tc", align="center", size=26)
@@ -749,6 +808,7 @@ TRANS_PREV = {"in": "{scale:1.3,opacity:0,duration:.7,ease:'power3.in'}", "slide
 def make_subs(c0, c1):
     out = []
     for k, (s, e, t) in enumerate(SUBS):
+        s, e = MAP(s), MAP(e)
         if s >= c1 or e <= c0:
             continue
         s, e = max(s, c0), min(e + 0.15, c1)
@@ -796,7 +856,7 @@ def build():
         n = (np.random.default_rng(3).normal(128, 40, (256, 256))).clip(0, 255).astype("uint8")
         Image.fromarray(n, "L").convert("RGBA").save(grain)
 
-    sc = sorted(BOARDS, key=lambda x: x[0]) + [(round(VO_LEN + 0.4, 2), "dark", "in", end_card)]
+    sc = sorted([(MAP(a), m, tr, f) for a, m, tr, f in BOARDS], key=lambda x: x[0]) + [(round(VO_LEN + 0.4, 2), "dark", "in", end_card)]
     bounds = chunk_bounds(sc)
     E.events.clear()
     chunks = []
@@ -811,8 +871,8 @@ def build():
             b = sc[j + 1][0] if j + 1 < len(sc) else TOTAL
             b = min(b, c1)
             bid, did, sid = nid("B"), nid("D"), nid("S")
-            E.CUR.update(stage=[], sid=sid, dark=(mode == "dark"), a=a, b=b)
-            f(a, b)
+            E.CUR.update(stage=[], sid=sid, dark=(mode == "dark"), a=INV(a), b=INV(b))
+            f(INV(a), INV(b))
             end = min(b + 0.75, c1)
             bodies.append(f'<div id="{bid}" class="clip board {mode}" data-start="{a - c0:.3f}" data-duration="{end - a:.3f}" style="z-index:{10 + j}">'
                           f'<div class="grain"></div><div class="drift" id="{did}"><div class="stage" id="{sid}">{"".join(E.CUR["stage"])}</div></div></div>')
