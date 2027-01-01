@@ -105,6 +105,8 @@ EASE = {"pop": "back.out(1.7)", "drop": "back.out(1.4)", "slideL": "expo.out", "
 
 
 def enter(sel, t, kind="up", d=0.6):
+    if kind is None:
+        return
     anim(f'tl.fromTo("{sel}",{FROM[kind]},{{{TO[kind]},duration:{d},ease:"{EASE.get(kind, "power3.out")}"}},{L(t)})')
 
 

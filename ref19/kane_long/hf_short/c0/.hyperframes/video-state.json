@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "historyId": "9fbb4304-8efc-43de-a0a0-0f9276dbb949",
+  "currentRevision": "f6952c6a-cc17-451c-97b4-e3ef30319245",
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "7cb69aa50d01f7512d1940570cb45a9e0565e5a3043f6485156122033651196e",
+      "content": "/root/.cache/hyperframes/history/9fbb4304-8efc-43de-a0a0-0f9276dbb949/blobs/7c/7cb69aa50d01f7512d1940570cb45a9e0565e5a3043f6485156122033651196e"
+    }
+  },
+  "revisions": {
+    "823581ef-677a-45a3-8ba6-db31e1b046d0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798795390186,
+      "endedAt": 1798795390187,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/9fbb4304-8efc-43de-a0a0-0f9276dbb949/blobs/37/372b411cde266c79dca967113475e40f1915ca9d831f6c026251361ebf4991c7",
+          "after": "/root/.cache/hyperframes/history/9fbb4304-8efc-43de-a0a0-0f9276dbb949/blobs/b9/b91278338d0062201f4b9f4ee0f8dd3dc591a18f075facb1db4ec704630189bb"
+        }
+      }
+    },
+    "f6952c6a-cc17-451c-97b4-e3ef30319245": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798795636719,
+      "endedAt": 1798795636719,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/9fbb4304-8efc-43de-a0a0-0f9276dbb949/blobs/b9/b91278338d0062201f4b9f4ee0f8dd3dc591a18f075facb1db4ec704630189bb",
+          "after": "/root/.cache/hyperframes/history/9fbb4304-8efc-43de-a0a0-0f9276dbb949/blobs/7c/7cb69aa50d01f7512d1940570cb45a9e0565e5a3043f6485156122033651196e"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "f387951f-85bd-43b0-84c2-3e2fb6b945bc",
+      "completedAt": 1798795808396,
+      "output": "/home/user/Editing/ref19/kane_long/out/short_c0.mp4",
+      "status": "completed",
+      "revision": "f6952c6a-cc17-451c-97b4-e3ef30319245"
+    },
+    "retainedRevisions": [
+      "f6952c6a-cc17-451c-97b4-e3ef30319245",
+      "823581ef-677a-45a3-8ba6-db31e1b046d0"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

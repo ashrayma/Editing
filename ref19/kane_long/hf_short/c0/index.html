@@ -1,0 +1,263 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"PF";font-weight:400;src:url(../media/pf-400.woff2)}
+@font-face{font-family:"PF";font-weight:700;src:url(../media/pf-700.woff2)}
+@font-face{font-family:"PF";font-weight:800;src:url(../media/pf-800.woff2)}
+@font-face{font-family:"PF";font-weight:900;src:url(../media/pf-900.woff2)}
+@font-face{font-family:"PF";font-style:italic;font-weight:400;src:url(../media/pf-400i.woff2)}
+@font-face{font-family:"PF";font-style:italic;font-weight:700;src:url(../media/pf-700i.woff2)}
+@font-face{font-family:"HW";font-weight:600;src:url(../media/caveat-600.woff2)}
+@font-face{font-family:"IDisp";font-weight:600;src:url(../media/InterDisplay-SemiBold.otf)}
+@font-face{font-family:"IDisp";font-weight:800;src:url(../media/InterDisplay-ExtraBold.otf)}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#EFEBE2;font-family:"PF",serif}
+.board{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
+.paper{background:#EFEBE2}
+.paper:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(255,255,255,.55),rgba(0,0,0,.06));z-index:0}
+.dark{background:#1B1C1F}
+.dark:before{content:"";position:absolute;inset:0;background:radial-gradient(110% 90% at 50% 40%,rgba(255,255,255,.06),rgba(0,0,0,.35));z-index:0}
+.grain{position:absolute;inset:0;z-index:1;opacity:.22;pointer-events:none;background-image:url(../media/grain.png)}
+.drift,.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.drift{transform-origin:50% 50%}
+.tx{position:absolute;font-weight:400;letter-spacing:-.005em;z-index:6}
+.tx b{font-weight:800}.tx i{font-style:italic}
+.w{display:inline-block}
+.mk{background:linear-gradient(transparent 58%,#FEDE5C 58%,#FEDE5C 92%,transparent 92%);padding:0 .08em}
+.st{position:relative;display:inline-block}
+.st:after{content:"";position:absolute;left:-4%;right:-4%;top:54%;height:.08em;background:#C2362B}
+.sm{position:absolute;font-family:"IDisp";font-weight:600;letter-spacing:.14em;text-transform:uppercase;z-index:6;opacity:.8}
+.card{position:absolute;z-index:3}
+.card .rot{position:absolute;inset:0}
+.ci{position:absolute;inset:0;overflow:hidden;background:#ddd;box-shadow:0 0 0 8px #fff,0 18px 40px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.18)}
+.nof .ci{box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ci img,.ci video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cr{position:absolute;right:2px;bottom:-34px;font-family:"IDisp";font-weight:600;font-size:13px;letter-spacing:.16em;color:#8a8579;text-transform:uppercase;white-space:nowrap}
+.dark .cr{color:#8d8a84}
+.cap{position:absolute;left:0;right:0;top:calc(100% + 22px);text-align:center;font-size:30px}
+.cut{position:absolute}.cut img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(0,0,0,.25))}
+.note{position:absolute;font-family:"HW";font-weight:600;line-height:1.05;z-index:7}
+.arw{position:absolute;overflow:visible;z-index:7;pointer-events:none}
+.nbox{position:absolute;z-index:6}
+.nb{font-weight:900;line-height:.95;letter-spacing:-.02em}
+.nl{display:inline-block;margin-top:14px;padding:6px 14px;background:#17181B;color:#EFEBE2;font-family:"IDisp";font-weight:800;font-size:22px;letter-spacing:.16em;text-transform:uppercase}
+.dark .nl{background:#EFEBE2;color:#17181B}
+.ns{margin-top:12px;font-style:italic;font-size:36px}
+.strk{position:absolute;left:-6%;right:-6%;top:50%;transform-origin:0 50%;display:block;z-index:9}
+.stamp{position:absolute;padding:10px 26px;border:6px double;font-family:"IDisp";font-weight:800;letter-spacing:.12em;text-transform:uppercase;z-index:12;
+  background:rgba(239,235,226,.15);white-space:nowrap}
+.hl{position:absolute;padding:22px 26px 18px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.2);z-index:6}
+.hlt{font-family:"IDisp";font-weight:800;line-height:1.16;color:#17181B}
+.hls{margin-top:12px;font-family:"IDisp";font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#8a8579}
+.ln{position:absolute;transform-origin:0 50%;display:block;z-index:4}
+.dt{position:absolute;border-radius:50%;display:block;z-index:5}
+.grid{position:absolute;z-index:5}.gc{position:absolute;display:flex;align-items:center;justify-content:center;font-family:"IDisp";font-weight:800;color:#fff;font-style:normal}
+.subt{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:900}
+.subt span{display:inline-block;max-width:1300px;padding:5px 14px;border-radius:6px;background:rgba(23,24,27,.78);color:#F3EFE6;font-family:"IDisp";font-size:25px;font-weight:600;line-height:1.3}
+.brand{position:absolute;right:36px;top:28px;z-index:950;padding:7px 12px;border-radius:8px;background:rgba(23,24,27,.86)}
+.brand img{width:150px;display:block}
+.pno{position:absolute;left:44px;top:34px;z-index:950;font-family:"IDisp";font-weight:600;font-size:15px;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+
+.yel{background:#FEDE5C}
+.lgw{position:absolute;left:50%;top:300px;transform:translateX(-50%);padding:22px 34px;border-radius:18px;background:#17181B;z-index:6}
+.lgw img{width:520px;display:block}
+.mail{position:absolute;width:1300px;height:720px;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.25);display:flex;overflow:hidden;z-index:5;font-family:"IDisp"}
+.mside{width:260px;background:#f4f2ec;padding:30px 20px;box-sizing:border-box}
+.mlogo{font-weight:800;font-size:34px;margin-bottom:30px;color:#2E44A6}
+.mf{font-weight:600;font-size:22px;padding:12px 16px;border-radius:10px;color:#444;display:flex;justify-content:space-between}
+.mf.act{background:#e5e1d6;color:#17181B}
+.mlist{flex:1;padding:20px 0}
+.mrow{display:flex;gap:22px;align-items:center;padding:26px 30px;border-bottom:1px solid #eee;font-size:22px;color:#17181B;transform-origin:0 50%}
+.mrow b{width:250px;flex:none}.mrow span{flex:1;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrow strong{color:#17181B}
+.mrow i{font-style:normal;color:#888;font-size:18px}.mrow.dim{opacity:.55}
+.pp{position:absolute;width:140px;text-align:center;z-index:5}
+.ppl{margin-top:10px;font-family:"IDisp";font-weight:800;font-size:24px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;margin-left:-40px;margin-right:-40px}
+.form{position:absolute;width:620px;padding:40px 44px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.2);z-index:5;font-family:"IDisp"}
+.fh{font-weight:800;font-size:34px;margin-bottom:26px}
+.fl{margin:18px 0}.fl span{display:block;font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:#888}
+.fl i{display:block;height:2px;background:#ccc;margin-top:26px}
+.fsig{margin-top:34px;font-family:"HW";font-size:40px;color:#2E44A6}
+.letter{position:absolute;width:300px;height:380px;padding:30px;box-sizing:border-box;background:#fffdf7;box-shadow:0 20px 50px rgba(0,0,0,.22);z-index:6;font-family:"IDisp"}
+.lth{font-weight:800;font-size:22px;margin-bottom:24px}.letter i{display:block;height:2px;background:#ddd;margin:22px 0}
+.lts{font-family:"HW";font-size:32px;color:#2E44A6;margin-top:30px}
+.file{position:absolute;width:280px;height:200px;z-index:6}
+.ftab{width:110px;height:30px;background:#d9b65a;border-radius:8px 8px 0 0}
+.fbody{height:170px;background:#e9c970;border-radius:0 10px 10px 10px;box-shadow:0 16px 36px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;line-height:1.1}
+.fbox{position:absolute;width:410px;padding:30px 30px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.18);z-index:5}
+.fbt{font-family:"IDisp";font-weight:600;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#888}
+.fbb{margin-top:12px;font-size:48px}.fbb b{font-weight:800}
+.cal{position:absolute;width:320px;height:300px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.18);text-align:center;z-index:5}
+.calh{height:60px;background:#C2362B}.cald{margin-top:40px;font-weight:900;font-size:60px}
+.call{margin-top:16px;font-family:"IDisp";font-weight:600;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:#666;padding:0 20px}
+.lvl{position:absolute;height:92px;display:flex;align-items:center;gap:26px;padding:0 34px;box-sizing:border-box;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.12);z-index:5;font-family:"IDisp";color:#17181B}
+.lvl b{font-weight:800;font-size:34px;letter-spacing:.06em}.lvl span{font-weight:600;font-size:24px;opacity:.75}
+.hm{position:absolute;width:720px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.22);z-index:6;font-family:"IDisp"}
+.hmb{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;background:#0a5fb4;color:#fff}
+.hmb b{font-size:34px;font-style:italic}.hmb span{font-weight:600;font-size:20px;opacity:.85}
+.hmr{display:flex;gap:20px;align-items:center;padding:24px 28px;border-bottom:1px solid #eee;font-size:22px;line-height:1.35}.hmr.dim{opacity:.5}
+.av{width:54px;height:54px;border-radius:50%;background:#c9d7ea;flex:none}
+.qm{position:absolute;left:130px;top:150px;font-size:240px;line-height:1;color:#FEDE5C;font-weight:900;z-index:6}
+.ntf{position:absolute;left:50%;top:560px;transform:translateX(-50%);display:flex;gap:20px;align-items:center;padding:22px 30px;width:620px;border-radius:22px;
+  background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.2);font-family:"IDisp";font-size:24px;line-height:1.35;z-index:6}
+.ntf i{width:60px;height:60px;border-radius:14px;background:#2fbf5b;flex:none}
+.cit{position:absolute;width:760px;padding:40px 46px;background:#fffdf7;box-shadow:0 24px 60px rgba(0,0,0,.2);z-index:6;border-top:10px solid #17181B}
+.cith{font-family:"IDisp";font-weight:800;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#888}
+.citt{margin-top:20px;font-size:70px;font-style:italic}.citt span{padding:0 .06em}
+.dtile{position:absolute;width:240px;height:210px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.14);display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:12px;z-index:5}
+.dtile span{font-family:"IDisp";font-weight:800;font-size:20px;letter-spacing:.2em;color:#888}.dtile b{font-size:36px;font-weight:800}
+.dtile.hi{background:#2E44A6;color:#fff}.dtile.hi span{color:#fff}
+.sb{position:absolute;width:820px;background:#17181B;color:#F3EFE6;padding:26px 44px;box-shadow:0 26px 60px rgba(0,0,0,.3);z-index:5;font-family:"IDisp"}
+.sbr{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.sbr span{font-weight:600;font-size:34px;letter-spacing:.06em;text-transform:uppercase}.sbr b{font-family:"PF";font-weight:900;font-size:96px}
+.sbr.sm2 b{font-size:64px;color:#FEDE5C}
+.qstrip{position:absolute;left:260px;right:260px;top:830px;padding:22px 34px 20px;background:#17181B;color:#F3EFE6;font-size:32px;font-style:italic;line-height:1.3;z-index:8}
+.qmk{color:#FEDE5C;font-size:60px;line-height:0;vertical-align:-18px;margin-right:8px}
+.qby{display:block;margin-top:8px;font-family:"IDisp";font-style:normal;font-weight:600;font-size:16px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.book{position:absolute;width:400px;height:540px;background:#2b3a67;color:#e8d9a8;text-align:center;box-shadow:16px 26px 60px rgba(0,0,0,.35);border-left:22px solid #1f2b4f;z-index:5}
+.bk1{margin-top:60px;font-size:34px;letter-spacing:.3em}.bk2{margin-top:40px;font-size:44px;font-weight:800;letter-spacing:.08em}
+.bk1+.bk2+.bk1{margin-top:30px}.bkl{margin:60px auto 0;width:120px;height:120px;border:3px solid #e8d9a8;border-radius:50%}
+.page{position:absolute;width:1200px;padding:60px 80px;background:#fffdf7;box-shadow:0 30px 70px rgba(0,0,0,.2);z-index:5}
+.pgh{font-size:80px;font-weight:900}.pgs{font-family:"IDisp";font-weight:600;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#888;margin:10px 0 30px}
+.page p{font-size:46px;line-height:1.35;margin:26px 0;background-image:linear-gradient(#FEDE5C,#FEDE5C);background-repeat:no-repeat;background-size:0% 100%;padding:0 6px}
+.tag{position:absolute;padding:20px 40px;border:3px solid #F3EFE6;color:#F3EFE6;font-size:64px;white-space:nowrap;z-index:5}
+.nplate{position:absolute;padding:18px 34px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.16);font-size:64px;white-space:nowrap;z-index:6}
+.nplate span{position:relative;display:inline-block}
+.report{position:absolute;width:640px;height:520px;padding:44px;box-sizing:border-box;background:#f3efe6;color:#17181B;z-index:5;font-family:"IDisp"}
+.rph{font-weight:800;font-size:28px}.rpt{margin-top:20px;font-family:"PF";font-size:34px;font-style:italic}.report i{display:block;height:2px;background:#ccc;margin:30px 0}
+.letter2{position:absolute;width:800px;padding:60px 70px;background:#fffdf7;box-shadow:0 30px 70px rgba(0,0,0,.2);z-index:5}
+.l2h{font-family:"IDisp";font-weight:800;font-size:26px;letter-spacing:.1em;text-transform:uppercase}
+.l2t{margin-top:36px;font-size:54px;line-height:1.3;font-style:italic}.l2t span{padding:0 .05em}
+.l2s{margin-top:40px;font-family:"IDisp";font-weight:600;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:#888}
+
+.subt{bottom:420px}.subt span{max-width:900px;font-size:31px;padding:7px 16px}
+.brand{right:40px;top:120px}
+.page{width:880px;padding:50px 56px}.page p{font-size:44px}.pgh{font-size:76px}
+</style></head><body>
+<div id="root" data-composition-id="root" data-width="1080" data-height="1920" data-fps="30" data-duration="83.76">
+<div id="B1" class="clip board paper" data-start="0.000" data-duration="5.210" style="z-index:10"><div class="grain"></div><div class="drift" id="D2"><div class="stage" id="S3"><div class="tx " id="t4" style="left:540px;top:250px;width:980px;transform:translateX(-50%);font-size:70px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t4w0">Sir</span> <span class="w" id="t4w1">Don.</span> <span class="w" id="t4w2">Sir</span> <span class="w" id="t4w3">Viv.</span> <span class="w" id="t4w4">Sir</span> <span class="w" id="t4w5">Kane.</span></div><div class="card" id="c5" style="left:100px;top:390px;width:400px;height:420px;z-index:3"><div class="rot" style="transform:rotate(-3deg)"><div class="ci" id="c5i"><img src="../media/assets_ph_bradman.jpg" style="object-fit:cover;object-position:50% 15%"></div><div class="cr">PHOTO: ARCHIVE</div></div><div class="cap" style="color:#17181B">Sir Don Bradman</div></div><div class="card" id="c6" style="left:580px;top:390px;width:400px;height:420px;z-index:3"><div class="rot" style="transform:rotate(2deg)"><div class="ci" id="c6i"><img src="../media/assets_ph_viv_richards.jpg" style="object-fit:cover;object-position:50% 30%"></div><div class="cr">PHOTO: ARCHIVE</div></div><div class="cap" style="color:#17181B">Sir Viv Richards</div></div><div class="card" id="c7" style="left:100px;top:870px;width:400px;height:420px;z-index:3"><div class="rot" style="transform:rotate(2deg)"><div class="ci" id="c7i"><img src="../media/assets_ph_kane_cap_smile.jpg" style="object-fit:cover;object-position:50% 40%"></div><div class="cr">PHOTO: NZC</div></div><div class="cap" style="color:#17181B">Sir Kane Williamson</div></div><div class="card" id="c8" style="left:580px;top:870px;width:400px;height:420px;z-index:3"><div class="rot" style="transform:rotate(-2deg)"><div class="ci" id="c8i"><img src="../media/assets_ph_sachin_shades.jpg" style="object-fit:cover;object-position:50% 20%"></div><div class="cr">PHOTO: WIKIMEDIA COMMONS</div></div><div class="cap" style="color:#17181B"><b>Sir Sachin?</b></div></div><div id="hq" class="tx" style="left:930px;top:800px;font-size:200px;font-weight:900;color:#C2362B;z-index:12">?</div></div></div></div>
+<div id="B9" class="clip board yel" data-start="4.460" data-duration="4.820" style="z-index:11"><div class="grain"></div><div class="drift" id="D10"><div class="stage" id="S11"><div id="lg" class="lgw" style="top:560px"><img src="../media/assets_logo.png" style="width:640px"></div><div class="tx " id="t12" style="left:540px;top:820px;width:980px;transform:translateX(-50%);font-size:58px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t12w0">If</span> <span class="w" id="t12w1">you&#x27;re</span> <span class="w" id="t12w2">a</span> <span class="w" id="t12w3">true</span> <span class="w" id="t12w4">cricket</span> <span class="w" id="t12w5">fan,</span></div><div class="tx " id="t13" style="left:540px;top:900px;width:980px;transform:translateX(-50%);font-size:58px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t13w0">you</span> <span class="w" id="t13w1"><b>must</b></span> <span class="w" id="t13w2">follow</span> <span class="w" id="t13w3">this</span> <span class="w" id="t13w4">page.</span></div></div></div></div>
+<div id="B14" class="clip board paper" data-start="8.530" data-duration="8.520" style="z-index:12"><div class="grain"></div><div class="drift" id="D15"><div class="stage" id="S16"><div class="tx " id="t17" style="left:540px;top:260px;width:960px;transform:translateX(-50%);font-size:56px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t17w0">England?</span> <span class="w" id="t17w1">Australia?</span> <span class="w" id="t17w2">Not</span> <span class="w" id="t17w3">their</span> <span class="w" id="t17w4">problem.</span></div><div class="tx " id="t18" style="left:540px;top:420px;width:960px;transform:translateX(-50%);font-size:56px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t18w0">The</span> <span class="w" id="t18w1">reason</span> <span class="w" id="t18w2">is</span> <span class="w" id="t18w3">in</span> <span class="w" id="t18w4">our</span> <span class="w" id="t18w5"><i>own</i></span> <span class="w" id="t18w6"><b>Constitution</b>.</span></div><div id="bk" class="book" style="left:340px;top:640px"><div class="bk1">THE</div><div class="bk2">CONSTITUTION</div><div class="bk1">OF INDIA</div><div class="bkl"></div></div></div></div></div>
+<div id="B19" class="clip board paper" data-start="16.300" data-duration="11.870" style="z-index:13"><div class="grain"></div><div class="drift" id="D20"><div class="stage" id="S21"><div id="pg" class="page" style="left:100px;top:330px"><div class="pgh">Article 18</div><div class="pgs">Abolition of titles</div>
+  <p id="a1"><b>(1)</b> No title, not being a military or academic distinction, shall be conferred by the State.</p>
+  <p id="a2"><b>(2)</b> No citizen of India shall accept any title from any foreign State.</p></div></div></div></div>
+<div id="B22" class="clip board paper" data-start="27.420" data-duration="7.770" style="z-index:14"><div class="grain"></div><div class="drift" id="D23"><div class="stage" id="S24"><div class="card" id="c25" style="left:90px;top:486px;width:900px;height:827px;z-index:3"><div class="rot" style="transform:rotate(1.5deg)"><div class="ci" id="c25i"><img src="../media/assets_ph_sachin_bharat_ratna_pranab.jpg" style="object-fit:cover;object-position:50% 35%"></div><div class="cr">PHOTO: PIB</div></div></div><div class="sm" id="s26" style="left:540px;top:250px;width:600px;transform:translateX(-50%);text-align:center;font-size:26px;color:#17181B">2014</div><div class="tx " id="t27" style="left:540px;top:300px;width:980px;transform:translateX(-50%);font-size:96px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t27w0"><b>Bharat Ratna</b></span></div><div class="tx " id="t28" style="left:540px;top:430px;width:980px;transform:translateX(-50%);font-size:42px;line-height:1.18;text-align:center;color:#17181B;font-style:italic;"><span class="w" id="t28w0">India&#x27;s</span> <span class="w" id="t28w1">highest</span> <span class="w" id="t28w2">civilian</span> <span class="w" id="t28w3">honour</span></div><div class="hl" id="h29" style="left:190px;top:1300px;width:700px;transform:rotate(0.0deg)"><div class="hlt" style="font-size:36px">The first sportsperson to receive it</div><div class="hls">Sachin Tendulkar</div></div></div></div></div>
+<div id="B30" class="clip board paper" data-start="34.440" data-duration="13.760" style="z-index:15"><div class="grain"></div><div class="drift" id="D31"><div class="stage" id="S32"><div class="hl" id="h33" style="left:90px;top:230px;width:900px;transform:rotate(-1deg)"><div class="hlt" style="font-size:42px">Supreme Court, 1995: Bharat Ratna and Padma awards are not titles, and must not be used with a name</div><div class="hls">Balaji Raghavan v. Union of India</div></div><div class="card" id="c34" style="left:360px;top:543px;width:360px;height:433px;z-index:3"><div class="rot" style="transform:rotate(2deg)"><div class="ci" id="c34i"><img src="../media/assets_ph_sachin_bharat_ratna.jpg" style="object-fit:cover;object-position:50% 25%"></div><div class="cr">PHOTO: PIB</div></div></div><div id="np" class="nplate" style="left:540px;top:1060px;transform:translateX(-50%);font-size:52px"><span id="np1">Bharat Ratna</span> Sachin Tendulkar</div><div id="np2" class="nplate" style="left:540px;top:1180px;transform:translateX(-50%);font-size:52px"><span id="np3">Sir</span> Sachin</div></div></div></div>
+<div id="B37" class="clip board dark" data-start="47.450" data-duration="5.850" style="z-index:16"><div class="grain"></div><div class="drift" id="D38"><div class="stage" id="S39"><div class="tx " id="t40" style="left:540px;top:260px;width:980px;transform:translateX(-50%);font-size:110px;line-height:1.18;text-align:center;color:#F3EFE6;"><span class="w" id="t40w0">But</span> <span class="w" id="t40w1"><b>wait.</b></span></div><div class="tx " id="t41" style="left:540px;top:420px;width:960px;transform:translateX(-50%);font-size:54px;line-height:1.18;text-align:center;color:#F3EFE6;"><span class="w" id="t41w0">An</span> <span class="w" id="t41w1">Indian</span> <span class="w" id="t41w2">cricketer</span> <span class="w" id="t41w3">really</span> <span class="w" id="t41w4"><i>was</i></span> <span class="w" id="t41w5">a</span> <span class="w" id="t41w6"><b>Sir</b>.</span></div><div id="vz" class="card" style="left:240px;top:620px;width:600px;height:600px"><div class="rot" style="transform:rotate(2deg)"><div class="ci"><img id="vzi" src="../media/assets_ph_vizzy_1936.jpg" style="object-fit:cover;filter:blur(22px) grayscale(1) brightness(.8)"></div><div class="cr">PHOTO: ARCHIVE</div></div></div></div></div></div>
+<div id="B42" class="clip board paper" data-start="52.550" data-duration="5.430" style="z-index:17"><div class="grain"></div><div class="drift" id="D43"><div class="stage" id="S44"><div class="sm" id="s45" style="left:540px;top:250px;width:900px;transform:translateX(-50%);text-align:center;font-size:26px;color:#17181B">1936 · India&#x27;s tour of England</div><div class="tx " id="t46" style="left:540px;top:300px;width:980px;transform:translateX(-50%);font-size:90px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t46w0">Captain:</span> <span class="w" id="t46w1"><b>Vizzy</b></span></div><div class="tx " id="t47" style="left:540px;top:430px;width:980px;transform:translateX(-50%);font-size:42px;line-height:1.18;text-align:center;color:#17181B;font-style:italic;"><span class="w" id="t47w0">the</span> <span class="w" id="t47w1">Maharajkumar</span> <span class="w" id="t47w2">of</span> <span class="w" id="t47w3">Vizianagram</span></div><div class="card" id="c48" style="left:220px;top:580px;width:640px;height:640px;z-index:3"><div class="rot" style="transform:rotate(-1.5deg)"><div class="ci" id="c48i"><img src="../media/assets_ph_vizzy_1936.jpg" style="object-fit:cover;object-position:50% 30%"></div><div class="cr">PHOTO: ARCHIVE</div></div></div></div></div></div>
+<div id="B49" class="clip board paper" data-start="57.230" data-duration="9.740" style="z-index:18"><div class="grain"></div><div class="drift" id="D50"><div class="stage" id="S51"><div class="card" id="c52" style="left:305px;top:557px;width:470px;height:746px;z-index:3"><div class="rot" style="transform:rotate(-2deg)"><div class="ci" id="c52i"><img src="../media/assets_ph_vizzy_smile.jpg" style="object-fit:cover;object-position:50% 20%"></div><div class="cr">PHOTO: ARCHIVE</div></div></div><div class="sm" id="s53" style="left:540px;top:250px;width:700px;transform:translateX(-50%);text-align:center;font-size:26px;color:#17181B">Mid-tour · 1936</div><div id="svz" class="tx" style="left:540px;top:290px;transform:translateX(-50%);font-size:110px;white-space:nowrap"><span id="svs" class="mk" style="font-weight:800">Sir</span> Vizzy</div><div class="tx " id="t54" style="left:540px;top:1360px;width:960px;transform:translateX(-50%);font-size:46px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t54w0">Knighted</span> <span class="w" id="t54w1">during</span> <span class="w" id="t54w2">an</span> <span class="w" id="t54w3"><i>active</i></span> <span class="w" id="t54w4">Test</span> <span class="w" id="t54w5">career.</span></div></div></div></div>
+<div id="B55" class="clip board dark" data-start="66.220" data-duration="8.180" style="z-index:19"><div class="grain"></div><div class="drift" id="D56"><div class="stage" id="S57"><div id="rep" class="report" style="left:220px;top:250px;width:640px;height:420px"><div class="rph">Committee report · 1936</div><div class="rpt">On the captaincy of the tour:</div><i></i><i></i></div><div class="stamp" id="p58" style="left:540px;top:520px;font-size:64px;color:#C2362B;border-color:#C2362B;transform:translate(-50%,-50%) rotate(-9deg)">Disastrous</div><div class="nbox" id="b59" style="left:540px;top:920px;width:700px;transform:translate(-50%,-50%);text-align:center;"><div class="nb" style="font-size:230px;color:#F3EFE6"><span id="b59v">1947</span></div></div><div class="sm" id="s60" style="left:540px;top:1060px;width:600px;transform:translateX(-50%);text-align:center;font-size:26px;color:#F3EFE6">India is free</div><div class="tx " id="t61" style="left:540px;top:1140px;width:960px;transform:translateX(-50%);font-size:56px;line-height:1.18;text-align:center;color:#F3EFE6;"><span class="w" id="t61w0">Vizzy</span> <span class="w" id="t61w1">gives</span> <span class="w" id="t61w2">up</span> <span class="w" id="t61w3">his</span> <span class="w" id="t61w4"><b>title</b>.</span></div></div></div></div>
+<div id="B62" class="clip board paper" data-start="73.650" data-duration="10.110" style="z-index:20"><div class="grain"></div><div class="drift" id="D63"><div class="stage" id="S64"><div class="tx " id="t65" style="left:540px;top:230px;width:980px;transform:translateX(-50%);font-size:64px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t65w0">No</span> <span class="w" id="t65w1">Article</span> <span class="w" id="t65w2">18…</span></div><div class="tx " id="t66" style="left:540px;top:320px;width:980px;transform:translateX(-50%);font-size:64px;line-height:1.18;text-align:center;color:#17181B;"><span class="w" id="t66w0">who&#x27;d</span> <span class="w" id="t66w1">be</span> <span class="w" id="t66w2">India&#x27;s</span> <span class="w" id="t66w3"><b>first Sir</b>?</span></div><div class="card" id="c67" style="left:90px;top:540px;width:420px;height:520px;z-index:3"><div class="rot" style="transform:rotate(-2deg)"><div class="ci" id="c67i"><img src="../media/assets_ph_sachin_shades.jpg" style="object-fit:cover;object-position:50% 20%"></div><div class="cr">PHOTO: WIKIMEDIA COMMONS</div></div><div class="cap" style="color:#17181B"><b>Sachin</b></div></div><div class="card" id="c68" style="left:570px;top:540px;width:420px;height:520px;z-index:3"><div class="rot" style="transform:rotate(2deg)"><div class="ci" id="c68i"><img src="../media/assets_ph_gavaskar.jpg" style="object-fit:cover;object-position:52% 30%"></div><div class="cr">PHOTO: GETTY IMAGES</div></div><div class="cap" style="color:#17181B"><b>Gavaskar</b></div></div><div id="or" class="tx" style="left:540px;top:1180px;transform:translate(-50%,-50%);font-size:80px;font-style:italic">or</div><div class="sm" id="s69" style="left:540px;top:1270px;width:900px;transform:translateX(-50%);text-align:center;font-size:28px;color:#17181B">One name · in the comments</div></div></div></div>
+<div class="clip subt" data-start="0.050" data-duration="3.380"><span>Sir Don Bradman, Sir Viv Richards, now Sir Kane…</span></div>
+<div class="clip subt" data-start="3.800" data-duration="0.540"><span>so why not Sir Sachin?</span></div>
+<div class="clip subt" data-start="4.510" data-duration="3.850"><span>But first: if you&#x27;re a true cricket fan, you must follow this page.</span></div>
+<div class="clip subt" data-start="8.570" data-duration="7.530"><span>Did England or Australia never think of it? Actually, the problem isn&#x27;t on their side. The reason is in our own Constitution.</span></div>
+<div class="clip subt" data-start="16.350" data-duration="6.360"><span>Article 18 says the Indian State can&#x27;t give any title, except military and academic distinctions.</span></div>
+<div class="clip subt" data-start="23.060" data-duration="4.240"><span>And no Indian citizen can accept a title from a foreign State. Think about why.</span></div>
+<div class="clip subt" data-start="27.470" data-duration="6.800"><span>That&#x27;s why Sachin got the Bharat Ratna, India&#x27;s highest civilian honour, the first sportsperson to receive it.</span></div>
+<div class="clip subt" data-start="34.490" data-duration="8.170"><span>But in 1995 the Supreme Court made it clear: the Bharat Ratna and Padma awards are not titles, and can&#x27;t go with your name.</span></div>
+<div class="clip subt" data-start="43.050" data-duration="4.180"><span>So forget &#x27;Sir Sachin&#x27;: even &#x27;Bharat Ratna Sachin Tendulkar&#x27; can&#x27;t be written officially.</span></div>
+<div class="clip subt" data-start="47.500" data-duration="4.880"><span>But wait. I told you there was a twist: an Indian cricketer really was a Sir.</span></div>
+<div class="clip subt" data-start="52.600" data-duration="4.510"><span>1936, India&#x27;s tour of England. Captain: Vizzy, the Maharajkumar of Vizianagram, captain more for who he was than for his cricket.</span></div>
+<div class="clip subt" data-start="57.280" data-duration="8.760"><span>And in the middle of that tour, in 1936, Vizzy was knighted: a cricketer knighted during an active Test career.</span></div>
+<div class="clip subt" data-start="66.270" data-duration="7.210"><span>After the tour a committee called his captaincy &#x27;disastrous&#x27;. Then came 1947: India was free, and Vizzy gave up his title.</span></div>
+<div class="clip subt" data-start="73.700" data-duration="5.820"><span>Now you tell me: if there were no Article 18, who would be India&#x27;s first Sir? Sachin, or Gavaskar?</span></div>
+<div class="clip subt" data-start="79.910" data-duration="2.150"><span>Just one name, in the comments.</span></div>
+<div class="brand"><img src="../media/logo.png"></div>
+</div>
+<script src="../media/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.fromTo("#t4 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},0.0);
+tl.fromTo("#c5i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},0.0);
+tl.fromTo("#c6i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},0.0);
+tl.fromTo("#c7i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},0.0);
+tl.fromTo("#c8",{opacity:0,scale:2.2,filter:"blur(8px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.7,ease:"expo.out"},3.83);
+tl.fromTo("#c8i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},3.83);
+tl.fromTo("#hq",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(1.7)"},4.18);
+tl.set("#S3",{scale:1.0,x:0.0,y:0.0},0.0);
+tl.fromTo("#D2",{scale:1},{scale:1.04,duration:5.21,ease:"none"},0.000);
+tl.fromTo("#lg",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.5,ease:"back.out(1.7)"},4.51);
+tl.fromTo("#t12 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},4.76);
+tl.fromTo("#t13 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},5.96);
+tl.fromTo("#D10",{scale:1},{scale:1.04,duration:4.82,ease:"none"},4.460);
+tl.fromTo("#B9",{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)',duration:.7,ease:'power3.inOut'},4.460);
+tl.fromTo("#t17 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},8.63);
+tl.fromTo("#t18 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},11.68);
+tl.fromTo("#bk",{opacity:0,y:240},{opacity:1,y:0,duration:0.8,ease:"power3.out"},13.28);
+tl.fromTo("#D15",{scale:1},{scale:1.04,duration:8.52,ease:"none"},8.530);
+tl.fromTo("#B14",{x:1080},{x:0,duration:.7,ease:'power3.inOut'},8.530);
+tl.to("#B9",{x:-700,duration:.7,ease:'power3.inOut'},8.530);
+tl.fromTo("#pg",{opacity:0},{opacity:1,duration:0.4,ease:"power3.out"},16.35);
+tl.fromTo("#a1",{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%",duration:2.4,ease:"none"},16.850);
+tl.fromTo("#a2",{backgroundSize:"0% 100%"},{backgroundSize:"100% 100%",duration:2.0,ease:"none"},23.150);
+tl.set("#S21",{scale:2.0,x:-260.0,y:-40.0},16.3);
+tl.to("#S21",{scale:1.08,x:-43.2,y:139.2,duration:1.2,ease:"power3.out"},16.4);
+tl.fromTo("#D20",{scale:1},{scale:1.04,duration:11.87,ease:"none"},16.300);
+tl.fromTo("#B19",{scale:1.9,opacity:0},{scale:1,opacity:1,duration:.8,ease:'power3.out'},16.300);
+tl.to("#B14",{scale:.75,opacity:0,duration:.7,ease:'power3.inOut'},16.300);
+tl.fromTo("#c25",{opacity:0,x:700,rotation:8},{opacity:1,x:0,rotation:0,duration:0.7,ease:"expo.out"},27.52);
+tl.fromTo("#c25i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},27.52);
+tl.fromTo("#s26",{opacity:0},{opacity:1,duration:0.5,ease:"power3.out"},27.62);
+tl.fromTo("#t27 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},27.72);
+tl.fromTo("#t28 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},28.52);
+tl.fromTo("#h29",{opacity:0,y:40},{opacity:1,y:0,duration:0.6,ease:"power3.out"},31.5);
+tl.fromTo("#D23",{scale:1},{scale:1.04,duration:7.77,ease:"none"},27.420);
+tl.fromTo("#B22",{scale:.82,opacity:0},{scale:1,opacity:1,duration:.7,ease:'power3.out'},27.420);
+tl.to("#B19",{scale:1.3,opacity:0,duration:.7,ease:'power3.in'},27.420);
+tl.fromTo("#h33",{opacity:0,y:-160,rotation:-6},{opacity:1,y:0,rotation:0,duration:0.6,ease:"back.out(1.4)"},34.54);
+tl.fromTo("#c34",{opacity:0,y:240},{opacity:1,y:0,duration:0.7,ease:"power3.out"},35.04);
+tl.fromTo("#c34i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},35.04);
+tl.fromTo("#np",{opacity:0,y:40},{opacity:1,y:0,duration:0.5,ease:"power3.out"},40.48);
+(()=>{const e=document.querySelector("#np1");const s=document.createElement("i");s.id="x35";s.className="strk";s.style.background="#C2362B";s.style.height="7px";e.appendChild(s)})();
+tl.fromTo("#x35",{scaleX:0},{scaleX:1,duration:0.35,ease:"power2.out"},43.18);
+tl.fromTo("#np2",{opacity:0,y:40},{opacity:1,y:0,duration:0.5,ease:"power3.out"},43.88);
+(()=>{const e=document.querySelector("#np3");const s=document.createElement("i");s.id="x36";s.className="strk";s.style.background="#C2362B";s.style.height="7px";e.appendChild(s)})();
+tl.fromTo("#x36",{scaleX:0},{scaleX:1,duration:0.35,ease:"power2.out"},44.58);
+tl.fromTo("#D31",{scale:1},{scale:1.04,duration:13.76,ease:"none"},34.440);
+tl.fromTo("#B30",{clipPath:'inset(0% 0% 0% 100%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.7,ease:'power3.inOut'},34.440);
+tl.fromTo("#t40 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},47.5);
+tl.fromTo("#t41 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},48.68);
+tl.fromTo("#vz",{opacity:0,scale:1.35,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.7,ease:"power3.out"},47.65);
+tl.to("#vzi",{filter:"blur(0px) grayscale(1) brightness(1)",duration:1.4,ease:"power2.out"},49.780);
+tl.fromTo("#D38",{scale:1},{scale:1.04,duration:5.85,ease:"none"},47.450);
+tl.fromTo("#B37",{scale:.82,opacity:0},{scale:1,opacity:1,duration:.7,ease:'power3.out'},47.450);
+tl.to("#B30",{scale:1.3,opacity:0,duration:.7,ease:'power3.in'},47.450);
+tl.fromTo("#s45",{opacity:0},{opacity:1,duration:0.5,ease:"power3.out"},52.65);
+tl.fromTo("#t46 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},52.75);
+tl.fromTo("#t47 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},54.15);
+tl.fromTo("#c48",{opacity:0,y:-160,rotation:-6},{opacity:1,y:0,rotation:0,duration:0.7,ease:"back.out(1.4)"},52.65);
+tl.fromTo("#c48i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},52.65);
+tl.fromTo("#D43",{scale:1},{scale:1.04,duration:5.43,ease:"none"},52.550);
+tl.fromTo("#B42",{x:1080},{x:0,duration:.7,ease:'power3.inOut'},52.550);
+tl.to("#B37",{x:-700,duration:.7,ease:'power3.inOut'},52.550);
+tl.fromTo("#c52",{opacity:0,y:240},{opacity:1,y:0,duration:0.7,ease:"power3.out"},57.33);
+tl.fromTo("#c52i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},57.33);
+tl.fromTo("#s53",{opacity:0},{opacity:1,duration:0.5,ease:"power3.out"},57.43);
+tl.fromTo("#svz",{opacity:0,y:40},{opacity:1,y:0,duration:0.5,ease:"power3.out"},58.6);
+tl.fromTo("#svs",{opacity:0,scale:2},{opacity:1,scale:1,duration:.4,ease:"power4.in"},59.000);
+tl.fromTo("#t54 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},61.6);
+tl.fromTo("#D50",{scale:1},{scale:1.04,duration:9.74,ease:"none"},57.230);
+tl.fromTo("#B49",{scale:.82,opacity:0},{scale:1,opacity:1,duration:.7,ease:'power3.out'},57.230);
+tl.to("#B42",{scale:1.3,opacity:0,duration:.7,ease:'power3.in'},57.230);
+tl.fromTo("#rep",{opacity:0,y:240},{opacity:1,y:0,duration:0.6,ease:"power3.out"},66.32);
+tl.fromTo("#p58",{opacity:0,scale:2.4},{opacity:1,scale:1,duration:0.35,ease:"power4.in"},67.22);
+tl.fromTo("#b59",{opacity:0,scale:2.2,filter:"blur(8px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:0.6,ease:"expo.out"},69.87);
+tl.fromTo("#s60",{opacity:0},{opacity:1,duration:0.5,ease:"power3.out"},70.47);
+tl.fromTo("#t61 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},71.67);
+tl.fromTo("#D56",{scale:1},{scale:1.04,duration:8.18,ease:"none"},66.220);
+tl.fromTo("#B55",{x:1080},{x:0,duration:.7,ease:'power3.inOut'},66.220);
+tl.to("#B49",{x:-700,duration:.7,ease:'power3.inOut'},66.220);
+tl.fromTo("#t65 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},73.75);
+tl.fromTo("#t66 .w",{opacity:0,y:16},{opacity:1,y:0,duration:0.35,ease:"power2.out",stagger:0.070},74.65);
+tl.fromTo("#c67",{opacity:0,x:-700,rotation:-8},{opacity:1,x:0,rotation:0,duration:0.7,ease:"expo.out"},76.48);
+tl.fromTo("#c67i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},76.48);
+tl.fromTo("#c68",{opacity:0,x:700,rotation:8},{opacity:1,x:0,rotation:0,duration:0.7,ease:"expo.out"},77.68);
+tl.fromTo("#c68i img",{scale:1.0},{scale:1.07,duration:8,ease:"none"},77.68);
+tl.fromTo("#or",{opacity:0,scale:.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(1.7)"},77.28);
+tl.fromTo("#s69",{opacity:0},{opacity:1,duration:0.5,ease:"power3.out"},79.98);
+tl.fromTo("#D63",{scale:1},{scale:1.04,duration:10.11,ease:"none"},73.650);
+tl.fromTo("#B62",{scale:.82,opacity:0},{scale:1,opacity:1,duration:.7,ease:'power3.out'},73.650);
+tl.to("#B55",{scale:1.3,opacity:0,duration:.7,ease:'power3.in'},73.650);
+tl.set({},{},83.76);
+window.__timelines = window.__timelines || {};
+window.__timelines["root"] = tl;
+</script></body></html>
