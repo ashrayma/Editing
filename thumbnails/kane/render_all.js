@@ -1,0 +1,3 @@
+// node render_all.js 4 5 -> final/Kane_spam_v4.png ...
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}});
+for(const v of process.argv.slice(2)){await p.goto(`file://${__dirname}/thumb_v${v}.html`);await p.evaluate(()=>document.fonts.ready);await p.locator('#t').screenshot({path:`${__dirname}/final/Kane_spam_v${v}.png`})}await b.close()})()

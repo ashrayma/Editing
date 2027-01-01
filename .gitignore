@@ -39,3 +39,7 @@ today/out/*.log
 today/out/snap*/
 today/out/.*hf-transaction*/
 today/out/work-*/
+
+# supplied press photos (not ours to publish)
+thumbnails/kane/assets/kane_up*.png
+thumbnails/kane/assets/kane_front*.png
