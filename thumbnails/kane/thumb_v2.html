@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;src:url(assets/Inter.ttf);font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;font-family:I;color:#fff;line-height:1;background:radial-gradient(circle at 50% 45%,#14586f,#020a0f 78%)}
+#t>*{position:absolute}.full{inset:0}
+</style><div id=t><svg class=full width=1280 height=720 id=bg></svg>
+<div class=full style="background:radial-gradient(circle at 50% 60%,transparent 30%,#01060acc 95%)"></div>
+<div style="left:96px;top:182px;width:1088px;height:46px;background:#f00"></div>
+<div id=w style="left:0;width:1280px;text-align:center;top:-32px;font-size:318px;font-weight:800;letter-spacing:-8px;white-space:nowrap">SPAM?</div>
+<img src=assets/kane_rim.png style="height:770px;left:292px;top:176px;filter:brightness(1.28) contrast(1.06) saturate(1.1) drop-shadow(0 0 22px #000c)">
+<div class=full style="background:linear-gradient(0deg,#01070b 0,transparent 34%)"></div>
+<div style="left:974px;top:272px;font-size:74px;font-weight:800;letter-spacing:-2px;text-shadow:0 3px 14px #000">Knight</div>
+<svg class=full width=1280 height=720><path d="M1104 366 Q1080 436 984 454" fill=none stroke=#fff stroke-width=9 stroke-dasharray="24 13"/><path d="M948 458 L988 434 L992 476 Z" fill=#fff /></svg>
+</div><script>
+let s=11,r=()=>(s=(s*16807)%2147483647)/2147483647,h='';
+const P=[[120,330,250,-14,5],[330,520,210,10,4],[70,590,290,8,9],[1200,330,230,14,5],[1000,560,230,-9,4],[1210,610,310,-12,10],[330,300,150,-6,3],[900,330,140,8,3],[640,330,170,-4,4],[170,90,170,12,4],[1120,90,170,-10,4],[640,80,170,5,4]];
+for(const [x,y,w,a,b] of P){const H=w*.66;h+=`<g transform="translate(${x} ${y}) rotate(${a})" style="filter:blur(${b}px)"><rect x="${-w/2}" y="${-H/2}" width="${w}" height="${H}" rx="10" fill="#0b2f3d" stroke="#62d3ee" stroke-width="5"/><path d="M${-w/2} ${-H/2} L0 ${H*.12} L${w/2} ${-H/2}" fill="none" stroke="#62d3ee" stroke-width="6"/></g>`}
+bg.innerHTML=h;</script>
