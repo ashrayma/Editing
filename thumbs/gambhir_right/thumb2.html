@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I9;src:url(assets/inter900.woff2)}
+:root{--acc:#e8121b;--glow:rgba(232,18,27,.95);--bg1:#5a0a0d;--bg2:#120304}
+.Y{--acc:#FFDE59;--glow:rgba(255,222,89,.95);--bg1:#3d3510;--bg2:#0b0b0d}
+*{margin:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#000}
+.s{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse 55% 75% at 50% 62%,var(--bg1) 0%,var(--bg2) 70%,#000 100%)}
+.grain{position:absolute;inset:0;opacity:.10;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.side{position:absolute;bottom:-10px;filter:grayscale(1) contrast(1.25) brightness(.95)}
+.vk{left:-70px;height:560px}
+.sg{right:-150px;height:600px;bottom:-110px}
+.gg{position:absolute;left:50%;bottom:-120px;height:680px;transform:translateX(-46%);
+  filter:drop-shadow(0 0 3px var(--glow)) drop-shadow(0 0 18px var(--glow)) drop-shadow(0 0 48px var(--glow)) contrast(1.12) saturate(1.15) brightness(1.04)}
+.bub{position:absolute;left:28px;right:28px;top:26px;height:178px;background:#fff;border-radius:46px;display:flex;align-items:center;justify-content:center;gap:28px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.bub:after{content:"";position:absolute;left:560px;bottom:-56px;border-left:26px solid transparent;border-right:44px solid transparent;border-top:62px solid #fff;transform:skewX(18deg)}
+.w{font:900 138px/1 I9;letter-spacing:-.035em;transform:skewX(-9deg);color:#0a0a0a}
+.w.a{color:var(--acc)}
+.Y .bub{background:#0b0b0d;border:5px solid var(--acc)}
+.Y .bub:after{border-top-color:var(--acc)}
+.Y .w{color:#fff}
+.Y .w.a{color:var(--acc)}
+.logo{position:absolute;left:24px;bottom:20px;font:900 18px/1 I9;color:#fff;padding-left:10px;border-left:5px solid #FFDE59;opacity:.9}
+</style></head>
+<body><div class="s" id="s">
+<img class="side vk" src="assets/portrait_c.png">
+<img class="side sg" src="assets/gavaskar_c.png">
+<img class="gg" src="assets/gg_frown_c.png">
+<div class="grain"></div>
+<div class="bub"><span class="w">GAMBHIR</span><span class="w a">RIGHT?</span></div>
+
+</div>
+<script>if(location.hash==='#Y')document.getElementById('s').classList.add('Y')</script>
+</body></html>

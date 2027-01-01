@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(assets/inter900.woff2)}
+html,body{margin:0}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0c0c0e}
+/* dark cinematic stadium: the real stadium blur from both photos, crushed down, with floodlights */
+.bgk{position:absolute;left:-80px;top:-80px;width:900px;height:880px;object-fit:cover;filter:blur(34px) brightness(.38) saturate(.9)}
+.bgg{position:absolute;right:-80px;top:-80px;width:820px;height:880px;object-fit:cover;object-position:95% 50%;filter:blur(30px) brightness(.34) saturate(.8)}
+.fl{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,225,.55) 0,rgba(255,240,200,.18) 30%,rgba(0,0,0,0) 70%)}
+.beam{position:absolute;top:-40px;width:180px;height:620px;background:linear-gradient(180deg,rgba(255,245,210,.16),rgba(255,245,210,0));transform-origin:top center;filter:blur(8px)}
+.grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.7) 100%),
+  radial-gradient(70% 80% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%)}
+/* torn paper between them */
+svg.tear{position:absolute;left:760px;top:-20px;width:150px;height:760px;filter:drop-shadow(0 0 18px rgba(0,0,0,.8))}
+/* people */
+.gang{position:absolute;left:690px;bottom:0;height:520px;filter:contrast(1.08) saturate(.9) brightness(.92) drop-shadow(-10px 0 30px rgba(0,0,0,.7))}
+.gshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 70%,rgba(0,0,0,.35) 100%)}
+.koh{position:absolute;left:-170px;bottom:-330px;height:1050px;filter:contrast(1.08) saturate(1.1) drop-shadow(10px 0 40px rgba(0,0,0,.75))}
+/* the clock */
+.clock{position:absolute;left:545px;top:26px;width:230px;height:230px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.8))}
+svg.arrow{position:absolute;left:700px;top:250px;width:120px;height:200px;overflow:visible;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}
+/* text */
+.vs{position:absolute;left:34px;top:462px;font:400 74px/1 Anton;color:#fff;letter-spacing:1px;text-shadow:0 6px 24px rgba(0,0,0,.85)}
+.vs b{font-weight:400;color:#FEDE5C}
+.vs i{font-style:normal;font-size:52px;color:#fff;margin:0 10px;vertical-align:6px}
+.head{position:absolute;left:20px;top:548px;font:400 104px/1 Anton;color:#fff;background:#D7141A;padding:6px 26px 14px;
+  transform:rotate(-2deg);box-shadow:0 16px 40px rgba(0,0,0,.65);letter-spacing:1px}
+.head span{color:#FEDE5C}
+.brand{position:absolute;right:300px;bottom:12px;font:900 17px Inter;color:rgba(255,255,255,.85);letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.brand:before{content:"";display:inline-block;width:5px;height:17px;background:#FEDE5C;margin-right:8px;vertical-align:-3px}
+</style></head><body><div id="t">
+<img class="bgk" src="photos/kohli_src.jpg"><img class="bgg" src="photos/ganguly.jpg">
+<div class="beam" style="left:240px;transform:rotate(18deg)"></div><div class="beam" style="left:980px;transform:rotate(-20deg)"></div>
+<div class="fl" style="left:150px;top:-110px"></div><div class="fl" style="left:900px;top:-120px"></div>
+<div class="grade"></div>
+<svg class="tear" viewBox="0 0 120 760" preserveAspectRatio="none">
+  <polygon fill="#ece6d6" points="48,0 43,13 43,22 50,29 50,35 46,43 53,58 42,74 44,83 58,92 54,104 42,115 55,123 53,132 57,141 52,150 55,165 43,180 44,194 54,200 58,212 52,225 57,236 53,246 53,259 46,274 40,286 42,294 42,308 57,318 50,328 57,342 46,352 42,368 44,376 44,388 46,398 53,414 52,426 54,441 46,455 51,462 42,469 39,478 40,486 56,492 43,499 40,509 47,525 40,532 54,540 57,547 48,554 57,565 43,578 53,586 44,600 57,614 53,628 47,636 37,643 51,651 56,662 44,677 41,685 54,698 49,709 50,715 51,729 52,737 56,751 48,760 90,760 89,751 87,737 90,729 99,715 97,709 97,698 84,685 85,677 100,662 99,651 86,643 87,636 95,628 97,614 84,600 90,586 87,578 97,565 80,554 90,547 82,540 86,532 89,525 96,509 86,499 91,492 86,486 79,478 82,469 80,462 87,455 96,441 79,426 89,414 89,398 78,388 88,376 81,368 95,352 83,342 95,328 79,318 82,308 78,294 86,286 85,274 97,259 78,246 96,236 88,225 83,212 92,200 86,194 85,180 82,165 87,150 90,141 85,132 85,123 77,115 83,104 79,92 78,83 93,74 83,58 88,43 92,35 77,29 85,22 86,13 78,0"/>
+</svg>
+<img class="gang" src="assets/ganguly.png"><div class="gshade"></div>
+<img class="koh" src="assets/kohli.png">
+<svg class="clock" viewBox="0 0 230 230">
+  <circle cx="115" cy="115" r="110" fill="#111114" stroke="#FEDE5C" stroke-width="8"/>
+  <!-- 90 minutes = a quarter-and-a-half of the dial: red wedge 10:30 -> 12:00 -->
+  <path d="M115 115 L115 15 A100 100 0 0 0 44.3 44.3 Z" fill="#D7141A" opacity=".9"/>
+  <g stroke="#fff" stroke-width="4">
+    <line x1="115" y1="12" x2="115" y2="30"/><line x1="115" y1="200" x2="115" y2="218"/><line x1="12" y1="115" x2="30" y2="115"/><line x1="200" y1="115" x2="218" y2="115"/>
+  </g>
+  <line x1="115" y1="115" x2="115" y2="34" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <line x1="115" y1="115" x2="62" y2="62" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="115" cy="115" r="9" fill="#FEDE5C"/>
+  <text x="115" y="170" text-anchor="middle" font-family="Anton" font-size="42" fill="#FEDE5C">90 MIN</text>
+</svg>
+<svg class="arrow" viewBox="0 0 170 150"><path d="M70 195 C95 140 90 80 50 30" fill="none" stroke="#D7141A" stroke-width="13" stroke-linecap="round"/>
+  <path d="M30 4 L76 22 L36 52 Z" fill="#D7141A"/></svg>
+<div class="vs"><b>KOHLI</b><i>vs</i><b>GANGULY?</b></div>
+<div class="head">JUST <span>90</span> MINUTES!</div>
+<div class="brand">THE CRICKET LOUNGE</div>
+</div></body></html>

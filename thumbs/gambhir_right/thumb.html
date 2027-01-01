@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+@font-face{font-family:I9;src:url(assets/inter900.woff2)}
+:root{--y:#FFDE59;--bg:#0b0b0d}
+*{margin:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg)}
+.s{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 30% 55%,#2a2614 0%,#111 55%,#070708 100%)}
+.stripe{position:absolute;left:470px;top:-200px;width:230px;height:1200px;background:linear-gradient(180deg,rgba(255,222,89,.0),rgba(255,222,89,.16),rgba(255,222,89,0));transform:rotate(16deg)}
+.glow{position:absolute;left:-40px;top:-60px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(255,222,89,.38),rgba(255,222,89,0) 65%)}
+.gg{position:absolute;left:-30px;bottom:-150px;height:860px;filter:drop-shadow(0 0 2px rgba(255,255,255,.5)) drop-shadow(0 20px 40px rgba(0,0,0,.8)) contrast(1.08) saturate(1.05)}
+.vk{position:absolute;right:-40px;bottom:-30px;height:560px;filter:grayscale(1) brightness(.55) contrast(1.1);opacity:.0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.txt{position:absolute;right:54px;top:96px;text-align:right}
+.k{font:900 26px/1 I9;letter-spacing:.14em;color:#fff;opacity:.85;margin-bottom:14px}
+.k b{color:var(--y)}
+.big{font:400 176px/.9 Anton;text-transform:uppercase;color:#fff;letter-spacing:.005em;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+.big.y{color:var(--y)}
+.row{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+.tick{width:118px;height:118px;border-radius:22px;background:var(--y);display:grid;place-items:center}
+.cross{width:118px;height:118px;border-radius:22px;background:#e23b3b;display:grid;place-items:center}
+.tick svg,.cross svg{width:76px;height:76px}
+.bar{position:absolute;left:0;bottom:0;height:12px;width:100%;background:var(--y)}
+.logo{position:absolute;right:28px;top:26px;font:900 20px/1 I9;color:#fff;letter-spacing:.02em;padding-left:12px;border-left:5px solid var(--y)}
+</style></head>
+<body><div class="s" id="s">
+<div class="stripe"></div><div class="glow"></div>
+<img class="gg" src="assets/gg_suit_c.png">
+<div class="logo">TheCricketLounge</div>
+<div class="txt">
+  <div class="k" id="kick">GAMBHIR <b>vs</b> SUPERSTAR CULTURE</div>
+  <div class="row"><div class="big y">RIGHT</div><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
+  <div class="big or" style="font-size:96px;margin:6px 0 2px;opacity:.9;padding-right:136px">OR</div>
+  <div class="row"><div class="big">WRONG?</div><div class="cross"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div></div>
+</div>
+<div class="bar"></div>
+</div>
+<script>if(location.hash==='#B'){document.querySelector('.txt').innerHTML='<div class="k">GAUTAM GAMBHIR · <b>EXPLAINED</b></div><div class="big" style="font-size:150px">WAS HE</div><div class="row"><div class="big y" style="font-size:210px">RIGHT?</div></div><div class="k" style="margin-top:18px">TEAM <b>&gt;</b> SUPERSTARS</div>';document.querySelector('.txt').style.top='120px'}</script>
+</body></html>
