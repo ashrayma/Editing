@@ -16,4 +16,4 @@ for s0, s1 in voiced_regions(a / max(1e-6, np.abs(a).max())):
     st = rec.create_stream(); st.accept_waveform(16000, seg); rec.decode_stream(st)
     out.append({"start": round(s0,2), "end": round(s1,2), "text": st.result.text.strip()})
     print(f"[{s0:6.2f}-{s1:6.2f}] {out[-1]['text']}", flush=True)
-json.dump(out, open("out/transcript.json","w"), indent=1)
+json.dump(out, open(sys.argv[2] if len(sys.argv)>2 else "out/transcript.json","w"), indent=1)

@@ -659,3 +659,10 @@ rohit_doc/out/*.mp4
 rohit_doc/out/*.m4a
 rohit_doc/out/render2_*.log
 rohit_doc/out/.*hf-transaction*
+ref19/kane_long/hf/
+ref19/kane_long/out/*.mp4
+ref19/kane_long/out/*.wav
+ref19/kane_long/out/*.m4a
+ref19/kane_long/out/*.log
+ref19/kane_long/final/
+ref19/kane_long/assets/in/clip1.mp4
