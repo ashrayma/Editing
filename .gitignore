@@ -670,3 +670,8 @@ ref19/kane_long/hf_short/
 ref19/kane_long/hf_short2/
 ref19/new_clip/in.mp4
 ref19/new_clip/vo_raw/
+ref19/new_clip/hf/
+ref19/new_clip/out/*.mp4
+ref19/new_clip/out/*.wav
+ref19/new_clip/out/*.log
+ref19/new_clip/final/
