@@ -23,6 +23,35 @@ VO_LEN = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "forma
                               capture_output=True, text=True).stdout)
 TOTAL = round(VO_LEN + 1.6, 2)
 
+# v1 edit times (all times below) -> raw recording -> v2 VO (tighter, 5% faster; see vo_edit2.py)
+_P1 = json.load(open(os.path.join(HERE, "out", "pieces_v1.json")))
+_M2 = json.load(open(os.path.join(HERE, "out", "map.json")))
+
+
+def _raw(t):
+    for a, b, s in _P1:
+        if t <= s + (b - a) + 0.06:
+            r = a + max(0.0, t - s)
+            if 19.2 <= r <= 22.56:  # v1 used the 3rd take of the opening question; v2 uses the 1st
+                r = 8.94 + (max(r, 19.54) - 19.54) * (11.62 - 8.94) / (22.56 - 19.54)
+            return r
+    a, b, s = _P1[-1]
+    return a + t - s
+
+
+def M(t):
+    r = _raw(t)
+    for a, b, x, y in _M2:
+        if r < a:
+            return x
+        if r <= b:
+            return x + (r - a) * (y - x) / (b - a)
+    return _M2[-1][3] + (r - _M2[-1][1])
+
+
+def _mt(t):
+    return round(min(M(t), TOTAL), 3)
+
 CR = {"ct25": "ICC", "ind_wc23": "X / @JAYSHAH", "wc27": "ICC", "rohit_now": "ICC", "kohli_now": "BCCI", "ind_team": "BCCI",
       "rohit_kohli": "BCCI", "gill_kohli": "BCCI", "pitch": "SOCIAL MEDIA", "zim": "ZIMBABWE CRICKET"}
 
@@ -61,7 +90,7 @@ SUBS = [
 W, H = 1080, 1920
 E.W, E.H = W, H
 E.CSS = E.CSS.replace("width:1920px;height:1080px", f"width:{W}px;height:{H}px")
-E.MAP[0] = lambda t: t
+E.MAP[0] = _mt
 E.HF = os.path.join(HERE, "hf")
 E.MEDIA = os.path.join(E.HF, "media")
 E.EXTRA_CSS[0] = doc.EXTRA + f"""
@@ -265,7 +294,7 @@ def b_q(a, b):
 
 
 def subs_html():
-    out = [f'<div class="clip subt" data-start="{s0:.3f}" data-duration="{e0 + 0.12 - s0:.3f}"><span>{esc(t)}</span></div>' for s0, e0, t in SUBS]
+    out = [f'<div class="clip subt" data-start="{M(s0):.3f}" data-duration="{M(e0) + 0.1 - M(s0):.3f}"><span>{esc(t)}</span></div>' for s0, e0, t in SUBS]
     out.append('<div class="pin">If you\'re a true cricket fan, <b>you must follow this page</b></div>')
     return "\n".join(out)
 
@@ -284,10 +313,11 @@ def build():
     sc = sorted(BOARDS, key=lambda x: x[0])
     bodies, prev = [], None
     for j, (a, mode, trans, f) in enumerate(sc):
-        b = sc[j + 1][0] if j + 1 < len(sc) else TOTAL
+        b = sc[j + 1][0] if j + 1 < len(sc) else 999
         bid, did, sid = nid("B"), nid("D"), nid("S")
         E.CUR.update(stage=[], sid=sid, dark=(mode == "dark"), a=a, b=b)
         f(a, b)
+        a, b = (0.0 if a == 0 else _mt(a)), (TOTAL if b == 999 else _mt(b))
         end = min(b + 0.75, TOTAL)
         bodies.append(f'<div id="{bid}" class="clip board {mode}" data-start="{a:.3f}" data-duration="{end - a:.3f}" style="z-index:{10 + j}">'
                       f'<div class="grain"></div><div class="drift" id="{did}"><div class="stage" id="{sid}">{"".join(E.CUR["stage"])}</div></div></div>')
